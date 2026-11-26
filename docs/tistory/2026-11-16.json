@@ -36,7 +36,7 @@
     "추천 제목: Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 11,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-11-16-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-16-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-16-adfit.html",
-  "source_sha256": "5b3c347b2e5a532ef2e7d0e5a2b9d3378c9c5ac624712152af3c0084112cc3b4",
-  "html_sha256": "e6936706182743a9582e5ed41c04c6125b99286ca38f3c159af4c7d08272a52d",
-  "adfit_sha256": "826d9f907d69bc3e7295a66ab76490021ca09acca339a489554bf06ebbc41dd5",
+  "source_sha256": "eff86157538f3bdeb83824533b4e5cb77de9c7478aeed58dbba9224533cae5f4",
+  "html_sha256": "d6fa3a3cdae0e8abbfbc7f136904fc0b916df61aad16b08bfc727269819c93fa",
+  "adfit_sha256": "0bf4ca5813951f7abff87a37b1b0c53ef2a41a59868acc740cb6a8c37c6da537",
   "image_assets": [
     {
       "kind": "cover",

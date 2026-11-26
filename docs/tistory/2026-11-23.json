@@ -1,0 +1,86 @@
+{
+  "title": "Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+  "title_candidates": [
+    "Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+    "CIM CSV 전달에서 보존할 값: 화면에서 읽은 이름이 파일에서도 그대로일까?"
+  ],
+  "category": "개발 가이드",
+  "draft_id": "2026-11-23",
+  "publish_date": "2026-11-23",
+  "content_type": "daily_news",
+  "content_label": "개발 가이드",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-11-23T09:00:00+09:00",
+  "tags": [
+    "Get-CimInstance CSV 저장",
+    "Get-CimInstance",
+    "CSV",
+    "Export-Csv",
+    "PowerShell",
+    "PowerShell CSV",
+    "CSV 한글 깨짐"
+  ],
+  "meta_description": "Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다. 조회 뒤 파일을 만드는 과정과 파일을 읽는 과정에서 조건이 달라졌을 수 있다… Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시…",
+  "key_summary": [
+    "1. Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+    "직접 얻는 결과: Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다."
+  ],
+  "publish_checklist": [
+    "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
+    "본문 이미지가 정상 표시되는지 확인하기",
+    "원문 링크와 핵심 사실을 직접 대조해 확인하기",
+    "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
+    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
+    "추천 제목: Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서"
+  ],
+  "generation_provider": "codex-agent",
+  "estimated_read_minutes": 9,
+  "reader_scores": {
+    "general_reader_understanding": 10.0,
+    "public_readability": 10.0
+  },
+  "quality_reasons": [],
+  "publish_ready": true,
+  "source": "data/days/2026-11-23.json",
+  "source_page": null,
+  "html": "docs/tistory/2026-11-23.html",
+  "before_ad_html": "docs/tistory/2026-11-23-before-ad.html",
+  "after_ad_html": "docs/tistory/2026-11-23-after-ad.html",
+  "adfit_html": "docs/tistory/2026-11-23-adfit.html",
+  "source_sha256": "bf3bcf00e44a4519b9848c58c8a9e631c297df5d34427897bb8b37b193b144df",
+  "html_sha256": "9f9e10fa2ad37155e3b0a1e9f830e3abed143ff574f0aafcb44346895443bd7c",
+  "adfit_sha256": "dca054acf21b80e7b3927cbd69307be4f7a37ca59c03f06c75ebf2a791cc9d33",
+  "image_assets": [
+    {
+      "kind": "cover",
+      "title": "대표 이미지",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp",
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp",
+      "original_url": "",
+      "alt": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "kind": "visual_1",
+      "title": "본문 이해 이미지 1",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp",
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp",
+      "original_url": "",
+      "alt": "Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "kind": "visual_2",
+      "title": "본문 이해 이미지 2",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp",
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp",
+      "original_url": "",
+      "alt": "Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다.",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

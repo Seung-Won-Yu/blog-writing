@@ -34,7 +34,7 @@
     "추천 제목: PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 10,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-11-20-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-20-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-20-automation-adfit.html",
-  "source_sha256": "4ac10b9104ceba305815bff86c51512d327fe7f22eaa712a96a7efc641525199",
-  "html_sha256": "2014087cf9c5a805343355af029bbdc48d6b680c1e1b9492c47fd14ab9f02b73",
-  "adfit_sha256": "dde5c3d9615b9e75d620f675f8e2da03c0f0acacb4304ea292b1fa8ebeddcc60",
+  "source_sha256": "f0b6840dc4396f4ec3e022568c820ec36207613b40302eb5bcb8b76f28da783d",
+  "html_sha256": "e937ba543148e943603d189c68eefc4b9a3d903ff8af8013a14bf2156bce1c79",
+  "adfit_sha256": "637df816c806a24406bc9934cd688511ceb3c03c36354ee63b7f98e482484e6d",
   "image_assets": [
     {
       "kind": "cover",

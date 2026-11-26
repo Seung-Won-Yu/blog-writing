@@ -21,7 +21,7 @@
 $port = 5986
 $endpoint = @{ ComputerName = $target; Port = $port }
 
-Test-NetConnection @endpoint -InformationLevel Detailed</code></pre><p>TcpTestSucceeded가 False면 RemoteAddress와 지정 포트부터 확인한다. 이름이 풀린 주소가 관리 대상과 다르면 이름이나 DNS 기록을 담당자에게 대조한다. 주소가 맞으면 현재 망의 접근 정책과 대상 PC의 수신 설정을 확인할 차례다. True면 그 포트에 연결할 수 있다는 신호를 얻은 것이다.</p><p>오류가 간헐적이면 성공과 실패 시각을 구분한다. 같은 주소와 포트를 반복해서 확인하고 결과가 바뀌는지 기록하면, 계정 문제를 점검하기 전에 연결 경로의 변화 여부를 전달할 수 있다.</p></div>
+Test-NetConnection @endpoint -InformationLevel Detailed</code></pre><p>TcpTestSucceeded가 False면 RemoteAddress와 지정 포트부터 확인한다. 이름이 풀린 주소가 관리 대상과 다르면 이름이나 DNS 기록을 담당자에게 대조한다. 주소가 맞으면 현재 망의 접근 정책과 대상 PC의 수신 설정을 확인할 차례다. True면 그 포트에 연결할 수 있다는 신호를 얻은 것이다.</p><p>오류가 간헐적이면 성공과 실패 시각을 구분한다. 같은 주소와 포트를 반복해서 확인하고 결과가 바뀌는지 기록하면, 계정 문제를 점검하기 전에 연결 경로의 변화 여부를 전달할 수 있다.</p><p>포트 연결 성공은 그 주소에 TCP 연결이 됐다는 뜻이다. WinRM 응답 여부와 계정의 승인 여부는 다음 단계에서 구분한다. 익명 요청만 거부하는 대상도 있으므로 같은 오류 문구를 어느 명령에서 받았는지 함께 기록한다.</p></div>
   </div>
 </section>
 </article>

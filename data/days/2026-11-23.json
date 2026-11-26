@@ -1,0 +1,604 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "draft_id": "2026-11-23",
+  "publish_date": "2026-11-23",
+  "date_label": "2026. 11. 23",
+  "weekday": "월",
+  "content_type": "daily_news",
+  "content_label": "개발 가이드",
+  "category": "개발 가이드",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-11-23T09:00:00+09:00",
+  "primary_query": "Get-CimInstance CSV 저장",
+  "tags": [
+    "Get-CimInstance CSV 저장",
+    "Get-CimInstance",
+    "CSV",
+    "Export-Csv",
+    "PowerShell",
+    "PowerShell CSV",
+    "CSV 한글 깨짐"
+  ],
+  "editorial": {
+    "headline": "Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+    "opening": "Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다. 조회 뒤 파일을 만드는 과정과 파일을 읽는 과정에서 조건이 달라졌을 수 있다. 필요한 열만 저장하고 같은 파일을 다시 읽어 보면 어느 단계에서 값이 달라졌는지 확인할 수 있다.",
+    "closing": "조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다. 한 번 확인한 결과도 실행 버전과 대상 파일이 바뀌면 다시 대조한다. 성공한 단계와 남은 조건을 함께 기록하면 다음 담당자가 같은 작업을 이어가기 쉽다.",
+    "action": "조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다.",
+    "audience_problem": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까? 작업을 이어받은 개발자가 오류가 생긴 지점과 완료 조건을 판단해야 한다.",
+    "reader_takeaway": "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+    "why_now": "WMIC 대체 명령으로 조회가 끝나도 전달 파일의 문자와 열이 어긋날 수 있다. Microsoft와 Unicode 문서의 인코딩·객체 규칙을 연결해 파일 재읽기부터 Excel 가져오기까지 확인한다.",
+    "topic_key": "cim-csv-roundtrip-encoding",
+    "reader_question": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?",
+    "entities": [
+      "Get-CimInstance",
+      "CSV",
+      "Export-Csv",
+      "PowerShell"
+    ],
+    "coverage": [
+      "change",
+      "mechanism",
+      "comparison",
+      "application",
+      "limits",
+      "decision"
+    ],
+    "article_shape": "evidence_based_list",
+    "weekly_lane": "evergreen_problem",
+    "reader_hook": {
+      "scene": "Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다.",
+      "stakes": "완료 표시만 보고 다음 작업에 넘기면 중요한 값이나 조사하지 않은 조건을 놓칠 수 있다.",
+      "payoff": "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+      "open_question": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?"
+    },
+    "reader_path": {
+      "reader_level": "practitioner",
+      "entry_heading": "조회한 값이 파일에서도 같은지 확인한다",
+      "immediate_answer": "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+      "action_steps": [
+        "PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.",
+        "같은 열과 구분자를 유지해 새 CSV 파일로 내보내며 인코딩을 명시한다.",
+        "Import-Csv로 행 수와 열 이름, 한글을 확인한 뒤 Excel에서 문자와 구분자를 대조한다."
+      ],
+      "completion_check": "조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다."
+    },
+    "revisit": {
+      "quick_answer": "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+      "reuse_case": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?",
+      "failure_case": "완료 조건과 실제 결과가 어긋나면 다음 전달을 보류하고 첫 불일치부터 확인한다.",
+      "artifact_type": "checklist",
+      "update_triggers": [
+        "실행 도구의 버전 변경",
+        "대상 코드나 입력 파일의 변경"
+      ]
+    },
+    "search_intent": {
+      "query": "Get-CimInstance CSV",
+      "reader_need": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?",
+      "answer_format": "실행 전후 확인 순서와 첫 오류의 판정표"
+    },
+    "original_value": {
+      "durable_question": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?",
+      "source_gap": "209번은 로컬 조회와 객체 전달의 기본 원칙을 설명한다. 새 글은 CSV의 버전별 인코딩 선택, 재읽기 검증과 Excel의 가져오기 미리보기까지 전달 파일을 완성하는 별도 작업이다.",
+      "contribution": "객체의 열, 파일의 인코딩과 구분자, 읽기 결과를 따로 대조하면 정상 조회 뒤 전달 단계에서 생긴 깨짐을 좁힐 수 있다.",
+      "proof_method": "document_comparison",
+      "reader_outcome": "조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다.",
+      "limits": "Microsoft와 Unicode 문서를 비교한 가이드다. 명령은 문헌에 따른 예제이며 이 작업에서 Windows 장비의 CIM 조회나 Excel 가져오기를 직접 실행하지 않았다."
+    },
+    "value_review": {
+      "primary_reader": "Windows 장비 조회 결과를 파일로 전달하는 개발자",
+      "reader_question": "Get-CimInstance 조회는 됐는데 CSV 파일의 문자나 열이 어긋날 때 어디부터 확인할까?",
+      "source_gap": "209번은 로컬 조회와 객체 전달의 기본 원칙을 설명한다. 새 글은 CSV의 버전별 인코딩 선택, 재읽기 검증과 Excel의 가져오기 미리보기까지 전달 파일을 완성하는 별도 작업이다.",
+      "selection_reason": "11월 16일 관측 스냅샷의 get-ciminstance를 출발점으로 공개 글과 별도 작업을 대조했다. 사이트 검색어 합계이며 이 후속 과제 자체의 검색량이나 페이지별 성과는 아니다.",
+      "contributions": [
+        {
+          "basis": "documented",
+          "excerpt": "객체의 열, 파일의 인코딩과 구분자, 읽기 결과를 따로 대조하면 정상 조회 뒤 전달 단계에서 생긴 깨짐을 좁힐 수 있다.",
+          "limit_excerpt": "Microsoft와 Unicode 문서를 비교한 가이드다. 명령은 문헌에 따른 예제이며 이 작업에서 Windows 장비의 CIM 조회나 Excel 가져오기를 직접 실행하지 않았다.",
+          "source_urls": [
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1",
+            "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.5",
+            "https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel",
+            "https://www.unicode.org/faq/utf_bom.html"
+          ]
+        }
+      ]
+    },
+    "selection_evaluation": {
+      "editorial_score": 87,
+      "search_durability": 32,
+      "problem_solving": 28,
+      "evidence": 19,
+      "current_interest": 4,
+      "existing_connection": 4
+    },
+    "search_demand": {
+      "snapshot": "data/search_demand/2026-11-16.json",
+      "query": "get-ciminstance",
+      "relation": "distinct_followup",
+      "existing_page_urls": [
+        "https://won0322.tistory.com/209"
+      ],
+      "intent_gap": "209번은 로컬 조회와 객체 전달의 기본 원칙을 설명한다. 새 글은 CSV의 버전별 인코딩 선택, 재읽기 검증과 Excel의 가져오기 미리보기까지 전달 파일을 완성하는 별도 작업이다."
+    }
+  },
+  "reader_access": {
+    "quick_summary": [
+      "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+      "PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.",
+      "조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다."
+    ],
+    "glossary": [
+      {
+        "term": "인코딩",
+        "meaning": "한글 같은 문자를 파일의 바이트로 적고 읽는 규칙이다."
+      },
+      {
+        "term": "구분자",
+        "meaning": "CSV에서 옆 열로 나누는 위치를 알려 주는 문자다."
+      },
+      {
+        "term": "BOM",
+        "meaning": "파일 맨 앞에서 문자 인코딩을 알리는 짧은 표식이다."
+      }
+    ]
+  },
+  "visual": {
+    "subject": "CIM CSV 전달에서 보존할 값",
+    "subject_terms": [
+      "Get-CimInstance",
+      "CSV",
+      "Export-Csv",
+      "PowerShell"
+    ],
+    "hook": "화면에서 읽은 이름이 파일에서도 그대로일까?",
+    "motif": "명확한 출력 슬롯과 어긋난 종이 열",
+    "weekday_profile": "practical_diagnosis",
+    "cover": {
+      "label": "Get-CimInstance에서 무엇이 다음 전달을 막을까?",
+      "scene_label": [
+        "Get-CimInstance 결과",
+        "전달 직전 확인"
+      ],
+      "steps": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "curiosity_hook": "Get-CimInstance에서 어느 경계를 다시 볼까?",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "cover_kind": "editorial_scene",
+      "art_direction": "single_object_conflict",
+      "composition_type": "csv-inventory-sheet-bends-at-output-slot",
+      "palette_family": "sand_cobalt_charcoal",
+      "render_family": "macro_object",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "texture_cue": "사용 흔적과 종이 가장자리",
+      "authenticity_cue": "관계가 보이는 하나의 사물 장면",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Get-CimInstance CSV export editorial cover, 1.9:1 wide close-up macro object photography. A small brushed aluminum output slot holds one half-extracted thick white inventory sheet, with three perfectly separated embossed vertical columns of cobalt rectangular marks. The free end of that same sheet bends and the bottom marks smear slightly across the column boundaries. One strong real physical object, no screens or letters. Pale sand background, cobalt ink and charcoal metal, dry side lighting, visible fibers, 10% crop-safe margins, quiet functional engineering detail. No chart, no cards, no arrows, no logos, no text, no caption, no people, no fake terminal. Full bleed, natural unpolished object shot.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "assets": [
+      {
+        "label": "Get-CimInstance는 화면 표시와 CSV 저장에서 무엇을 넘길까?",
+        "scene_label": [
+          "CIM 객체",
+          "속성 선택",
+          "CSV 파일"
+        ],
+        "steps": "Get-CimInstance 객체에서 속성을 골라 CSV로 저장한다.",
+        "curiosity_hook": "Export-Csv 앞에는 어떤 값을 넘겨야 할까?",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "flow",
+        "evidence_type": "diagram",
+        "teaching_role": "diagnosis_flow",
+        "teaching_claim": "Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. Korean CSV export explainer, landscape 3:2, soft pale blue background. Two separate broad horizontal rows. Upper row: 큰 한국어 객체 then right arrow to 속성 선택 then right arrow to CSV 저장. Lower row: 화면 표시 then a short connector to 작은 보기 icon. Make only the three upper labels 객체, 속성 선택, CSV 저장 and one lower label 화면 표시, no extra text, no title. Thick dark navy typography huge at phone width, diagram centered with 10 percent margin. Simple white document icon per upper stage, tiny neutral table icon lower. No software UI or fake code.",
+        "korean_labels": [
+          "객체",
+          "속성 선택",
+          "CSV 저장",
+          "화면 표시"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "CSV에서 한글과 열 중 무엇부터 고칠까?",
+        "scene_label": [
+          "한글 깨짐",
+          "인코딩 확인",
+          "한 열에 몰림"
+        ],
+        "steps": "CSV 파일에서 생긴 두 증상을 각각 다른 검사로 보낸다.",
+        "curiosity_hook": "CSV 파일을 열었을 때 처음 보이는 문제는 무엇일까?",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "conditional",
+        "evidence_type": "diagram",
+        "teaching_role": "recovery_boundary",
+        "teaching_claim": "Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다.",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. Clear Korean conditional guide for PowerShell CSV file reading. Wide landscape 3:2 on pale warm gray. Two independent large horizontal routes, generous whitespace. Upper route, label 한글 깨짐 pointing right with single arrow to 인코딩 확인. Lower route, label 한 열에 몰림 pointing right with single arrow to 구분자 확인. Four labels only, enormous dark type, minimum8% margins, upper muted teal, lower dusty rose, simple quiet linework, no title, no numbers, no fake interface.",
+        "korean_labels": [
+          "한글 깨짐",
+          "인코딩 확인",
+          "한 열에 몰림",
+          "구분자 확인"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        },
+        "condition": "CSV를 다시 읽었을 때 문자나 열이 원래와 다르게 보이는 경우"
+      }
+    ]
+  },
+  "news": [
+    {
+      "title_kr": "Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+      "source": "PowerShell · Microsoft · Unicode",
+      "url": "https://github.com/PowerShell/PowerShell/releases/tag/v7.5.0",
+      "published_at": "2025-01-23T20:21:43+00:00",
+      "blurb_kr": "Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.",
+      "references": [
+        {
+          "title": "Microsoft · Windows PowerShell 문자 인코딩",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1",
+          "publisher": "Microsoft",
+          "kind": "documentation"
+        },
+        {
+          "title": "Microsoft · Export-Csv의 객체와 인코딩",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.5",
+          "publisher": "Microsoft",
+          "kind": "documentation"
+        },
+        {
+          "title": "Microsoft · Excel에서 UTF-8 CSV 열기",
+          "url": "https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel",
+          "publisher": "Microsoft",
+          "kind": "documentation"
+        },
+        {
+          "title": "Unicode · UTF와 BOM FAQ",
+          "url": "https://www.unicode.org/faq/utf_bom.html",
+          "publisher": "Unicode",
+          "kind": "documentation"
+        },
+        {
+          "title": "PowerShell 7.5.0 공식 릴리스",
+          "url": "https://github.com/PowerShell/PowerShell/releases/tag/v7.5.0",
+          "publisher": "PowerShell",
+          "kind": "official"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "조회한 값이 파일에서도 같은지 확인한다"
+        },
+        {
+          "t": "p",
+          "text": "조회 명령의 결과에서 필요한 열을 선택해 저장하고, 만들어진 파일을 다시 읽는다. 문자와 열이 원래 값과 같은지 확인한 뒤 Excel 가져오기를 대조한다."
+        },
+        {
+          "t": "p",
+          "text": "예제는 Windows PowerShell 5.1 또는 Windows의 PowerShell 7에서 CPU 정보를 읽는 상황이다. CSV는 행과 열을 문자로 저장하는 형식이다. 인코딩은 한글을 어떤 바이트로 적는지, 구분자는 옆 열로 갈라지는 위치를 정한다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.",
+            "같은 열과 구분자를 유지해 새 CSV 파일로 내보내며 인코딩을 명시한다.",
+            "Import-Csv로 행 수와 열 이름, 한글을 확인한 뒤 Excel에서 문자와 구분자를 대조한다."
+          ],
+          "reusable": true,
+          "reuse_label": "CIM 조회 결과를 CSV로 전달하기 전 점검"
+        },
+        {
+          "t": "p",
+          "text": "파일이 생긴 것과 전달받은 사람이 같은 값을 읽는 것은 서로 다른 단계다. 조회값이 정상인데 한글이 깨지거나 열 이름이 뜻밖의 문자열로 나오면 저장 경로부터 대조한다. 원본 CSV 사본을 보존해 두면 가져오기 설정을 바꾼 결과도 비교하기 쉽다."
+        },
+        {
+          "t": "h",
+          "text": "필요한 속성을 먼저 고른다"
+        },
+        {
+          "t": "p",
+          "text": "현재 PowerShell 버전은 $PSVersionTable.PSVersion에서 확인한다. 아래 예제는 운영체제 설정을 바꾸지 않는 로컬 조회다. Windows 외 환경에서는 이 CIM 명령을 실행할 수 없으므로 파일 처리만 시험하려면 직접 만든 예제 데이터를 쓴다."
+        },
+        {
+          "t": "code",
+          "language": "powershell",
+          "text": "$PSVersionTable.PSVersion\n$cpu = @(Get-CimInstance Win32_Processor -ErrorAction Stop |\n    Select-Object Name, NumberOfCores, NumberOfLogicalProcessors)\n$cpu.Count\n$cpu | Format-Table -AutoSize"
+        },
+        {
+          "t": "p",
+          "text": "프로세서가 여러 개면 결과도 여러 행이 될 수 있다. 여기서 예상 행 수를 기록한다. 화면용 Format-Table은 별도 표시 명령으로 실행한다. 저장할 때는 변수 $cpu에 들어 있는 속성들을 그대로 내보낸다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다."
+        },
+        {
+          "t": "p",
+          "text": "Microsoft의 Export-Csv 문서는 Format-Table 뒤로 값을 넘기면 서식용 객체의 속성이 기록된다고 설명한다. CSV 머리글이 ClassId 같은 내부 표시 정보라면, 원래 조회한 객체가 저장 명령까지 이어지는지 확인한다."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "PowerShell 버전에 맞춰 UTF-8을 명시한다"
+        },
+        {
+          "t": "p",
+          "text": "Windows PowerShell 5.1의 UTF8은 파일 앞에 BOM이라는 표식을 쓴다. PowerShell 7에서는 같은 목적에 utf8BOM을 지정한다. Unicode FAQ는 UTF-8에서 BOM이 인코딩을 알리는 서명으로 쓰일 수 있다고 설명한다. 읽는 프로그램의 요구 조건을 함께 확인한다."
+        },
+        {
+          "t": "code",
+          "language": "powershell",
+          "text": "$csvPath = Join-Path (Get-Location) 'cpu-export-example.csv'\n$encoding = if ($PSVersionTable.PSVersion.Major -ge 6) {\n    'utf8BOM'\n} else {\n    'UTF8'\n}\n$cpu | Export-Csv -LiteralPath $csvPath -NoTypeInformation `\n    -Encoding $encoding -NoClobber"
+        },
+        {
+          "t": "p",
+          "text": "이 예제는 Excel에서 열 파일을 UTF-8 BOM으로 저장한다. -NoClobber는 같은 이름이 이미 있으면 덮어쓰기를 막는다. 파일이 이미 있으면 새 이름을 정하고 처음부터 다시 저장한다. 이전 파일을 계속 덧붙이면 머리글이나 열 구성이 섞일 수 있다."
+        },
+        {
+          "t": "h",
+          "text": "다시 읽은 행과 열 이름을 비교한다"
+        },
+        {
+          "t": "p",
+          "text": "내보낸 파일을 Import-Csv로 읽고 방금 조회한 개수와 비교한다. CPU 이름과 코어 수는 조회 때 선택한 열 이름 그대로 나와야 한다. Import-Csv는 CSV의 값을 문자열로 읽으므로 이후 계산에는 해당 값의 숫자 변환이 필요하다."
+        },
+        {
+          "t": "code",
+          "language": "powershell",
+          "text": "$rows = @(Import-Csv -LiteralPath $csvPath -Encoding UTF8)\n$rows.Count\n$rows | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors\nif ($rows.Count -ne $cpu.Count) {\n    throw '조회 결과와 CSV 행 수가 다릅니다.'\n}"
+        },
+        {
+          "t": "p",
+          "text": "행 수가 같더라도 열이 올바른지 확인한다. 세 열 대신 긴 열 이름 하나만 보이면 읽을 때의 구분자가 파일과 다른지 살핀다. 예제 Export-Csv의 기본 구분자는 쉼표다. 조직의 다른 파일이 세미콜론을 쓴다면 내보내기와 읽기 양쪽에 같은 -Delimiter 값을 적는다."
+        },
+        {
+          "t": "p",
+          "text": "CPU 이름에 한글이 없다면 파일이 한글을 보존하는지는 이 결과만으로 알기 어렵다. 개인정보가 없는 별도 표본에 한글 한 행을 넣고 같은 저장·읽기 경로에서 값이 같은지 확인한다. 실제 장비 정보와 시험용 행을 같은 납품 파일에 섞지 않는다."
+        },
+        {
+          "t": "h",
+          "text": "Excel에서는 가져오기 미리보기를 읽는다"
+        },
+        {
+          "t": "p",
+          "text": "Microsoft Support는 BOM이 있는 UTF-8 CSV를 일반 열기로 읽는 방법과 데이터 탭의 텍스트/CSV 가져오기를 안내한다. 이 글의 확인 경로는 데이터 → 데이터 가져오기 → 파일에서 → 텍스트/CSV다. 화면 이름은 Excel 버전과 언어에 따라 다를 수 있다."
+        },
+        {
+          "t": "p",
+          "text": "가져오기 미리보기에서 문자 인코딩을 UTF-8로, 구분자를 파일과 같게 고른다. Name·NumberOfCores·NumberOfLogicalProcessors가 각각 열로 보이는지 확인한다. 식별자가 들어간 다른 파일은 앞자리 0이나 긴 숫자를 보존하도록 해당 열을 텍스트로 지정하는 것도 검토한다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다. 원본 사본을 보존하고 가져오기 미리보기에서 다시 확인한다."
+        },
+        {
+          "t": "table",
+          "caption": "CSV를 전달하기 전 보이는 증상",
+          "headers": [
+            "확인한 상태",
+            "다음 행동"
+          ],
+          "rows": [
+            [
+              "ClassId 같은 표시용 머리글",
+              "Select-Object 이후 원래 객체를 저장했는지 확인한다."
+            ],
+            [
+              "한글이 깨지지만 열은 맞음",
+              "저장 인코딩과 가져오기 인코딩을 대조한다."
+            ],
+            [
+              "값이 한 열에 몰림",
+              "CSV 파일과 가져오기의 구분자를 맞춘다."
+            ],
+            [
+              "원본보다 행이 적거나 많음",
+              "조회 결과와 저장 대상·덧붙임 이력을 확인한다."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "같은 파일을 다음 작업에서도 확인한다"
+        },
+        {
+          "t": "p",
+          "text": "사용한 PowerShell 버전, 선택한 열, 구분자, 인코딩을 전달 메모에 적는다. CPU 종류처럼 읽는 값이 달라져도 내보내기 계약이 같아야 뒤의 자동화가 안정적으로 읽는다. 오류가 나면 조회와 파일 재읽기 중 처음 달라진 위치부터 확인한다."
+        },
+        {
+          "t": "p",
+          "text": "객체의 열, 파일의 인코딩과 구분자, 읽기 결과를 따로 대조하면 정상 조회 뒤 전달 단계에서 생긴 깨짐을 좁힐 수 있다."
+        },
+        {
+          "t": "p",
+          "text": "Microsoft와 Unicode 문서를 비교한 가이드다. 명령은 문헌에 따른 예제이며 이 작업에서 Windows 장비의 CIM 조회나 Excel 가져오기를 직접 실행하지 않았다."
+        }
+      ]
+    }
+  ],
+  "related_posts": [
+    {
+      "title": "WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지",
+      "url": "https://won0322.tistory.com/209",
+      "role": "foundation",
+      "reason": "조회 명령과 설치·실행의 앞선 단계부터 확인한다."
+    },
+    {
+      "title": "Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지",
+      "url": "https://won0322.tistory.com/256",
+      "role": "next_step",
+      "reason": "입력이나 실행 환경이 달라질 때 다음 확인 지점을 좁힌다."
+    }
+  ],
+  "generation": {
+    "provider": "codex-agent",
+    "model": "codex-current-session",
+    "revision": 7,
+    "image_provider": "codex-imagegen",
+    "image_policy": "webp-v2"
+  },
+  "images": {
+    "cover": {
+      "label": "Get-CimInstance에서 무엇이 다음 전달을 막을까?",
+      "scene_label": [
+        "Get-CimInstance 결과",
+        "전달 직전 확인"
+      ],
+      "steps": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "curiosity_hook": "Get-CimInstance에서 어느 경계를 다시 볼까?",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "cover_kind": "editorial_scene",
+      "art_direction": "single_object_conflict",
+      "composition_type": "csv-inventory-sheet-bends-at-output-slot",
+      "palette_family": "sand_cobalt_charcoal",
+      "render_family": "macro_object",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "texture_cue": "사용 흔적과 종이 가장자리",
+      "authenticity_cue": "관계가 보이는 하나의 사물 장면",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Get-CimInstance CSV export editorial cover, 1.9:1 wide close-up macro object photography. A small brushed aluminum output slot holds one half-extracted thick white inventory sheet, with three perfectly separated embossed vertical columns of cobalt rectangular marks. The free end of that same sheet bends and the bottom marks smear slightly across the column boundaries. One strong real physical object, no screens or letters. Pale sand background, cobalt ink and charcoal metal, dry side lighting, visible fibers, 10% crop-safe margins, quiet functional engineering detail. No chart, no cards, no arrows, no logos, no text, no caption, no people, no fake terminal. Full bleed, natural unpolished object shot.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp",
+      "alt": "Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다.",
+      "width": 1200,
+      "height": 630,
+      "format": "webp",
+      "bytes": 120814,
+      "quality": 82,
+      "sha256": "5b885fb9653e50acdee35ae3ec65477792c57271aed25a1d4826cd384d31bdd8"
+    },
+    "visual_1": {
+      "label": "Get-CimInstance는 화면 표시와 CSV 저장에서 무엇을 넘길까?",
+      "scene_label": [
+        "CIM 객체",
+        "속성 선택",
+        "CSV 파일"
+      ],
+      "steps": "Get-CimInstance 객체에서 속성을 골라 CSV로 저장한다.",
+      "curiosity_hook": "Export-Csv 앞에는 어떤 값을 넘겨야 할까?",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "flow",
+      "evidence_type": "diagram",
+      "teaching_role": "diagnosis_flow",
+      "teaching_claim": "Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. Korean CSV export explainer, landscape 3:2, soft pale blue background. Two separate broad horizontal rows. Upper row: 큰 한국어 객체 then right arrow to 속성 선택 then right arrow to CSV 저장. Lower row: 화면 표시 then a short connector to 작은 보기 icon. Make only the three upper labels 객체, 속성 선택, CSV 저장 and one lower label 화면 표시, no extra text, no title. Thick dark navy typography huge at phone width, diagram centered with 10 percent margin. Simple white document icon per upper stage, tiny neutral table icon lower. No software UI or fake code.",
+      "korean_labels": [
+        "객체",
+        "속성 선택",
+        "CSV 저장",
+        "화면 표시"
+      ],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp",
+      "alt": "Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 24414,
+      "quality": 82,
+      "sha256": "32a455884d3ae4ad597cfc4d5523419a82113e9f3c738e02d8da52c7152b1bdc"
+    },
+    "visual_2": {
+      "label": "CSV에서 한글과 열 중 무엇부터 고칠까?",
+      "scene_label": [
+        "한글 깨짐",
+        "인코딩 확인",
+        "한 열에 몰림"
+      ],
+      "steps": "CSV 파일에서 생긴 두 증상을 각각 다른 검사로 보낸다.",
+      "curiosity_hook": "CSV 파일을 열었을 때 처음 보이는 문제는 무엇일까?",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "conditional",
+      "evidence_type": "diagram",
+      "teaching_role": "recovery_boundary",
+      "teaching_claim": "Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. Clear Korean conditional guide for PowerShell CSV file reading. Wide landscape 3:2 on pale warm gray. Two independent large horizontal routes, generous whitespace. Upper route, label 한글 깨짐 pointing right with single arrow to 인코딩 확인. Lower route, label 한 열에 몰림 pointing right with single arrow to 구분자 확인. Four labels only, enormous dark type, minimum8% margins, upper muted teal, lower dusty rose, simple quiet linework, no title, no numbers, no fake interface.",
+      "korean_labels": [
+        "한글 깨짐",
+        "인코딩 확인",
+        "한 열에 몰림",
+        "구분자 확인"
+      ],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "condition": "CSV를 다시 읽었을 때 문자나 열이 원래와 다르게 보이는 경우",
+      "path": "docs/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp",
+      "alt": "Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다.",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 21618,
+      "quality": 82,
+      "sha256": "64770cdc1ef187b89e389972742d1ec9c6440b9c1be8dd72a0604a80ef826ac5"
+    }
+  },
+  "backfill": {
+    "created_at": "2026-11-26T11:03:18.771733+09:00",
+    "reason": "사용량 한도로 실행되지 못한 예약 작업을 2026년 11월 26일 사용자의 누락 작업 복구 요청에 따라 완성한다."
+  }
+}

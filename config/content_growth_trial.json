@@ -165,6 +165,28 @@
       "source": "data/days/2026-07-20.json",
       "improvement_goal": "7월 배포 대기 안내를 과거 사실로 구분하고 최초·재인증과 일반 Windows 로그인에서 키가 보이지 않을 때 확인 순서를 보완한다.",
       "refreshed_on": "2026-11-19"
+    },
+    {
+      "priority": 11,
+      "status": "ready_for_review",
+      "refreshed_on": "2026-11-26",
+      "recovered_slot": "2026-11-24",
+      "page_url": "https://won0322.tistory.com/256",
+      "title": "Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지",
+      "draft_id": "2026-11-16",
+      "source": "data/days/2026-11-16.json",
+      "improvement_goal": "익명 WinRM 식별 요청의 인증 거절과 서비스·TLS 오류를 분리해 승인된 현재 계정의 확인 분기를 보완한다."
+    },
+    {
+      "priority": 12,
+      "status": "ready_for_review",
+      "refreshed_on": "2026-11-26",
+      "recovered_slot": "2026-11-26",
+      "page_url": "https://won0322.tistory.com/258",
+      "title": "PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것",
+      "draft_id": "2026-11-20-automation",
+      "source": "data/automation_cases/2026-11-20.json",
+      "improvement_goal": "PDF 숫자·행·열·각주와 뷰어 페이지를 대조하는 가상 정답 표와 재사용 질문 예제를 보완한다."
     }
   ],
   "demand_snapshot": "data/search_demand/2026-11-16.json"

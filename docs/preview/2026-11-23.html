@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서 · 본문 미리보기</title>
+  <link rel="stylesheet" href="tistory-style.css">
+  <style>
+    html { height: auto; min-height: 100%; overflow-y: visible; background: #f5f7f9; }
+    body.preview-page { height: auto; min-height: 100vh; margin: 0; overflow-y: visible; overflow-wrap: anywhere; }
+    .preview-page #container .content-wrap { max-width: none; }
+    .preview-page #content {
+      float: none;
+      width: min(740px, 100%);
+      margin: 0 auto;
+      padding-bottom: 56px;
+    }
+    .preview-page img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body id="tt-body-page" class="layout-aside-right paging-number preview-page">
+<div id="wrap">
+  <section id="container">
+    <div class="content-wrap">
+      <article id="content">
+        <div class="inner">
+          <div class="post-cover">
+            <div class="inner">
+              <span class="category">개발 가이드</span>
+              <h1>Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서</h1>
+              <span class="meta"><span class="date">2026-11-23 · 개발 가이드</span></span>
+            </div>
+          </div>
+          <div class="entry-content" id="article-view">
+            <div class="tt_article_useless_p_margin contents_style">
+  <article class="daily-digest-post" data-digest-version="3">
+  <section class="digest-hero" aria-label="글 소개">
+    <p class="digest-lead">Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다. 조회 뒤 파일을 만드는 과정과 파일을 읽는 과정에서 조건이 달라졌을 수 있다. 필요한 열만 저장하고 같은 파일을 다시 읽어 보면 어느 단계에서 값이 달라졌는지 확인할 수 있다.</p>
+  </section>
+
+  <figure class="digest-cover-figure"><img class="digest-cover-image" src="../tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp" alt="Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다." width="1200" height="630" loading="eager"></figure>
+
+  <section class="digest-project-aid" aria-label="30초 요약">
+  <p class="digest-section-label">개발 가이드</p>
+  <h2>30초 요약</h2>
+  <ul class="digest-bullet-list"><li>Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.</li><li>PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.</li><li>조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다.</li></ul>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>인코딩</dt><dd>한글 같은 문자를 파일의 바이트로 적고 읽는 규칙이다.</dd></div><div><dt>구분자</dt><dd>CSV에서 옆 열로 나누는 위치를 알려 주는 문자다.</dd></div><div><dt>BOM</dt><dd>파일 맨 앞에서 문자 인코딩을 알리는 짧은 표식이다.</dd></div></dl></div>
+</section>
+
+  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <div class="digest-news-copy">
+    <p class="digest-source">실전 가이드 · PowerShell · Microsoft · Unicode · 2025. 1. 24</p>
+    <h3>Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서</h3>
+    <p class="digest-blurb">Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">조회한 값이 파일에서도 같은지 확인한다</h4><p>조회 명령의 결과에서 필요한 열을 선택해 저장하고, 만들어진 파일을 다시 읽는다. 문자와 열이 원래 값과 같은지 확인한 뒤 Excel 가져오기를 대조한다.</p><p>예제는 Windows PowerShell 5.1 또는 Windows의 PowerShell 7에서 CPU 정보를 읽는 상황이다. CSV는 행과 열을 문자로 저장하는 형식이다. 인코딩은 한글을 어떤 바이트로 적는지, 구분자는 옆 열로 갈라지는 위치를 정한다.</p><ul class="digest-bullet-list"><li>PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.</li><li>같은 열과 구분자를 유지해 새 CSV 파일로 내보내며 인코딩을 명시한다.</li><li>Import-Csv로 행 수와 열 이름, 한글을 확인한 뒤 Excel에서 문자와 구분자를 대조한다.</li></ul><p>파일이 생긴 것과 전달받은 사람이 같은 값을 읽는 것은 서로 다른 단계다. 조회값이 정상인데 한글이 깨지거나 열 이름이 뜻밖의 문자열로 나오면 저장 경로부터 대조한다. 원본 CSV 사본을 보존해 두면 가져오기 설정을 바꾼 결과도 비교하기 쉽다.</p><h4 class="digest-subheading">필요한 속성을 먼저 고른다</h4><p>현재 PowerShell 버전은 $PSVersionTable.PSVersion에서 확인한다. 아래 예제는 운영체제 설정을 바꾸지 않는 로컬 조회다. Windows 외 환경에서는 이 CIM 명령을 실행할 수 없으므로 파일 처리만 시험하려면 직접 만든 예제 데이터를 쓴다.</p><pre class="digest-code-block language-powershell"><code>$PSVersionTable.PSVersion
+$cpu = @(Get-CimInstance Win32_Processor -ErrorAction Stop |
+    Select-Object Name, NumberOfCores, NumberOfLogicalProcessors)
+$cpu.Count
+$cpu | Format-Table -AutoSize</code></pre><p>프로세서가 여러 개면 결과도 여러 행이 될 수 있다. 여기서 예상 행 수를 기록한다. 화면용 Format-Table은 별도 표시 명령으로 실행한다. 저장할 때는 변수 $cpu에 들어 있는 속성들을 그대로 내보낸다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="../tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp" alt="Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다." width="1200" height="800" loading="lazy"><figcaption>Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.</figcaption></figure><p>Microsoft의 Export-Csv 문서는 Format-Table 뒤로 값을 넘기면 서식용 객체의 속성이 기록된다고 설명한다. CSV 머리글이 ClassId 같은 내부 표시 정보라면, 원래 조회한 객체가 저장 명령까지 이어지는지 확인한다.</p></div>
+  </div>
+</section>
+<figure class="ad-wp" contenteditable="false" data-ke-type="revenue" data-ad-vendor="adfit" data-ad-id-pc="713977" data-ad-id-mobile="713980"></figure>
+<p data-ke-size="size16">&nbsp;</p>
+<section class="digest-lead-continuation"><div class="digest-news-copy"><div class="digest-full-content"><h4 class="digest-subheading">PowerShell 버전에 맞춰 UTF-8을 명시한다</h4><p>Windows PowerShell 5.1의 UTF8은 파일 앞에 BOM이라는 표식을 쓴다. PowerShell 7에서는 같은 목적에 utf8BOM을 지정한다. Unicode FAQ는 UTF-8에서 BOM이 인코딩을 알리는 서명으로 쓰일 수 있다고 설명한다. 읽는 프로그램의 요구 조건을 함께 확인한다.</p><pre class="digest-code-block language-powershell"><code>$csvPath = Join-Path (Get-Location) &#x27;cpu-export-example.csv&#x27;
+$encoding = if ($PSVersionTable.PSVersion.Major -ge 6) {
+    &#x27;utf8BOM&#x27;
+} else {
+    &#x27;UTF8&#x27;
+}
+$cpu | Export-Csv -LiteralPath $csvPath -NoTypeInformation `
+    -Encoding $encoding -NoClobber</code></pre><p>이 예제는 Excel에서 열 파일을 UTF-8 BOM으로 저장한다. -NoClobber는 같은 이름이 이미 있으면 덮어쓰기를 막는다. 파일이 이미 있으면 새 이름을 정하고 처음부터 다시 저장한다. 이전 파일을 계속 덧붙이면 머리글이나 열 구성이 섞일 수 있다.</p><h4 class="digest-subheading">다시 읽은 행과 열 이름을 비교한다</h4><p>내보낸 파일을 Import-Csv로 읽고 방금 조회한 개수와 비교한다. CPU 이름과 코어 수는 조회 때 선택한 열 이름 그대로 나와야 한다. Import-Csv는 CSV의 값을 문자열로 읽으므로 이후 계산에는 해당 값의 숫자 변환이 필요하다.</p><pre class="digest-code-block language-powershell"><code>$rows = @(Import-Csv -LiteralPath $csvPath -Encoding UTF8)
+$rows.Count
+$rows | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+if ($rows.Count -ne $cpu.Count) {
+    throw &#x27;조회 결과와 CSV 행 수가 다릅니다.&#x27;
+}</code></pre><p>행 수가 같더라도 열이 올바른지 확인한다. 세 열 대신 긴 열 이름 하나만 보이면 읽을 때의 구분자가 파일과 다른지 살핀다. 예제 Export-Csv의 기본 구분자는 쉼표다. 조직의 다른 파일이 세미콜론을 쓴다면 내보내기와 읽기 양쪽에 같은 -Delimiter 값을 적는다.</p><p>CPU 이름에 한글이 없다면 파일이 한글을 보존하는지는 이 결과만으로 알기 어렵다. 개인정보가 없는 별도 표본에 한글 한 행을 넣고 같은 저장·읽기 경로에서 값이 같은지 확인한다. 실제 장비 정보와 시험용 행을 같은 납품 파일에 섞지 않는다.</p><h4 class="digest-subheading">Excel에서는 가져오기 미리보기를 읽는다</h4><p>Microsoft Support는 BOM이 있는 UTF-8 CSV를 일반 열기로 읽는 방법과 데이터 탭의 텍스트/CSV 가져오기를 안내한다. 이 글의 확인 경로는 데이터 → 데이터 가져오기 → 파일에서 → 텍스트/CSV다. 화면 이름은 Excel 버전과 언어에 따라 다를 수 있다.</p><p>가져오기 미리보기에서 문자 인코딩을 UTF-8로, 구분자를 파일과 같게 고른다. Name·NumberOfCores·NumberOfLogicalProcessors가 각각 열로 보이는지 확인한다. 식별자가 들어간 다른 파일은 앞자리 0이나 긴 숫자를 보존하도록 해당 열을 텍스트로 지정하는 것도 검토한다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="../tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp" alt="Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다." width="1200" height="800" loading="lazy"><figcaption>Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다. 원본 사본을 보존하고 가져오기 미리보기에서 다시 확인한다.</figcaption></figure><div class="digest-table-wrap" role="region" aria-label="CSV를 전달하기 전 보이는 증상" tabindex="0"><table class="digest-compact-table"><caption>CSV를 전달하기 전 보이는 증상</caption><thead><tr><th scope="col">확인한 상태</th><th scope="col">다음 행동</th></tr></thead><tbody><tr><td>ClassId 같은 표시용 머리글</td><td>Select-Object 이후 원래 객체를 저장했는지 확인한다.</td></tr><tr><td>한글이 깨지지만 열은 맞음</td><td>저장 인코딩과 가져오기 인코딩을 대조한다.</td></tr><tr><td>값이 한 열에 몰림</td><td>CSV 파일과 가져오기의 구분자를 맞춘다.</td></tr><tr><td>원본보다 행이 적거나 많음</td><td>조회 결과와 저장 대상·덧붙임 이력을 확인한다.</td></tr></tbody></table></div><h4 class="digest-subheading">같은 파일을 다음 작업에서도 확인한다</h4><p>사용한 PowerShell 버전, 선택한 열, 구분자, 인코딩을 전달 메모에 적는다. CPU 종류처럼 읽는 값이 달라져도 내보내기 계약이 같아야 뒤의 자동화가 안정적으로 읽는다. 오류가 나면 조회와 파일 재읽기 중 처음 달라진 위치부터 확인한다.</p><p>객체의 열, 파일의 인코딩과 구분자, 읽기 결과를 따로 대조하면 정상 조회 뒤 전달 단계에서 생긴 깨짐을 좁힐 수 있다.</p><p>Microsoft와 Unicode 문서를 비교한 가이드다. 명령은 문헌에 따른 예제이며 이 작업에서 Windows 장비의 CIM 조회나 Excel 가져오기를 직접 실행하지 않았다.</p></div><section class="digest-references" aria-label="참고한 자료"><h4>참고한 자료</h4><ul class="digest-reference-list"><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1" target="_blank" rel="noopener">Microsoft · Windows PowerShell 문자 인코딩</a><span>공식 문서</span></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-7.5" target="_blank" rel="noopener">Microsoft · Export-Csv의 객체와 인코딩</a><span>공식 문서</span></li><li><a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel" target="_blank" rel="noopener">Microsoft · Excel에서 UTF-8 CSV 열기</a><span>공식 문서</span></li><li><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode · UTF와 BOM FAQ</a><span>공식 문서</span></li><li><a href="https://github.com/PowerShell/PowerShell/releases/tag/v7.5.0" target="_blank" rel="noopener">PowerShell 7.5.0 공식 릴리스</a><span>공식</span></li></ul></section></div></section>
+
+  <section class="digest-related-posts">
+  <p class="digest-section-label">함께 읽기</p>
+  <h2>이어서 보면 좋은 글</h2>
+  <ul><li><a href="https://won0322.tistory.com/209"><b>WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지</b><span>조회 명령과 설치·실행의 앞선 단계부터 확인한다.</span></a></li><li><a href="https://won0322.tistory.com/256"><b>Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지</b><span>입력이나 실행 환경이 달라질 때 다음 확인 지점을 좁힌다.</span></a></li></ul>
+</section>
+
+  <section class="digest-closing">
+  <p class="digest-closing-copy">조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다. 한 번 확인한 결과도 실행 버전과 대상 파일이 바뀌면 다시 대조한다. 성공한 단계와 남은 조건을 함께 기록하면 다음 담당자가 같은 작업을 이어가기 쉽다. 조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다.</p>
+</section>
+</article>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

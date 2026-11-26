@@ -1,0 +1,86 @@
+{
+  "title": "Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기",
+  "title_candidates": [
+    "Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기",
+    "의존성 경고의 실제 적용 조건: 같은 CVE 경고가 현재 코드에서도 성립할까?"
+  ],
+  "category": "IT 트렌드 해설",
+  "draft_id": "2026-11-25",
+  "publish_date": "2026-11-25",
+  "content_type": "daily_news",
+  "content_label": "IT 트렌드 해설",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-11-25T09:00:00+09:00",
+  "tags": [
+    "Codex Security 0.11",
+    "Codex Security",
+    "CVE",
+    "의존성",
+    "호출 조건",
+    "의존성 취약점",
+    "CVE 조사"
+  ],
+  "meta_description": "의존성 검사에서 CVE 경고가 나왔지만 지금 서비스의 어느 호출이 영향을 받는지 설명하기 어렵다. 11월 24일 공개된 Codex Security 0.11의 실험적 조사는 이 간격을 다룬다. 보고서의… Codex Security 0.11의 실험적 의존성 조사는 CVE 경고와 현재 코드…",
+  "key_summary": [
+    "1. Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기",
+    "직접 얻는 결과: Codex Security 0.11의 실험적 의존성 조사는 CVE 경고와 현재 코드의 호출 조건을 대조한다. 보고서의 근거와 빠진 정보를 확인하고, unknown을 안전…"
+  ],
+  "publish_checklist": [
+    "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
+    "본문 이미지가 정상 표시되는지 확인하기",
+    "원문 링크와 핵심 사실을 직접 대조해 확인하기",
+    "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
+    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
+    "추천 제목: Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기"
+  ],
+  "generation_provider": "codex-agent",
+  "estimated_read_minutes": 9,
+  "reader_scores": {
+    "general_reader_understanding": 10.0,
+    "public_readability": 10.0
+  },
+  "quality_reasons": [],
+  "publish_ready": true,
+  "source": "data/days/2026-11-25.json",
+  "source_page": null,
+  "html": "docs/tistory/2026-11-25.html",
+  "before_ad_html": "docs/tistory/2026-11-25-before-ad.html",
+  "after_ad_html": "docs/tistory/2026-11-25-after-ad.html",
+  "adfit_html": "docs/tistory/2026-11-25-adfit.html",
+  "source_sha256": "23bf1a726f40847011f608d4ff44ddabde89a8575a0b821942edce469c902aef",
+  "html_sha256": "df2e8f7770f230e74ad18abd69a3c2079903df32967452efe8352d4c8bfaa56e",
+  "adfit_sha256": "b388f26bb389f99c1fefd7977d070aec51b23c510d0fd571d819be8e8afe9847",
+  "image_assets": [
+    {
+      "kind": "cover",
+      "title": "대표 이미지",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-25/Codex-Security-0.11-대표.webp",
+      "path": "docs/tistory/assets/2026-11-25/Codex-Security-0.11-대표.webp",
+      "original_url": "",
+      "alt": "Codex Security의 CVE 경고가 실제 호출 경로와 연결되는지 따로 확인한다.",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "kind": "visual_1",
+      "title": "본문 이해 이미지 1",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-25/Codex-Security-0.11-설명-1.webp",
+      "path": "docs/tistory/assets/2026-11-25/Codex-Security-0.11-설명-1.webp",
+      "original_url": "",
+      "alt": "Codex Security 0.11은 의존성 경고에서 현재 코드의 호출 조건을 조사하는 단계를 제공한다.",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "kind": "visual_2",
+      "title": "본문 이해 이미지 2",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-25/Codex-Security-0.11-설명-2.webp",
+      "path": "docs/tistory/assets/2026-11-25/Codex-Security-0.11-설명-2.webp",
+      "original_url": "",
+      "alt": "Codex Security 보고서는 조건의 근거와 누락된 질문을 읽고 패치 검토 또는 추가 확인으로 이어간다.",
+      "width": 1200,
+      "height": 800
+    }
+  ]
+}

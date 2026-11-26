@@ -83,7 +83,7 @@
     "original_value": {
       "durable_question": "연결 오류가 날 때 네트워크, WinRM, 접속 계정, 클래스 문제 중 어디인지 어떻게 좁힐까?",
       "source_gap": "각 명령 문서는 별도 동작을 설명하며 오류를 접수할 때의 마지막 성공 기준을 한눈에 보여 주지 않는다.",
-      "contribution": "도달·응답·세션·조회를 나눠 검사하면 마지막 성공 결과로 네트워크 담당자, WinRM 관리자, WMI 권한 담당자에게 각각 확인할 일을 전달할 수 있다.",
+      "contribution": "익명 식별 요청의 거절과 서비스·TLS 실패를 구분하고, 승인된 현재 계정으로 같은 대상에서 확인한 뒤 세션과 조회 권한을 별도로 판정한다.",
       "proof_method": "document_comparison",
       "reader_outcome": "대상 PC 이름과 포트, 마지막으로 통과한 명령, 실패한 클래스나 오류 코드를 한 줄에 적을 수 있으면 진단이 끝난다.",
       "limits": "Microsoft 명령 문서와 DMTF 표준으로 동작을 대조했다. PC 이름과 판정 사례는 가상이며 운영 장비에서 명령을 실행한 결과는 아니다."
@@ -119,11 +119,11 @@
     "search_demand": {
       "snapshot": "data/search_demand/2026-11-16.json",
       "query": "get-ciminstance",
-      "relation": "distinct_followup",
+      "relation": "same_intent",
       "existing_page_urls": [
-        "https://won0322.tistory.com/209"
+        "https://won0322.tistory.com/256"
       ],
-      "intent_gap": "공개 209번은 WMIC를 PowerShell로 바꾸는 예제와 로컬 조회가 중심이다. 이 글에서는 대상 포트부터 같은 계정의 원격 세션과 실제 조회까지 어느 단계가 막혔는지 좁힌다."
+      "intent_gap": "공개 256번은 익명 Test-WSMan 실패를 서비스·TLS 점검으로 바로 연결한다. 인증을 요구하는 대상의 거절을 분리하고 승인된 현재 계정으로 같은 주소·포트에서 확인하는 분기가 빠져 있어 보완한다."
     }
   },
   "reader_access": {
@@ -360,6 +360,10 @@
           "text": "오류가 간헐적이면 성공과 실패 시각을 구분한다. 같은 주소와 포트를 반복해서 확인하고 결과가 바뀌는지 기록하면, 계정 문제를 점검하기 전에 연결 경로의 변화 여부를 전달할 수 있다."
         },
         {
+          "t": "p",
+          "text": "포트 연결 성공은 그 주소에 TCP 연결이 됐다는 뜻이다. WinRM 응답 여부와 계정의 승인 여부는 다음 단계에서 구분한다. 익명 요청만 거부하는 대상도 있으므로 같은 오류 문구를 어느 명령에서 받았는지 함께 기록한다."
+        },
+        {
           "t": "ad_break"
         },
         {
@@ -377,7 +381,16 @@
         },
         {
           "t": "p",
-          "text": "WinRM이 답하면 ProtocolVersion 같은 식별 정보가 돌아온다. DMTF 표준에서 서비스 식별과 자원 조회는 별도 요청이다. 예제는 Authentication을 지정하지 않아 현재 계정까지 검증하지 않는다. 여기서만 실패하면 프로토콜, 리스너 설정, HTTPS 인증서의 이름과 신뢰 상태를 점검한다."
+          "text": "WinRM이 답하면 ProtocolVersion 같은 식별 정보가 돌아온다. 이 첫 명령은 Authentication을 지정하지 않는 익명 식별 요청이다. 인증을 요구하는 대상에서는 이 요청만 거절될 수 있으므로 실패를 곧바로 리스너나 HTTPS 장애로 단정하지 않는다."
+        },
+        {
+          "t": "code",
+          "language": "powershell",
+          "text": "# 첫 요청이 인증 요구로 거절됐고, 현재 계정의 접속이 승인된 경우\nTest-WSMan @endpoint -UseSSL -Authentication Default -ErrorAction Stop"
+        },
+        {
+          "t": "p",
+          "text": "Microsoft 문서는 Authentication Default가 현재 로그온 사용자의 자격 증명을 사용한다고 설명한다. 같은 이름·포트·UseSSL을 유지해 답이 돌아오는지 본다. 이 요청도 실패하면 인증 오류와 TLS·프로토콜 오류를 구분해 전문을 남긴다. 식별 응답이 나와도 세션 생성과 클래스 읽기 권한까지 입증한 것은 아니다."
         },
         {
           "t": "h",
@@ -439,8 +452,8 @@
               "대상 이름·포트와 접속 경로"
             ],
             [
-              "TCP는 성공, WinRM 응답 실패",
-              "HTTP·HTTPS, 리스너와 인증서"
+              "TCP는 성공, WinRM 식별 요청 실패",
+              "익명 요청의 인증 거부인지 확인하고, 승인된 현재 계정으로 같은 경로를 대조한다."
             ],
             [
               "WinRM은 응답, 세션 생성 실패",

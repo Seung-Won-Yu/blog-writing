@@ -1,0 +1,27 @@
+<article class="daily-digest-post" data-digest-version="3">
+  <section class="digest-hero" aria-label="글 소개">
+    <p class="digest-lead">Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다. 조회 뒤 파일을 만드는 과정과 파일을 읽는 과정에서 조건이 달라졌을 수 있다. 필요한 열만 저장하고 같은 파일을 다시 읽어 보면 어느 단계에서 값이 달라졌는지 확인할 수 있다.</p>
+  </section>
+
+  <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp" alt="Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다." width="1200" height="630" loading="eager"></figure>
+
+  <section class="digest-project-aid" aria-label="30초 요약">
+  <p class="digest-section-label">개발 가이드</p>
+  <h2>30초 요약</h2>
+  <ul class="digest-bullet-list"><li>Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.</li><li>PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.</li><li>조회한 행 수, 다시 읽은 열 이름과 한글, Excel 가져오기 결과가 맞으면 파일을 전달한다.</li></ul>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>인코딩</dt><dd>한글 같은 문자를 파일의 바이트로 적고 읽는 규칙이다.</dd></div><div><dt>구분자</dt><dd>CSV에서 옆 열로 나누는 위치를 알려 주는 문자다.</dd></div><div><dt>BOM</dt><dd>파일 맨 앞에서 문자 인코딩을 알리는 짧은 표식이다.</dd></div></dl></div>
+</section>
+
+  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <div class="digest-news-copy">
+    <p class="digest-source">실전 가이드 · PowerShell · Microsoft · Unicode · 2025. 1. 24</p>
+    <h3>Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서</h3>
+    <p class="digest-blurb">Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">조회한 값이 파일에서도 같은지 확인한다</h4><p>조회 명령의 결과에서 필요한 열을 선택해 저장하고, 만들어진 파일을 다시 읽는다. 문자와 열이 원래 값과 같은지 확인한 뒤 Excel 가져오기를 대조한다.</p><p>예제는 Windows PowerShell 5.1 또는 Windows의 PowerShell 7에서 CPU 정보를 읽는 상황이다. CSV는 행과 열을 문자로 저장하는 형식이다. 인코딩은 한글을 어떤 바이트로 적는지, 구분자는 옆 열로 갈라지는 위치를 정한다.</p><ul class="digest-bullet-list"><li>PowerShell 버전을 확인하고 Get-CimInstance에서 필요한 속성만 선택한다.</li><li>같은 열과 구분자를 유지해 새 CSV 파일로 내보내며 인코딩을 명시한다.</li><li>Import-Csv로 행 수와 열 이름, 한글을 확인한 뒤 Excel에서 문자와 구분자를 대조한다.</li></ul><p>파일이 생긴 것과 전달받은 사람이 같은 값을 읽는 것은 서로 다른 단계다. 조회값이 정상인데 한글이 깨지거나 열 이름이 뜻밖의 문자열로 나오면 저장 경로부터 대조한다. 원본 CSV 사본을 보존해 두면 가져오기 설정을 바꾼 결과도 비교하기 쉽다.</p><h4 class="digest-subheading">필요한 속성을 먼저 고른다</h4><p>현재 PowerShell 버전은 $PSVersionTable.PSVersion에서 확인한다. 아래 예제는 운영체제 설정을 바꾸지 않는 로컬 조회다. Windows 외 환경에서는 이 CIM 명령을 실행할 수 없으므로 파일 처리만 시험하려면 직접 만든 예제 데이터를 쓴다.</p><pre class="digest-code-block language-powershell"><code>$PSVersionTable.PSVersion
+$cpu = @(Get-CimInstance Win32_Processor -ErrorAction Stop |
+    Select-Object Name, NumberOfCores, NumberOfLogicalProcessors)
+$cpu.Count
+$cpu | Format-Table -AutoSize</code></pre><p>프로세서가 여러 개면 결과도 여러 행이 될 수 있다. 여기서 예상 행 수를 기록한다. 화면용 Format-Table은 별도 표시 명령으로 실행한다. 저장할 때는 변수 $cpu에 들어 있는 속성들을 그대로 내보낸다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-1.webp" alt="Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다." width="1200" height="800" loading="lazy"><figcaption>Get-CimInstance CSV 저장은 조회한 객체에서 열을 고른 뒤 파일로 내보내는 순서로 진행한다.</figcaption></figure><p>Microsoft의 Export-Csv 문서는 Format-Table 뒤로 값을 넘기면 서식용 객체의 속성이 기록된다고 설명한다. CSV 머리글이 ClassId 같은 내부 표시 정보라면, 원래 조회한 객체가 저장 명령까지 이어지는지 확인한다.</p></div>
+  </div>
+</section>
+</article>
