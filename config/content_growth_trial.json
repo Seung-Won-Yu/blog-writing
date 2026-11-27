@@ -187,6 +187,16 @@
       "draft_id": "2026-11-20-automation",
       "source": "data/automation_cases/2026-11-20.json",
       "improvement_goal": "PDF 숫자·행·열·각주와 뷰어 페이지를 대조하는 가상 정답 표와 재사용 질문 예제를 보완한다."
+    },
+    {
+      "priority": 13,
+      "status": "ready_for_review",
+      "page_url": "https://won0322.tistory.com/257",
+      "title": "Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준",
+      "draft_id": "2026-11-18",
+      "source": "data/days/2026-11-18.json",
+      "improvement_goal": "복구 로그의 필드 선택과 비가림 세션 이벤트 원문 노출 방지 절차를 보완한다.",
+      "refreshed_on": "2026-11-27"
     }
   ],
   "demand_snapshot": "data/search_demand/2026-11-16.json"

@@ -35,7 +35,7 @@
     "추천 제목: Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 6,
+  "estimated_read_minutes": 7,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-18-adfit.html",
-  "source_sha256": "ca939f70cb4191f8e5b359d62b837604a02c91f60ab664ccca82652b87cd4f19",
-  "html_sha256": "36c6dcbc104d617882bb3925cdaf6798a9666891c233c0a821977a1108a981a3",
-  "adfit_sha256": "95be68f0bdb48cb2fc27bde3372cf0ad8693221ed8dadcccd185da1b41a26a9e",
+  "source_sha256": "9b72e715c256bc5d60941543f509b5321e573896fc9acd6c9ca71745133e3f88",
+  "html_sha256": "7aa8553d2c04f96b457da0a24bb1f573c9c81a437668ef6e0e6b0cb80481156c",
+  "adfit_sha256": "c3a2df93d936454103684d2c58c74e866cec8969b3f45cb6e63d1eaadc42f553",
   "image_assets": [
     {
       "kind": "cover",
