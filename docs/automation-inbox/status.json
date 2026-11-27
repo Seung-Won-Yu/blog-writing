@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "kind": "automation",
-  "target_day": "2026-11-20",
+  "target_day": "2026-11-27",
   "editorial_lane": "developer_insight",
-  "generated_at": "2026-11-20T02:26:48.796315+00:00",
+  "generated_at": "2026-11-27T03:40:57.289165+00:00",
   "state": "READY",
   "reasons": [],
   "quality": {
     "ok": true,
     "reasons": [],
     "successful_sources": 5,
-    "candidate_sources": 14,
+    "candidate_sources": 15,
     "candidates": 25,
     "selected": 5
   }
