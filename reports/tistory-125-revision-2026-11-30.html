@@ -1,0 +1,57 @@
+<style>.sw-revision-20261130{max-width:860px;margin:0 auto;color:#202923;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.sw-revision-20261130 *{box-sizing:border-box}
+.sw-revision-20261130 p{margin:0 0 1.15em}
+.sw-revision-20261130 .rev-date{font-size:13px;color:#647168}
+.sw-revision-20261130 .rev-lead{font-size:20px;line-height:1.8}
+.sw-revision-20261130 h2{margin:2.2em 0 .85em;font-size:1.35em;line-height:1.45;border-bottom:1px solid #cdd7d1;padding-bottom:.5em;color:#183d30}
+.sw-revision-20261130 .rev-table{margin:1.5em 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sw-revision-20261130 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}
+.sw-revision-20261130 th,.sw-revision-20261130 td{padding:12px 13px;text-align:left;vertical-align:top;border:1px solid #d4ddd7;min-width:110px}
+.sw-revision-20261130 th{background:#eff5f1;color:#244536}
+.sw-revision-20261130 li{margin:.55em 0}
+.sw-revision-20261130 pre{white-space:pre-wrap;background:#f3f6f4;border-left:3px solid #2c7357;padding:18px;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.sw-revision-20261130 a{color:#1c654a;text-decoration:underline;text-underline-offset:3px}
+.sw-revision-20261130 .rev-refs{border-top:1px solid #cdd7d1;margin-top:2.5em;padding-top:.5em;font-size:16px}
+@media(max-width:600px){.sw-revision-20261130{font-size:17px;line-height:1.85}.sw-revision-20261130 .rev-lead{font-size:19px}.sw-revision-20261130 th,.sw-revision-20261130 td{min-width:100px;padding:10px}}</style>
+<article class="sw-revision-20261130" data-revision-post="125">
+<p class="rev-date">2026. 11. 30 내용 확인·개정 · 원 발행일 유지</p>
+<p class="rev-lead">Claude 결제 영수증의 금액과 API 사용량이 다르다고 바로 과금 오류라고 판단하기 어렵다. 먼저 구독료, 크레딧 구매, 실제 사용분을 나눈 뒤 같은 조직·기간·통화의 기록을 대조해야 한다. 아래 가상 원장과 작은 검사 도구로 잔액이 어떻게 이어지는지 확인해 보자.</p>
+<section><h2>영수증이 무엇의 대가인지 먼저 나눈다</h2>
+<p>Claude 채팅 구독과 Console의 API 결제는 확인할 화면과 상품이 다르다. 일부 플랜에 제공되는 월간 API 크레딧도 현재 조건에 따라 별도로 연결되므로, 구독 영수증 한 장을 API 사용액으로 읽지 않는다. 계정과 조직이 맞는지부터 확인한다.</p>
+<p>공식 안내에 따르면 Console은 선불 사용 크레딧을 구매하는 방식이 일반적이며, 계약에 따라 월간 청구를 쓰기도 한다. 선불 크레딧 구매 영수증은 충전한 금액의 기록이고 그 기간에 실제 소비한 금액과 항상 같지는 않다.</p>
+
+</section>
+<section><h2>같은 조직·기간·통화로 세 기록을 모은다</h2>
+<p>권한이 있는 조직의 Console Billing에서 구매·청구 기록을 확인하고, 사용량 화면의 조회 기간·시간대·조직을 함께 적는다. 청구서와 영수증은 Admin 또는 Billing 역할에서 확인할 수 있다는 공식 안내를 따른다. 다른 사람이 가진 결제 권한을 임의로 바꾸지 않는다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="같은 조직·기간·통화로 세 기록을 모은다"><table><thead><tr><th scope="col">기록</th><th scope="col">확인할 값</th></tr></thead><tbody><tr><td>구독 영수증</td><td>구독 상품·기간·계정. API 구매와 분리</td></tr><tr><td>크레딧 구매 영수증/청구서</td><td>구매인지 사용 청구인지·통화·조직·기간</td></tr><tr><td>사용량과 잔액</td><td>같은 기간의 소비·만료·환불·지급 크레딧</td></tr></tbody></table></div>
+<p>카드 승인 내역과 비교할 때도 통화와 승인일을 맞춘다. 자동 충전, 세금, 환율, 다른 조직의 구매 등 확인하지 않은 항목이 있으면 미확인으로 남긴다. 이번 글은 실제 계정의 청구서를 조회하거나 환불 가능 여부를 판단한 결과가 아니다.</p>
+</section>
+<figure class="ad-wp" contenteditable="false" data-ke-type="revenue" data-ad-vendor="adfit" data-ad-id-pc="713977" data-ad-id-mobile="713980"></figure>
+<section><h2>10달러 구매와 4달러 사용을 가상 원장으로 읽는다</h2>
+<p>설명을 위해 시작 잔액 0달러, 크레딧 구매 10달러, 실제 사용 4달러, 지급·만료·환불 0달러인 가상 기간을 만들었다. 이 조건이면 종료 잔액은 6달러다. 10달러 영수증과 4달러 사용량의 차이가 곧 오류인 것은 아니다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="10달러 구매와 4달러 사용을 가상 원장으로 읽는다"><table><thead><tr><th scope="col">가상 항목</th><th scope="col">USD</th></tr></thead><tbody><tr><td>시작 잔액</td><td>0.00</td></tr><tr><td>구매 / 지급</td><td>10.00 / 0.00</td></tr><tr><td>사용 / 만료 / 환불</td><td>4.00 / 0.00 / 0.00</td></tr><tr><td>계산한 종료 잔액</td><td>6.00</td></tr></tbody></table></div>
+<p>이 식은 이 표본의 단일 통화 크레딧 원장을 확인하는 예제다. 실제 청구서의 세금·할인·조정·계약상 반올림이나 월간 후불 청구 전체를 검증하는 계산기는 아니다. 원장에 어떤 항목이 포함되는지 확인하지 않은 채 실제 금액을 넣지 않는다.</p>
+</section>
+<section><h2>로컬 검사 도구는 같은 숫자가 이어지는지만 본다</h2>
+<p>아래 두 파일을 같은 폴더에 저장한 뒤 Python 3로 실행할 수 있다. 외부 연결이나 API 키가 필요 없으며 파일을 서버로 전송하지 않는다. 모든 항목에 명시적인 0을 포함해 일곱 행을 요구하므로 빠진 기록을 0으로 조용히 처리하지 않는다.</p>
+<pre>python3 credit_reconcile.py credit-example.csv
+
+예제 결과:
+{&quot;expected_closing&quot;: &quot;6.00&quot;, &quot;reported_closing&quot;: &quot;6.00&quot;,
+ &quot;difference&quot;: &quot;0.00&quot;, &quot;matches&quot;: true}</pre>
+<p>배포한 가상 CSV를 이 도구로 직접 실행해 종료 잔액 6.00과 차이 0.00을 확인했다. matches가 true라는 결과는 입력한 표본의 산술 일치를 뜻한다. 실제 결제 내역의 정당성이나 서비스 요금 전체가 맞다는 확인은 아니다.</p>
+</section>
+<section><h2>차이가 남으면 원인을 추정하기 전에 범위를 적는다</h2>
+<p>종료 잔액을 가상으로 9.00으로 바꾸면 계산값 6.00과 3.00 차이가 난다. 도구는 불일치를 알릴 뿐 어느 서비스가 잘못했는지는 결정하지 않는다. 누락된 구매, 지급 크레딧, 만료, 환불과 기간 경계부터 원본 기록으로 대조한다.</p>
+<p>공식 API 결제 안내는 클라이언트의 연결이 중간에 끊겨도 서버에서 성공한 요청은 청구될 수 있다고 설명한다. 로컬 타임아웃만 보고 무조건 무료 요청이라고 추정하지 않는다. 요청 식별자·시각과 해당 사용 기록을 연결해 확인한다.</p>
+
+</section>
+<section><h2>지원 문의에는 비교 가능한 최소 기록을 남긴다</h2>
+<p>조직 식별 정보, 상품 종류, 기간과 시간대, 통화, 영수증 종류, 기대값과 실제값, 이미 대조한 항목을 정리한다. 공개 댓글이나 커뮤니티에 올릴 때는 이름·주소·카드 정보·API 키를 지우고 필요한 기록은 공식 지원 창구에서만 전달한다.</p>
+<p>원래 글의 거액 청구 사례는 2026년 7월 보도의 기록이었으며 이 블로그 운영자의 실제 결제 경험이 아니었다. 이번 개정은 현재 공식 결제 안내와 가상 원장 대조에 집중한다. 무관한 보안·메타인지 뉴스와 시험 문제를 함께 싣지 않는다.</p>
+
+</section>
+<section class="rev-refs"><h2>다시 쓸 자료</h2><ul><li><a href="https://seung-won-yu.github.io/blog-writing/examples/2026-11-30/credit-example.csv" rel="noopener">가상 크레딧 원장 CSV</a></li><li><a href="https://seung-won-yu.github.io/blog-writing/examples/2026-11-30/credit_reconcile.py" rel="noopener">로컬 원장 검사 Python 파일</a></li></ul></section>
+<section class="rev-refs"><h2>참고한 자료</h2><ul><li><a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" rel="noopener">Claude — API 결제 방식</a></li><li><a href="https://support.claude.com/en/articles/16608069-understanding-your-claude-api-invoices" rel="noopener">Claude — API 청구서·영수증 읽기</a></li><li><a href="https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan" rel="noopener">Claude — 유료 플랜과 API 결제 구분</a></li></ul></section>
+<section class="rev-refs"><h2>이어서 읽기</h2><ul><li><a href="https://won0322.tistory.com/117" rel="noopener">AI 모델 선택 시 완료 비용을 비교하는 방법</a></li><li><a href="https://won0322.tistory.com/228" rel="noopener">AI 결과를 확인한 뒤 공개하는 기준</a></li></ul></section>
+</article>

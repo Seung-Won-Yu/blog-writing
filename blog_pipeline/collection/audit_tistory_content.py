@@ -98,6 +98,8 @@ class _ArticleParser(HTMLParser):
         self.headings = 0
         self.heading_texts = []
         self.current_heading_parts = None
+        self.news_labels = set()
+        self.current_paragraph_parts = None
         self.images = 0
         self.tables = 0
         self.external_links = 0
@@ -133,6 +135,7 @@ class _ArticleParser(HTMLParser):
             return
         if tag == "p":
             self.paragraphs += 1
+            self.current_paragraph_parts = []
         elif tag in {"h2", "h3", "h4"}:
             self.headings += 1
             self.current_heading_parts = []
@@ -164,6 +167,18 @@ class _ArticleParser(HTMLParser):
         if tag in {"h2", "h3", "h4"} and self.current_heading_parts is not None:
             self.heading_texts.append(_clean_text(self.current_heading_parts))
             self.current_heading_parts = None
+        if tag == "p" and self.current_paragraph_parts is not None:
+            # Legacy roundups also used separate <p>NEWS 01 · publisher</p>
+            # labels, including labels split across inline spans. Count only
+            # a whole, anchored label paragraph, not prose or code quotations.
+            label = re.fullmatch(
+                r"NEWS\s+0?([1-9])\s*(?:[·|:—–-].*)?",
+                _clean_text(self.current_paragraph_parts),
+                re.IGNORECASE,
+            )
+            if label:
+                self.news_labels.add(int(label.group(1)))
+            self.current_paragraph_parts = None
         if tag == "div":
             self.article_depth -= 1
 
@@ -176,6 +191,8 @@ class _ArticleParser(HTMLParser):
         self.text_parts.append(value)
         if self.current_heading_parts is not None:
             self.current_heading_parts.append(value)
+        if self.current_paragraph_parts is not None and not self.code_depth:
+            self.current_paragraph_parts.append(value)
         if self.code_depth:
             self.code_parts.append(value)
 
@@ -193,7 +210,10 @@ def parse_post_html(html_text, *, post_id, url, blog_url=BLOG_URL):
     # Renamed titles and longer intros can hide the old mixed daily format.
     # This is an editorial review signal, not an originality or policy verdict.
     news_headings = [DAILY_NEWS_HEADING.fullmatch(h) for h in parser.heading_texts]
-    multiple_news = any(m and int(m.group(1)) >= 2 for m in news_headings)
+    multiple_news = (
+        any(m and int(m.group(1)) >= 2 for m in news_headings)
+        or len(parser.news_labels) >= 2
+    )
     auxiliary = any(
         SPACE_PATTERN.sub("", h) in DAILY_AUXILIARY_HEADINGS
         for h in parser.heading_texts

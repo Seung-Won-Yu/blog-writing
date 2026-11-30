@@ -126,6 +126,31 @@ class TistoryContentAuditTests(unittest.TestCase):
         post = parse_post_html(html, post_id=117, url="https://example.com/117")
         self.assertTrue(post["mixed_news_quiz"])
 
+    def test_numbered_news_label_paragraphs_with_quiz_require_review(self):
+        html = article_html(
+            title="자동화의 설계",
+            body="<p>NEWS <span>01</span> · 첫 출처</p><h2>첫 소식</h2>"
+            "<p>NEWS 02 · 다른 출처</p><h2>다른 소식</h2>"
+            "<h2>오늘의 정처기 문제</h2>",
+        )
+        post = parse_post_html(html, post_id=125, url="https://example.com/125")
+        self.assertTrue(post["mixed_news_quiz"])
+        self.assertIn("mixed_news_quiz", editorial_reasons(post))
+
+    def test_label_prose_code_or_repeated_single_label_is_not_a_roundup(self):
+        for body in (
+            "<p>예전 NEWS 01 · A, NEWS 02 · B를 비교했다.</p>",
+            "<pre><code>NEWS 01 · A\nNEWS 02 · B</code></pre>",
+            "<p>NEWS 01 · A</p><p>NEWS 01 · A 재인용</p>",
+            "<p>NEWS 01 · A</p><p>NEWS 02 · B</p><h2>하나의 질문 비교</h2>",
+        ):
+            with self.subTest(body=body):
+                html = article_html(title="편집 형식 분석", body=body)
+                if "하나의 질문" not in body:
+                    html = html.replace("</div>", "<h2>오늘의 정처기 문제</h2></div>")
+                post = parse_post_html(html, post_id=1, url="https://example.com/1")
+                self.assertFalse(post["mixed_news_quiz"])
+
     def test_news_roundup_or_quoted_old_labels_are_not_enough(self):
         for body in (
             "<h2>오늘의 뉴스 2개</h2><p>두 소식의 공통 질문을 분석합니다.</p>",
