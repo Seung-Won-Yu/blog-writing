@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT))
 from blog_pipeline.publishing.preview_server import make_handler
 from reports.render_content_revisions_20261027 import STYLE,paragraphs,ad_for
 STYLE=STYLE.replace('sw-revision-20261027','sw-revision-20261130')
+STYLE+='\n.sw-revision-20261130 pre,.sw-revision-20261130 pre code{color:#202923!important}\n'
 QA=Path('/tmp/blog-adsense-2026-11-30/previews')
 
 def fragment(post):
