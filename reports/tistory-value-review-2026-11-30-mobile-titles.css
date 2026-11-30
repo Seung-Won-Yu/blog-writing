@@ -1,0 +1,15 @@
+
+/* value-review-20261130-mobile-titles: only the four reviewed articles */
+@media (max-width: 767px) {
+  body:has(#article-view .sw-value-revision-20261130) .post-cover h1,
+  body:has(#value-review-191-20261130) .post-cover h1,
+  body:has(#value-review-206-20261130) .post-cover h1 {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    white-space: normal !important;
+    -webkit-box-orient: initial !important;
+    -webkit-line-clamp: unset !important;
+  }
+}

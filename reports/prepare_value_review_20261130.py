@@ -67,6 +67,10 @@ def main():
     data = json.loads((ROOT / 'reports/content-value-review-2026-11-30.json').read_text())
     for post in data['posts']:
         body = fragment(post).replace('sw-revision-20261130', 'sw-value-revision-20261130')
+        # The current /195 editor contains no inline revenue figure. Do not
+        # inherit one from a different article exported under the same date.
+        if post.get('preserve_inline_ad') is False:
+            body = body.replace(ad_for(post), '')
         body = body.replace('</style>', '#article-view .sw-value-revision-20261130 pre,'
                             '#article-view .sw-value-revision-20261130 pre code{color:#202923!important}</style>', 1)
         target = ROOT / f'reports/tistory-{post["id"]}-value-review-2026-11-30.html'
