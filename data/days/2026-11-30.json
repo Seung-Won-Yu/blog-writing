@@ -1,0 +1,678 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "draft_id": "2026-11-30",
+  "publish_date": "2026-11-30",
+  "date_label": "2026. 11. 30",
+  "weekday": "월",
+  "content_type": "daily_news",
+  "content_label": "개발 가이드",
+  "category": "개발 가이드",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-11-30T09:00:00+09:00",
+  "primary_query": "볼륨 확장 안됨",
+  "tags": [
+    "볼륨 확장 안됨",
+    "디스크 관리",
+    "할당되지 않음",
+    "1TB 931GB",
+    "Windows 11",
+    "파티션"
+  ],
+  "editorial": {
+    "headline": "볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검",
+    "opening": "1TB 디스크 전체는 약 931로 보이는데 C:는 그보다 훨씬 작다. 디스크 관리에 검은색 빈 공간도 있지만 ‘볼륨 확장’은 회색이다. 빈 공간의 양보다 위치를 먼저 봐야 한다. 같은 디스크의 바로 오른쪽 공간인지 확인하면 확장 가능한 경우와 복구 파티션을 건드리지 말아야 할 경우를 가를 수 있다.",
+    "closing": "빈 공간이 보인다는 이유만으로 중간 영역을 지우면 복구 수단이나 다른 파일을 잃을 수 있다. 정상적인 단위 환산인지 확인한 다음에는 숫자를 더 크게 만드는 일보다 공간의 소유와 순서를 확인하는 일이 먼저다. 대상 디스크 번호, 오른쪽 인접 공간, 파일 시스템을 확인해 확장 가능 여부와 멈출 이유를 기록했다면 점검은 끝이다.",
+    "action": "조건이 맞지 않으면 화면과 디스크 번호를 기록해 관리자에게 전달하고, 복구 파티션 삭제나 강제 변경을 시도하기 전에 복원 가능한 백업부터 준비하자.",
+    "audience_problem": "Windows 개발용 PC에서 프로젝트를 저장할 볼륨이 작지만 디스크에 빈 공간이 있어, 파일을 지우지 않고 확장 가능 조건을 확인하려는 사용자의 문제다.",
+    "reader_takeaway": "할당되지 않은 공간이 있어도 대상 볼륨 바로 오른쪽에 붙어 있지 않으면 Windows 디스크 관리로 확장할 수 없다. 같은 디스크인지와 파일 시스템부터 확인하고, 복구 파티션이 사이에 있으면 삭제하지 말고 멈춘다.",
+    "why_now": "관측 검색어 1tb 931gb와 931gb가 보여 준 용량 혼동에서 출발하되, 기존 글의 단위 판정 이후 남은 파티션 배분 문제를 현재 Windows 공식 조건으로 풀어낸다.",
+    "topic_key": "windows-volume-extend-disabled-adjacent-unallocated-space",
+    "reader_question": "1TB 디스크의 단위 환산은 정상인데 볼륨 확장이 비활성일 때 어디를 확인하고 언제 멈춰야 할까?",
+    "entities": [
+      "볼륨 확장",
+      "디스크 관리",
+      "1TB",
+      "NTFS"
+    ],
+    "coverage": [
+      "change",
+      "mechanism",
+      "comparison",
+      "application",
+      "limits",
+      "decision"
+    ],
+    "article_shape": "decision_guide",
+    "weekly_lane": "evergreen_problem",
+    "reader_hook": {
+      "scene": "빈 공간이 있는데 볼륨 확장이 회색이다.",
+      "stakes": "중간 복구 파티션을 삭제하면 복구 수단을 잃을 수 있다.",
+      "payoff": "확장 가능 조건과 중단 이유를 구분한다.",
+      "open_question": "공간의 양이 충분한데도 왜 위치가 중요할까?"
+    },
+    "reader_path": {
+      "reader_level": "practitioner",
+      "entry_heading": "빈 공간보다 바로 오른쪽을 먼저 본다",
+      "immediate_answer": "할당되지 않은 공간이 있어도 대상 볼륨 바로 오른쪽에 붙어 있지 않으면 Windows 디스크 관리로 확장할 수 없다. 같은 디스크인지와 파일 시스템부터 확인하고, 복구 파티션이 사이에 있으면 삭제하지 말고 멈춘다.",
+      "action_steps": [
+        "디스크 관리에서 대상 드라이브 문자와 물리 디스크 번호를 함께 확인한다.",
+        "대상 볼륨 바로 오른쪽이 할당되지 않은 공간인지 읽는다.",
+        "파일 시스템이 NTFS 또는 ReFS인지 확인하고, 백업을 검증한 뒤 확장 여부를 결정한다."
+      ],
+      "completion_check": "대상 디스크 번호, 오른쪽 인접 공간, 파일 시스템을 확인해 확장 가능 여부와 멈출 이유를 기록했다면 점검은 끝이다."
+    },
+    "revisit": {
+      "quick_answer": "할당되지 않은 공간이 있어도 대상 볼륨 바로 오른쪽에 붙어 있지 않으면 Windows 디스크 관리로 확장할 수 없다. 같은 디스크인지와 파일 시스템부터 확인하고, 복구 파티션이 사이에 있으면 삭제하지 말고 멈춘다.",
+      "reuse_case": "개발용 PC의 볼륨이 작아 새 공간을 배정하려 할 때",
+      "failure_case": "이 글은 Microsoft 문서를 대조한 절차 안내다. 실제 Windows 장치의 파티션을 바꾸거나 데이터 보존을 시험한 결과는 아니다.",
+      "artifact_type": "decision_matrix",
+      "update_triggers": [
+        "Windows 확장 조건 변경",
+        "파일 시스템 변경",
+        "디스크 구성 변경"
+      ]
+    },
+    "search_intent": {
+      "query": "볼륨 확장 안됨",
+      "reader_need": "빈 공간을 발견한 뒤 데이터 손실 없이 확장 조건과 중단 이유를 확인한다.",
+      "answer_format": "인접 공간 판단표와 안전한 확인 순서"
+    },
+    "original_value": {
+      "durable_question": "빈 공간이 있는데도 볼륨을 확장할 수 없는 이유는 무엇인가?",
+      "source_gap": "용량 단위 설명과 확장 조건이 분리돼 있어 정상 환산 이후 실제 공간 배분을 어떻게 판단할지 이어지지 않는다.",
+      "contribution": "단위 환산, 볼륨 공간 배분, 파일 점유를 분리한 뒤 인접 여부로 확장 가능성과 중단 이유를 가른다.",
+      "proof_method": "document_comparison",
+      "reader_outcome": "지울 파티션을 찾는 대신 안전하게 확인할 세 조건과 관리자에게 전달할 정보를 남긴다.",
+      "limits": "이 글은 Microsoft 문서를 대조한 절차 안내다. 실제 Windows 장치의 파티션을 바꾸거나 데이터 보존을 시험한 결과는 아니다."
+    },
+    "value_review": {
+      "primary_reader": "Windows 개발용 PC의 저장 공간을 늘리려는 사용자",
+      "reader_question": "빈 공간이 있는데 왜 볼륨 확장이 비활성일까?",
+      "source_gap": "기존 단위 안내는 확장을 진행할 조건과 중간 파티션의 위험까지 설명하지 않는다.",
+      "selection_reason": "11월 16일 관측 1tb 931gb는 0클릭 4노출의 작은 표본이다. 페이지 성과 연결은 입증하지 않으며 공개 241번과 직접 대조해 별도 공간 배분 과제를 선택했다.",
+      "contributions": [
+        {
+          "basis": "documented",
+          "excerpt": "1TB가 약 931GiB로 보이는 환산과 볼륨 확장은 다른 문제다. 확장은 장치의 바이트 수를 늘리지 않고 아직 볼륨에 배정하지 않은 공간을 배분한다.",
+          "limit_excerpt": "이 글은 Microsoft 문서를 대조한 절차 안내다. 실제 Windows 장치의 파티션을 바꾸거나 데이터 보존을 시험한 결과는 아니다.",
+          "source_urls": [
+            "https://physics.nist.gov/cuu/Units/binary.html",
+            "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume"
+          ]
+        }
+      ]
+    },
+    "search_demand": {
+      "snapshot": "data/search_demand/2026-11-16.json",
+      "query": "1tb 931gb",
+      "relation": "distinct_followup",
+      "existing_page_urls": [
+        "https://won0322.tistory.com/241"
+      ],
+      "intent_gap": "공개 241번은 단위 환산과 디스크·볼륨 분류를 끝낸다. 이번에는 확인한 할당되지 않은 공간을 기존 볼륨에 배정할 수 있는지와 회색 확장 메뉴의 조건을 판단한다."
+    },
+    "selection_evaluation": {
+      "editorial_score": 87,
+      "search_durability": 32,
+      "problem_solving": 28,
+      "evidence": 19,
+      "current_interest": 4,
+      "existing_connection": 4
+    }
+  },
+  "reader_access": {
+    "quick_summary": [
+      "볼륨 확장이 회색이면 같은 디스크의 바로 오른쪽에 빈 공간이 있는지 먼저 본다.",
+      "1TB가 약 931로 보이는 단위 환산은 볼륨 확장으로 되찾는 공간이 아니다.",
+      "볼륨 확장 조건이 맞아도 백업을 검증하고, 복구 영역이 사이에 있으면 삭제하지 않는다."
+    ],
+    "glossary": [
+      {
+        "term": "볼륨",
+        "meaning": "C:나 D:처럼 파일을 저장하도록 마련한 영역이다."
+      },
+      {
+        "term": "할당되지 않은 공간",
+        "meaning": "현재 어느 볼륨에도 배정하지 않은 디스크 영역이다."
+      },
+      {
+        "term": "파일 시스템",
+        "meaning": "Windows에서 저장 영역의 파일을 관리하는 파일 시스템 종류다."
+      }
+    ]
+  },
+  "visual": {
+    "subject": "Windows 볼륨 확장과 인접 공간",
+    "subject_terms": [
+      "볼륨 확장",
+      "1TB",
+      "디스크"
+    ],
+    "hook": "빈 공간이 있는데 왜 붙일 수 없을까?",
+    "motif": "중간 경계로 막힌 저장 영역",
+    "weekday_profile": "practical_diagnosis",
+    "cover": {
+      "label": "볼륨 확장을 막는 중간 경계",
+      "scene_label": [
+        "볼륨 확장",
+        "빈 영역"
+      ],
+      "steps": "볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다.",
+      "curiosity_hook": "볼륨 확장을 막는 것은 무엇일까?",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "cover_kind": "editorial_scene",
+      "art_direction": "single_object_conflict",
+      "composition_type": "isometric-disk-slots-barrier",
+      "palette_family": "sage_terracotta_cream",
+      "render_family": "flat_illustration",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "볼륨 확장 앞의 공간 경계",
+      "texture_cue": "사용 흔적과 종이 가장자리",
+      "authenticity_cue": "관계가 보이는 하나의 사물 장면",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Windows volume extension 볼륨 확장 editorial cover. Wide 1.9:1 flat editorial illustration with subtly textured paper of one long storage tray, green occupied block on left, a thin terracotta divider in center, empty cream slot on right. Divider visibly prevents sliding block into available empty space. Single concrete scene, flat cutout shadows, sage and clay colors, no words, no letters, no UI, no charts, no arrows, generous crop safety.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "assets": [
+      {
+        "label": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+        "scene_label": [
+          "같은 디스크",
+          "바로 오른쪽",
+          "파일 시스템"
+        ],
+        "steps": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+        "curiosity_hook": "볼륨 확장에서 어느 조건을 볼까?",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "flow",
+        "evidence_type": "diagram",
+        "teaching_role": "diagnosis_flow",
+        "teaching_claim": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. 볼륨 확장 Korean diagram, landscape 3:2. Three large connected stages with exact labels 같은 디스크 → 바로 오른쪽 → 파일 시스템. Quiet sage and charcoal on ivory, huge typography readable on phone, generous spacing, no software UI, no extra text.",
+        "korean_labels": [
+          "같은 디스크",
+          "바로 오른쪽",
+          "파일 시스템",
+          "볼륨 확장"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+        "scene_label": [
+          "대상 볼륨",
+          "복구 영역",
+          "빈 공간",
+          "삭제 금지"
+        ],
+        "steps": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+        "curiosity_hook": "볼륨 확장에서 어느 조건을 볼까?",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "conditional",
+        "evidence_type": "diagram",
+        "teaching_role": "recovery_boundary",
+        "teaching_claim": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. 볼륨 확장 Korean boundary diagram landscape3:2. One horizontal sequence of three large regions labelled 대상 볼륨, 복구 영역, 빈 공간. Middle region terracotta, bold label below it 삭제 금지. Other regions sage and ivory. Large Korean text, no UI, no extra title, all content inside 10 percent margins.",
+        "korean_labels": [
+          "대상 볼륨",
+          "복구 영역",
+          "빈 공간",
+          "삭제 금지"
+        ],
+        "condition": "볼륨과 빈 공간 사이에 복구 영역이 있는 경우",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "볼륨 확장 공식 조건은 어디에 적혀 있을까?",
+        "scene_label": [
+          "공식 조건",
+          "디스크 관리"
+        ],
+        "steps": "볼륨 확장 전에 공식 문서의 인접 공간과 파일 시스템 조건을 대조한다.",
+        "curiosity_hook": "볼륨 확장 조건을 원문에서 확인할까?",
+        "content_role": "explanation",
+        "origin": "capture",
+        "logic_type": "evidence",
+        "evidence_type": "screenshot",
+        "teaching_role": "real_evidence",
+        "teaching_claim": "볼륨 확장 공식 안내는 인접 공간과 파일 시스템 조건을 함께 요구한다.",
+        "source_url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume",
+        "capture_target": "Microsoft 볼륨 확장 문서 Prerequisites 영역",
+        "capture_note": "로그인 없는 Playwright Chromium 2026-11-30 캡처. 계정·개인정보 없음.",
+        "capture_tool": "playwright",
+        "captured_at": "2026-11-30T09:06:05.936709+09:00",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      }
+    ]
+  },
+  "news": [
+    {
+      "title_kr": "Windows 볼륨 확장 조건과 안전한 중단 기준",
+      "source": "Microsoft·NIST·Apple 문헌 비교",
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume",
+      "published_at": "2025-06-11T00:00:00+00:00",
+      "blurb_kr": "용량 단위 환산을 확인한 뒤 할당되지 않은 공간을 기존 볼륨에 붙일 수 있는 조건을 대조한다.",
+      "references": [
+        {
+          "kind": "documentation",
+          "publisher": "Microsoft",
+          "title": "디스크 관리 열기와 디스크·볼륨 구분",
+          "url": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows"
+        },
+        {
+          "kind": "documentation",
+          "publisher": "Microsoft",
+          "title": "볼륨 확장 조건과 비활성 메뉴 확인",
+          "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume"
+        },
+        {
+          "kind": "documentation",
+          "publisher": "NIST",
+          "title": "이진 접두어와 바이트 정의",
+          "url": "https://physics.nist.gov/cuu/Units/binary.html"
+        },
+        {
+          "kind": "documentation",
+          "publisher": "Apple",
+          "title": "제품 용량과 포맷 후 용량",
+          "url": "https://support.apple.com/en-us/102119"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "빈 공간보다 바로 오른쪽을 먼저 본다"
+        },
+        {
+          "t": "p",
+          "text": "할당되지 않은 공간이 있어도 대상 볼륨 바로 오른쪽에 붙어 있지 않으면 Windows 디스크 관리로 확장할 수 없다. 같은 디스크인지와 파일 시스템부터 확인하고, 복구 파티션이 사이에 있으면 삭제하지 말고 멈춘다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "디스크 관리에서 대상 드라이브 문자와 물리 디스크 번호를 함께 확인한다.",
+            "대상 볼륨 바로 오른쪽이 할당되지 않은 공간인지 읽는다.",
+            "파일 시스템이 NTFS 또는 ReFS인지 확인하고, 백업을 검증한 뒤 확장 여부를 결정한다."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "이 단계는 구성을 읽는 점검이다. 새 단순 볼륨, 초기화, 포맷, 볼륨 삭제는 누르지 않는다. 기존 파일이 있는 장치가 초기화를 요구하면 창을 닫고 원래 연결과 장치 상태부터 확인한다."
+        },
+        {
+          "t": "p",
+          "text": "디스크 번호는 PC마다 다르다. 인터넷 예시의 디스크 0을 그대로 고르면 다른 장치가 대상이 될 수 있다. 드라이브 문자와 용량, 장치 모델을 함께 대조해야 한다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다 — 생성한 조건 설명도이며 실제 디스크 관리 화면이 아니다."
+        },
+        {
+          "t": "h",
+          "text": "931이라는 숫자를 늘리는 작업은 아니다"
+        },
+        {
+          "t": "p",
+          "text": "1TB가 약 931GiB로 보이는 환산과 볼륨 확장은 다른 문제다. 확장은 장치의 바이트 수를 늘리지 않고 아직 볼륨에 배정하지 않은 공간을 배분한다."
+        },
+        {
+          "t": "p",
+          "text": "예를 들어 정확히 1조 바이트를 1,073,741,824로 나누면 약 931.32GiB다. 이 계산은 단위만 바꾸므로 확장 전후에도 디스크 전체 바이트 수는 같다. 파일 탐색기의 드라이브 크기가 작은지, 전체 디스크가 작은지 먼저 나누는 이유다."
+        },
+        {
+          "t": "p",
+          "text": "Apple은 제품 사양의 십진 용량과 일부 앱의 이진 표시를 구분하고 포맷과 운영체제 점유를 별도로 설명한다. 따라서 남은 공간만 부족한 상황에 볼륨 확장을 해법으로 고정할 수 없다."
+        },
+        {
+          "t": "table",
+          "caption": "용량 차이가 생긴 위치에 따라 할 일도 다르다",
+          "headers": [
+            "확인한 상태",
+            "다음 판단"
+          ],
+          "rows": [
+            [
+              "디스크 전체가 약 931이고 볼륨도 비슷함",
+              "파일·시스템 점유를 확인한다"
+            ],
+            [
+              "디스크 전체는 충분하지만 볼륨이 작음",
+              "다른 영역과 할당되지 않은 공간을 읽는다"
+            ],
+            [
+              "디스크 전체가 제품 사양보다 현저히 작음",
+              "모델·연결·제조사 안내를 대조한다"
+            ]
+          ]
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "회색 메뉴는 공간의 위치로 갈린다"
+        },
+        {
+          "t": "p",
+          "text": "기본 볼륨의 확장 조건을 설명한 Microsoft 문서는 대상과 같은 디스크에 있는 공간이 바로 뒤에 이어져야 한다고 안내한다. 오른쪽에 다른 볼륨이 끼어 있으면 그 너머 공간으로 단순 확장할 수 없다."
+        },
+        {
+          "t": "table",
+          "caption": "디스크 관리 아래쪽 배치를 읽는 예시",
+          "headers": [
+            "왼쪽에서 오른쪽 순서",
+            "판정"
+          ],
+          "rows": [
+            [
+              "대상 볼륨 → 할당되지 않음",
+              "같은 디스크·파일 시스템 조건까지 확인"
+            ],
+            [
+              "대상 볼륨 → 복구 영역 → 할당되지 않음",
+              "인접하지 않으므로 이 경로에서 중단"
+            ],
+            [
+              "할당되지 않음 → 대상 볼륨",
+              "왼쪽 공간은 단순 확장의 인접 조건에 맞지 않음"
+            ],
+            [
+              "대상 볼륨은 디스크 0, 빈 공간은 디스크 1",
+              "다른 디스크이므로 이 절차 대상이 아님"
+            ]
+          ],
+          "reusable": true,
+          "reuse_label": "볼륨 확장 안됨 배치 판단표"
+        },
+        {
+          "t": "p",
+          "text": "위 배치는 설명용 예시이며 실제 PC의 측정 결과가 아니다. 검은 막대가 보이는지만 확인하면 복구 영역을 사이에 둔 경우를 놓친다. 구간 이름과 순서를 함께 읽는다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다 — 생성한 중단 경계 설명도다."
+        },
+        {
+          "t": "h",
+          "text": "조건이 맞아도 백업부터 검증한다"
+        },
+        {
+          "t": "p",
+          "text": "Microsoft가 제시하는 파일 시스템 조건은 NTFS 또는 ReFS다. 다른 형식이라면 이 확장 절차의 조건을 충족하지 않는다. 메뉴를 활성화하려고 바로 포맷하면 파일을 잃을 수 있으므로, 중요한 데이터가 남아 있으면 형식 변경을 진행하지 않는다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_3",
+          "caption": "볼륨 확장 공식 안내는 인접 공간과 파일 시스템 조건을 함께 요구한다. 출처: Microsoft Learn 공개 문서 직접 캡처. 영문 조건의 한국어 설명은 위 본문을 참고한다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "확장할 드라이브와 같은 디스크인지 다시 확인한다.",
+            "다른 장치에 백업을 만들고 필요한 파일을 열어 복구 가능한지 확인한다.",
+            "조건이 맞을 때만 해당 볼륨의 ‘볼륨 확장’ 마법사를 열어 대상과 추가 크기를 검토한다.",
+            "완료 후 디스크 관리의 볼륨 크기와 파일 탐색기의 전체 크기를 확인한다."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "마법사의 기본 선택은 사용 가능한 빈 공간 전체일 수 있다. 다른 볼륨을 만들 계획이 있다면 추가 크기를 확인해야 한다. 잘못된 대상을 보거나 예상과 다른 용량이 나오면 완료를 누르기 전에 취소한다."
+        },
+        {
+          "t": "p",
+          "text": "크기 표시가 늘었다고 백업을 즉시 지우지 않는다. 작업 폴더의 파일을 다시 읽고, 복사본을 이용한 평소 작업이 되는지 확인한다. 확장 뒤 되돌리기는 별도 작업이며 언제나 간단히 가능한 것으로 전제하지 않는다."
+        },
+        {
+          "t": "h",
+          "text": "복구 파티션을 지우는 안내를 만났다면"
+        },
+        {
+          "t": "p",
+          "text": "중간 복구 영역을 없애면 인접 조건이 바뀔 수 있지만, 복구 도구와 부팅 구성까지 영향을 줄 수 있다. 이 글은 삭제나 이동 절차를 제공하지 않는다. 조직 PC라면 관리자에게 디스크 번호, 볼륨 문자, 파일 시스템과 영역 순서를 전달한다."
+        },
+        {
+          "t": "p",
+          "text": "대안은 필요에 따라 다르다. 별도의 데이터 볼륨에 프로젝트를 옮기거나 더 큰 장치로 이전하는 편이 나을 수 있다. 파일이 이미 있는 곳에 새 볼륨을 만들거나, 검색한 명령으로 디스크 전체를 정리하는 방식은 빈 공간 확인의 연장이 아니다."
+        },
+        {
+          "t": "h",
+          "text": "전달할 정보는 영역의 순서다"
+        },
+        {
+          "t": "p",
+          "text": "관리자에게 보낼 때는 “공간이 부족하다”는 말보다 현재 배치를 적는 편이 도움이 된다. 예를 들어 “디스크 1의 D: 뒤에 복구 영역이 있고 그 뒤에 빈 공간이 있다”처럼 기록한다. 번호와 문자는 예시이며 내 PC에서 읽은 값으로 바꾼다. 백업 위치와 복원 확인 여부도 함께 전달한다."
+        },
+        {
+          "t": "p",
+          "text": "이 글은 Microsoft 문서를 대조한 절차 안내다. 실제 Windows 장치의 파티션을 바꾸거나 데이터 보존을 시험한 결과는 아니다."
+        },
+        {
+          "t": "p",
+          "text": "대상 디스크 번호, 오른쪽 인접 공간, 파일 시스템을 확인해 확장 가능 여부와 멈출 이유를 기록했다면 점검은 끝이다."
+        }
+      ]
+    }
+  ],
+  "related_posts": [
+    {
+      "title": "1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해",
+      "url": "https://won0322.tistory.com/241",
+      "role": "foundation",
+      "reason": "단위 환산과 실제 공간 배분의 차이부터 확인한다."
+    },
+    {
+      "title": "WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지",
+      "url": "https://won0322.tistory.com/209",
+      "role": "next_step",
+      "reason": "장치 정보를 명령으로 조사할 때 조회 명령을 확인한다. 볼륨 변경 명령은 다루지 않는다."
+    }
+  ],
+  "generation": {
+    "provider": "codex-agent",
+    "model": "codex-current-session",
+    "revision": 7,
+    "image_provider": "mixed",
+    "image_policy": "webp-v2"
+  },
+  "images": {
+    "cover": {
+      "label": "볼륨 확장을 막는 중간 경계",
+      "scene_label": [
+        "볼륨 확장",
+        "빈 영역"
+      ],
+      "steps": "볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다.",
+      "curiosity_hook": "볼륨 확장을 막는 것은 무엇일까?",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "cover_kind": "editorial_scene",
+      "art_direction": "single_object_conflict",
+      "composition_type": "isometric-disk-slots-barrier",
+      "palette_family": "sage_terracotta_cream",
+      "render_family": "flat_illustration",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "볼륨 확장 앞의 공간 경계",
+      "texture_cue": "사용 흔적과 종이 가장자리",
+      "authenticity_cue": "관계가 보이는 하나의 사물 장면",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Windows volume extension 볼륨 확장 editorial cover. Wide 1.9:1 flat editorial illustration with subtly textured paper of one long storage tray, green occupied block on left, a thin terracotta divider in center, empty cream slot on right. Divider visibly prevents sliding block into available empty space. Single concrete scene, flat cutout shadows, sage and clay colors, no words, no letters, no UI, no charts, no arrows, generous crop safety.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-30/볼륨-확장-대표.webp",
+      "alt": "볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다.",
+      "width": 1200,
+      "height": 630,
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-대표.webp",
+      "format": "webp",
+      "bytes": 73314,
+      "quality": null,
+      "sha256": "b0385996e1573422f770791cb6f59fe61d97f3a4b0a1804ef7c2c9b6d3072b75"
+    },
+    "visual_1": {
+      "label": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+      "scene_label": [
+        "같은 디스크",
+        "바로 오른쪽",
+        "파일 시스템"
+      ],
+      "steps": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+      "curiosity_hook": "볼륨 확장에서 어느 조건을 볼까?",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "flow",
+      "evidence_type": "diagram",
+      "teaching_role": "diagnosis_flow",
+      "teaching_claim": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. 볼륨 확장 Korean diagram, landscape 3:2. Three large connected stages with exact labels 같은 디스크 → 바로 오른쪽 → 파일 시스템. Quiet sage and charcoal on ivory, huge typography readable on phone, generous spacing, no software UI, no extra text.",
+      "korean_labels": [
+        "같은 디스크",
+        "바로 오른쪽",
+        "파일 시스템",
+        "볼륨 확장"
+      ],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-30/볼륨-확장-확인순서.webp",
+      "alt": "볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다",
+      "width": 1200,
+      "height": 800,
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-확인순서.webp",
+      "format": "webp",
+      "bytes": 31916,
+      "quality": null,
+      "sha256": "c3f80a5746493a0d8852dfc8d4363939993839948d4c0e3075a1ceae8d1b4d23"
+    },
+    "visual_2": {
+      "label": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+      "scene_label": [
+        "대상 볼륨",
+        "복구 영역",
+        "빈 공간",
+        "삭제 금지"
+      ],
+      "steps": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+      "curiosity_hook": "볼륨 확장에서 어느 조건을 볼까?",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "conditional",
+      "evidence_type": "diagram",
+      "teaching_role": "recovery_boundary",
+      "teaching_claim": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. 볼륨 확장 Korean boundary diagram landscape3:2. One horizontal sequence of three large regions labelled 대상 볼륨, 복구 영역, 빈 공간. Middle region terracotta, bold label below it 삭제 금지. Other regions sage and ivory. Large Korean text, no UI, no extra title, all content inside 10 percent margins.",
+      "korean_labels": [
+        "대상 볼륨",
+        "복구 영역",
+        "빈 공간",
+        "삭제 금지"
+      ],
+      "condition": "볼륨과 빈 공간 사이에 복구 영역이 있는 경우",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-30/볼륨-확장-복구영역.webp",
+      "alt": "볼륨 확장 사이에 복구 영역이 있으면 삭제하지 않고 멈춘다",
+      "width": 1200,
+      "height": 800,
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-복구영역.webp",
+      "format": "webp",
+      "bytes": 16760,
+      "quality": null,
+      "sha256": "59c64fb33747450bc174c329135211b18d9d34a1bd91cd2feb067e7c65e7ae3f"
+    },
+    "visual_3": {
+      "label": "볼륨 확장 공식 조건은 어디에 적혀 있을까?",
+      "scene_label": [
+        "공식 조건",
+        "디스크 관리"
+      ],
+      "steps": "볼륨 확장 전에 공식 문서의 인접 공간과 파일 시스템 조건을 대조한다.",
+      "curiosity_hook": "볼륨 확장 조건을 원문에서 확인할까?",
+      "content_role": "explanation",
+      "origin": "capture",
+      "logic_type": "evidence",
+      "evidence_type": "screenshot",
+      "teaching_role": "real_evidence",
+      "teaching_claim": "볼륨 확장 공식 안내는 인접 공간과 파일 시스템 조건을 함께 요구한다.",
+      "source_url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume",
+      "capture_target": "Microsoft 볼륨 확장 문서 Prerequisites 영역",
+      "capture_note": "로그인 없는 Playwright Chromium 2026-11-30 캡처. 계정·개인정보 없음.",
+      "capture_tool": "playwright",
+      "captured_at": "2026-11-30T09:06:05.936709+09:00",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-11-30/볼륨-확장-공식조건.webp",
+      "alt": "볼륨 확장 공식 안내는 인접 공간과 파일 시스템 조건을 함께 요구한다.",
+      "width": 1200,
+      "height": 800,
+      "capture_sha256": "e71fd2450237b4958bbeeab79f58d81607aacc9acd94279e2551551352e05dac",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-공식조건.webp",
+      "format": "webp",
+      "bytes": 75848,
+      "quality": null,
+      "sha256": "e71fd2450237b4958bbeeab79f58d81607aacc9acd94279e2551551352e05dac"
+    }
+  }
+}

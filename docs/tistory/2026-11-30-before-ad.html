@@ -1,0 +1,23 @@
+<article class="daily-digest-post" data-digest-version="3">
+  <section class="digest-hero" aria-label="글 소개">
+    <p class="digest-lead">1TB 디스크 전체는 약 931로 보이는데 C:는 그보다 훨씬 작다. 디스크 관리에 검은색 빈 공간도 있지만 ‘볼륨 확장’은 회색이다. 빈 공간의 양보다 위치를 먼저 봐야 한다. 같은 디스크의 바로 오른쪽 공간인지 확인하면 확장 가능한 경우와 복구 파티션을 건드리지 말아야 할 경우를 가를 수 있다.</p>
+  </section>
+
+  <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-대표.webp" alt="볼륨 확장은 공간의 양뿐 아니라 위치를 확인해야 한다." width="1200" height="630" loading="eager"></figure>
+
+  <section class="digest-project-aid" aria-label="30초 요약">
+  <p class="digest-section-label">개발 가이드</p>
+  <h2>30초 요약</h2>
+  <ul class="digest-bullet-list"><li>볼륨 확장이 회색이면 같은 디스크의 바로 오른쪽에 빈 공간이 있는지 먼저 본다.</li><li>1TB가 약 931로 보이는 단위 환산은 볼륨 확장으로 되찾는 공간이 아니다.</li><li>볼륨 확장 조건이 맞아도 백업을 검증하고, 복구 영역이 사이에 있으면 삭제하지 않는다.</li></ul>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>볼륨</dt><dd>C:나 D:처럼 파일을 저장하도록 마련한 영역이다.</dd></div><div><dt>할당되지 않은 공간</dt><dd>현재 어느 볼륨에도 배정하지 않은 디스크 영역이다.</dd></div><div><dt>파일 시스템</dt><dd>Windows에서 저장 영역의 파일을 관리하는 파일 시스템 종류다.</dd></div></dl></div>
+</section>
+
+  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <div class="digest-news-copy">
+    <p class="digest-source">실전 가이드 · Microsoft·NIST·Apple 문헌 비교 · 2025. 6. 11</p>
+    <h3>Windows 볼륨 확장 조건과 안전한 중단 기준</h3>
+    <p class="digest-blurb">용량 단위 환산을 확인한 뒤 할당되지 않은 공간을 기존 볼륨에 붙일 수 있는 조건을 대조한다.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">빈 공간보다 바로 오른쪽을 먼저 본다</h4><p>할당되지 않은 공간이 있어도 대상 볼륨 바로 오른쪽에 붙어 있지 않으면 Windows 디스크 관리로 확장할 수 없다. 같은 디스크인지와 파일 시스템부터 확인하고, 복구 파티션이 사이에 있으면 삭제하지 말고 멈춘다.</p><ul class="digest-bullet-list"><li>디스크 관리에서 대상 드라이브 문자와 물리 디스크 번호를 함께 확인한다.</li><li>대상 볼륨 바로 오른쪽이 할당되지 않은 공간인지 읽는다.</li><li>파일 시스템이 NTFS 또는 ReFS인지 확인하고, 백업을 검증한 뒤 확장 여부를 결정한다.</li></ul><p>이 단계는 구성을 읽는 점검이다. 새 단순 볼륨, 초기화, 포맷, 볼륨 삭제는 누르지 않는다. 기존 파일이 있는 장치가 초기화를 요구하면 창을 닫고 원래 연결과 장치 상태부터 확인한다.</p><p>디스크 번호는 PC마다 다르다. 인터넷 예시의 디스크 0을 그대로 고르면 다른 장치가 대상이 될 수 있다. 드라이브 문자와 용량, 장치 모델을 함께 대조해야 한다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-30/볼륨-확장-확인순서.webp" alt="볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다" width="1200" height="800" loading="lazy"><figcaption>볼륨 확장은 같은 디스크의 바로 오른쪽 공간부터 확인한다 — 생성한 조건 설명도이며 실제 디스크 관리 화면이 아니다.</figcaption></figure><h4 class="digest-subheading">931이라는 숫자를 늘리는 작업은 아니다</h4><p>1TB가 약 931GiB로 보이는 환산과 볼륨 확장은 다른 문제다. 확장은 장치의 바이트 수를 늘리지 않고 아직 볼륨에 배정하지 않은 공간을 배분한다.</p><p>예를 들어 정확히 1조 바이트를 1,073,741,824로 나누면 약 931.32GiB다. 이 계산은 단위만 바꾸므로 확장 전후에도 디스크 전체 바이트 수는 같다. 파일 탐색기의 드라이브 크기가 작은지, 전체 디스크가 작은지 먼저 나누는 이유다.</p><p>Apple은 제품 사양의 십진 용량과 일부 앱의 이진 표시를 구분하고 포맷과 운영체제 점유를 별도로 설명한다. 따라서 남은 공간만 부족한 상황에 볼륨 확장을 해법으로 고정할 수 없다.</p><div class="digest-table-wrap" role="region" aria-label="용량 차이가 생긴 위치에 따라 할 일도 다르다" tabindex="0"><table class="digest-compact-table"><caption>용량 차이가 생긴 위치에 따라 할 일도 다르다</caption><thead><tr><th scope="col">확인한 상태</th><th scope="col">다음 판단</th></tr></thead><tbody><tr><td>디스크 전체가 약 931이고 볼륨도 비슷함</td><td>파일·시스템 점유를 확인한다</td></tr><tr><td>디스크 전체는 충분하지만 볼륨이 작음</td><td>다른 영역과 할당되지 않은 공간을 읽는다</td></tr><tr><td>디스크 전체가 제품 사양보다 현저히 작음</td><td>모델·연결·제조사 안내를 대조한다</td></tr></tbody></table></div></div>
+  </div>
+</section>
+</article>
