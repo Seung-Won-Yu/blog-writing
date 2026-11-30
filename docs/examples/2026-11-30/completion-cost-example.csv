@@ -1,0 +1,5 @@
+case_id,candidate,attempt,cost,seconds,accepted,unit
+fictional-01,model-A,1,0.40,12,yes,example-unit
+fictional-01,model-B,1,0.20,7,no,example-unit
+fictional-01,model-B,2,0.20,7,no,example-unit
+fictional-01,model-B,3,0.20,7,yes,example-unit
