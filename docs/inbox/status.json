@@ -1,21 +1,17 @@
 {
   "schema_version": 1,
   "kind": "news",
-  "target_day": "2026-11-25",
-  "editorial_lane": "change_explainer",
-  "generated_at": "2026-11-25T04:30:01.215886+00:00",
-  "state": "PARTIAL",
-  "reasons": [
-    "insufficient_selected_candidates"
-  ],
+  "target_day": "2026-11-30",
+  "editorial_lane": "evergreen_problem",
+  "generated_at": "2026-11-30T02:52:47.518988+00:00",
+  "state": "READY",
+  "reasons": [],
   "quality": {
-    "ok": false,
-    "reasons": [
-      "insufficient_selected_candidates"
-    ],
-    "successful_sources": 31,
-    "candidate_sources": 27,
-    "candidates": 132,
-    "selected": 1
+    "ok": true,
+    "reasons": [],
+    "successful_sources": 30,
+    "candidate_sources": 26,
+    "candidates": 126,
+    "selected": 4
   }
 }
