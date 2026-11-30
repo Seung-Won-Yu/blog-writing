@@ -1,5 +1,5 @@
 /* Only the three articles revised on 2026-11-30. Preserve the skin's other code themes. */
-.article-view .sw-revision-20261130 pre,
-.article-view .sw-revision-20261130 pre code {
+#article-view .sw-revision-20261130 pre,
+#article-view .sw-revision-20261130 pre code {
   color: #202923 !important;
 }
