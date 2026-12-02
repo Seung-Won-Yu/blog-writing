@@ -214,6 +214,31 @@
       "proof_method": "document_comparison",
       "reader_outcome": "개발자는 시작 방식을 무작정 고정하지 않고 재현 가능한 작은 작업으로 정확성과 성능을 확인한 뒤 안전하게 전환하거나 되돌릴 수 있다.",
       "limits": "Airflow의 실제 프로세스 경로와 설정 적용 범위는 실행기·버전마다 다르며, Naver D2의 성능 수치는 해당 Airflow PoC 환경의 측정값이지 모든 Python 서비스의 보편값이 아니다."
+    },
+    "refresh_evidence": {
+      "observed_on": "2026-12-02",
+      "query": "python forkserver",
+      "snapshot": "data/search_demand/2026-12-02.json",
+      "action": "demand_selected_refresh",
+      "public_url": "https://won0322.tistory.com/224",
+      "limits": "사이트 전체에서 관측한 기술 질문을 바탕으로 공개 본문의 공백을 확인했다. 원시 검색어 목록과 클릭·노출 수치는 로컬에만 보관한다."
+    },
+    "value_review": {
+      "primary_reader": "Python 멀티프로세싱의 시작 실패와 멈춤을 구분할 개발자",
+      "reader_question": "forkserver가 지원된다고 나오는데 시작과 정상 종료까지 되는지 어떻게 확인할까?",
+      "source_gap": "시작 방식 설명에 제한 시간과 실제 자식 종료 확인을 연결해야 한다.",
+      "selection_reason": "현재 관측된 python forkserver와 공개 글의 진단 공백을 대조한 기존 글 보완이다.",
+      "contributions": [
+        {
+          "basis": "observed",
+          "excerpt": "Python 3.14.4·macOS에서 이 진단 파일을 실행해 spawn과 forkserver 모두 result 16, exitcode 0을 확인했다. 기본 방식은 spawn이었다.",
+          "limit_excerpt": "이 결과는 고정 정수 한 개와 전용 Pipe를 쓰는 작은 작업의 확인이다. 실제 Airflow 워커·운영 잠금·처리량을 재현하거나 Python 3.15.1의 기본값 예외를 실험한 결과는 아니다.",
+          "source_urls": [
+            "https://docs.python.org/3/library/multiprocessing.html"
+          ],
+          "observation_record": "reports/content-refresh/2026-12-02.md#python"
+        }
+      ]
     }
   },
   "reader_access": {
@@ -269,11 +294,6 @@
           "kind": "official"
         },
         {
-          "title": "Airflow Architecture Overview",
-          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
-          "kind": "official"
-        },
-        {
           "title": "Airflow Configuration Reference: execute_tasks_new_python_interpreter",
           "url": "https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html#execute-tasks-new-python-interpreter",
           "kind": "official"
@@ -282,6 +302,11 @@
           "title": "Airflow issue #71707: fork inherited OpenSSL lock deadlock",
           "url": "https://github.com/apache/airflow/issues/71707",
           "kind": "reference"
+        },
+        {
+          "kind": "example",
+          "title": "제한 시간·자식 종료를 확인하는 process_probe.py 진단 파일",
+          "url": "https://seung-won-yu.github.io/blog-writing/examples/2026-12-02/process_probe.py"
         }
       ],
       "content": [
@@ -368,9 +393,6 @@
           "text": "Python 문서는 다중 스레드 POSIX 프로세스에서 fork를 쓰면 3.12부터 경고가 날 수 있다고 설명한다. 3.14에서는 POSIX 기본값을 forkserver로 바꿨다. macOS는 3.8부터 spawn이 기본이며 Windows도 spawn을 쓴다. 환경별 기본값 차이는 설정이 없어도 배포 결과를 바꾼다."
         },
         {
-          "t": "ad_break"
-        },
-        {
           "t": "h",
           "text": "spawn으로 바꿨는데 새 오류가 나는 이유"
         },
@@ -390,6 +412,42 @@
         {
           "t": "p",
           "text": "ProcessPoolExecutor도 같은 경계를 따른다. 제출하는 호출과 인자는 직렬화 가능해야 하고 `__main__` 모듈을 자식이 불러올 수 있어야 한다. 작업 함수 안에서 같은 Executor나 Future 메서드를 다시 호출하면 교착될 수 있으므로 중첩 풀은 별도 설계로 분리한다."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "멈춤 진단은 결과 수신과 종료에 시간을 정한다"
+        },
+        {
+          "t": "p",
+          "text": "처음 진단할 때는 결과 수신과 종료에 시간을 정한다. 아래 참고 자료의 process_probe.py 진단 파일을 저장한 뒤 다음 명령으로 실행한다. REPL이나 노트북 셀 대신 터미널에서 실행한다."
+        },
+        {
+          "t": "code",
+          "language": "bash",
+          "text": "python3 process_probe.py --method spawn\npython3 process_probe.py --method forkserver"
+        },
+        {
+          "t": "p",
+          "text": "Python 3.14.4·macOS에서 이 진단 파일을 실행해 spawn과 forkserver 모두 result 16, exitcode 0을 확인했다. 기본 방식은 spawn이었다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "각 방식에서 작은 결과를 8초 동안 기다리고, 수신 후 종료를 2초 기다린다.",
+            "unsupported는 해당 환경에 없는 방식이다. failed와 종료 코드 1이면 reason을 확인한다.",
+            "지원 목록에 있어도 임시 디렉터리·프로세스 실행 권한이 없으면 시작은 실패할 수 있다."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "이 예제의 terminate·kill은 공유 애플리케이션 상태가 없는 자체 진단 자식의 정리에만 쓴다. 운영 작업이나 공유 Queue를 이 방법으로 강제 종료하는 처방으로 옮기지 않는다."
+        },
+        {
+          "t": "p",
+          "text": "이 결과는 고정 정수 한 개와 전용 Pipe를 쓰는 작은 작업의 확인이다. 실제 Airflow 워커·운영 잠금·처리량을 재현하거나 Python 3.15.1의 기본값 예외를 실험한 결과는 아니다."
         },
         {
           "t": "h",
@@ -469,6 +527,14 @@
           "text": "Python 3.14의 POSIX 기본값 변경은 기존 코드가 명시하지 않았던 선택을 드러낸다. fork의 메모리 상속에 기대던 전역 객체나 열려 있는 연결은 새 기본값에서 사라질 수 있다. 반대로 다중 스레드 부모의 잠금을 우연히 물려받던 멈춤은 줄어들 수 있다. 둘 다 업그레이드 전 회귀 시험 대상이다."
         },
         {
+          "t": "p",
+          "text": "2026-12-02 확인한 Python 공식 문서에는 3.15.1부터 쓰기 가능한 임시 디렉터리가 없으면 해당 POSIX 환경의 기본값이 spawn이 된다는 예외가 추가돼 있다. 3.14의 기본값 설명을 모든 버전에 그대로 적용하지 말고, 실제 버전·get_start_method()·임시 디렉터리 접근 오류를 함께 확인한다."
+        },
+        {
+          "t": "p",
+          "text": "macOS와 Windows의 기본값은 spawn이다. 이 항목은 문서 대조이며 3.15.1을 직접 실행한 측정이 아니다."
+        },
+        {
           "t": "ul",
           "items": [
             "운영체제와 Python 버전별 `get_start_method()` 결과를 배포 로그에 남긴다.",
@@ -481,10 +547,6 @@
         {
           "t": "p",
           "text": "Airflow처럼 실행기가 프로세스 생애주기를 소유하는 시스템은 애플리케이션 코드와 런타임 설정을 따로 검증한다. 로컬 `dag.test()`는 단일 프로세스로 실행될 수 있어 실제 Worker의 fork·Supervisor 경로를 재현하지 않는다. 운영과 같은 실행기에서 작은 DAG를 보내야 완료 신호를 믿을 수 있다."
-        },
-        {
-          "t": "h",
-          "text": "마지막 확인은 처리량보다 종료 상태다"
         },
         {
           "t": "p",
@@ -518,7 +580,7 @@
   "generation": {
     "provider": "codex-agent",
     "model": "gpt-5.6-sol",
-    "revision": 13,
+    "revision": 14,
     "image_provider": "codex-imagegen",
     "image_policy": "webp-v1"
   },

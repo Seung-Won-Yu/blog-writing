@@ -6,6 +6,14 @@ from blog_pipeline.publishing.public_article import validate_url, parse_article,
 
 
 class PublicArticleTests(unittest.TestCase):
+    def test_platform_ad_dimensions_are_not_publisher_text(self):
+        text = '독자가 실제로 확인할 설명과 실행 순서입니다. ' * 10
+        html = '<div class="contents_style"><p>' + text + '</p><div class="revenue_unit_wrap"><div class="revenue_unit_item"><div>728x90</div><ins>AD_COPY</ins></div></div><p>그림 원본 크기는 728x90이다.</p></div>'
+        actual = parse_article(html, 'https://won0322.tistory.com/197')['text']
+        self.assertNotIn('AD_COPY', actual)
+        self.assertEqual(actual.count('728x90'), 1)
+        self.assertIn('그림 원본 크기는 728x90이다.', actual)
+
     def test_private_login_external_and_non_numeric_urls_are_rejected(self):
         for url in ('http://won0322.tistory.com/214','https://won0322.tistory.com/manage/posts','https://won0322.tistory.com/214?login=1','https://example.org/214','https://won0322.tistory.com:443/214'):
             with self.subTest(url=url), self.assertRaises(ValueError):

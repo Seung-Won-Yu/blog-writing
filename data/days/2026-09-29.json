@@ -319,7 +319,7 @@
       "primary_reader": "메일 첨부와 파일 보관을 위해 ZIP을 쓰지만 압축 결과가 다른 이유를 모르는 일반 사용자",
       "reader_question": "ZIP은 무엇을 줄이고 어떻게 같은 파일을 되살리며 사진은 왜 거의 줄지 않는가?",
       "source_gap": "공식 규격의 반복 참조·코드 설명과 운영체제 안내의 실제 파일 차이가 서로 떨어져 있다.",
-      "selection_reason": "최근 365일에 같은 질문이 없고 일상적인 ZIP 장면에서 작동 원리와 안전한 비교를 함께 보여 줄 수 있다.",
+      "selection_reason": "2026-12-02 실제 검색어 zip deflated가 관측됐다. 기존 원리 설명을 보존하며 압축 방식·항목 크기·전체 크기를 직접 구분할 수 있게 보완한다.",
       "contributions": [
         {
           "basis": "documented",
@@ -330,8 +330,25 @@
             "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/zip-and-unzip-files",
             "https://www.csfieldguide.org.nz/en/chapters/coding-compression/image-compression-using-jpeg/"
           ]
+        },
+        {
+          "basis": "observed",
+          "excerpt": "Python 3.14.4와 macOS에서 위 고정 텍스트를 실행하니, 방식 0은 항목 1,700바이트·전체 ZIP 1,818바이트, 방식 8은 항목 34바이트·전체 ZIP 152바이트였다. 두 방식 모두 마지막 복원 비교가 True였다.",
+          "limit_excerpt": "이 수치는 반복 문장 하나의 결과다. 실제 문서·사진의 압축률이나 다른 zlib 버전의 정확한 크기를 약속하지 않는다.",
+          "source_urls": [
+            "https://docs.python.org/3/library/zipfile.html"
+          ],
+          "observation_record": "reports/content-refresh/2026-12-02.md#zip"
         }
       ]
+    },
+    "refresh_evidence": {
+      "observed_on": "2026-12-02",
+      "query": "zip deflated",
+      "snapshot": "data/search_demand/2026-12-02.json",
+      "action": "demand_selected_refresh",
+      "public_url": "https://won0322.tistory.com/239",
+      "limits": "사이트 전체에서 관측한 기술 질문을 바탕으로 공개 본문의 공백을 확인했다. 원시 검색어 목록과 클릭·노출 수치는 로컬에만 보관한다."
     }
   },
   "reader_access": {
@@ -354,7 +371,7 @@
   "generation": {
     "provider": "codex-agent",
     "model": "gpt-5.6-sol",
-    "revision": 7,
+    "revision": 8,
     "image_provider": "codex-imagegen",
     "image_policy": "webp-v1"
   },
@@ -571,6 +588,11 @@
           "kind": "education",
           "title": "Lossless text compression - Khan Academy",
           "url": "https://www.khanacademy.org/computing/ap-computer-science-principles/a/text-compression"
+        },
+        {
+          "kind": "official",
+          "title": "Python zipfile: ZIP_STORED·ZIP_DEFLATED·ZipInfo",
+          "url": "https://docs.python.org/3/library/zipfile.html"
         }
       ],
       "content": [
@@ -588,7 +610,7 @@
         },
         {
           "t": "p",
-          "text": "ZIP은 압축 방식 하나의 이름이면서 여러 파일과 폴더 구조를 한 상자에 담는 형식이기도 하다. 내용에 따라 파일을 압축하지 않고 그대로 저장할 수도 있으므로, ZIP을 만들었다는 사실과 용량이 줄었다는 결과는 구분해야 한다."
+          "text": "ZIP은 여러 파일과 폴더 구조를 한 상자에 담는 형식이다. 안에 넣은 파일마다 특정 압축 방식을 쓸 수도 있고, 압축하지 않고 그대로 저장할 수도 있다. 따라서 ZIP으로 묶었다는 사실만으로 용량이 줄었다고 판단할 수 없다."
         },
         {
           "t": "ul",
@@ -640,9 +662,6 @@
           "text": "ZIP은 반복 구간을 짧은 참조로 바꾸고, 자주 나오는 값에 더 짧은 코드를 배정한다. 그래서 압축을 풀 때 참조와 코드표를 거꾸로 따라가면 ZIP에 넣었던 바이트를 그대로 복원할 수 있다."
         },
         {
-          "t": "ad_break"
-        },
-        {
           "t": "h",
           "text": "1분 확인은 텍스트와 JPEG를 따로 묶는다"
         },
@@ -655,6 +674,13 @@
           "text": "특정 비율을 기대하지는 말자. 결과는 파일 내용과 압축 프로그램 설정에 따라 달라진다. 중요한 관찰은 반복이 많은 텍스트와 이미 압축된 JPEG가 같은 폭으로 줄지 않을 수 있다는 점이다."
         },
         {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "압축 풀기는 지름길을 역으로 따라가는 일이다"
+        },
+        {
           "t": "visual",
           "image": "visual_3",
           "caption": "반복 문서 폴더와 JPEG 사진 폴더를 따로 ZIP으로 묶어 크기를 비교하면 데이터 종류에 따라 압축 효과가 다른 것을 확인할 수 있다.",
@@ -665,10 +691,6 @@
               "text": "텍스트와 사진을 따로 묶어 볼게요!"
             }
           ]
-        },
-        {
-          "t": "h",
-          "text": "압축 풀기는 지름길을 역으로 따라가는 일이다"
         },
         {
           "t": "p",
@@ -749,11 +771,27 @@
         },
         {
           "t": "p",
-          "text": "무손실이라는 말은 현실의 장면이나 카메라 센서 원본까지 되돌린다는 뜻이 아니다. ZIP에 넣은 JPEG 파일, 문서 파일, 폴더 구조의 바이트를 같은 값으로 복원할 수 있다는 뜻이다."
+          "text": "압축 도구에 deflated라고 표시되면 ZIP 안의 해당 파일에 DEFLATE를 사용했다는 뜻이다. stored는 압축 없이 저장했다는 뜻이다. 한 ZIP 안에서도 파일별 방식이 다를 수 있다. Python을 쓰는 독자는 다음 예제로 확인해 보자."
         },
         {
           "t": "p",
-          "text": "압축률이 높다고 항상 더 좋은 것도 아니다. 반복을 더 오래 찾는 설정은 파일을 만드는 시간을 늘릴 수 있고, 이미 압축된 파일에는 얻는 이익이 작다. 공유 목적이라면 한 묶음으로 관리하기 쉬운지만으로도 ZIP의 역할은 충분할 수 있다."
+          "text": "Python 3과 zlib가 필요하다. 다음 코드를 zip_methods.py로 저장하고 python3 zip_methods.py를 실행한다. 직접 만든 데이터만 메모리에서 읽고 디스크에 압축을 풀지 않는다. 출력 순서는 방식·원본 크기·항목 크기·ZIP 전체 크기·복원 일치 여부다."
+        },
+        {
+          "t": "code",
+          "text": "import io, zipfile\npayload = b\"repeat-this-line\\n\" * 100\nfor method in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):\n    buf = io.BytesIO()\n    with zipfile.ZipFile(buf, \"w\", compression=method) as z:\n        z.writestr(\"sample.txt\", payload)\n    with zipfile.ZipFile(io.BytesIO(buf.getvalue())) as z:\n        info = z.getinfo(\"sample.txt\")\n        print(info.compress_type, info.file_size,\n              info.compress_size, len(buf.getvalue()),\n              z.read(\"sample.txt\") == payload)",
+          "language": "python"
+        },
+        {
+          "t": "p",
+          "text": "Python 3.14.4와 macOS에서 위 고정 텍스트를 실행하니, 방식 0은 항목 1,700바이트·전체 ZIP 1,818바이트, 방식 8은 항목 34바이트·전체 ZIP 152바이트였다. 두 방식 모두 마지막 복원 비교가 True였다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "이 수치는 반복 문장 하나의 결과다. 실제 문서·사진의 압축률이나 다른 zlib 버전의 정확한 크기를 약속하지 않는다.",
+            "zlib가 없는 Python에서 방식 8이 실패하면 설치본의 zlib 지원부터 확인한다. 파일을 못 줄였다고 손상으로 단정하지 말고 method, 항목 크기, 전체 크기를 따로 본다."
+          ]
         },
         {
           "t": "quote",

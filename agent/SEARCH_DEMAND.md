@@ -12,15 +12,19 @@ sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today
 ```
 
 현재 스냅샷 경로는 `config/content_growth_trial.json`의 `demand_snapshot`이다.
-`data/search_demand/YYYY-MM-DD.json`은 실제 관측일과 보고 기간을 담은 보존 자료다.
+2026-12-02 사용자 요청부터 전체 원시 통계는 Git 제외된 `.local-drafts/search-demand/`에
+보존한다. `data/search_demand/YYYY-MM-DD.json`은 실제 관측일·기간·원본 해시와
+선정된 기술 질문의 관측 여부만 담는 공개 영수증이다. 클릭·노출 수치는 공개하지 않는다.
+로컬 선정은 해시가 일치하는 전체 관측을 우선하며 CI는 공개 영수증을 검사한다.
+영수증의 선택된 몇 질문만으로 전체 후보를 검토했다고 판정하지 않는다.
 과거 원고가 인용한 파일은 다음 갱신 때 덮어쓰지 않는다. 같은 날 다시 관측하면 기존
 원고가 인용 중인지 확인하고, 필요하면 다음 관측일까지 현재 검증본을 유지한다.
 
 - 웹 검색의 최근 28일/직전 28일, 검색어 표의 클릭·노출을 읽는다. 화요일 또는
   `refresh_due: true`일 때 앱 내 Search Console에서 갱신을 우선 시도한다.
   나머지 날은 새 관측이 필요하지 않으면 파일을 재사용해 조사 시간을 줄인다.
-- 관측 시각·정확한 기간·필터·표에서 확인한 행 수를 함께 남긴다. 현재 파일은
-  154행 중 클릭 순 첫 50행만 확인한 자료다. 표 밖 검색어와 익명화된 값은 추정하지 않는다.
+- 관측 시각·정확한 기간·필터·표에서 확인한 행 수를 로컬에 함께 남긴다.
+  이후에는 활성 스냅샷의 실제 행 수를 읽는다. 표 밖 검색어와 익명화된 값은 추정하지 않는다.
 - 로그인·접근이 막히면 실제 오류를 기록하고 검증된 캐시를 쓴다. 7일이 지나면
   갱신 대상으로 표시하며, 관측일 또는 보고 종료일이 30일을 넘으면 신규 선정 근거로
   통과시키지 않는다. 날짜만 오늘로 바꾸지 않는다.
@@ -35,7 +39,7 @@ sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today
 `growth_plan.target: null`은 `DISCOVERY_REQUIRED`이며 종료 조건이 아니다. 새 글 실행도
 검색어 상위 몇 개만 보고 선정 불가로 끝내지 않는다. 아래 명령은 보존 스냅샷의 유효한
 **전체 검색어**와 전체 원고의 제목·검색어·태그를 대조한 검토 목록을 만든다.
-현재 파일은 50행 중 탐색 검색어 1개를 제외한 49개다. 기존 20행 출력 제한은 제거했다.
+행 수를 과거의 42개·49개로 고정하지 않는다. 기존 20행 출력 제한은 제거했다.
 
 ```bash
 sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today
@@ -45,6 +49,9 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
   않는다. `page_url: null`이면 실제 공개 글 제목과 본문으로 매핑한 뒤 기록한다.
 - `ready_for_review`는 보존하고, 다음 검색어·다른 기존 글·별도 후속 과제로 이동한다.
   이미 `published`인 글도 새로 확인한 공백이 있을 때만 다시 보완한다.
+- 선정 전 `reconcile_handoffs --apply`로 준비본의 전체 본문·링크·이미지를 실제 공개
+  글과 대조한다. 정확히 일치한 대기만 해제하며 차이·조회 실패는 보존한다.
+  이미 공개 확인된 글을 pending_handoff로 기록하면 선정 검사는 재조사를 요구한다.
 - `refresh_due: true`는 갱신 알림이다. Search Console 로그인 접근을 한 번 확인한 뒤
   없으면 유효한 30일 이내 캐시로 계속한다. 로그인 없는 QA 브라우저에 계정을 복사하거나
   앱 패널이 올 때까지 대기하지 않는다. 오래된 관측을 갱신한 것처럼 기록하지 않는다.
@@ -78,6 +85,11 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 `RESEARCH_REQUIRED`면 미검토 질문·근거부터 계속한다. 이 검사는 기록의 범위·형식을
 확인하며 실제 읽기·의미 판정을 대신하지 않는다. 실패 때문에 가짜 공백·검색어·관측일을
 만들거나 품질 기준을 낮추지 않는다. 추적 보고서는 최종 커밋에 함께 정리한다.
+
+2026-12-02부터 공식 CSV 보존·활성화와 공개 대조의 실행 명령은
+`agent/AUTOMATION_START.md`를 따른다. 갱신 대상 캐시로 EXHAUSTED를 결론낼 때는
+그 실행일의 실제 `search_refresh_attempt`(unavailable·시간대 포함 시각·구체적 사유)를
+요구한다. 다른 날의 실패나 갱신하지 않은 날짜를 재사용해 소진을 확정하지 않는다.
 
 1. 클릭이 있는 검색어를 먼저 보고, 노출은 있으나 클릭이 적은 검색어도 함께 읽는다.
    철자·띄어쓰기 변형은 사람이 같은 의도로 묶는다. 변형마다 새 글을 만들지 않는다.

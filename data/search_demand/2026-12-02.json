@@ -1,0 +1,26 @@
+{
+  "source": "Google Search Console",
+  "property": "https://won0322.tistory.com/",
+  "search_type": "web",
+  "observed_at": "2026-12-02T09:33:56+09:00",
+  "current_period": {
+    "start": "2026-11-02",
+    "end": "2026-11-29"
+  },
+  "previous_period": {
+    "start": "2026-10-05",
+    "end": "2026-11-01"
+  },
+  "metric_scope": "selected_query_presence",
+  "private_snapshot_sha256": "1539b2e93b93117fc4fcabea86c9a5b307c96ab20b4d6d1c618bb930daf19587",
+  "queries": [
+    {
+      "query": "zip deflated",
+      "observed": true
+    },
+    {
+      "query": "python forkserver",
+      "observed": true
+    }
+  ]
+}

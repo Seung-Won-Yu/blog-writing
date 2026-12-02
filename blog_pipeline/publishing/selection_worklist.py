@@ -44,8 +44,10 @@ def worklist(plan, day, *, root=ROOT):
                           "page_url": entry.get("page_url"), "queue_status": entry.get("status"),
                           "refresh_eligible": entry.get("status") != "ready_for_review", "lexical_score": score})
         row["source_hints"] = sorted(hints, key=lambda h: (-h["lexical_score"], h["draft_id"]))[:3]
-    report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"]})
+    report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"], "selection_day": day.isoformat()})
     report["protected_handoffs"] = [i["source"] for i in plan.get("refresh_queue", []) if i.get("status") == "ready_for_review"]
+    report["published_handoffs"] = [i["page_url"] for i in plan.get("refresh_queue", []) if i.get("status") == "published"]
+    report["handoff_reconcile_command"] = "sh scripts/blog-env python3 -m blog_pipeline.publishing.reconcile_handoffs --apply"
     report["limits"] = "보존한 유효 검색어 전체다. 어휘 힌트는 의미·공개 URL·검색어별 페이지 성과의 증거가 아니다. URL은 실제 공개 본문으로 확인한다."
     report["next_action"] = "검수 대기본을 제외하고 다음 검색어/별도 후속 과제를 조사한다. 공개 조회 실패 시 public_article을 사용한다. 후보를 선택하거나 --check-review가 EXHAUSTED를 반환하기 전에 종료하지 않는다."
     return report
@@ -63,6 +65,9 @@ def review_result(report, review):
         if not queries or not queries <= actual or item.get("decision") not in allowed or len(item.get("reason", "").strip()) < 20:
             return {"status": "RESEARCH_REQUIRED", "reason": "invalid_review"}
         covered.update(queries)
+        if item["decision"] == "pending_handoff" and item.get("page_url") in report.get("published_handoffs", []):
+            return {"status": "RESEARCH_REQUIRED", "reason": "handoff_already_published",
+                    "page_url": item["page_url"]}
         if item["decision"] == "gap_confirmed":
             from .public_article import validate_url
             try:
@@ -85,6 +90,18 @@ def review_result(report, review):
     research = review.get("direct_research", [])
     if missing or len({r.get("url") for r in research if r.get("url", "").startswith("https://") and len(r.get("finding", "")) >= 20}) < 3:
         return {"status": "RESEARCH_REQUIRED", "unreviewed_queries": missing, "reason": "full_review_and_three_research_sources_required"}
+    if report.get("refresh_due"):
+        attempt = review.get("search_refresh_attempt", {})
+        try:
+            checked = dt.datetime.fromisoformat(attempt['checked_at'].replace('Z', '+00:00'))
+            valid = (checked.tzinfo is not None and attempt.get('status') == 'unavailable'
+                     and len(attempt.get('reason', '').strip()) >= 20
+                     and checked.astimezone(ZoneInfo('Asia/Seoul')).date().isoformat() == report['selection_day'])
+        except (KeyError, ValueError, TypeError, AttributeError):
+            valid = False
+        if not valid:
+            return {"status": "RESEARCH_REQUIRED", "reason": "search_refresh_attempt_required",
+                    "next_action": "Try the actual Search Console comparison export; if unavailable, record the checked time and concrete access reason. Do not relabel the cached observation."}
     return {"status": "EXHAUSTED", "reviewed_queries": len(covered), "note": "편집 검토 기록이며 품질/배포 완료가 아니다."}
 
 

@@ -30,7 +30,7 @@
   "refresh_queue": [
     {
       "priority": 1,
-      "status": "ready_for_review",
+      "status": "published",
       "refreshed_on": "2026-10-30",
       "page_url": "https://won0322.tistory.com/197",
       "title": "im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험",
@@ -41,12 +41,22 @@
       "current_impressions": 1112,
       "previous_impressions": 570,
       "improvement_goal": "실제 관측 im-not-ai 사용법 질문의 기존 답을 유지하고 변경률 WARN=1·ABORT=2와 실행 오류=3 구분을 보완한다.",
-      "public_verified_on": "2026-10-27",
-      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json"
+      "public_verified_on": "2026-12-02",
+      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:37.382196+00:00",
+        "source_sha256": "003a6f60af9cda8ac7b5d23025913abd16fe1f7b8545c52b1c3be1a80115cae3",
+        "publisher_text_sha256": "a17c2bce7a0f757cff7611a7a4d9ff5c64be537799d868f26cf666988d5fa35e",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 2,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/221",
       "title": "시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법",
       "draft_id": "2026-09-03",
@@ -57,8 +67,18 @@
       "previous_impressions": 2,
       "improvement_goal": "관측 검색어 크롬 시크릿 모드 기록 보는 법의 답으로 열린 Android 탭, 종료된 Chrome 세션, 로그인한 Google 계정 활동을 확인 경로와 함께 구분한다.",
       "refreshed_on": "2026-11-10",
-      "public_verified_on": "2026-10-27",
-      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json"
+      "public_verified_on": "2026-12-02",
+      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:37.887044+00:00",
+        "source_sha256": "24c2198691ab9a7fb4ae1ad47a5fde9d79308d9decba96cca47fd04cebc0b0b1",
+        "publisher_text_sha256": "f2b995753e91e3595d3e306b00059dcc6d28767d22654c3bea545529b54a9f52",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 3,
@@ -78,7 +98,7 @@
     },
     {
       "priority": 4,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/144",
       "title": "Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위",
       "draft_id": "2026-07-24",
@@ -91,8 +111,18 @@
       "metric_scope": "page",
       "improvement_goal": "구글 미트 회의록 저장 위치를 찾는 독자가 자동 회의록·회의 중 Gemini 개인 답변·직접 작성한 Calendar 회의록을 구분하고 알맞은 경로를 확인하도록 보완한다.",
       "refreshed_on": "2026-11-12",
-      "public_verified_on": "2026-10-27",
-      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json"
+      "public_verified_on": "2026-12-02",
+      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:38.810021+00:00",
+        "source_sha256": "9b17c909056ae5597a083caf4f90f062ef3c56ffd32975f43affaa35afa3eb25",
+        "publisher_text_sha256": "226a9b5198e9433b33b611439dce45380c8d25715e700bb2cbe07fccb8bd20ec",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 5,
@@ -118,43 +148,87 @@
     },
     {
       "priority": 6,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/211",
       "title": "CloudFormation 드리프트 감지: 콘솔 변경을 IaC로 되돌리는 기준",
       "draft_id": "2026-08-24",
       "source": "data/days/2026-08-24.json",
       "improvement_goal": "관측 검색어 cloudformation iac generator와 연결된 기존 설명에서 빠진 리소스 누락 시 계정·리전·읽기 권한·지원 범위 확인 순서를 보완한다.",
-      "refreshed_on": "2026-10-29"
+      "refreshed_on": "2026-10-29",
+      "public_verified_on": "2026-12-02",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:39.313304+00:00",
+        "source_sha256": "f4234a35556168467c530c4ca21e3f60ccaffe5ff5ef04a51e22e43ed0defe6a",
+        "publisher_text_sha256": "4fa3d10180a668ed843a2581385ae05d6dbb2535acdca1965fa1449833f3e2e1",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 7,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/241",
       "title": "1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해",
       "draft_id": "2026-10-01",
       "source": "data/days/2026-10-01.json",
       "improvement_goal": "관측 검색어 931gb와 연결된 기존 설명에서 빠진 Windows 디스크 전체·볼륨·남은 공간의 확인 경로와 다음 판단을 보완한다.",
-      "refreshed_on": "2026-11-02"
+      "refreshed_on": "2026-11-02",
+      "public_verified_on": "2026-12-02",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:39.853071+00:00",
+        "source_sha256": "ba0e3864e4cf115e7b31dc7639f1e39a2070e8f292f496da664cb67f7f0e5cf1",
+        "publisher_text_sha256": "74041ba110d3219d08393621e1f973add94e3c198bda813047e9d7a78cb8fca0",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 8,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/214",
       "title": "애플 로그인 이메일 오류: 새 도메인 확인 4곳",
       "draft_id": "2026-08-26",
       "source": "data/days/2026-08-26.json",
       "improvement_goal": "관측 검색어의 오류 문구만으로 도메인 변경을 원인으로 단정하지 않도록 이용자 설정과 서비스 운영자의 가입·메일 전달 점검을 구분한다.",
-      "refreshed_on": "2026-11-05"
+      "refreshed_on": "2026-11-05",
+      "public_verified_on": "2026-12-02",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:40.243380+00:00",
+        "source_sha256": "d772968a5152322a5391e25692a466b53c256d0b461fcbcf6c26aff7b5aa129b",
+        "publisher_text_sha256": "7bde82e2093b4463db73cb1a2e9853fbc39690f1c61760aee1a640d300e84d56",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 9,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/227",
       "title": "특수문자 하나와 실제 비밀번호 강도의 경계",
       "draft_id": "2026-09-10",
       "source": "data/days/2026-09-10.json",
       "improvement_goal": "‘비밀번호 특수문자 제한’ 검색 의도에 맞춰 필수 기호 누락, 허용 문자 위반, 비밀번호 전체 거부를 구분하고 각각의 다음 확인 경로를 설명한다.",
-      "refreshed_on": "2026-11-17"
+      "refreshed_on": "2026-11-17",
+      "public_verified_on": "2026-12-02",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:40.767539+00:00",
+        "source_sha256": "c5386ce4059c9b6fa9b88b008cc7d2460aea9053781ac728bf3bc7a149d3fa90",
+        "publisher_text_sha256": "ff93b38553a964c50e73d3370fd70062753aa1262a8820a5b616b526c98bac9d",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 10,
@@ -190,14 +264,51 @@
     },
     {
       "priority": 13,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/257",
       "title": "Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준",
       "draft_id": "2026-11-18",
       "source": "data/days/2026-11-18.json",
       "improvement_goal": "복구 로그의 필드 선택과 비가림 세션 이벤트 원문 노출 방지 절차를 보완한다.",
-      "refreshed_on": "2026-11-27"
+      "refreshed_on": "2026-11-27",
+      "public_verified_on": "2026-12-02",
+      "published_verification": {
+        "observed_at": "2026-12-02T00:36:42.486265+00:00",
+        "source_sha256": "9b72e715c256bc5d60941543f509b5321e573896fc9acd6c9ca71745133e3f88",
+        "publisher_text_sha256": "81852f8611311b5babec5a49931c97a9765e1be069390e566fbd684feb608973",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
+    },
+    {
+      "priority": 14,
+      "status": "ready_for_review",
+      "page_url": "https://won0322.tistory.com/239",
+      "title": "압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리",
+      "draft_id": "2026-09-29",
+      "source": "data/days/2026-09-29.json",
+      "recovered_slot": "2026-12-01",
+      "improvement_goal": "ZIP은 무손실 원리를 설명하지만 DEFLATE가 적용된 항목인지 확인할 실행 예제와 항목·전체 ZIP 크기를 구분하는 관찰이 없다.",
+      "selection_query": "zip deflated",
+      "selection_snapshot": "data/search_demand/2026-12-02.json",
+      "refreshed_on": "2026-12-02"
+    },
+    {
+      "priority": 15,
+      "status": "ready_for_review",
+      "page_url": "https://won0322.tistory.com/224",
+      "title": "Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서",
+      "draft_id": "2026-09-07",
+      "source": "data/days/2026-09-07.json",
+      "recovered_slot": "2026-12-02",
+      "improvement_goal": "공개 본문은 시작 방식과 Pool 예제를 설명하지만 결과 수신·자식 종료의 제한 시간과 실제 진단 파일이 없고 버전별 기본값 예외가 빠져 있다.",
+      "selection_query": "python forkserver",
+      "selection_snapshot": "data/search_demand/2026-12-02.json",
+      "refreshed_on": "2026-12-02"
     }
   ],
-  "demand_snapshot": "data/search_demand/2026-11-16.json"
+  "demand_snapshot": "data/search_demand/2026-12-02.json"
 }

@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
+import re
 from zoneinfo import ZoneInfo
 
 
@@ -19,7 +21,22 @@ PROPERTY = "https://won0322.tistory.com/"
 MAX_AGE_DAYS = 30
 
 
-def load_snapshot(reference, *, root=ROOT):
+def private_snapshot_path(reference, *, root=ROOT):
+    path = Path(str(reference))
+    if len(path.parts) != 3 or path.parts[:2] != ('data', 'search_demand') or path.suffix != '.json':
+        raise ValueError('Invalid search demand snapshot path')
+    dt.date.fromisoformat(path.stem)
+    target = (Path(root) / '.local-drafts/search-demand' / path.name).resolve()
+    if not target.is_relative_to(Path(root).resolve() / '.local-drafts/search-demand'):
+        raise ValueError('Private search snapshot leaves its local directory')
+    return target
+
+
+def snapshot_digest(snapshot):
+    return hashlib.sha256(json.dumps(snapshot, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def load_snapshot(reference, *, root=ROOT, prefer_private=True):
     path = Path(str(reference))
     if (
         len(path.parts) != 3
@@ -32,15 +49,21 @@ def load_snapshot(reference, *, root=ROOT):
     resolved = (Path(root) / path).resolve()
     if not resolved.is_relative_to(Path(root).resolve()):
         raise ValueError("Search demand snapshot leaves repository")
-    return json.loads(resolved.read_text(encoding="utf-8"))
+    public = json.loads(resolved.read_text(encoding="utf-8"))
+    private = private_snapshot_path(reference, root=root)
+    if prefer_private and private.is_file():
+        raw = json.loads(private.read_text(encoding='utf-8'))
+        if public.get('metric_scope') != 'selected_query_presence' or snapshot_digest(raw) != public.get('private_snapshot_sha256'):
+            raise ValueError('Local search data does not match its public evidence receipt')
+        return raw
+    return public
 
 
-def observed_queries(snapshot, day):
-    """Validate observation scope, equal periods, dates and real query metrics."""
+def validate_observation(snapshot, day, *, scope='query'):
     if (
         snapshot.get("source") != "Google Search Console"
         or snapshot.get("property") != PROPERTY
-        or snapshot.get("metric_scope") != "query"
+        or snapshot.get("metric_scope") != scope
         or snapshot.get("search_type") != "web"
     ):
         raise ValueError("Expected this site's observed web-search query totals")
@@ -60,6 +83,11 @@ def observed_queries(snapshot, day):
         or not 0 <= (day - end).days <= MAX_AGE_DAYS
     ):
         raise ValueError("Search observation is stale, future-dated or not comparable")
+
+
+def observed_queries(snapshot, day):
+    """Only a full local observation can drive exhaustive selection or ranking."""
+    validate_observation(snapshot, day)
     rows = snapshot.get("queries")
     if not isinstance(rows, list):
         raise ValueError("Missing observed query rows")
@@ -78,6 +106,44 @@ def observed_queries(snapshot, day):
             continue
         result.append({"query": query, **{k: row[k] for k in metrics}})
     return sorted(result, key=lambda r: (r["current_clicks"], r["current_impressions"]), reverse=True)
+
+
+def receipt_queries(snapshot, day):
+    """Public receipts prove selected query presence, never numerical metrics."""
+    validate_observation(snapshot, day, scope='selected_query_presence')
+    allowed = {'source', 'property', 'metric_scope', 'search_type', 'observed_at',
+               'current_period', 'previous_period', 'private_snapshot_sha256', 'queries'}
+    if set(snapshot) != allowed or not re.fullmatch(r'[0-9a-f]{64}', snapshot.get('private_snapshot_sha256', '')):
+        raise ValueError('Invalid privacy-safe query receipt')
+    if any(set(snapshot[k]) != {'start', 'end'} for k in ('current_period', 'previous_period')):
+        raise ValueError('A public receipt cannot contain extra period metrics')
+    rows = snapshot.get('queries')
+    if not isinstance(rows, list):
+        raise ValueError('Missing selected query receipt')
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {'query', 'observed'}:
+            raise ValueError('A public receipt cannot contain raw metrics')
+        query = row.get('query')
+        if not isinstance(query, str) or not query.strip() or query.casefold() in seen or row['observed'] is not True or query.casefold().startswith('site:'):
+            raise ValueError('Invalid selected query presence')
+        seen.add(query.casefold())
+    return rows
+
+
+def public_privacy_reasons(*, root=ROOT):
+    """New public observations may contain receipts only, never raw query tables."""
+    reasons = []
+    for path in sorted((Path(root) / 'data/search_demand').glob('*.json')):
+        if path.stem < '2026-12-02':
+            continue  # Existing published history is outside this migration.
+        try:
+            snapshot = json.loads(path.read_text())
+            observed_day = dt.datetime.fromisoformat(snapshot['observed_at']).astimezone(ZoneInfo('Asia/Seoul')).date()
+            receipt_queries(snapshot, observed_day)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            reasons.append(f'private_search_data_in_public_snapshot:{path.name}')
+    return reasons
 
 
 def demand_report(snapshot, day):
@@ -106,7 +172,13 @@ def source_demand_reasons(source, identity, *, root=ROOT):
         return ["quality_observed_search_demand"]
     evidence = editorial["search_demand"]
     try:
-        rows = observed_queries(load_snapshot(evidence.get("snapshot"), root=root), day)
+        snapshot = load_snapshot(evidence.get("snapshot"), root=root, prefer_private=False)
+        rows = (receipt_queries(snapshot, day) if snapshot.get('metric_scope') == 'selected_query_presence'
+                else observed_queries(snapshot, day))
+        if snapshot.get('metric_scope') == 'selected_query_presence':
+            local = load_snapshot(evidence.get('snapshot'), root=root)
+            if local.get('metric_scope') == 'query' and evidence.get('query') not in {r['query'] for r in observed_queries(local, day)}:
+                return ['quality_observed_search_demand']
         match = next((r for r in rows if r["query"] == evidence.get("query")), None)
         if (
             not match

@@ -35,7 +35,7 @@
     "추천 제목: Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 12,
+  "estimated_read_minutes": 15,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-09-07-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-07-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-07-adfit.html",
-  "source_sha256": "f4a84336506c920e6b58e91988a6d2039796e8b8c13aebdf203ad7eea328531c",
-  "html_sha256": "bcacc39732284def50c29722eb8083547739b0fd43b45e80543b084e46d59443",
-  "adfit_sha256": "eb31db14e261764a4f3c4d174cd14fc3511e4231e3630ab6543cf320de3901e4",
+  "source_sha256": "fb63ea2da551b413854ef84d5e6c0fb6601586e77c5acbc489e31ac376ace353",
+  "html_sha256": "bc9b34ea9ee855b50233e28ba43f44c5f25507a012f307fd4855ba924a264b7f",
+  "adfit_sha256": "afd7ec16d553a713107b8f9622cc40db88d33e2615b1c97eb535d519ab1f4161",
   "image_assets": [
     {
       "kind": "cover",

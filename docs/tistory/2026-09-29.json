@@ -36,7 +36,7 @@
     "추천 제목: 압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 10,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-29-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-29-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-29-adfit.html",
-  "source_sha256": "b81cb8a3ed366b0f0c93783f9ac626032856e1a4efe8ed4dee36967ba9165bc8",
-  "html_sha256": "3f5654f1791bba794f3c82930318cfd74b76a8e840b0782ed654063a1fe10c63",
-  "adfit_sha256": "e69967233debfe13444bc6de01f78dab42bce029672916725764dc3e26748bbb",
+  "source_sha256": "61570e6fb29af85b8ac8b6ffceb8cdad7e509b6dd2f31f10a7747d0b4cdeecdb",
+  "html_sha256": "3ff6e4b7102f627954b3a83a02ab2fa81a86c57bd11d4e06a59ec64a1e6cb9f3",
+  "adfit_sha256": "43d28642828391cf96c865ad966ca94c21266c8963a3ea6b944d0a5d54fb3740",
   "image_assets": [
     {
       "kind": "cover",

@@ -205,6 +205,12 @@ def main(argv=None):
     push_parser.add_argument("--base-delay", type=float, default=3.0)
     args = parser.parse_args(argv)
 
+    from ..collection.search_demand import public_privacy_reasons
+    privacy = public_privacy_reasons(root=Path.cwd())
+    if privacy:
+        print(json.dumps({'status': 'BLOCKED', 'reason': 'SEARCH_DATA_PRIVACY', 'files': privacy}))
+        return 1
+
     if args.command == "preflight":
         result = preflight()
         print(json.dumps(result, ensure_ascii=False, indent=2))

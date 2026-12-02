@@ -1,0 +1,22 @@
+{
+  "snapshot": "data/search_demand/2026-12-02.json",
+  "reviews": [
+    {
+      "queries": [
+        "python forkserver"
+      ],
+      "decision": "gap_confirmed",
+      "reason": "공개 본문은 시작 방식과 Pool 예제를 설명하지만 결과 수신·자식 종료의 제한 시간과 실제 진단 파일이 없고 버전별 기본값 예외가 빠져 있다.",
+      "action": "refresh_existing",
+      "source": "data/days/2026-09-07.json",
+      "page_url": "https://won0322.tistory.com/224",
+      "public_evidence": "/tmp/blog-writing-qa/2026-12-02/recovery/224-before.json",
+      "official_evidence": [
+        "https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods"
+      ]
+    }
+  ],
+  "recovered_slot": "2026-12-02",
+  "observed_at": "2026-12-02T09:45:26.824995+09:00",
+  "metric_limit": "사이트 전체 검색어 관측이며 페이지별 유입 연결이나 시장 검색량의 증거가 아니다. 작은 표본이다."
+}

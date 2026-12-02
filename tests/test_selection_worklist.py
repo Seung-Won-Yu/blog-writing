@@ -9,6 +9,28 @@ from tests.test_search_demand import snapshot
 
 
 class SelectionWorklistTests(unittest.TestCase):
+    def test_old_snapshot_cannot_be_exhausted_without_a_real_refresh_attempt(self):
+        review = {'snapshot': self.ref, 'reviews': [{'queries': [r['query'] for r in self.report['queries']],
+            'decision': 'already_answered', 'reason': '기존 본문과 공식 자료를 대조한 결과 같은 질문은 이미 답하고 있다.'}],
+            'direct_research': [{'url': f'https://docs.example.org/{i}',
+                'finding': '공식 문서를 직접 읽고 기존 질문과 다른 과제를 확인하지 못했다.'} for i in range(3)]}
+        result = review_result(self.report, review)
+        self.assertEqual(result['status'], 'RESEARCH_REQUIRED')
+        self.assertEqual(result['reason'], 'search_refresh_attempt_required')
+        review['search_refresh_attempt'] = {'checked_at': '2026-11-05T09:00:00+09:00',
+            'status': 'unavailable', 'reason': '현재 실행에는 로그인된 통계 브라우저가 제공되지 않아 실제 통계 갱신에 접근하지 못했다.'}
+        self.assertEqual(review_result(self.report, review)['status'], 'EXHAUSTED')
+        review['search_refresh_attempt']['checked_at'] = '2026-11-04T09:00:00+09:00'
+        self.assertEqual(review_result(self.report, review)['reason'], 'search_refresh_attempt_required')
+
+    def test_published_page_cannot_exhaust_search_as_a_pending_handoff(self):
+        report = {'snapshot': 'evidence', 'queries': [{'query': '질문'}],
+                  'published_handoffs': ['https://won0322.tistory.com/197']}
+        review = {'snapshot': 'evidence', 'reviews': [{'queries': ['질문'],
+            'decision': 'pending_handoff', 'page_url': 'https://won0322.tistory.com/197',
+            'reason': '공개 저장이 이미 확인된 글을 여전히 검수 대기로 분류하면 안 된다.'}]}
+        self.assertEqual(review_result(report, review)['reason'], 'handoff_already_published')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -40,6 +62,8 @@ class SelectionWorklistTests(unittest.TestCase):
         review={'snapshot':self.ref,'reviews':[{'queries':[r['query'] for r in self.report['queries']],'decision':'already_answered','reason':'기존 글의 답을 실제로 대조했으나 새로운 별도 과제를 확인하지 못했다.'}]}
         self.assertEqual(review_result(self.report,review)['status'],'RESEARCH_REQUIRED')
         review['direct_research']=[{'url':f'https://docs.example.org/{i}','finding':'공식 자료의 범위를 대조했지만 새로운 별도 작업의 근거를 확인하지 못했다.'} for i in range(3)]
+        review['search_refresh_attempt'] = {'checked_at': '2026-11-05T09:00:00+09:00',
+            'status': 'unavailable', 'reason': '로그인한 통계 브라우저 연결이 현재 실행에 제공되지 않아 갱신할 수 없는 것을 확인했다.'}
         self.assertEqual(review_result(self.report,review)['status'],'EXHAUSTED')
 
     def test_observed_gap_selection_needs_evidence_and_cannot_rewrite_pending(self):

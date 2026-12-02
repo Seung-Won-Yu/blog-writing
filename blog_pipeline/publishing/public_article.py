@@ -40,6 +40,8 @@ class ArticleParser(HTMLParser):
         self.depth = None
         self.done = False
         self.canonical = None
+        self.ad_depth = None
+        self.links, self.images = [], []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -51,6 +53,13 @@ class ArticleParser(HTMLParser):
             self.chunks.append("\n")
         if tag not in VOID:
             self.stack.append(tag)
+        if self.depth is not None and self.ad_depth is None and "revenue_unit_wrap" in attrs.get("class", "").split():
+            self.ad_depth = len(self.stack)
+        if self.depth is not None and self.ad_depth is None:
+            if tag == "a" and attrs.get("href"):
+                self.links.append(attrs["href"])
+            if tag == "img" and attrs.get("src"):
+                self.images.append(attrs["src"])
 
     def handle_endtag(self, tag):
         if tag not in self.stack:
@@ -58,6 +67,8 @@ class ArticleParser(HTMLParser):
         while self.stack:
             if self.stack.pop() == tag:
                 break
+        if self.ad_depth is not None and len(self.stack) < self.ad_depth:
+            self.ad_depth = None
         if self.depth is not None:
             if tag in BLOCK:
                 self.chunks.append("\n")
@@ -67,7 +78,7 @@ class ArticleParser(HTMLParser):
     def handle_data(self, value):
         if self.stack and self.stack[-1] == "title":
             self.title.append(value)
-        if self.depth is not None and not {"script", "style", "noscript", "iframe", "form"} & set(self.stack):
+        if self.depth is not None and self.ad_depth is None and not {"script", "style", "noscript", "iframe", "form"} & set(self.stack):
             self.chunks.append(value)
 
 
@@ -79,7 +90,8 @@ def parse_article(html, url):
         raise ValueError("PUBLIC_BODY_NOT_FOUND: login, error page or unsupported template")
     if parser.canonical and parser.canonical.rstrip("/") != url.rstrip("/"):
         raise ValueError("PUBLIC_ARTICLE_MISMATCH")
-    return {"title": " ".join(parser.title).strip(), "text": text}
+    return {"title": " ".join(parser.title).strip(), "text": text,
+            "body_links": parser.links, "body_images": parser.images}
 
 
 def fetch_article(url):

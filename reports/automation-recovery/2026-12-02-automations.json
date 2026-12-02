@@ -1,0 +1,83 @@
+{
+  "observed_at": "2026-12-02T10:03:10.406730+09:00",
+  "automations": [
+    {
+      "version": 1,
+      "id": "9",
+      "kind": "cron",
+      "name": "월·수 9시 독자 문제 해결·변화 대응 새 글",
+      "model_prompt_sha256": "163f5cf5631f0faddc97d76ed9897d4749dd5fb72a1c58be6cbbd8a648a539f3",
+      "status": "ACTIVE",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,WE;BYHOUR=9;BYMINUTE=0",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "execution_environment": "local",
+      "target": {
+        "type": "project",
+        "project_id": "local-eb09917742beb0eb5b7aea1927a827b1"
+      },
+      "updated_at": 1796173385302,
+      "prompt_sha256": "ddfe3530317a7ecdd77b00c352ea7fc01283482a683e720ecdbdd4b4fd840019",
+      "checks": {
+        "AUTOMATION_START.md": true,
+        "reconcile_handoffs": true,
+        "import_search_demand": true,
+        "search_refresh_attempt": true,
+        "run_exit_check": true,
+        "private_raw_search_data": true
+      }
+    },
+    {
+      "version": 1,
+      "id": "9-it",
+      "kind": "cron",
+      "name": "화·목 9시 기존 글 검색·사용성 개선",
+      "model_prompt_sha256": "6841f721775f911abeb45e09cf06a5e987153a8dd52b190169d06b21734b0be6",
+      "status": "ACTIVE",
+      "rrule": "FREQ=WEEKLY;BYDAY=TU,TH;BYHOUR=9;BYMINUTE=0",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "execution_environment": "local",
+      "target": {
+        "type": "project",
+        "project_id": "local-eb09917742beb0eb5b7aea1927a827b1"
+      },
+      "updated_at": 1796173387550,
+      "prompt_sha256": "3db44309482e767afe4b426a159897bc20854c459b4cfa61bdbd7d6660ae0dc9",
+      "checks": {
+        "AUTOMATION_START.md": true,
+        "reconcile_handoffs": true,
+        "import_search_demand": true,
+        "search_refresh_attempt": true,
+        "run_exit_check": true,
+        "private_raw_search_data": true
+      }
+    },
+    {
+      "version": 1,
+      "id": "14",
+      "kind": "cron",
+      "name": "금요일 9시 AI·개발 도구 활용 새 글",
+      "model_prompt_sha256": "73f507c376ac00eeffd904e4b0be84fae76ca3cd7a29e036f6db2e484d4dda99",
+      "status": "ACTIVE",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR;BYHOUR=9;BYMINUTE=0",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "execution_environment": "local",
+      "target": {
+        "type": "project",
+        "project_id": "local-eb09917742beb0eb5b7aea1927a827b1"
+      },
+      "updated_at": 1796173390267,
+      "prompt_sha256": "faecf431e05cdb9a2780b75748aba0bb314557aa8edd65003f00c6353e32059b",
+      "checks": {
+        "AUTOMATION_START.md": true,
+        "reconcile_handoffs": true,
+        "import_search_demand": true,
+        "search_refresh_attempt": true,
+        "run_exit_check": true,
+        "private_raw_search_data": true
+      }
+    }
+  ]
+}
