@@ -35,7 +35,7 @@
     "추천 제목: USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-09-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-17-adfit.html",
-  "source_sha256": "d48079452eeb9f4fa507aaa47c452ce370bca4d7fed50972795b0631c3ebd440",
-  "html_sha256": "5a1e8911906a47bfa08bbe6cad0ee4d9c06f7576dff0ec7a97fa2a38e29ae01f",
-  "adfit_sha256": "94f390ebb8189174ce0b99a4f70045b24889e22fb248f15f2702f5bbe5841e83",
+  "source_sha256": "aac4a412664ba736d8f4d4f14b9c82147de7d8fd66bd85696fe89030af3d481d",
+  "html_sha256": "86566a9803f70509b279ee0b72a53f2b09d4dc072bfca618b150fd216675ff7c",
+  "adfit_sha256": "3c02c7a1f4407e136e6e6ccc62574172eedb69d60e060b4d61c70db31cd2d8de",
   "image_assets": [
     {
       "kind": "cover",

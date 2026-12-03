@@ -308,6 +308,18 @@
       "selection_query": "python forkserver",
       "selection_snapshot": "data/search_demand/2026-12-02.json",
       "refreshed_on": "2026-12-02"
+    },
+    {
+      "priority": 16,
+      "status": "ready_for_review",
+      "draft_id": "2026-09-17",
+      "source": "data/days/2026-09-17.json",
+      "page_url": "https://won0322.tistory.com/233",
+      "title": "USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유",
+      "improvement_goal": "꺼내기 아이콘이 없을 때 Windows 설정의 제거 경로와 장치 식별·완료 기준을 보완한다.",
+      "selection_query": "usb 그냥 뽑으면",
+      "selection_snapshot": "data/search_demand/2026-12-02.json",
+      "refreshed_on": "2026-12-03"
     }
   ],
   "demand_snapshot": "data/search_demand/2026-12-02.json"
