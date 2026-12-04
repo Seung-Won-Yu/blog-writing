@@ -25,6 +25,10 @@
     {
       "query": "usb 그냥 뽑으면",
       "observed": true
+    },
+    {
+      "query": "litellm langfuse",
+      "observed": true
     }
   ]
 }

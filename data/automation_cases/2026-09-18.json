@@ -402,24 +402,24 @@
           "kind": "official"
         },
         {
-          "title": "LiteLLM official repository",
-          "url": "https://github.com/BerriAI/litellm",
-          "kind": "official"
-        },
-        {
-          "title": "Langfuse official repository",
-          "url": "https://github.com/langfuse/langfuse",
-          "kind": "official"
-        },
-        {
           "title": "PagedAttention original paper",
           "url": "https://arxiv.org/abs/2309.06180",
           "kind": "research"
         },
         {
-          "title": "Independent deployment stack analysis",
-          "url": "https://wz-it.com/en/knowledge/ki/open-source-llm-stack/",
-          "kind": "independent"
+          "title": "Langfuse LiteLLM Proxy integration",
+          "url": "https://langfuse.com/integrations/gateways/litellm",
+          "kind": "official"
+        },
+        {
+          "title": "Langfuse trace structure best practices",
+          "url": "https://langfuse.com/docs/observability/best-practices",
+          "kind": "official"
+        },
+        {
+          "title": "LiteLLM OpenTelemetry v2",
+          "url": "https://docs.litellm.ai/docs/observability/opentelemetry_v2",
+          "kind": "official"
         }
       ],
       "content": [
@@ -507,9 +507,6 @@
           "text": "Ollama와 vLLM의 실제 속도 우열은 이 표에서 판정하지 않는다. 동일 모델·하드웨어·입력 길이·동시 요청으로 측정해야 비교할 수 있다."
         },
         {
-          "t": "ad_break"
-        },
-        {
           "t": "h",
           "text": "LiteLLM은 왜 모델 대신 관문에 서는가"
         },
@@ -524,6 +521,9 @@
         {
           "t": "p",
           "text": "한 제공자와 한 앱만 연결했다면 코드의 기본 API 클라이언트로 충분할 수 있다. 모델 제공자가 늘거나 팀별 키·예산·실패 시 경로를 통제해야 할 때 게이트웨이의 운영 비용을 검토한다."
+        },
+        {
+          "t": "ad_break"
         },
         {
           "t": "h",
@@ -548,7 +548,31 @@
         },
         {
           "t": "h",
-          "text": "작은 앱에서 시작해도 네 도구를 모두 켜야 할까"
+          "text": "LiteLLM과 Langfuse를 함께 쓸 때 기록 위치부터 고른다"
+        },
+        {
+          "t": "p",
+          "text": "LiteLLM Proxy를 지나는 모델 호출의 토큰·비용·지연을 보고 싶다면 Proxy 연동부터 검토한다. 검색·프롬프트 조립·외부 API까지 한 요청으로 따라가려면 앱 쪽 계측과 단계 연결도 필요하다. Proxy가 보지 못한 앱의 작업이 자동으로 기록된다고 가정하지 않는다."
+        },
+        {
+          "t": "p",
+          "text": "Langfuse 공식 연동 문서는 Proxy, LiteLLM SDK, 호환 클라이언트 래퍼를 구분하며 앱에서 여러 호출을 하나의 트레이스로 묶는 방법도 설명한다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "모델 호출만 확인: Proxy를 경유한 요청이 Langfuse에 보이는지 확인한다.",
+            "검색 실패까지 확인: 앱의 검색 단계와 모델 호출이 같은 요청의 트레이스 아래 연결되는지 확인한다.",
+            "기록 범위 확인: LiteLLM OTel v2를 쓰면 전체 Proxy span과 모델 호출만 남기는 범위를 구분한다. Langfuse 연동의 LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only 설정은 모델 호출 범위를 고르는 옵션이다."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "이 목록은 공식 문서를 대조해 만든 선택·검수 기준이다. 이 글에서 연동을 실행한 결과는 아니다. 테스트할 때는 공개 예시 입력을 사용하고, 앱과 Proxy 양쪽 기록을 켰다면 같은 호출이 중복 기록되는지도 확인한다."
+        },
+        {
+          "t": "p",
+          "text": "Langfuse는 현재 AI Gateway 베타도 제공하므로 이 글의 역할 지도는 제품 전체 기능이 아니라 기존 LiteLLM 관문과 Langfuse 추적을 조합할 때의 책임 구분으로 읽는다."
         },
         {
           "t": "table",
@@ -662,6 +686,7 @@
       "visual_1"
     ],
     "problem_lane": "AI 앱 인프라 역할 선택",
-    "tool_brand": "Ollama·vLLM·LiteLLM·Langfuse"
+    "tool_brand": "Ollama·vLLM·LiteLLM·Langfuse",
+    "refreshed_at": "2026-12-04T09:03:06.270441+09:00"
   }
 }

@@ -35,7 +35,7 @@
     "추천 제목: Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 11,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -43,14 +43,14 @@
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-09-18.json",
-  "source_page": "https://won0322.tistory.com/234",
+  "source_page": null,
   "html": "docs/tistory/2026-09-18-automation.html",
   "before_ad_html": "docs/tistory/2026-09-18-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-18-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-18-automation-adfit.html",
-  "source_sha256": "131fddb520a75cfa38e8783f4a5d121c071d0dedafaa69caf6ceb3ceb3149ea2",
-  "html_sha256": "7c712964ba6efb70247444c0c35b13a8b2f62e55c86a907e37bc0f8161e1d151",
-  "adfit_sha256": "a4e769df692b91e8cbfd36052672e6c9c1b6da7408d1df3344d8b09abfe55006",
+  "source_sha256": "7dd5b5574c5fbc3cabb789a0a9abb55eb25f0e00d8fe9a2c9f455db5447c2f76",
+  "html_sha256": "77820c2c474cf4686bddf096a3c27ac2887f0fcf895d1fcb860c30654f9e76bb",
+  "adfit_sha256": "aeec09dedc678dd51ab601c0122e601070ae5b0df92c42a3707baee673566b32",
   "image_assets": [
     {
       "kind": "cover",
