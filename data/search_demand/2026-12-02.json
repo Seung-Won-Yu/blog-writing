@@ -29,6 +29,10 @@
     {
       "query": "litellm langfuse",
       "observed": true
+    },
+    {
+      "query": "privaterelay appleid com 메일 안옴",
+      "observed": true
     }
   ]
 }

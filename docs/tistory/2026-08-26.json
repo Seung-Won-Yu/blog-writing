@@ -36,7 +36,7 @@
     "추천 제목: 애플 로그인 이메일 오류: 새 도메인 확인 4곳"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 9,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-26-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-26-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-26-adfit.html",
-  "source_sha256": "d772968a5152322a5391e25692a466b53c256d0b461fcbcf6c26aff7b5aa129b",
-  "html_sha256": "4ae3afda46f9748f13a25dba4c0d3849cc25d42b774b9d711835383b895d7a5d",
-  "adfit_sha256": "166c397b7b632827baa8b86684e4a505f2d4c54eec1b0463c3b4a606d85d2b0f",
+  "source_sha256": "9918fddadc7940caa48530e4c956f9a9d97512f4bb24a1fbba851460782eb008",
+  "html_sha256": "9d7951cc6b644b497cc3ab6133df32f27723b63900f978799260325a291c1a2d",
+  "adfit_sha256": "fd0fd9fda621fa831e530867937b4147357e653437b0d38199905eec93adcd99",
   "image_assets": [
     {
       "kind": "cover",
