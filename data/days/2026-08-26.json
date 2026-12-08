@@ -228,6 +228,33 @@
         },
         {
           "t": "h",
+          "text": "Apple 계정 생성 중이라면 이메일 인증부터 확인한다"
+        },
+        {
+          "t": "p",
+          "text": "Apple 계정 자체를 만드는 화면에서 이메일을 확인할 수 없다고 나온다면, 아래의 앱 릴레이 도메인 점검으로 바로 넘어가지 않는다. Apple 계정의 기본 이메일 인증과 다른 앱의 Apple 로그인은 서로 다른 단계다."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "1. 오류가 Apple 계정 생성 화면인지, 다른 앱에서 Apple로 로그인을 누른 뒤인지 먼저 구분한다. Apple 계정 생성 중이면 그 화면에 입력한 본인의 기본 이메일을 확인한다.",
+            "2. 해당 이메일의 수신함에서 Apple이 보낸 확인 메일을 찾아 화면 안내대로 이메일을 인증한다. 웹에서 계정을 만드는 경우에는 이메일과 전화번호 확인을 각각 완료해야 한다.",
+            "3. 이메일 인증을 마친 뒤 새 Apple 계정으로 iCloud나 App Store 같은 Apple 서비스에 로그인되는지 확인한다. 여기까지 성공한 뒤 다른 앱에서만 막히면 앞 표의 앱 연결·메일 전달 점검으로 이동한다."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "확인 메일이 없거나 인증 뒤에도 같은 오류가 남으면 계정 생성이 완료됐다고 판단하지 않는다. Apple 공식 계정 생성 도움말에서 현재 오류에 해당하는 안내를 확인한다. 이메일 인증과 전화번호 인증을 같은 것으로 보거나, 문제 해결을 위해 릴레이 주소의 도메인을 직접 바꾸지 않는다."
+        },
+        {
+          "t": "p",
+          "text": "이 분기는 Apple의 공식 계정 생성 절차와 앱 연결 관리 문서를 대조한 안내다. 실제 계정을 만들거나 인증 메일을 보내 확인한 결과는 아니다. 인증 코드와 비밀번호는 문의 댓글에 적지 않는다."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
           "text": "결론부터: 새 도메인을 기존 주소와 함께 허용한다"
         },
         {
@@ -268,9 +295,6 @@
         {
           "t": "p",
           "text": "새 주소가 회원가입에서 거절되거나 인증 메일을 받지 못한다면 입력 검증, 서비스의 도메인 정책, Apple 비공개 릴레이 발신 설정, 메일 공급자의 차단·억제 목록을 확인한다. 아래 네 곳 가운데 하나라도 기존 도메인만 알고 있으면 오류가 남을 수 있다."
-        },
-        {
-          "t": "ad_break"
         },
         {
           "t": "h",
@@ -357,14 +381,14 @@
           "kind": "independent"
         },
         {
-          "title": "Apple rescues Hide My Email feature from the privacy scrap heap",
-          "url": "https://techcrunch.com/2026/08/25/apple-rescues-hide-my-email-feature-from-the-privacy-scrap-heap/",
-          "kind": "independent"
-        },
-        {
           "title": "Manage your apps with Sign in with Apple — 연결 앱과 이메일 전달 확인",
           "url": "https://support.apple.com/en-us/102571",
           "kind": "official"
+        },
+        {
+          "kind": "official",
+          "title": "Apple: 새 Apple 계정 생성과 이메일·전화번호 확인",
+          "url": "https://support.apple.com/en-us/108647"
         }
       ]
     }

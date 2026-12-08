@@ -33,6 +33,10 @@
     {
       "query": "privaterelay appleid com 메일 안옴",
       "observed": true
+    },
+    {
+      "query": "애플 계정 생성 이메일 주소를 확인할 수 없음",
+      "observed": true
     }
   ]
 }

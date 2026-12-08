@@ -196,12 +196,12 @@
       "draft_id": "2026-08-26",
       "source": "data/days/2026-08-26.json",
       "improvement_goal": "전달 대상의 실제 수신함과 변경 시 전체 앱·동일 개발자에 미치는 범위를 보완한다.",
-      "refreshed_on": "2026-12-07",
-      "public_verified_on": "2026-12-02",
+      "refreshed_on": "2026-12-08",
+      "public_verified_on": "2026-12-08",
       "published_verification": {
-        "observed_at": "2026-12-02T00:36:40.243380+00:00",
-        "source_sha256": "d772968a5152322a5391e25692a466b53c256d0b461fcbcf6c26aff7b5aa129b",
-        "publisher_text_sha256": "7bde82e2093b4463db73cb1a2e9853fbc39690f1c61760aee1a640d300e84d56",
+        "observed_at": "2026-12-08T00:15:54.810494+00:00",
+        "source_sha256": "9918fddadc7940caa48530e4c956f9a9d97512f4bb24a1fbba851460782eb008",
+        "publisher_text_sha256": "532c0ce898019032fec27a89c1992b0a47f5a3b00c01a042615d065713b7ef42",
         "checks": {
           "full_text": true,
           "body_links": true,
