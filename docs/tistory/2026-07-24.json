@@ -35,7 +35,7 @@
     "추천 제목: Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 15,
+  "estimated_read_minutes": 16,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -45,9 +45,9 @@
   "before_ad_html": "docs/tistory/2026-07-24-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-24-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-24-adfit.html",
-  "source_sha256": "9b17c909056ae5597a083caf4f90f062ef3c56ffd32975f43affaa35afa3eb25",
-  "html_sha256": "757db7c20a4c6779a410baa5d1c055444b0a0d1ceed8e00bfe87ef712a743a6f",
-  "adfit_sha256": "e35ca502bcb892fa9ae52fc2832d12673cf900671b4719b01a345c79f8980196",
+  "source_sha256": "facfa2d43c78e814ec16817d9b32ed0364cdd226c44abaa387802c2683efe402",
+  "html_sha256": "df8dd2ba17f97aa21697bd9445f9301634d50536c71b8149e58696c851645961",
+  "adfit_sha256": "776dfde54fb60a205770988394475f8a69f8d8c2e1e56305c642573655c8022f",
   "image_assets": [
     {
       "kind": "cover",

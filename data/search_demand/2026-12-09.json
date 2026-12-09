@@ -1,0 +1,22 @@
+{
+  "source": "Google Search Console",
+  "property": "https://won0322.tistory.com/",
+  "search_type": "web",
+  "observed_at": "2026-12-09T09:07:17.717504+09:00",
+  "current_period": {
+    "start": "2026-11-09",
+    "end": "2026-12-06"
+  },
+  "previous_period": {
+    "start": "2026-10-12",
+    "end": "2026-11-08"
+  },
+  "metric_scope": "selected_query_presence",
+  "private_snapshot_sha256": "1b586c5ee940c09b6ac625bdb7ee27872a7b4c39f5058c006d9f14c24e230be4",
+  "queries": [
+    {
+      "query": "구글 미트 회의록 저장 위치",
+      "observed": true
+    }
+  ]
+}

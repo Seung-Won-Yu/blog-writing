@@ -157,8 +157,8 @@
           "kind": "independent"
         },
         {
-          "title": "Google Meet의 Gemini에게 물어보기",
-          "url": "https://support.google.com/meet/answer/16024610?hl=ko",
+          "title": "대면 회의·외부 통화에서 메모 작성과 개인 Drive 저장",
+          "url": "https://support.google.com/meet/answer/17020724?hl=en",
           "kind": "documentation"
         }
       ],
@@ -258,6 +258,14 @@
           "t": "visual",
           "image": "visual_1",
           "caption": "Google이 공개한 실제 Drive 화면에서는 내 드라이브 아래 Google Meet 폴더가 생기고, 개별 회의와 반복 회의가 각각 하위 폴더로 나타난다. 화면의 날짜와 용량은 기능을 설명하기 위한 데모 값이다. 출처: Google Workspace Updates."
+        },
+        {
+          "t": "p",
+          "text": "이 폴더 안내는 일반 Meet 회의의 자료를 찾을 때 기준이다. 대면 회의나 Zoom·Teams 같은 외부 통화를 Meet의 메모 기능으로 기록했다면, 메모를 시작한 계정의 안내 메일과 개인 Google Drive부터 찾는다. 외부 통화 메모는 문서를 직접 공유하기 전까지 다른 사람이 볼 수 없으므로 참석자의 회의 폴더에 바로가기가 생겼다고 가정하지 않는다."
+        },
+        {
+          "t": "p",
+          "text": "외부 통화 메모가 없다면 시작한 계정이 맞는지 먼저 확인한다. 공식 도움말은 지원되는 요금제와 Chrome의 오디오 공유·마이크 권한, 캡처 중 컴퓨터 절전 여부를 점검하도록 안내한다. 저장 위치를 찾는 일과 메모가 생성되지 않은 문제를 나눠 확인해야 한다. 이 구분은 공식 문헌 대조이며 외부 통화를 실제로 기록한 실험은 아니다."
         },
         {
           "t": "h",
