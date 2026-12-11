@@ -17,6 +17,10 @@
     {
       "query": "구글 미트 회의록 저장 위치",
       "observed": true
+    },
+    {
+      "query": "im-not-ai 사용법",
+      "observed": true
     }
   ]
 }

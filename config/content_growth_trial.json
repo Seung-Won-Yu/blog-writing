@@ -30,8 +30,8 @@
   "refresh_queue": [
     {
       "priority": 1,
-      "status": "published",
-      "refreshed_on": "2026-10-30",
+      "status": "ready_for_review",
+      "refreshed_on": "2026-12-11",
       "page_url": "https://won0322.tistory.com/197",
       "title": "im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험",
       "draft_id": "2026-08-08-automation",
@@ -40,7 +40,7 @@
       "previous_clicks": 24,
       "current_impressions": 1112,
       "previous_impressions": 570,
-      "improvement_goal": "실제 관측 im-not-ai 사용법 질문의 기존 답을 유지하고 변경률 WARN=1·ABORT=2와 실행 오류=3 구분을 보완한다.",
+      "improvement_goal": "관측된 사용법 질문에 변경 줄 출력과 숫자·부정어 채택 검토 절차를 보완한다.",
       "public_verified_on": "2026-12-02",
       "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
       "published_verification": {

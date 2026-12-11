@@ -35,7 +35,7 @@
     "추천 제목: im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 15,
+  "estimated_read_minutes": 17,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -45,9 +45,9 @@
   "before_ad_html": "docs/tistory/2026-08-08-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-08-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-08-automation-adfit.html",
-  "source_sha256": "003a6f60af9cda8ac7b5d23025913abd16fe1f7b8545c52b1c3be1a80115cae3",
-  "html_sha256": "84c6b13d2d2588b5606d3489bfc83f046f9d16cf46b3459e3a90bd0da746f43c",
-  "adfit_sha256": "2bb1475665b0d2e0086d0efe4c649c7e52a54e85f839b1522216f7f48bb1bdcc",
+  "source_sha256": "1c862685d75244326e053456011c9c382afff11609a272a56380bdc3160d0abd",
+  "html_sha256": "c8fe60d78731e56338cbf9ff673efc4ab7f09e85e993c7b6630a2cfb00c21f2a",
+  "adfit_sha256": "1b9249fe9cd101a5e9c5ae9ad81069ea235ab8c8012c39c6bcf9a064b79ee951",
   "image_assets": [
     {
       "kind": "cover",
