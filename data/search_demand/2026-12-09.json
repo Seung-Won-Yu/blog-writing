@@ -21,6 +21,10 @@
     {
       "query": "im-not-ai 사용법",
       "observed": true
+    },
+    {
+      "query": "시크릿모드 기록",
+      "observed": true
     }
   ]
 }

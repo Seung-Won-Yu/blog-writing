@@ -56,7 +56,7 @@
     },
     {
       "priority": 2,
-      "status": "published",
+      "status": "ready_for_review",
       "page_url": "https://won0322.tistory.com/221",
       "title": "시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법",
       "draft_id": "2026-09-03",
@@ -65,8 +65,8 @@
       "previous_clicks": 0,
       "current_impressions": 166,
       "previous_impressions": 2,
-      "improvement_goal": "관측 검색어 크롬 시크릿 모드 기록 보는 법의 답으로 열린 Android 탭, 종료된 Chrome 세션, 로그인한 Google 계정 활동을 확인 경로와 함께 구분한다.",
-      "refreshed_on": "2026-11-10",
+      "improvement_goal": "iPhone 시크릿 탭의 숨김·잠금과 종료 상태를 구분하고 확인·닫기 경로를 보완한다.",
+      "refreshed_on": "2026-12-14",
       "public_verified_on": "2026-12-02",
       "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
       "published_verification": {
