@@ -92,7 +92,7 @@
       "primary_reader": "콘솔에서 만든 AWS 리소스를 인수한 개발자",
       "reader_question": "기존 버킷을 유지하면서 스택 관리로 편입하려면 무엇을 대조할까?",
       "source_gap": "스캔 성공에서 실물 연결과 편입 뒤 검증으로 이어지는 안전한 경로가 기존 공개 글에 없다.",
-      "selection_reason": "2026-10-28 보존 관측의 cloudformation iac generator 검색어는 1클릭·1노출이다. 사이트 검색어의 작은 표본이며 페이지별 성과가 아니다. 공개 211번의 드리프트 대응과 별도 과제다.",
+      "selection_reason": "2026-10-28 보존 관측의 cloudformation iac generator 검색어는 관측됐다. 사이트 검색어의 작은 표본이며 페이지별 성과가 아니다. 공개 211번의 드리프트 대응과 별도 과제다.",
       "contributions": [
         {
           "basis": "documented",

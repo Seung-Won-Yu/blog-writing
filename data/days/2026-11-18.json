@@ -90,7 +90,7 @@
       "primary_reader": "TypeScript SDK로 팀의 Standard 검사를 운영하는 개발자",
       "reader_question": "검사가 중단된 뒤 어느 상태에서 기존 검사 ID로 이어갈 수 있을까?",
       "source_gap": "공개 172번은 설치 전 접근 조건과 CI 적용 기준을 다룬다. SDK로 시작한 Standard 검사가 끊겼을 때 저장된 상태를 읽어 이어갈지 새로 시작할지를 결정하는 일은 별도 과제다.",
-      "selection_reason": "2026-10-17~11-13 사이트 검색어 codex security sdk는 0클릭·3노출이다. 작은 표본이며 공개 172번으로 유입됐다는 자료는 없다. 11월 12일 릴리스에서 별도 복구 과제를 확인했다.",
+      "selection_reason": "2026-10-17~11-13 사이트 검색어 codex security sdk는 관측됐다. 작은 표본이며 공개 172번으로 유입됐다는 자료는 없다. 11월 12일 릴리스에서 별도 복구 과제를 확인했다.",
       "contributions": [
         {
           "basis": "documented",

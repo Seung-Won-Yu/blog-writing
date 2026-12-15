@@ -92,7 +92,7 @@
       "primary_reader": "Windows 장비의 원격 조회 실패를 처음 맡은 개발자",
       "reader_question": "같은 명령이 로컬에서만 성공할 때 어디부터 확인해야 할까?",
       "source_gap": "공개 209번은 WMIC를 PowerShell로 바꾸는 예제와 로컬 조회가 중심이다. 이 글에서는 대상 포트부터 같은 계정의 원격 세션과 실제 조회까지 어느 단계가 막혔는지 좁힌다.",
-      "selection_reason": "2026-10-17~11-13 get-ciminstance는 0클릭·28노출(직전 1클릭·17노출), powershell get-ciminstance는 1클릭·2노출이다. 사이트 합계이며 특정 글이나 원격 오류 자체의 검색량은 아니다. 별도 진단 과제는 공개 209번 본문과 대조했다.",
+      "selection_reason": "2026-10-17~11-13 get-ciminstance는 관측됐고 powershell get-ciminstance는 관측됐다. 사이트 합계이며 특정 글이나 원격 오류 자체의 검색량은 아니다. 별도 진단 과제는 공개 209번 본문과 대조했다.",
       "contributions": [
         {
           "basis": "documented",

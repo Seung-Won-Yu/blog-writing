@@ -130,7 +130,7 @@
       "primary_reader": "PDF 문서 도우미를 만들며 텍스트 추출과 시각 입력 API 중 필요한 경로를 고르는 개발자",
       "reader_question": "PDF를 읽는 AI API를 고를 때 텍스트 추출과 화면 이해 중 어떤 입력 경로를 선택할까?",
       "source_gap": "공개 /248은 문자열 추출과 OCR 입력 준비를 다루며 멀티모달 서비스의 내부 처리는 범위 밖이라고 밝힌다. 이번 글은 PDF 화면을 받는 API와 문자열 경로를 결과물 기준으로 고르는 별도 과제다.",
-      "selection_reason": "11월 16일 관측 검색어 ocr 말고 ai로 문서 읽는 제품 뭐가 있나요는 0클릭 7노출의 작은 사이트 관측이다. 공개 /248의 범위 밖인 PDF 시각 입력 API 선택을 대조한다. 검색량이나 검색어별 페이지 성과는 아니다.",
+      "selection_reason": "11월 16일 관측 검색어 ocr 말고 ai로 문서 읽는 제품 뭐가 있나요는 사이트 검색어 표에서 확인했다. 공개 /248의 범위 밖인 PDF 시각 입력 API 선택을 대조한다. 검색량이나 검색어별 페이지 성과는 아니다.",
       "contributions": [
         {
           "basis": "inference",
@@ -709,7 +709,7 @@
     "checked_at": "2026-11-20T00:03:00+00:00",
     "scope": "Google Gemini와 Anthropic Claude의 PDF 시각 입력 및 pypdf 문자열 추출 공식 문서 3곳",
     "method": "공식 PDF 입력 범위와 공개 /248의 문자열 준비 범위를 대조했다.",
-    "selection_rule": "11월 16일 관측 검색어 ocr 말고 ai로 문서 읽는 제품 뭐가 있나요는 0클릭 7노출의 작은 사이트 관측이다. 공개 /248의 범위 밖인 PDF 시각 입력 API 선택을 대조한다. 검색량이나 검색어별 페이지 성과는 아니다.",
+    "selection_rule": "11월 16일 관측 검색어 ocr 말고 ai로 문서 읽는 제품 뭐가 있나요는 사이트 검색어 표에서 확인했다. 공개 /248의 범위 밖인 PDF 시각 입력 API 선택을 대조한다. 검색량이나 검색어별 페이지 성과는 아니다.",
     "limitations": "공식 문서를 대조한 선택 가이드이며 API 호출과 한국어 정확도·비용·속도 비교는 실행하지 않았다.",
     "source_urls": [
       "https://ai.google.dev/gemini-api/docs/document-processing",

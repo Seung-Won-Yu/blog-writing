@@ -1,0 +1,212 @@
+/* Article styles extracted from the live Tistory theme. */
+#wrap {
+  --graphite: #172426;
+  --pine: #125a4c;
+  --copy: #303b3c;
+  --quiet: #596565;
+  --rule: #dfe4e0;
+  --stock: #f2f5f1;
+  --paper: #fff;
+  --sun: #f6b834;
+  --sw-ink: var(--graphite);
+  --display: "Iowan Old Style","AppleMyungjo","Apple Myungjo","Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --sans: Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --meta: 14px;
+  --reading: 17px;
+  --measure: 700px;
+  --grid-gap: clamp(20px,2.35vw,32px);
+  --section: clamp(48px,5.7vw,80px);
+  --title-size: clamp(29px,3.45vw,46px);
+  --section-heading: clamp(23px,2.15vw,29px);
+  --story-heading: clamp(19px,1.72vw,23px);
+}
+
+#wrap {
+  --ed-mark: #145646;
+  --ed-sheet: #f9f5e9;
+  --ed-soft: #56635f;
+  --ed-rule: #ccd5cf;
+}
+
+#wrap #content .post-cover .inner > h1 {
+  font-family: var(--display)!important;
+  font-weight: 700!important;
+  letter-spacing: -.05em!important;
+  line-height: 1.38!important;
+}
+
+#wrap #content .post-cover:has(.ed-reader) .inner {
+  padding-bottom: 0!important;
+}
+
+#wrap #content .post-cover .meta {
+  font-size: 14px!important;
+  line-height: 1.7;
+  color: var(--ed-soft)!important;
+  font-weight: 450!important;
+}
+
+#wrap #content .post-cover .meta .date {
+  font-variant-numeric: tabular-nums;
+}
+
+#wrap #content .ed-reader {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 14px 0 7px;
+  color: var(--ed-mark);
+  font: 600 15px/1.5 var(--sans);
+  letter-spacing: -.026em;
+  text-align: left;
+  gap: 16px;
+}
+
+#wrap #content .ed-reader details {
+  flex: 1;
+  min-width: 0;
+}
+
+#wrap #content .ed-reader :is(summary,button,a) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  gap: 7px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+#wrap #content .ed-reader :is(summary,button,a):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+#wrap #content .ed-reader summary {
+  width: fit-content;
+  list-style: none;
+}
+
+.ed-reader summary::-webkit-details-marker {
+  display: none;
+}
+
+#wrap #content .ed-reader summary:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+#wrap #content .ed-reader [open] summary:after {
+  transform: rotate(225deg);
+  margin: 4px 4px 0;
+}
+
+#wrap #content .ed-reader .ed-shelf {
+  font-weight: 450;
+  color: var(--ed-soft);
+  font-size: 14px;
+}
+
+#wrap #content .ed-reader button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  flex: none;
+}
+
+#wrap #content .ed-reader button[aria-pressed=true] svg {
+  fill: currentColor;
+}
+
+#wrap #content .ed-reader nav {
+  width: var(--ed-width,100%);
+  padding: 4px 0 12px;
+  counter-reset: item;
+}
+
+#wrap #content .ed-reader nav a {
+  font-weight: 500;
+  white-space: normal;
+  min-height: 44px;
+  line-height: 1.55;
+  gap: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--rule);
+  padding: 7px 0;
+  color: var(--copy);
+  box-sizing: border-box;
+}
+
+#wrap #content .ed-reader nav a:before {
+  flex: 0 0 1.5em;
+  white-space: nowrap;
+  counter-increment: item;
+  content: counter(item,decimal-leading-zero);
+  font: 500 13px var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--pine);
+}
+
+#wrap #content .ed-reader :is(button,a,summary):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#wrap #content .ed-chapter {
+  scroll-margin-top: 24px;
+}
+
+#wrap #content .ed-chapter:focus {
+  outline: none;
+}
+
+#wrap #content .ed-chapter:target {
+  text-decoration: underline;
+  text-decoration-color: #ecbd55;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+#wrap .ed-message {
+  font: 500 14px/1.55 var(--sans);
+  color: var(--pine);
+  padding-bottom: 12px;
+}
+
+#wrap .ed-message:empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #wrap #content .ed-reader {
+    gap: 14px;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  #wrap #content .post-cover .meta {
+    font-size: 13px!important;
+  }
+}
+
+@media (max-width: 370px) {
+  #wrap #content .ed-reader {
+    gap: 10px;
+  }
+}

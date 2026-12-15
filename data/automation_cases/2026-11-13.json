@@ -129,7 +129,7 @@
       "primary_reader": "TypeScript 7 CLI 도입을 검토하며 타입 기반 ESLint 검사를 CI에 유지해야 하는 개발자",
       "reader_question": "TypeScript 7로 타입 검사기를 바꾼 뒤에도 CI에서 타입 기반 ESLint 규칙이 실제 위반을 찾아내는지 어떻게 확인할까?",
       "source_gap": "공개 162번은 두 컴파일러를 병행하고 린트 결과도 확인하라고 안내한다. 이번 글은 타입 기반 ESLint가 오류 입력에서 지정 규칙 ID를 내는지 판정하고 CI의 린트 게이트를 보존한다.",
-      "selection_reason": "실제 검색어 typescript 7 migration은 0클릭 1노출, 직전 0클릭 0노출의 작은 관측이다. 공개 162번의 본문과 공식 문서를 대조해 별도의 CI 린트 과제를 확인했다.",
+      "selection_reason": "실제 검색어 typescript 7 migration은 소규모 표본에서 관측됐다. 공개 162번의 본문과 공식 문서를 대조해 별도의 CI 린트 과제를 확인했다.",
       "contributions": [
         {
           "basis": "inference",

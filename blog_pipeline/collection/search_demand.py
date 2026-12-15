@@ -132,17 +132,25 @@ def receipt_queries(snapshot, day):
 
 
 def public_privacy_reasons(*, root=ROOT):
-    """New public observations may contain receipts only, never raw query tables."""
+    """Check all dated receipts and keep numerical metrics out of the plan."""
     reasons = []
     for path in sorted((Path(root) / 'data/search_demand').glob('*.json')):
-        if path.stem < '2026-12-02':
-            continue  # Existing published history is outside this migration.
         try:
             snapshot = json.loads(path.read_text())
             observed_day = dt.datetime.fromisoformat(snapshot['observed_at']).astimezone(ZoneInfo('Asia/Seoul')).date()
             receipt_queries(snapshot, observed_day)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             reasons.append(f'private_search_data_in_public_snapshot:{path.name}')
+    plan = Path(root) / 'config/content_growth_trial.json'
+    if plan.is_file():
+        try:
+            data = json.loads(plan.read_text(encoding='utf-8'))
+            entries = [data.get('baseline', {}), *data.get('refresh_queue', [])]
+            if any(re.fullmatch(r'(current|previous)_(clicks|impressions|ctr_percent|position)', key)
+                   for entry in entries for key in entry.keys()):
+                reasons.append(f'private_search_data_in_public_plan:{plan.name}')
+        except (OSError, ValueError, TypeError, AttributeError):
+            reasons.append(f'invalid_public_plan:{plan.name}')
     return reasons
 
 

@@ -7,3 +7,11 @@ data/_*.json
 /.playwright-cli/
 /.local-drafts/
 /.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/.pytest_cache/
+/data/search_demand/*.csv
+/data/search_demand/*.zip

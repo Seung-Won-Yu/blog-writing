@@ -19,6 +19,32 @@ DATES = dict(observed_at='2026-12-02T09:40:00+09:00', current_start='2026-11-02'
 
 
 class ImportDemandTests(unittest.TestCase):
+    def test_public_plan_keeps_editorial_tasks_but_excludes_performance_metrics(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            plan = root / 'config/content_growth_trial.json'
+            plan.parent.mkdir()
+            task = {'priority': 1, 'title': 'Example'}
+            plan.write_text(json.dumps({'refresh_queue': [task]}))
+            self.assertEqual(public_privacy_reasons(root=root), [])
+            for data in ({'baseline': {'current_ctr_percent': 1}},
+                         {'refresh_queue': [task, {'previous_clicks': 0}]}):
+                plan.write_text(json.dumps(data))
+                self.assertEqual(public_privacy_reasons(root=root), [
+                    f'private_search_data_in_public_plan:{plan.name}'
+                ])
+
+    def test_public_snapshots_include_no_raw_metrics_even_for_older_dates(self):
+        self.assertEqual(public_privacy_reasons(), [])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'data/search_demand/2026-10-28.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'metric_scope': 'query', 'queries': []}))
+            self.assertEqual(public_privacy_reasons(root=root), [
+                f'private_search_data_in_public_snapshot:{path.name}'
+            ])
+
     def test_public_ci_validates_selected_evidence_without_the_private_cache(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
