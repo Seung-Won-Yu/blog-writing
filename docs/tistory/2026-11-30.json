@@ -35,7 +35,7 @@
     "추천 제목: 볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-30-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-30-adfit.html",
-  "source_sha256": "5f6409958cbe3ee69b52df6beedb5ec79c42796549502f69495d0b70cf783369",
-  "html_sha256": "f524971f5140b851e096b0df95b7103675fc43eacc2b7e6d98630efaac47eab0",
-  "adfit_sha256": "1c9a646d26a0c1ec7f74689123f4fd35e9f6c350d4c0204e2343289d6d65247e",
+  "source_sha256": "f16700ce0e27ef185f8ff682d297e76422b939e1aaaf0c5d40d5593c92a3e2ca",
+  "html_sha256": "d6c3491000ad14b24eb0bcd115a59d6d60553bf7bc66cdf18188afa412124c79",
+  "adfit_sha256": "73634e33d68c65a6a38cefc826a418b4247d45b18bcffee8c7d952ca92a0b743",
   "image_assets": [
     {
       "kind": "cover",

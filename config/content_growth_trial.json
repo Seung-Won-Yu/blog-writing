@@ -347,7 +347,19 @@
       "selection_query": "litellm langfuse",
       "selection_snapshot": "data/search_demand/2026-12-02.json",
       "refreshed_on": "2026-12-04"
+    },
+    {
+      "priority": 18,
+      "status": "ready_for_review",
+      "draft_id": "2026-11-30",
+      "source": "data/days/2026-11-30.json",
+      "page_url": "https://won0322.tistory.com/260",
+      "title": "볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검",
+      "improvement_goal": "디스크 관리 실행·관리자 권한과 EFI·복구 100% 여유 표시의 오인을 구분한다.",
+      "selection_query": "볼륨 확장 안됨",
+      "selection_snapshot": "data/search_demand/2026-12-15.json",
+      "refreshed_on": "2026-12-15"
     }
   ],
-  "demand_snapshot": "data/search_demand/2026-12-09.json"
+  "demand_snapshot": "data/search_demand/2026-12-15.json"
 }

@@ -1,0 +1,22 @@
+{
+  "source": "Google Search Console",
+  "property": "https://won0322.tistory.com/",
+  "search_type": "web",
+  "observed_at": "2026-12-15T09:03:58.489354+09:00",
+  "current_period": {
+    "start": "2026-11-15",
+    "end": "2026-12-12"
+  },
+  "previous_period": {
+    "start": "2026-10-18",
+    "end": "2026-11-14"
+  },
+  "metric_scope": "selected_query_presence",
+  "private_snapshot_sha256": "2fe03462abf3b9042ff5f4b8f3905204c0bfefd1d0d00f1a22a0ad3f45fdac5b",
+  "queries": [
+    {
+      "query": "볼륨 확장 안됨",
+      "observed": true
+    }
+  ]
+}
