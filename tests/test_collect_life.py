@@ -120,8 +120,8 @@ class TestLife(unittest.TestCase):
             day, group = str(DAY), self.new["market"]["group"]
             result = review_result(worklist(dict(demand_snapshot="none.json"), DAY, root=root), review)
             self.assertEqual(result["writing_brief"]["reader_tool"], self.new["market"]["reader_result"])
-            proof = dict(draft_id=day, track="experiment", keyword="반품 비용", input="가상 주문",
-                         variable="취소 범위", before="모두 취소하면 3만 원", after="한 건만 취소하면 1만 원",
+            proof = dict(draft_id=day, track="experiment", keyword="반품 비용", input="가상 주문 한 건",
+                         variable="상품 취소 범위", before="모두 취소하면 3만 원", after="한 건만 취소하면 1만 원",
                          decision="부분 취소라면 배송비부터 확인하세요", limits="한 판매자의 예시입니다",
                          reader_check="주문 내역에서 배송비를 찾아보세요", environment="fixture",
                          command="compare", output="30000/10000")
@@ -129,7 +129,7 @@ class TestLife(unittest.TestCase):
             source = dict(draft_id=day, publish_date=day, content_type="daily_news", format="lead-story-v1",
                           editorial=dict(search_demand=self.evidence, market_group=group, opening=proof["decision"]),
                           news=[dict(content=[dict(t="p", text=proof[k]) for k in
-                                    ("before", "after", "limits", "reader_check")],
+                                    ("input", "variable", "before", "after", "limits", "reader_check")],
                                      references=[dict(title="공식", url=self.evidence["official_url"])])])
             save(self.new["source"], source)
             check_selected(root, DAY, day, group, review, source_only=True)

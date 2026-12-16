@@ -1,0 +1,60 @@
+import unittest
+
+from blog_pipeline.publishing.writing import check_copy, editing_notes, writing_brief
+
+
+class ReaderDecisionTests(unittest.TestCase):
+    def setUp(self):
+        self.proof = dict(track="experiment", input="회의 자료 한 장을", variable="사진 저장 품질을",
+                          before="100 KB인 원본", after="50 KB인 사본", decision="원본을 보관하세요",
+                          limits="이 자료에만 해당합니다", reader_check="가장 작은 숫자를 읽어 보세요")
+        self.html = ('<p class="digest-lead">원본을 보관하세요.</p>'
+                     '<p>회의 자료 한 장을 놓고 사진 저장 품질을 바꿨습니다.</p>'
+                     '<p><b>100</b> KB인 원본과 50&nbsp;KB인 사본을 비교했습니다.</p>'
+                     '<p>이 자료에만 해당합니다. 가장 작은 숫자를 읽어 보세요.</p>')
+
+    def test_a_partial_number_is_not_a_result(self):
+        check_copy(self.html, self.proof)
+        for n in ("1100", "1,100", "0.100", "−100", "-100"):
+            with self.subTest(n=n), self.assertRaisesRegex(ValueError, "before"):
+                check_copy(self.html.replace("100", n), self.proof)
+        for n in ("500", "50.1", "50,000"):
+            with self.subTest(n=n), self.assertRaisesRegex(ValueError, "after"):
+                check_copy(self.html + f"<p>저장 후 크기는 {n} KB</p>", dict(self.proof, after="저장 후 크기는 50"))
+
+    def test_adjacent_measurements_are_not_one_number(self):
+        html = self.html + "<table><tr><td>표본 크기는</td><td>10</td><td>20</td></tr></table>"
+        check_copy(html, dict(self.proof, before="표본 크기는 10"))
+        with self.assertRaisesRegex(ValueError, "before"):
+            check_copy(html, dict(self.proof, before="표본 크기는 1020"))
+
+    def test_check_the_premises_and_first_lead(self):
+        for field in ("input", "variable"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                check_copy(self.html.replace(self.proof[field], ""), self.proof)
+        with self.assertRaisesRegex(ValueError, "decision"):
+            check_copy('<p class="digest-lead">제목만 반복</p>' + self.html, self.proof)
+        with self.assertRaisesRegex(ValueError, "before"):
+            check_copy(self.html, dict(self.proof, after="100 KB인 원본과"))
+
+    def test_writing_prompts_change_by_day_and_mode(self):
+        market = dict(gap="비교 없음", comparison="두 조건", test_plan="검산", reader_result="계산표")
+        def brief(day, track, **values):
+            return writing_brief(dict(market=dict(market, track=track, **values),
+                                external_demand=dict(question="선택 기준", official_url="https://example.org",
+                                                     checked_on=day)))["editor_question"]
+        prompts = [brief(f"2026-12-{n}", lane)
+                   for n, lane in zip(range(21, 25), ["practical", "practical", "experiment", "practical"])]
+        self.assertEqual(len(set(prompts)), 4)
+        args = dict(agent_field="skills", developer_task="리뷰", metric="검출률", controls="입력",
+                    failure_case="누락", study_url="https://example.org/paper")
+        for mode, term in (("research", "원논문"), ("run", "다시 실행")):
+            self.assertIn(term, brief("2026-12-18", "it", evidence_mode=mode, **args))
+
+    def test_editing_notes_advise_without_changing_the_draft(self):
+        sentence = "설정을 바꾸려면 먼저 복사본을 만들어 주세요."
+        clean = dict(headline="원본을 유지하는 방법", opening=sentence, closing="이미지의 작은 글자를 확인하세요.")
+        self.assertEqual(editing_notes(dict(editorial=clean)), [])
+        repeated = dict(clean, headline=sentence, action=sentence, opening=sentence + " " + "긴 문장" * 25)
+        self.assertEqual(len(editing_notes(dict(editorial=repeated))), 3)
+        self.assertEqual(repeated["action"], sentence)

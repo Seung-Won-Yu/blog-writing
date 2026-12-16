@@ -11,7 +11,7 @@ from http.client import HTTPException
 
 from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
-from .writing import check_copy
+from .writing import check_copy, editing_notes
 from .market import TARGETS, IT_GROUP, LIFETIMES
 from ..collection.search_demand import LIFE_START
 from .tistory_category import CATEGORIES
@@ -167,7 +167,7 @@ def main():
         draft = source["draft_id"]
         check_selected(ROOT, args.check_source, draft, args.group,
                        json.loads(args.review.read_text()), source_only=True)
-        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft)))
+        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft, edit_notes=editing_notes(source)), ensure_ascii=False))
         return
     path = ROOT / ".local-drafts/followup.json"
     records = json.loads(path.read_text()) if path.exists() else {}

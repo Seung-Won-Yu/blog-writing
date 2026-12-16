@@ -6,6 +6,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -94,19 +95,39 @@ def verify_public_page(
     }
 
 
-def verify_desk_images(page, directory, *, url, **options):
-    """Verify the actual files behind every image on the newest work date."""
+def newest_drafts(page):
     prefix = b"\n    const drafts = "
     if prefix not in page:
-        return []
+        raise ValueError("missing desk drafts")
     drafts = json.loads(page.split(prefix, 1)[1].split(b";\n", 1)[0])
     if not drafts:
         return []
     latest = drafts[0].get("refreshed_on") or drafts[0]["publish_date"]
+    return [d for d in drafts if (d.get("refreshed_on") or d["publish_date"]) == latest]
+
+
+def verify_desk_copy(page, directory, *, url, **options):
+    """The desk fetches separate HTML files which can lag behind the index."""
+    paths = set()
+    for draft in newest_drafts(page):
+        key = draft["draft_id"]
+        if not re.fullmatch(r"[0-9A-Za-z_-]+", key):
+            raise ValueError("invalid desk draft id")
+        for field, relative in (
+            ("html_path", f"tistory/{key}.html"),
+            ("adfit_html_path", f"tistory/{key}-adfit.html"),
+            ("preview_path", f"preview/{key}.html"),
+        ):
+            if draft.get(field) != relative or not (directory / relative).resolve().is_relative_to(directory.resolve()):
+                raise ValueError(f"invalid {field} for {key}")
+            paths.add(relative)
+    return verify_files(directory, paths, url=url, **options)
+
+
+def verify_desk_images(page, directory, *, url, **options):
+    """Verify the actual files behind every image on the newest work date."""
     assets = set()
-    for draft in drafts:
-        if (draft.get("refreshed_on") or draft["publish_date"]) != latest:
-            continue
+    for draft in newest_drafts(page):
         if not draft["image_assets"]:
             raise ValueError(f"missing images for {draft['draft_id']}")
         for asset in draft["image_assets"]:
@@ -119,12 +140,16 @@ def verify_desk_images(page, directory, *, url, **options):
                 raise ValueError(f"invalid desk image for {draft['draft_id']}")
             assets.add(relative)
 
+    return verify_files(directory, assets, url=url, **options)
+
+
+def verify_files(directory, paths, *, url, **options):
     def verify(relative):
         return verify_public_page(url=urljoin(url, quote(relative)),
                                   expected_bytes=(directory / relative).read_bytes(), **options)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        return list(pool.map(verify, sorted(assets)))
+        return list(pool.map(verify, sorted(paths)))
 
 
 def main(argv=None):
@@ -139,18 +164,22 @@ def main(argv=None):
     parser.add_argument("--timeout-seconds", type=float, default=10.0)
     args = parser.parse_args(argv)
     try:
-        expected = Path(args.expected_file).read_bytes()
         expected = Path(args.expected_file)
         page = expected.read_bytes()
         options = dict(url=args.url, cache_key=args.cache_key, max_attempts=args.max_attempts,
                        delay_seconds=args.delay_seconds, timeout_seconds=args.timeout_seconds)
         result = verify_public_page(expected_bytes=page, **options)
         if result["status"] == "COMPLETE" and expected.name == "index.html":
+            copies = verify_desk_copy(page, expected.parent, **options)
+            result["checked_html"] = len(copies)
+            failed_html = [c["url"] for c in copies if c["status"] != "COMPLETE"]
             checks = verify_desk_images(page, expected.parent, **options)
             failed = [check["url"] for check in checks if check["status"] != "COMPLETE"]
             result["checked_images"] = len(checks)
-            if failed:
-                result.update(status="REMOTE_PUSHED_VERIFY_PENDING", error="image_mismatch", failed_images=failed)
+            if failed or failed_html:
+                result.update(status="REMOTE_PUSHED_VERIFY_PENDING",
+                              error="html_mismatch" if failed_html else "image_mismatch",
+                              failed_html=failed_html, failed_images=failed)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

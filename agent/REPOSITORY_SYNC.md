@@ -156,7 +156,7 @@ GitHub Pages 배포를 직접 승인하고, 아래 범위를 함께 고정한 �
    정리된 환경으로 실행한 실제 push가 `Authentication failed` 또는 권한 오류를
    반환한 경우에만 인증·권한 `BLOCKED`로 분류합니다.
 
-   - 성공: 해당 커밋의 GitHub Actions와 공개 Pages를 확인합니다. `Publish reviewed drafts`는 배포 뒤 `pages_smoke`로 공개 발행 도우미와 CI의 `docs/index.html` SHA-256이 같은지 제한 재시도합니다. 둘 다 확인된 경우만 `COMPLETE`입니다.
+   - 성공: 해당 커밋의 GitHub Actions와 공개 Pages를 확인합니다. `Publish reviewed drafts`는 배포 뒤 `pages_smoke`로 공개 발행 도우미와 CI의 `docs/index.html`을 대조합니다. 최신 작업일의 신규·보완 원고별 기본 HTML, 광고 포함 복사용 HTML, 미리보기와 이미지까지 각 파일의 SHA-256을 비교하고 제한 재시도합니다. Actions 요약에서 public verification 성공을 확인한 경우만 `COMPLETE`입니다.
    - 최대 5회 뒤에도 DNS·5xx·timeout: 커밋과 깨끗한 작업 트리를 보존하고 `LOCAL_COMPLETE`로 보고합니다. 다음 예약 실행은 시작 단계에서 이 커밋을 감지해 새 작업과 함께 다시 push합니다.
    - 인증·권한·non-fast-forward: 재시도하지 않고 `BLOCKED`로 보고합니다. 강제 push, rebase, reset은 하지 않습니다.
 

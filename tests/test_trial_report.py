@@ -103,11 +103,11 @@ class TrialTest(unittest.TestCase):
         html = self.base / "docs/tistory/d.html"
         html.parent.mkdir(parents=True)
         market = dict(track="experiment", keyword="화질")
-        proof = dict(**market, draft_id="d", input="synthetic", variable="옵션", before="기본 설정 100 KB",
+        proof = dict(**market, draft_id="d", input="합성 이미지 한 장", variable="사진 압축 옵션", before="기본 설정 100 KB",
                      after="변경 설정 200 KB", decision="용량이 작아야 할 때 기본값", limits="한 장씩만 측정함",
                      environment="local", command="compare", output="100/200", reader_check="저장한 파일 속성을 여세요")
         html.write_text('<p class="digest-lead">' + proof["decision"] + '</p>'
-                        + "".join("<p>" + proof[k] + "</p>" for k in ("before", "after", "limits", "reader_check")))
+                        + "".join("<p>" + proof[k] + "</p>" for k in ("input", "variable", "before", "after", "limits", "reader_check")))
         (folder / "d.json").write_text(json.dumps(proof))
         check_proof(self.base, "d", market)
         for bad in [dict(keyword="기타"), dict(after=proof["before"]), dict(command=""), dict(limits="본문에 없는 한계")]:

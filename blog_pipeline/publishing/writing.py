@@ -1,4 +1,5 @@
 """Reader decisions for newly selected stories and checks on rendered copy."""
+from datetime import date
 from html.parser import HTMLParser
 import re
 
@@ -16,6 +17,14 @@ ANGLES = {
 }
 
 
+LIFE_QUESTIONS = (
+    "기준을 조금 넘거나 모자라면 최종 지출이 어떻게 달라질까? 한 번 드는 비용과 매달 드는 비용을 분리한다.",
+    "독자가 지금 눈앞에서 확인할 수 있는 신호는 무엇인가? 같은 현상이라도 원인이 다른 경우를 짚는다.",
+    "설정을 바꾸기 전과 후에 무엇을 재면 될까? 크기·시간이 줄면서 품질이나 기능을 잃지 않았는지 본다.",
+    "흔히 듣는 조언이 맞을 때와 손해를 볼 때를 가르는 조건은 무엇인가? 확인할 항목과 예외를 짝짓는다.",
+)
+
+
 def writing_brief(item):
     market = item["market"]
     evidence = item["external_demand"]
@@ -27,11 +36,46 @@ def writing_brief(item):
     if market["track"] == "it":
         brief.update({key: market[key] for key in (
             "developer_task", "metric", "controls", "failure_case", "study_url", "evidence_mode")})
+        brief["editor_question"] = (
+            "원논문에 실제로 나온 결과와 우리 팀에 적용하자는 제안을 독자가 구분할 수 있나?"
+            if market["evidence_mode"] == "research" else
+            "같은 입력으로 다시 실행해도 비교할 수 있나? 실패한 시도와 복구에 쓴 시간도 확인한다.")
+    else:
+        brief["editor_question"] = LIFE_QUESTIONS[date.fromisoformat(evidence["checked_on"]).weekday()]
     return brief
 
 
 def compact(text):
-    return "".join(text.split())
+    # Preserve a boundary between adjacent values (including neighboring table cells).
+    return re.sub(r"(?<=\d)(\s+)(?=\d)|\s+", lambda m: " " if m[1] else "", text)
+
+
+def excerpt_pattern(quote):
+    """Do not cite 100 KB from 1100 KB, 1,100 KB, 0.100 KB or −100 KB."""
+    left = r"(?<![\d+−-])(?<!\d[.,])" if quote[:1].isdigit() else ""
+    right = r"(?!\d|[.,]\d)" if quote[-1:].isdigit() else ""
+    return re.compile(left + re.escape(quote) + right)
+
+
+def editing_notes(source):
+    """Non-blocking prompts for the editor. Do not impose a fixed voice or length."""
+    editorial = source["editorial"]
+    opening = editorial.get("opening") or ""
+    headline = editorial.get("headline") or ""
+    notes = []
+    if headline and compact(opening).startswith(compact(headline)):
+        notes.append("첫 문장이 제목을 반복합니다. 답이나 선택 조건부터 시작해 보세요.")
+    parts = [opening, editorial.get("closing", ""), editorial.get("action", "")]
+    seen = set()
+    for part in parts:
+        for sentence in re.split(r"(?<=[.!?。！？])\s+", part or ""):
+            key = compact(sentence).rstrip(".!?。！？")
+            if len(key) >= 14 and key in seen:
+                notes.append(f"도입과 마무리에서 같은 문장이 반복됩니다. 예외나 다음 행동으로 바꿀지 검토하세요. ‘{sentence[:45]}’")
+            seen.add(key)
+    if any(len(compact(s)) > 65 for s in re.split(r"(?<=[.!?。！？])\s+", opening)):
+        notes.append("첫 문단에 긴 문장이 있습니다. 선택과 이유를 모바일에서 한 호흡씩 읽을 수 있게 나눠 보세요.")
+    return notes
 
 
 class ReaderCopy(HTMLParser):
@@ -42,9 +86,11 @@ class ReaderCopy(HTMLParser):
         self.stack = []
         self.blocks = []
         self.lead = []
+        self.has_lead = False
         self.links = set()
         self.feed(html)
         self.close()
+        self.blocks = [compact(block) for block in self.blocks if block.strip()]
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -58,10 +104,13 @@ class ReaderCopy(HTMLParser):
         elif role == "body":
             if "digest-references" in classes:
                 role = "references"
-            elif "digest-lead" in classes:
+            elif tag == "p" and "digest-lead" in classes and not self.has_lead:
                 role = "lead"
+                self.has_lead = True
         if tag not in VOID:
             self.stack.append((tag, role, attrs.get("href") if tag == "a" else None))
+        if tag in {"td", "th"} and self.blocks:
+            self.blocks[-1] += " "
         if tag in {"p", "li", "h2", "h3", "h4", "tr", "pre", "section", "br", "blockquote", "figure"}:
             self.blocks.append("")
 
@@ -70,19 +119,20 @@ class ReaderCopy(HTMLParser):
             self.stack.pop()
 
     def handle_data(self, data):
-        if not self.stack or not compact(data):
+        if not self.stack:
             return
         role = self.stack[-1][1]
         if role == "ignore":
             return
-        self.links.update(href for _, _, href in self.stack if href)
+        if data.strip():
+            self.links.update(href for _, _, href in self.stack if href)
         if role == "references":
             return
         if role == "lead":
             self.lead.append(data)
         if not self.blocks:
             self.blocks.append("")
-        self.blocks[-1] += compact(data)
+        self.blocks[-1] += data
 
 
 def check_copy(html, proof, official_url=None):
@@ -91,9 +141,9 @@ def check_copy(html, proof, official_url=None):
         raise ValueError("공식 근거를 실제 링크로 추가하세요.")
     if proof["track"] == "it" and proof["study_url"] not in copy.links:
         raise ValueError("Cite the original study in the exported article")
-    if compact(proof["decision"]) not in compact("".join(copy.lead)):
+    if not excerpt_pattern(compact(proof["decision"])).search(compact("".join(copy.lead))):
         raise ValueError("decision을 첫 문단(digest-lead)에서 인용하세요.")
-    fields = ["before", "after", "decision", "limits"]
+    fields = ["input", "variable", "before", "after", "decision", "limits"]
     if proof["track"] == "it":
         fields += ["metric", "scope", "artifact"]
     else:
@@ -102,8 +152,14 @@ def check_copy(html, proof, official_url=None):
     errors = []
     for key in fields:
         quote = compact(proof[key])
-        if len(quote) < 6 or quote in seen or not any(quote in block for block in copy.blocks):
+        pattern = excerpt_pattern(quote)
+        if len(quote) < 6 or quote in seen or not any(pattern.search(block) for block in copy.blocks):
             errors.append(key)
         seen.add(quote)
+    if not errors:
+        before, after = sorted((compact(proof[k]) for k in ("before", "after")), key=len)
+        if before in after and not any(excerpt_pattern(before).search(block.replace(after, " "))
+                                       for block in copy.blocks):
+            raise ValueError("before와 after가 겹칩니다. 각 조건과 결과가 드러나는 서로 다른 구절을 인용하세요.")
     if errors:
         raise ValueError("본문의 서로 다른 구절을 각 6자 이상 인용하세요. 확인할 항목 " + ", ".join(errors))

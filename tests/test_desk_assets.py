@@ -46,3 +46,30 @@ class DeskTests(unittest.TestCase):
             drafts[0]["image_assets"][0]["preview_src"] = "tistory/assets/../../private.webp"
             with self.assertRaises(ValueError):
                 verify_desk_images(render(drafts).encode(), base, url="https://example.org/blog/")
+
+    def test_desk_copies_cover_all_three_files_for_new_and_refreshed_work(self):
+        from blog_pipeline.publishing.pages_smoke import verify_desk_copy
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            drafts = []
+            for day in ("2026-12-16", "2026-08-26", "2026-12-15"):
+                draft = dict(draft_id=day, publish_date=day, html_path=f"tistory/{day}.html",
+                             adfit_html_path=f"tistory/{day}-adfit.html", preview_path=f"preview/{day}.html")
+                drafts.append(draft)
+                if day == "2026-12-15":
+                    continue
+                for field in ("html_path", "adfit_html_path", "preview_path"):
+                    path = root / draft[field]
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_bytes(b"reviewed")
+            drafts[1]["refreshed_on"] = "2026-12-16"
+            def fetch(url, timeout):
+                return b"stale" if "2026-08-26-adfit.html" in url else b"reviewed"
+            checks = verify_desk_copy(render(drafts).encode(), root, url="https://example.org/blog/",
+                                      fetcher=fetch, max_attempts=1)
+            self.assertEqual(len(checks), 6)
+            self.assertEqual([r["url"] for r in checks if r["status"] != "COMPLETE"],
+                             ["https://example.org/blog/tistory/2026-08-26-adfit.html"])
+            drafts[0]["preview_path"] = "preview/../../unreviewed.html"
+            with self.assertRaisesRegex(ValueError, "preview_path"):
+                verify_desk_copy(render(drafts).encode(), root, url="https://example.org/blog/", fetcher=fetch)

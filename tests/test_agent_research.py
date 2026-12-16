@@ -67,12 +67,12 @@ class AgentEditionTest(unittest.TestCase):
             html.parent.mkdir(parents=True)
             market = dict(track="it", keyword="스킬", evidence_mode="research",
                           study_url="https://arxiv.org/abs/2603.15401")
-            proof = dict(**market, draft_id="d", input="요청", variable="스킬 사용", metric="총 호출 중 올바른 호출의 비율",
+            proof = dict(**market, draft_id="d", input="코드 리뷰용 요청", variable="스킬 활성화 여부", metric="총 호출 중 올바른 호출의 비율",
                          scope="두 작업의 공개 평가", artifact="요청별로 호출 여부를 기록한다", before="스킬 없이 실행한 결과", after="스킬이 있을 때의 결과",
                          decision="독립 테스트로 한 번 더 확인", limits="과제별로 결과가 달랐다")
             (folder / "d.json").write_text(json.dumps(proof))
             body = ('<p class="digest-lead">' + proof["decision"] + '</p>'
-                    + "".join("<p>" + proof[k] + "</p>" for k in ("before", "after", "limits", "scope", "artifact")))
+                    + "".join("<p>" + proof[k] + "</p>" for k in ("input", "variable", "before", "after", "limits", "scope", "artifact")))
             citation = f'<a href="{market["study_url"]}">출처</a>'
             for suffix in [citation, proof["metric"]]:
                 html.write_text(body + "<p>" + suffix + "</p>")

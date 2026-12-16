@@ -160,9 +160,9 @@ class MarketTest(unittest.TestCase):
         proof = dict(draft_id=draft, evidence_mode="run", study_url=item["market"]["study_url"],
                      metric="정밀도는 전체 호출 중 올바른 호출의 비율", scope="합성 요청 두 건만 사용했다",
                      artifact="각 요청에 기대한 호출과 실제 호출을 적는다", environment="fixture",
-                     input="두 요청", command="test", output="same", failure="same", recovery="다시 실행",
+                     input="두 개의 리뷰 요청", command="test", output="same", failure="same", recovery="다시 실행",
                      decision="호출 로그와 검출 결과를 따로 보세요", track="it", keyword="skills",
-                     variable="스킬 사용", before="기본 설정에서 결함 한 건을 찾았다",
+                     variable="리뷰 스킬 사용 여부", before="기본 설정에서 결함 한 건을 찾았다",
                      after="스킬을 켜도 한 건만 찾았다", limits="요청 유형이 달라지면 결과도 달라진다")
         path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
         source = dict(draft_id=draft, publish_date=str(DAY), content_type="automation_case",
@@ -171,7 +171,7 @@ class MarketTest(unittest.TestCase):
                                      market_group="심화 IT"),
                       verification=dict(mode="executed", source_urls=[proof["study_url"]]),
                       news=[dict(content=[dict(t="p", text=proof[k]) for k in
-                                ("before", "after", "metric", "scope", "artifact", "limits")],
+                                ("input", "variable", "before", "after", "metric", "scope", "artifact", "limits")],
                                  references=[dict(title="공식", url=item["external_demand"]["official_url"]),
                                              dict(title="논문", url=proof["study_url"])])])
         self.save(item["source"], source)

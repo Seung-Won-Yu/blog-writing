@@ -23,6 +23,7 @@
 ## 선정한 질문을 한 편으로 쓰기
 
 `selection_worklist --check-review`가 신규를 선정하면 `writing_brief`를 읽는다. 질문과 경쟁 글에서 빠진 조건, 비교할 대상, 독자가 쓸 자료를 연결한다.
+`editor_question`에 답할 자료를 집필 전에 확인한다. 본문에서는 내부 질문을 소제목으로 옮기지 않고 해당 장면과 결과를 보여 준다.
 아래 예문은 편집 방향을 설명한다. 원고에 복사하거나 실제 측정 결과로 인용하지 않는다.
 
 - 제목에 독자가 알아볼 대상과 결정 하나를 넣는다. 결론을 알고 나서 제목을 다시 쓴다. 숫자를 약속했다면 같은 단위와 조건으로 본문에서 확인한다.
@@ -60,7 +61,10 @@
 - 공통으로 draft_id, track, keyword, input(입력·가정), variable(바꾼 조건), before, after, decision, limits를 적는다.
 - before와 after는 조건을 포함한 전후 결과, decision은 첫 문단(digest-lead)의 판단, limits는 적용 한계다.
 - 생활은 reader_check에 독자가 직접 해 볼 동작을 적는다. 금요일은 metric, scope, artifact를 쓴다.
-  이 항목들과 위 네 값은 각각 공백 제외 6자 이상인 서로 다른 본문 인용이다. 한 문단, 목록 한 항목 또는 표 한 행에서 가져온다. 출처명·이미지·관련 글은 제외한다.
+  이 항목들과 input, variable, before, after, decision, limits는 각각 공백 제외 6자 이상인 서로 다른 본문 인용이다. 한 문단, 목록 한 항목 또는 표 한 행에서 가져온다. 출처명·이미지·관련 글은 제외한다.
+  input은 비교에 쓴 자료나 가정, variable은 무엇을 바꿨는지 독자가 알 수 있는 본문 표현이다. 파일 경로나 내부 식별자를 노출하지 않는다.
+  수치는 부호·소수점·단위까지 원자료와 대조한다. 전후 값이 같을 때도 조건을 각각 밝혀 결과가 같다고 쓴다.
+  글이 길어져도 이 항목을 별도 항목표로 붙이지 않는다. 자연스럽게 작성한 문장이나 표의 행에서 필요한 구절만 기록한다.
 - 금요일은 선정 파일과 같은 evidence_mode, study_url과 metric(분모 또는 단위를 포함한 지표 설명), scope(버전·과제·표본 범위), artifact(독자용 평가표나 테스트)를 남긴다. study_url은 verification.source_urls에도 넣는다. research는 verification.mode를 source_research, run은 executed로 기록한다.
 - editorial.market_group은 선정한 group, editorial.search_demand는 선정한 external_demand를 그대로 쓴다. 모든 글에 official_url, 금요일에는 study_url도 참고 자료에 제목과 함께 링크한다.
 - experiment와 금요일 run에는 environment, command(명령 또는 재현 동작), output을 추가한다. run은 failure와 recovery도 넣는다.
@@ -69,6 +73,7 @@
 - 신규는 정식 원고를 저장하고 이미지 생성 전에 다음 검사를 실행한다. DATE는 발행일(YYYY-MM-DD), GROUP은 target.market.group으로 바꾼다.
   `sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --check-source DATE --group "GROUP" --review /tmp/blog-writing-qa/DATE/selection-review.json`
   SOURCE_CHECKED는 파일을 내보내지 않고 본문을 미리 렌더링해 비교한 결과다. 누락이 있으면 근거를 다시 읽고 본문과 기록을 고쳐 재검사한다. 인용 일치만으로 사실 확인을 대신하지 않는다.
+  `edit_notes`는 편집 권고다. 첫 문장과 제목의 중복, 지나치게 긴 문장, 맺음말의 반복을 확인한다. 사실과 예외를 보존하고 고쳐 읽은 후 검사한다. 표현상 권고만으로 보류하지 않는다.
 - 신규는 최종 QA 후 커밋 전에 SEARCH_DEMAND의 life_followup --prepare 명령을 실행한다. 실패하면 원인부터 바로잡는다.
   원고 ID와 실제 공개 제목을 대조하고, RSS의 정확한 제목 일치가 없으면 공개 본문·숫자 URL과 발행 시각을 확인한 뒤에만 로컬 기록을 보완한다.
 
