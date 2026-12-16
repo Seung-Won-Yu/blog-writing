@@ -26,7 +26,7 @@ def publication_category(day):
 
 
 def display_category(meta, draft_id):
-    return (LEGACY.get(meta.get("revision_of") or draft_id)
+    return (LEGACY.get(draft_id) or LEGACY.get(meta.get("revision_of"))
             or meta.get("tistory_category") or meta.get("category") or "")
 
 

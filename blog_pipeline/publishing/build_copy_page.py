@@ -165,7 +165,9 @@ def load_drafts():
         publication_mode = str(meta.get("publication_mode") or "scheduled")
         category = display_category(meta, draft_id)
         checklist = [
-            checklist_label(category) if line.startswith("태그 입력 후 카테고리") else line
+            checklist_label(category) if line.startswith("태그 입력 후 카테고리")
+            else f"기존 공개 주소와 카테고리 유지 — {category}"
+            if line == "카테고리와 기존 공개 주소는 그대로 유지한다." else line
             for line in meta.get("publish_checklist") or []
         ]
         drafts.append(
@@ -278,6 +280,8 @@ def apply_refresh_handoffs(drafts, plan):
 
 def render_preview_page(draft, fragment):
     """Render the canonical standalone preview bound to one final fragment."""
+    # The release guard re-renders from raw metadata, while the desk uses loaded drafts.
+    category = display_category(draft, draft.get("draft_id") or draft.get("day"))
     preview_fragment = str(fragment or "").replace(
         "https://seung-won-yu.github.io/blog-writing/tistory/assets/",
         "../tistory/assets/",
@@ -312,7 +316,7 @@ def render_preview_page(draft, fragment):
         <div class="inner">
           <div class="post-cover">
             <div class="inner">
-              <span class="category">{esc(draft.get("category") or "본문 미리보기")}</span>
+              <span class="category">{esc(category or "본문 미리보기")}</span>
               <h1>{esc(draft.get("title"))}</h1>
               <span class="meta"><span class="date">{esc(draft.get("publish_date"))}</span></span>
             </div>
