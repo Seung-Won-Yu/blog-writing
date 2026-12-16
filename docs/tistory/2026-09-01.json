@@ -6,6 +6,7 @@
     "오래된 웹 파일 층을 들어 올리자 최신 화면이 맞춰지는 브라우저 창: 서버는 이미 고쳐졌는데 내 화면만 깨져 있다면 브라…"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-01",
   "publish_date": "2026-09-01",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-01-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-01-adfit.html",
   "source_sha256": "e84e5bc445fc6363e7baa5b2567abff0978c0e78f5fb6f80c94fc102aa65fc00",
-  "html_sha256": "adf299ed89a5fa9bb1328f4742b0a49151b3ced81bbab95c21a6688143bd7482",
-  "adfit_sha256": "a17e4a91187475707ec31709c2ae66dc43448288a513957ac06a15266c7c5f28",
+  "html_sha256": "873a9da215c97ab6706dee406ddcd693c590b0c95dac9da5bfa464d700ac83c6",
+  "adfit_sha256": "35be08b82ac9654e726cc11fc1f308b6bf8074023a6d7d4b63d6291a88f73307",
   "image_assets": [
     {
       "kind": "cover",

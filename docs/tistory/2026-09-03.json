@@ -6,6 +6,7 @@
     "시크릿 모드 창 안의 임시 기록은 정리되지만 창 밖의 접속 기록 장부는 남는 장면: 검은 창을 닫았는데 웹사이트와 네트워…"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-03",
   "publish_date": "2026-09-03",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-03-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-03-adfit.html",
   "source_sha256": "28e64282e6a5d782733bad1dde4b35a6a966bee2d234c70c4417eb3f609af5d4",
-  "html_sha256": "6adfc2c9850d789a312c885a3d9caf366186b692eca3949fd8c84c02eaea7db1",
-  "adfit_sha256": "3f2953bf0f74302467684af684a603af75f9189fdedf64eb940e1be20c8cbfcf",
+  "html_sha256": "c02e0d40e66d43324ba4d71eb96701f35cc20b4b6e798d181b6b23bebdfe8f82",
+  "adfit_sha256": "2a1bcba13cbd8bd5815a28b57aa635a6509189b4169e2947585414920480f9a1",
   "image_assets": [
     {
       "kind": "cover",

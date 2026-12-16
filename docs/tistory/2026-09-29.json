@@ -6,6 +6,7 @@
     "첨부할 문서 폴더를 ZIP으로 묶자 작아지고 다시 풀면 같은 문서가 나오는 장면을 확인하는 하루: 파일을 버리지도 않았는…"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-29",
   "publish_date": "2026-09-29",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-29-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-29-adfit.html",
   "source_sha256": "61570e6fb29af85b8ac8b6ffceb8cdad7e509b6dd2f31f10a7747d0b4cdeecdb",
-  "html_sha256": "3ff6e4b7102f627954b3a83a02ab2fa81a86c57bd11d4e06a59ec64a1e6cb9f3",
-  "adfit_sha256": "43d28642828391cf96c865ad966ca94c21266c8963a3ea6b944d0a5d54fb3740",
+  "html_sha256": "b6e91bf89e6b3ad44ac00625e6dfefff1de909f295880024c9c0cd96b5ba195a",
+  "adfit_sha256": "981e83c8ab29d74b5e19ef9eb94d7344c1c3ba82dbcc051cce792f8c8aea874b",
   "image_assets": [
     {
       "kind": "cover",

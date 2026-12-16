@@ -3,17 +3,32 @@
     const foot = document.querySelector('#footer .footer-brand');
     const logo = document.querySelector('#header .haru-mark');
     if (logo && foot) foot.prepend(logo.cloneNode(true));
+    const subjects = new Set(['생활비 절약','생활 정보','디지털 생활','똑똑한 소비','업무 효율']);
+    const oldSeries = new Set(['IT 트렌드 해설','개발 가이드','궁금한 IT 원리','개발·AI 인사이트']);
     // One byline per article, one date per archive item. Leave source bodies alone.
     for (const e of document.querySelectorAll('#content .post-item .excerpt')) {
       const text = e.textContent.trim();
       const cleaned = text.replace(/^20\d\d\.\s*\d{1,2}\.\s*\d{1,2}\.\s*\([월화수목금토일]\)\s*·\s*약\s*\d+분\s*/, '');
-      if (cleaned && cleaned!==text && !e.children.length) e.textContent = cleaned;
+      const topic = e.closest('.post-item')?.querySelector('.haru-topic')?.textContent.trim();
+      if (subjects.has(topic) && !e.children.length) {
+        e.textContent = cleaned.replace(/(IT 트렌드 해설|개발 가이드|궁금한 IT 원리|개발·AI 인사이트)\s*30초 요약/, '30초 요약');
+      } else if (cleaned && cleaned!==text && !e.children.length) e.textContent = cleaned;
     }
     const content = document.querySelector('#article-view');
     const cover = document.querySelector('#content .post-cover .inner');
     const title = cover?.querySelector('h1')?.textContent.trim();
     const id=Number(location.pathname.match(/^\/(\d+)\/?$/)?.[1]);
     if (!content || !title || !Number.isSafeInteger(id) || id<=0 || cover.querySelector('.ed-reader')) return;
+    // Only normalize editorial labels. Never replace words in prose, code, links or captions.
+    const topic = cover.querySelector('.category a')?.textContent.trim();
+    if (subjects.has(topic)) {
+      for (const label of content.querySelectorAll('.digest-project-aid > .digest-section-label')) {
+        if (!label.children.length && oldSeries.has(label.textContent.trim())) label.textContent = topic;
+      }
+      for (const heading of content.querySelectorAll('h2.digest-news-heading')) {
+        if (!heading.children.length && heading.textContent.trim()==='개발·AI 인사이트') heading.textContent='활용 방법과 선택 기준';
+      }
+    }
     const make=(tag,cls,text)=>{
       const node=document.createElement(tag);
       if(cls) node.className=cls;

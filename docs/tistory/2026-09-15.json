@@ -6,6 +6,7 @@
     "인터넷이 끊긴 산길에서도 위성 신호로 위치를 찾는 하루: 데이터 표시가 사라졌는데도 지도 위 파란 점은 왜 움직일까?"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-15",
   "publish_date": "2026-09-15",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-15-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-15-adfit.html",
   "source_sha256": "9044711fe81782fecf617b5e75e8f0e4d600043f43f1bc5871e3a8f6dc0312fb",
-  "html_sha256": "b52c77f5547fdb691ae6983b633776f2edd24593026895540952ffe9d2b1f736",
-  "adfit_sha256": "6a80380495b13205adaec25f55fa6365dd80aec3c40c0f62685f392a744c4b79",
+  "html_sha256": "2495632f434915f4f1d340443d10cd2a1f01a2877d6ef3351035706d921da893",
+  "adfit_sha256": "ca8e5d3ba5e492f1596c7e2faed007dcc62a4dd3ae7d46259d23ce89c4c2fc0a",
   "image_assets": [
     {
       "kind": "cover",

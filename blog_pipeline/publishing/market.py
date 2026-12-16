@@ -6,6 +6,22 @@ from pathlib import Path
 from ..collection.search_demand import evidence_host
 
 TARGETS = {"생활비 절약": 6, "생활 행정·서비스": 5, "디지털 생활": 4, "구매·소비 판단": 3, "AI·업무 효율": 2}
+# Research these underrepresented reader needs before recurring tech topics.
+PRIORITY_TOPICS = {
+    "생활비 절약": ("생활요금", "정기결제", "통신비", "교통"),
+    "생활 행정·서비스": ("이사와 민원", "폐가전과 배출", "공공서비스"),
+    "구매·소비 판단": ("구매와 반품", "소비자 분쟁"),
+}
+
+
+def research_order(mix):
+    return sorted(
+        (group for group in PRIORITY_TOPICS
+         if mix[group]["published"] < mix[group]["target_per_20"]),
+        key=lambda group: mix[group]["published"] / mix[group]["target_per_20"],
+    )
+
+
 WEIGHTS = {"demand": 30, "gap": 20, "problem": 20, "proof": 15, "durability": 10}
 
 
@@ -46,8 +62,9 @@ def market_report(root, day):
         recent = [r["group"] for r in published]
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         recent = []
-    return {"trends": trends(base, day), "weights": dict(WEIGHTS, blog=5),
-            "mix": {k: {"target_per_20": n, "published": recent.count(k)} for k, n in TARGETS.items()}}
+    mix = {k: {"target_per_20": n, "published": recent.count(k)} for k, n in TARGETS.items()}
+    return {"trends": trends(base, day), "weights": dict(WEIGHTS, blog=5), "mix": mix,
+            "research_first": [{"group": g, "topics": PRIORITY_TOPICS[g]} for g in research_order(mix)]}
 
 
 def score(item, observed):

@@ -6,6 +6,7 @@
     "아이폰 사진 삭제와 iCloud 저장 공간 최적화: 아이폰 사진을 지우면 iCloud 원본은 남을까?"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-12-16",
   "publish_date": "2026-12-16",
   "content_type": "daily_news",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-12-16-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-16-adfit.html",
   "source_sha256": "7e9725943dc249734adab956826add66a870409c7c00fb425006d58457ae5e03",
-  "html_sha256": "ec3abb18be95827d7cc3a9139cad7cdd3ac0b391e0fb48a179ee56363c25ff3b",
-  "adfit_sha256": "654292923ebd6ad27d214865d3fae9e988f1a18191c0de95f445660ecc3b7a2a",
+  "html_sha256": "a940957cc5956f7119abe3ae0a665728b265cea28c2e4102a40e547227838c63",
+  "adfit_sha256": "bc22d0771898d11be1a499bc162227e00782f75a56d2295021700356f92e6ac9",
   "image_assets": [
     {
       "kind": "cover",

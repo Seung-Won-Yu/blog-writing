@@ -6,6 +6,7 @@
     "카페에서 와이파이는 연결됐지만 바깥 길이 막힌 이유를 찾는 하루: 와이파이 신호가 강하고 연결됐는데 왜 웹페이지는 열리지…"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-10-06",
   "publish_date": "2026-10-06",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-10-06-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-06-adfit.html",
   "source_sha256": "12c4152fdd96b02b16135d9e6bcb829634789ac83462fe8278f383e1322c0e1b",
-  "html_sha256": "f680fa6d39a1e6bb803226ed20e9e9f05102de8caa8c7aee9f489ca748ec3644",
-  "adfit_sha256": "39c88b65f6ed8c3f5303a38b4825947ab47be4d71a762746960e8f2d6bea24b4",
+  "html_sha256": "55aea948904f73b8bb55d42eab0ea01a893cbd1ec565fbed288ff5a4917df5e1",
+  "adfit_sha256": "203d72f285a382fe7367e5aebe5eb4d79ddba6e35c546de865de9155e6738aef",
   "image_assets": [
     {
       "kind": "cover",

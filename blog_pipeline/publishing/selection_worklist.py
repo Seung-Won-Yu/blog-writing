@@ -21,7 +21,7 @@ def compact(value):
     return re.sub(r"[^a-z0-9가-힣]", "", str(value).casefold())
 
 
-def life_shortlist(root, day, queries, sources):
+def life_shortlist(root, day, queries, sources, *, research_first=()):
     """Only join broad topics locally. Never send observed queries to a feed."""
     if day.weekday() >= 5:
         return "OFF", []
@@ -31,7 +31,13 @@ def life_shortlist(root, day, queries, sources):
         if inbox["day"] != str(day) or not inbox["candidates"]:
             return "DIRECT_RESEARCH_REQUIRED", []
         result = []
-        for row in inbox["candidates"][:18]:
+        rows = inbox["candidates"]
+        first = []
+        for group in research_first:
+            lead = next((row for row in rows if row["topic"] in group["topics"]), None)
+            if lead:
+                first.append(lead)
+        for row in (first + [row for row in rows[:18] if row not in first])[:18]:
             pattern = re.compile(config["topics"][row["topic"]][1], re.I)
             matched = [q for q in queries if pattern.search(q["query"])]
             interest = ("topic_click" if any(q["current_clicks"] for q in matched)
@@ -76,16 +82,19 @@ def worklist(plan, day, *, root=ROOT):
                           "refresh_eligible": entry.get("status") != "ready_for_review", "lexical_score": score})
         row["source_hints"] = sorted(hints, key=lambda h: (-h["lexical_score"], h["draft_id"]))[:3]
     report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"], "selection_day": day.isoformat()})
-    report["life_status"], report["life_candidates"] = life_shortlist(root, day, report["queries"], sources)
+    report["market"] = market_report(root, day)
+    report["life_status"], report["life_candidates"] = life_shortlist(
+        root, day, report["queries"], sources,
+        research_first=report["market"]["research_first"] if day >= LIFE_START else (),
+    )
     report["protected_handoffs"] = [i["source"] for i in plan.get("refresh_queue", []) if i.get("status") == "ready_for_review"]
     report["published_handoffs"] = [i["page_url"] for i in plan.get("refresh_queue", []) if i.get("status") == "published"]
     report["handoff_reconcile_command"] = "sh scripts/blog-env python3 -m blog_pipeline.publishing.reconcile_handoffs --apply"
     report["limits"] = "보존한 유효 검색어 전체다. 어휘 힌트는 의미·공개 URL·검색어별 페이지 성과의 증거가 아니다. URL은 실제 공개 본문으로 확인한다."
     report["next_action"] = "검수 대기본을 제외하고 다음 검색어/별도 후속 과제를 조사한다. 공개 조회 실패 시 public_article을 사용한다. 후보를 선택하거나 --check-review가 EXHAUSTED를 반환하기 전에 종료하지 않는다."
-    report["market"] = market_report(root, day)
     if day >= LIFE_START:
         report["selection_rule"] = "외부 수요와 경쟁 결과의 공백을 먼저 확인한다. 블로그 관측은 최대 5점이다."
-        report["next_action"] = "독립된 외부 질문 3개 이상을 비교한다. 수집 부족 시 직접 조사하고 모두 탈락한 경우에만 기존 글을 보완한다."
+        report["next_action"] = "research_first의 분야별로 일상 질문을 먼저 조사한다. 피드가 비면 직접 검색한다. 외부 질문 3개 이상을 비교하고 모두 탈락한 경우에만 기존 글을 보완한다."
     return report
 
 
@@ -125,7 +134,10 @@ def review_result(report, review):
                 ranked.append((key, item))
         if len(seen) < 3:
             return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
-        ranked.sort(key=lambda pair: pair[0][:3], reverse=True)
+        priority = report.get("market", {}).get("research_first", [])
+        tie_break = {entry["group"]: len(priority) - i for i, entry in enumerate(priority)}
+        ranked.sort(key=lambda pair: (*pair[0][:3], tie_break.get(pair[1]["market"]["group"], 0)),
+                    reverse=True)
         if ranked:
             reviews = [item for _, item in ranked]
 

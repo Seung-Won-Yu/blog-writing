@@ -6,6 +6,7 @@
     "USB 포트에서 멈춘 손과 저장 표시등: USB 그냥 뽑아도 무엇을 먼저 확인할까?"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-17",
   "publish_date": "2026-09-17",
   "content_type": "daily_news",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-09-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-17-adfit.html",
   "source_sha256": "aac4a412664ba736d8f4d4f14b9c82147de7d8fd66bd85696fe89030af3d481d",
-  "html_sha256": "86566a9803f70509b279ee0b72a53f2b09d4dc072bfca618b150fd216675ff7c",
-  "adfit_sha256": "3c02c7a1f4407e136e6e6ccc62574172eedb69d60e060b4d61c70db31cd2d8de",
+  "html_sha256": "927576796896c651b7f04b0d09e274b34e225fdf433565b0451479a54da558df",
+  "adfit_sha256": "e19f9b1e468b3f4f8d3dd7a2384f7aacb231ee92481e2dd1f8a6a544a5140c8b",
   "image_assets": [
     {
       "kind": "cover",

@@ -111,6 +111,29 @@ class TestLife(unittest.TestCase):
         review["rejected_new"] = rejected
         self.assertEqual(review_result(self.report, review)["target"], refresh)
 
+    def test_research_priority_looks_beyond_first_page_and_breaks_only_ties(self):
+        from blog_pipeline.publishing.market import market_report
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"config").mkdir()
+            (root/"config/life_sources.json").write_text(json.dumps(CONFIG))
+            path = root/".local-drafts/life-inbox/2026-12-17.json"
+            path.parent.mkdir(parents=True)
+            leads = [dict(topic="저장 공간", title=str(i)) for i in range(20)]
+            leads += [dict(topic=t) for t in ["구매와 반품", "공공서비스", "생활요금"]]
+            path.write_text(json.dumps(dict(day=str(DAY), candidates=leads)))
+            market = market_report(root, DAY)
+            _, rows = life_shortlist(root, DAY, [], [], research_first=market["research_first"])
+            self.assertEqual(len(rows), 18)
+            self.assertEqual([r["topic"] for r in rows[:3]], ["생활요금","공공서비스","구매와 반품"])
+        other = dict(self.new, external_demand=dict(self.evidence, question="사진 저장 공간이 왜 그대로인가요?"),
+                     market=dict(self.new["market"], group="디지털 생활", scores=self.new["market"]["scores"].copy()))
+        review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
+        report = dict(self.report, market=market)
+        self.assertEqual(review_result(report, review)["target"], self.new)
+        other["market"]["scores"]["demand"] += 1
+        self.assertEqual(review_result(report, review)["target"], other)
+
     def test_ranking_caps_blog_signal_and_checks_all_candidates(self):
         other = dict(self.new, external_demand=dict(self.evidence, question="구독을 중단하면 잔여 기간도 환불되나요?"),
                      market=dict(self.new["market"], observed_query="구독 환불",

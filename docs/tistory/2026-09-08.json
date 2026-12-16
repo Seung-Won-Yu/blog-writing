@@ -6,6 +6,7 @@
     "찢어지고 얼룩진 QR코드를 휴대폰으로 읽어 내는 하루: 검은 칸 몇 개가 사라졌는데도 휴대폰은 어떻게 같은 주소를 알아볼…"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-08",
   "publish_date": "2026-09-08",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-08-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-08-adfit.html",
   "source_sha256": "c6df43a3f12c068a70f17abb5d9c6905e975a9d09add35ef2d7c3532561767ac",
-  "html_sha256": "b604d5bb676fa884ca6d78e95a844f622633cbf5dbc53a66517c3ce7adf9fb9e",
-  "adfit_sha256": "b5c186a32e4f2bbcba16d5dc12225b56353fdd0309c0547a6b794292671f249f",
+  "html_sha256": "07de32635ba6cfcb9685504ed3b586ba69b0dbc28e96dce6bf5c18be17a0ac93",
+  "adfit_sha256": "97bf5d3d6e11c594a6f54fc19d4834e3f998a0af9595d63fdab2e20038c806b4",
   "image_assets": [
     {
       "kind": "cover",

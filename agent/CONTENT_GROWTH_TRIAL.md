@@ -8,7 +8,8 @@
 신규는 선정한 `market.group`을 `editorial.market_group`에 보존한다.
 [발행 분류 규칙](../blog_pipeline/publishing/tistory_category.py)이 도우미와 미리보기의 분류를 결정한다.
 기존 발행분은 [기존 분류표](../config/tistory_legacy_categories.json)를 사용한다.
-기존 글의 편집 역할과 발행일은 그대로 둔다.
+기존 글의 편집 역할과 발행일은 그대로 둔다. 생활 글은 30초 요약 위에도 독자용 분류를 표시한다.
+최종 미리보기에서 상단, 30초 요약, 발행 도우미의 분류가 모두 일치하는지 확인한다.
 
 ## 목표와 편성
 

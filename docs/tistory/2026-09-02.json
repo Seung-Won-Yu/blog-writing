@@ -6,6 +6,7 @@
     "Aurora Store 익명 설치 요청이 Server busy 장벽 앞에서 멈추고 안전한 대체 경로를 고르는 장면: 앱은…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-09-02",
   "publish_date": "2026-09-02",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-09-02-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-02-adfit.html",
   "source_sha256": "adec7ee9a31b5ac7e80f59aea890b2aa30a5a419975899154f6db5de39ace784",
-  "html_sha256": "2a58bd441996724070da7bf4527c3bb5856cc07676630b0d3e0c7e8b4e0a6eef",
-  "adfit_sha256": "37f5324a4816af6b601893f6f4527debf5ebe67eb8e53847593b49dd3a49abe7",
+  "html_sha256": "0326f772c48b897d0bc23f6915ab83652718301154d799996d8536c80298be9c",
+  "adfit_sha256": "bc081406c61e65807dc6473672adfba64768f8d4e6b5fef44649cc5eb9a27d03",
   "image_assets": [
     {
       "kind": "cover",

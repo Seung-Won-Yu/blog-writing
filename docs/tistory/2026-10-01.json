@@ -6,6 +6,7 @@
     "1TB 저장장치 용량의 단위와 공간 사용: 1TB 용량은 왜 931로 보일까?"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "똑똑한 소비",
   "draft_id": "2026-10-01",
   "publish_date": "2026-10-01",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 똑똑한 소비",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-10-01-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-01-adfit.html",
   "source_sha256": "ba0e3864e4cf115e7b31dc7639f1e39a2070e8f292f496da664cb67f7f0e5cf1",
-  "html_sha256": "b3429201d6206ea4e44f9082031307b8951081a277c13307f84d1c9d855bf377",
-  "adfit_sha256": "1749bde82085e1a8f2230edc5f2c9833c5569a8af7cc0595c9c899ce11fea0bf",
+  "html_sha256": "53234964bb409656f908b83890f01c3148651c76ed348ff194bd568596d68f75",
+  "adfit_sha256": "c9fe766ec3ec694016973cb420147be17e76f15c688ada0f9ff158c5145be2a9",
   "image_assets": [
     {
       "kind": "cover",

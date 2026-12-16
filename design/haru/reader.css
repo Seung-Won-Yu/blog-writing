@@ -210,3 +210,40 @@
     gap: 10px;
   }
 }
+
+/* Keep editor-native posts on the same mobile reading grid as exported posts. */
+@media screen and (max-width:767px) {
+  #tt-body-page #wrap #content .post-cover {
+    padding-inline:0!important;
+  }
+  #tt-body-page #wrap #content .post-cover .inner {
+    width:100%!important;
+    box-sizing:border-box;
+  }
+  #tt-body-page #wrap #content #article-view:not(:has(.daily-digest-post)),
+  #tt-body-notice #wrap #content #article-view {
+    padding-inline:0!important;
+    box-sizing:border-box;
+  }
+  #wrap #article-view :is(pre,figure,video) {max-width:100%;box-sizing:border-box}
+  #wrap #article-view pre {overflow-x:auto}
+  #wrap #article-view .contents_style img:not(.emoji) {max-width:100%;height:auto}
+}
+/* A fixed-size placement can be wider than the text column. Keep creatives at native size. */
+#wrap #container #content .revenue_unit_wrap,
+#wrap #container #content .daily-digest-post > .ad-wp {
+  box-sizing:border-box;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overscroll-behavior-inline:contain;
+}
+#wrap #container #content .revenue_unit_wrap > .revenue_unit_item {
+  margin-inline:auto;
+}
+@media screen and (max-width:767px) {
+  #wrap #container #content .revenue_unit_wrap:has(.adfit) {
+    width:min(100vw, max(320px, 100%))!important;
+    max-width:100vw!important;
+    margin-inline:calc((100% - min(100vw, max(320px, 100%))) / 2)!important;
+  }
+}

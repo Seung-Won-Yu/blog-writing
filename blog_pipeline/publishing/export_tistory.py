@@ -23,7 +23,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .tistory_category import checklist_label, publication_category
+from .tistory_category import CATEGORIES, checklist_label, publication_category
 from .draft_identity import (
     category_for_content_type,
     category_for_identity,
@@ -679,8 +679,10 @@ def build_project_reader_aid(day):
     )
     if not quick_rows:
         return ""
+    category = publication_category(day)
     series = (
-        plain(day.get("series"))
+        (category if category in CATEGORIES.values() else "")
+        or plain(day.get("series"))
         or plain(day.get("content_label"))
         or "이 글의 핵심"
     )
@@ -946,7 +948,12 @@ def render_post(draft_id, day):
         weekly_lane = editorial_lane_for_identity(identity)
         lead_options = {}
         if content_type == "automation_case":
-            section_heading = identity.content_label
+            category = publication_category(day)
+            section_heading = (
+                "활용 방법과 선택 기준"
+                if category in CATEGORIES.values() and identity.content_label == "개발·AI 인사이트"
+                else identity.content_label
+            )
             analysis_label = (
                 "근거와 해설"
                 if editorial_lane_for_identity(identity) == "developer_insight"

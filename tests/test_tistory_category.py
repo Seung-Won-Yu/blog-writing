@@ -37,3 +37,13 @@ class TistoryCategoryTests(unittest.TestCase):
         self.assertEqual(page, render_preview_page(dict(meta, category="디지털 생활"), "본문"))
         future = dict(meta, draft_id="2026-12-17", tistory_category="생활 정보")
         self.assertIn('<span class="category">생활 정보</span>', render_preview_page(future, "본문"))
+
+    def test_life_summary_uses_public_category_and_keeps_archive_series(self):
+        from blog_pipeline.publishing.export_tistory import build_project_reader_aid
+        day = dict(content_type="daily_news", publish_date="2026-12-17",
+                   content_label="IT 트렌드 해설", reader_access={"quick_summary":["테스트"]})
+        for group, category in CATEGORIES.items():
+            day["editorial"] = {"market_group": group}
+            self.assertIn(f'class="digest-section-label">{category}</p>', build_project_reader_aid(day))
+        old = dict(day, publish_date="2026-07-01", series="프로젝트 제작기", episode=2)
+        self.assertIn("프로젝트 제작기 · 2편", build_project_reader_aid(old))

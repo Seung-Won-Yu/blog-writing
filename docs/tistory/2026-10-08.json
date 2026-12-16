@@ -6,6 +6,7 @@
     "RAM 공간 부족과 다른 성능 병목: RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?"
   ],
   "category": "궁금한 IT 원리",
+  "tistory_category": "똑똑한 소비",
   "draft_id": "2026-10-08",
   "publish_date": "2026-10-08",
   "content_type": "daily_news",
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 궁금한 IT 원리로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 똑똑한 소비",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?"
   ],
@@ -50,8 +51,8 @@
   "after_ad_html": "docs/tistory/2026-10-08-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-08-adfit.html",
   "source_sha256": "0ed32ae92c9e181f0fe21857a0075c6c7c0e2649bddad395401cbebd5edcc00f",
-  "html_sha256": "da95f8457e23e199d0bec06b47cb0660e32d8a07fcab97de9ccbbfa80e884180",
-  "adfit_sha256": "f082b079852182d36790e85af1e576f325ba5156bc72f6473b37950ef93d4393",
+  "html_sha256": "3679b792c3d3e6308c592081b966da5e80c511ee1ffc6bdd6d2f43de3d14f060",
+  "adfit_sha256": "e739c35088daf897f1a8a0630a4a92b3b2f5b9f65a22d0b5058b65e1f7b0ca33",
   "image_assets": [
     {
       "kind": "cover",

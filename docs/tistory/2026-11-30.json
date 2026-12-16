@@ -6,6 +6,7 @@
     "Windows 볼륨 확장과 인접 공간: 빈 공간이 있는데 왜 붙일 수 없을까?"
   ],
   "category": "개발 가이드",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-11-30",
   "publish_date": "2026-11-30",
   "content_type": "daily_news",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-11-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-30-adfit.html",
   "source_sha256": "f16700ce0e27ef185f8ff682d297e76422b939e1aaaf0c5d40d5593c92a3e2ca",
-  "html_sha256": "d6c3491000ad14b24eb0bcd115a59d6d60553bf7bc66cdf18188afa412124c79",
-  "adfit_sha256": "73634e33d68c65a6a38cefc826a418b4247d45b18bcffee8c7d952ca92a0b743",
+  "html_sha256": "7d09c199ee29d9ea52a776192436fabf26452dc8ab43fbcc0aad6380e8dc9731",
+  "adfit_sha256": "d8671306563c7a214eb0659cf361b690db7341274d1bc16ba85d88329fa0d1ae",
   "image_assets": [
     {
       "kind": "cover",
