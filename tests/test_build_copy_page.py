@@ -777,7 +777,7 @@ class CopyPageTests(unittest.TestCase):
         self.assertIn('els.previewFrame.setAttribute("src", currentPreviewPath);', html)
         self.assertIn('showingPreview && !els.previewFrame.hasAttribute("src")', html)
         self.assertIn('els.previewButton.addEventListener("click"', html)
-        self.assertIn('doc.scrollingElement.scrollTop += article.getBoundingClientRect().top', html)
+        self.assertIn('doc?.querySelector("#content > .inner > .post-cover")?.remove()', html)
         self.assertNotIn('#article-view"', html.split('currentPreviewPath = draft.preview_path')[1].split('setPreviewMode(true)')[0])
         self.assertNotIn("updatePreviewNote", html)
         self.assertIn('els.previewPane.hidden = !showingPreview;', html)

@@ -734,14 +734,10 @@ def render(drafts, skin_contract=None):
       return true;
     }}
 
-    // A fragment navigation would scroll the entire desk past the copy controls.
-    // Move only the embedded preview. Standalone previews retain their title.
+    // The desk already shows the title. Keep the standalone preview intact.
     els.previewFrame.addEventListener("load", () => {{
       const doc = els.previewFrame.contentDocument;
-      const article = doc?.getElementById("article-view");
-      if (article && doc.scrollingElement) {{
-        doc.scrollingElement.scrollTop += article.getBoundingClientRect().top;
-      }}
+      doc?.querySelector("#content > .inner > .post-cover")?.remove();
     }});
 
     function setPreviewMode(showingPreview) {{
