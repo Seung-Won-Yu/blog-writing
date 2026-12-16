@@ -61,6 +61,19 @@ class TestLife(unittest.TestCase):
             path.write_text(json.dumps(dict(inbox, day="2026-12-15")))
             self.assertEqual(life_shortlist(root, DAY, [], [])[1], [])
 
+    def test_tracking_variants_and_publishers_across_feeds(self):
+        def fetch(url):
+            if "news.google.com" not in url:
+                return "<rss/>"
+            return feed([("반품 배송비 확인 - 매체 A", DAY), ("통신비 지원 신청 - 매체 B", DAY),
+                         ("반품 수거 날짜 - 매체 C", DAY), ("반품 배송비 확인 - 매체 D", DAY)]
+                        ).replace("/0</link>", "/0?utm_source=abc</link>").replace("/2</link>", "/0#part</link>")
+        result = collect(CONFIG, NOW, fetch)
+        self.assertEqual({r["publisher"] for r in result["candidates"]}, {"매체 A", "매체 B"})
+        self.assertTrue(any("utm_source=abc" in r["url"] for r in result["candidates"]))
+        self.assertTrue(all(" - " not in r["title"] for r in result["candidates"]))
+        self.assertGreater(sum(v["duplicates"] for v in result["sources"].values()), 0)
+
     def setUp(self):
         self.evidence = dict(basis="external", checked_on=str(DAY), question="반품 배송비는 언제 면제되나요?",
             question_url="https://community.example.org/question", official_url="https://example.com/policy",

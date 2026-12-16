@@ -2,7 +2,7 @@
   {
     "slug": "java-star-patterns",
     "title": "Java 별찍기 완전정리: 이중 for문으로 삼각형·역삼각형·피라미드 출력",
-    "category": "자격증·공부 아카이브 / Java 기초",
+    "category": "개발·자격증 노트/Java 기초",
     "tags": [
       "Java",
       "별찍기",
@@ -32,7 +32,7 @@
   {
     "slug": "java-method-examples",
     "title": "Java 메서드 예제 3가지: 계산기·가운데 글자·거듭제곱 구현",
-    "category": "자격증·공부 아카이브 / Java 기초",
+    "category": "개발·자격증 노트/Java 기초",
     "tags": [
       "Java",
       "Java 메서드",
@@ -59,7 +59,7 @@
   {
     "slug": "java-array-practice",
     "title": "Java 배열 문제 풀이: 조건 필터링·오름차순 정렬·가장 가까운 두 수",
-    "category": "자격증·공부 아카이브 / Java 기초",
+    "category": "개발·자격증 노트/Java 기초",
     "tags": [
       "Java",
       "Java 배열",

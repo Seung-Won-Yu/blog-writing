@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-from .build_copy_page import esc, json_for_script
+from .build_copy_page import desk_file, desk_header, esc, json_for_script
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -90,7 +90,7 @@ def render(posts):
         for index, post in enumerate(posts, start=1)
     )
     empty = '<p class="empty">준비된 보강글이 없습니다.</p>'
-    template = """<!doctype html>
+    template = r"""<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -146,30 +146,6 @@ def render(posts):
       border-top: 4px solid var(--accent);
       border-bottom: 1px solid var(--line);
       background: var(--paper);
-    }
-    .desk-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .desk-nav a {
-      display: inline-flex;
-      min-height: 36px;
-      align-items: center;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: #fff;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .desk-nav a[aria-current="page"] {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
     }
     .eyebrow {
       margin: 0 0 6px;
@@ -423,18 +399,20 @@ def render(posts):
       .wrap { width: calc(100% - 12px); }
       .steps { display: grid; }
     }
+    __HEADER_STYLE__
+    .masthead {border:0;background:none;padding:10px 0 20px}
+    .steps,.panel {border-radius:12px;overflow:hidden}
+    .wrap {width:min(1320px,93%)}
+    .btn,.post-button {border-radius:8px}
+    .panel-title {background:#f1f7f3}
   </style>
 </head>
 <body>
+  __HEADER__
   <div class="wrap">
-    <nav class="desk-nav" aria-label="발행 도구">
-      <a href="./">데일리 뉴스 발행</a>
-      <a href="integration.html" aria-current="page">보강글 발행 도우미</a>
-    </nav>
     <header class="masthead">
-      <p class="eyebrow">TISTORY PUBLISHING HELPER</p>
       <h1>티스토리 보강글 발행 도우미</h1>
-      <p class="lead">위에서부터 차례대로 따라 하면 됩니다. 글을 고르고, 안내된 이미지를 올린 뒤 이미지·광고 태그만 붙여 넣으면 최종 HTML이 완성됩니다.</p>
+      <p class="lead">이전 Java 보강글 3편의 조립 기록입니다. 새 예약글은 글 발행 도우미에서 확인하세요. 재조립할 때만 위에서부터 차례대로 진행하세요.</p>
     </header>
     <div class="steps" aria-label="사용 순서">
       <span data-step="1">발행할 글 선택</span>
@@ -456,7 +434,7 @@ def render(posts):
             <div class="field"><span class="field-label">제목</span><span class="field-value title-value" id="title"></span><button class="btn dark" type="button" data-copy="title">복사</button></div>
             <div class="field"><span class="field-label">카테고리</span><span class="field-value" id="category"></span><button class="btn" type="button" data-copy="category">복사</button></div>
             <div class="field"><span class="field-label">태그</span><span class="field-value" id="tags"></span><button class="btn" type="button" data-copy="tags">복사</button></div>
-            <div class="field"><span class="field-label">예약 발행</span><span class="field-value" id="scheduledAt"></span><span></span></div>
+            <div class="field"><span class="field-label">기존 예약일</span><span class="field-value" id="scheduledAt"></span><span></span></div>
             <div class="field"><span class="field-label">통합 원문 ID</span><span class="field-value" id="sourceIds"></span><span></span></div>
           </section>
 
@@ -491,7 +469,7 @@ def render(posts):
             <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
             <button class="btn dark" type="button" id="finalCopyButton" data-copy="final" disabled>최종 HTML 복사</button>
           </div>
-          <p class="manual-help"><strong>중요:</strong> 완성 코드를 티스토리 HTML 모드에 전체 붙여넣은 뒤 기본모드로 돌아가지 마세요. 예약 저장 확인 후에만 원문 삭제가 가능합니다.</p>
+          <p class="manual-help"><strong>중요:</strong> 완성 코드를 티스토리 HTML 모드에 전체 붙여넣은 뒤 기본모드로 돌아가지 마세요. 기존 공개 글과 원문은 그대로 유지하세요.</p>
           <section class="final-result" id="finalResult" hidden>
             <section class="publish-checklist" aria-label="마지막 발행 순서">
               <h2>최종 HTML이 완성됐습니다</h2>
@@ -499,7 +477,7 @@ def render(posts):
                 <li><strong>최종 HTML 복사</strong>를 누릅니다.</li>
                 <li>티스토리 HTML 모드 본문을 전체 선택하고 붙여 넣습니다.</li>
                 <li>기본모드로 돌아가지 않고 제목·카테고리·태그·예약 시간을 입력합니다.</li>
-                <li>예약 저장이 확인된 다음에만 아래 원문을 삭제합니다.</li>
+                <li>같은 글이 이미 공개되어 있는지 확인하세요.</li>
               </ol>
             </section>
             <label class="sr-only" for="finalHtml">최종 티스토리 본문 HTML</label>
@@ -509,7 +487,7 @@ def render(posts):
             </section>
 
             <details class="delete-details">
-              <summary>예약 저장 확인 후 삭제할 원문 URL</summary>
+              <summary>참고용 원문 URL</summary>
               <ul class="delete-list" id="deleteList"></ul>
             </details>
           </section>
@@ -837,7 +815,9 @@ def render(posts):
 </html>
 """
     return (
-        template.replace("__BUTTONS__", buttons or empty)
+        template.replace("__HEADER_STYLE__", desk_file("header.css"))
+        .replace("__HEADER__", desk_header("integration.html"))
+        .replace("__BUTTONS__", buttons or empty)
         .replace("__PAYLOAD__", payload)
         .replace("__FIRST_SLUG__", json_for_script(first_slug))
     )

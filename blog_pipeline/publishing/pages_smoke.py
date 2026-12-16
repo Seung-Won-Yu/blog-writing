@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 
@@ -33,7 +34,7 @@ def _fetch(url, timeout):
         url,
         headers={
             "User-Agent": "blog-writing-pages-smoke/1.0",
-            "Accept": "text/html",
+            "Accept": "text/html, image/*",
             "Cache-Control": "no-cache",
         },
     )
@@ -93,6 +94,39 @@ def verify_public_page(
     }
 
 
+def verify_desk_images(page, directory, *, url, **options):
+    """Verify the actual files behind every image on the newest work date."""
+    prefix = b"\n    const drafts = "
+    if prefix not in page:
+        return []
+    drafts = json.loads(page.split(prefix, 1)[1].split(b";\n", 1)[0])
+    if not drafts:
+        return []
+    latest = drafts[0].get("refreshed_on") or drafts[0]["publish_date"]
+    assets = set()
+    for draft in drafts:
+        if (draft.get("refreshed_on") or draft["publish_date"]) != latest:
+            continue
+        if not draft["image_assets"]:
+            raise ValueError(f"missing images for {draft['draft_id']}")
+        for asset in draft["image_assets"]:
+            relative = unquote(asset.get("preview_src", ""))
+            path = (directory / relative).resolve()
+            root = (directory / "tistory/assets").resolve()
+            if (not relative.startswith("tistory/assets/") or not path.is_relative_to(root)
+                    or not path.is_file() or path.suffix.lower() not in {".webp", ".jpg", ".jpeg", ".png"}
+                    or ".." in relative.split("/") or "\\" in relative):
+                raise ValueError(f"invalid desk image for {draft['draft_id']}")
+            assets.add(relative)
+
+    def verify(relative):
+        return verify_public_page(url=urljoin(url, quote(relative)),
+                                  expected_bytes=(directory / relative).read_bytes(), **options)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(verify, sorted(assets)))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="배포된 Pages 발행 도우미가 CI 산출물과 같은지 확인합니다."
@@ -106,14 +140,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         expected = Path(args.expected_file).read_bytes()
-        result = verify_public_page(
-            url=args.url,
-            expected_bytes=expected,
-            cache_key=args.cache_key,
-            max_attempts=args.max_attempts,
-            delay_seconds=args.delay_seconds,
-            timeout_seconds=args.timeout_seconds,
-        )
+        expected = Path(args.expected_file)
+        page = expected.read_bytes()
+        options = dict(url=args.url, cache_key=args.cache_key, max_attempts=args.max_attempts,
+                       delay_seconds=args.delay_seconds, timeout_seconds=args.timeout_seconds)
+        result = verify_public_page(expected_bytes=page, **options)
+        if result["status"] == "COMPLETE" and expected.name == "index.html":
+            checks = verify_desk_images(page, expected.parent, **options)
+            failed = [check["url"] for check in checks if check["status"] != "COMPLETE"]
+            result["checked_images"] = len(checks)
+            if failed:
+                result.update(status="REMOTE_PUSHED_VERIFY_PENDING", error="image_mismatch", failed_images=failed)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

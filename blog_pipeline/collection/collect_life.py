@@ -5,7 +5,8 @@ from datetime import datetime, timedelta
 from html import unescape
 import json
 import re
-from urllib.parse import quote
+from unicodedata import normalize
+from urllib.parse import parse_qsl, quote, urlsplit
 from http.client import HTTPException
 from zoneinfo import ZoneInfo
 
@@ -43,6 +44,32 @@ def policy_items(text):
     return rows
 
 
+PRACTICAL = re.compile(
+    r"방법|어떻게|언제|필요|조회|확인|신청|오류|안\s*될|줄이|실수|주의|하는 법|"
+    r"대상|조건|기한|준비물|환급|취소 수수료|면제|해결|how to|why ", re.I)
+
+
+def link_key(value):
+    """Deduplicate tracking variants without rewriting the original evidence URL."""
+    try:
+        url = urlsplit(value)
+        if url.scheme != "https" or not url.hostname or url.username is not None:
+            return None
+        params = tuple(sorted((k, v) for k, v in parse_qsl(url.query, keep_blank_values=True)
+                              if not k.lower().startswith("utm_") and k.lower() not in {"gclid", "fbclid"}))
+        return url.hostname, url.port or 443, url.path, params
+    except (ValueError, TypeError):
+        return None
+
+
+def headline_parts(title, source):
+    text = " ".join(normalize("NFKC", title).split())
+    headline, sep, outlet = text.rpartition(" - ")
+    if sep and source.startswith("국내 뉴스 "):
+        return headline, outlet.strip(" :") or source
+    return text, source
+
+
 def collect(config, now, fetch=fetch_url):
     """Keep recent headlines as leads only. One feed failure must not block the rest."""
     day = now.astimezone(KST).date()
@@ -64,40 +91,54 @@ def collect(config, now, fetch=fetch_url):
     with ThreadPoolExecutor(max_workers=5) as pool:
         for name, items, error in pool.map(read, sources(config)):
             health[name] = {"received": len(items), "matched": 0, "error": error}
+            health[name]["duplicates"] = 0
             for item in items:
-                if not item["published_at"] or not item["url"].startswith("https://"):
+                link = link_key(item.get("url"))
+                try:
+                    when = datetime.fromisoformat(item.get("published_at", ""))
+                except (TypeError, ValueError):
                     continue
-                when = datetime.fromisoformat(item["published_at"])
-                if not now - timedelta(days=14) <= when <= now:
+                if not link or not when.tzinfo or not now - timedelta(days=14) <= when <= now:
                     continue
-                title = item["title"]
+                title, publisher = headline_parts(item["title"], name)
                 if re.search(r"학교 전기|교육청|산업계|전기차|신제품|사양 유출|출시|특가|"
                              r"\d+% off|deals? of the day|earbuds|specs leak|rumou?r|[0-9]+MP", title, re.I):
                     continue
                 key = re.sub(r"[^가-힣a-z0-9]", "", title.split(" - ")[0].casefold())
-                if not key or key in seen or item["url"] in seen:
+                if not key:
+                    continue
+                if key in seen or link in seen:
+                    health[name]["duplicates"] += 1
                     continue
                 topics = [k for k, pattern in patterns.items() if pattern.search(title)]
                 if not topics:
                     continue
                 topic = next((k for k in focus if k in topics), topics[0])
-                seen.update((key, item["url"]))
+                seen.update((key, link))
                 health[name]["matched"] += 1
-                rows.append(dict(topic=topic, source=name, title=title[:240], url=item["url"],
-                                 published_at=item["published_at"], in_focus=topic in focus))
+                rows.append(dict(topic=topic, source=name, publisher=publisher, title=title[:240], url=item["url"],
+                                 published_at=when.astimezone(KST).isoformat(), in_focus=topic in focus))
     rows.sort(key=lambda x: x["published_at"], reverse=True)
     # Prefer practical questions over product announcements of equal relevance.
-    rows.sort(key=lambda x: not re.search("방법|어떻게|언제|필요|조회|확인|신청|오류|안될|줄이|실수|주의|하는 법|how to|why ", x["title"], re.I))
-    # Interleave topics and publishers so one launch cannot fill the front page.
+    rows.sort(key=lambda row: not PRACTICAL.search(row["title"]))
+    # Re-evaluate after each pick. A syndicator can appear in several search feeds.
+    # Keep all other leads for the underrepresented-category pass.
     counts, publishers = {}, {}
+    first = []
+
+    def priority(row):
+        return (max(counts.get(row["topic"], 0), publishers.get(row["publisher"], 0) // 2),
+                not row["in_focus"], not PRACTICAL.search(row["title"]),
+                publishers.get(row["publisher"], 0))
+
+    while rows and len(first) < 18:
+        pick = min(rows, key=priority)
+        rows.remove(pick)
+        first.append(pick)
+        for counter, key in ((counts, pick["topic"]), (publishers, pick["publisher"])):
+            counter[key] = counter.get(key, 0) + 1
+    rows = first + rows
     for row in rows:
-        topic, publisher = row["topic"], row["source"]
-        row["rank_group"] = max(counts.get(topic, 0), publishers.get(publisher, 0) // 2)
-        counts[topic] = counts.get(topic, 0) + 1
-        publishers[publisher] = publishers.get(publisher, 0) + 1
-    rows.sort(key=lambda x: (x["rank_group"], not x["in_focus"]))
-    for row in rows:
-        del row["rank_group"]
         row["signal"] = ("trend" if row["source"] == "Google 트렌드 한국" else
                          "policy" if row["source"] == "정책브리핑" else "lead")
     return dict(day=str(day), fetched_at=now.isoformat(), focus=focus, sources=health,

@@ -79,7 +79,7 @@ class IntegrationPageTests(unittest.TestCase):
                 {
                     "slug": "sample",
                     "title": "Java 예제 통합",
-                    "category": "자격증·공부 아카이브 / Java 기초",
+                    "category": "개발·자격증 노트/Java 기초",
                     "tags": "Java, 예제",
                     "scheduled_at": "2026-07-17 오전 9시",
                     "source_ids": [1, 2],
@@ -133,7 +133,7 @@ class IntegrationPageTests(unittest.TestCase):
         self.assertIn('data-copy="final" disabled', page)
         self.assertIn('document.execCommand("copy")', page)
         self.assertIn("기본모드로 돌아가지 마세요", page)
-        self.assertIn("예약 저장 확인 후에만 원문 삭제", page)
+        self.assertIn("기존 공개 글과 원문은 그대로 유지하세요.", page)
         self.assertIn('copyText(current.image_location, "이미지 경로")', page)
 
     def test_real_posts_use_korean_image_names_and_explain_image_location(self):
