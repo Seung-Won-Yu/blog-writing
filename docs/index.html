@@ -28,7 +28,7 @@
 @media(max-width:365px){.topbar .brand{font-size:15px}.topbar .write{font-size:12px}}
     :root {--ink:#172623;--muted:#596b66;--green:#00654e;--lime:#e6f3ed;--line:#dde5e1;--paper:#fff;--soft:#f6f8f7}
 * {box-sizing:border-box}
-body {margin:0;color:var(--ink);background:var(--soft);font:15px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
 p,h1,h2 {margin:0}
 h1,h2 {line-height:1.35;letter-spacing:-.04em;font-size:21px;font-weight:760}
 button,select,input,textarea {font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;min-width:0}
@@ -40,41 +40,42 @@ button:disabled {opacity:.5;cursor:default}
 [hidden],.field[hidden],.draft-btn[hidden],textarea[hidden], .preview-pane[hidden] { display: none; }
 .icon {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .sr-only {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-/* Keep the library and selected draft on a common baseline. */
-.topbar .tools a {min-height:58px}
-.topbar .brand {font-size:18px}
-.brand svg {width:32px}
-.workspace {display:grid;grid-template-columns:clamp(310px,26vw,360px) minmax(0,1fr);width:min(1320px,93%);margin:18px auto 36px;gap:clamp(22px,2.3vw,36px);align-items:start}
-.library {position:sticky;top:12px;min-width:0}
-.library-head,.section-head,.action-row,.search,.btn,.copy,.viewer-head,.viewer-actions,.checks,#coverDownload,#quickDownload,.preview-heading {display:flex;align-items:center;gap:8px}
-.library-head,.section-head {min-height:36px;margin-bottom:10px}
-.library-head h2,.section-head h1,.preview-heading h2 {font-size:18px;font-weight:700;letter-spacing:-.03em}
+/* Manuscripts and reading surface */
+.top-inner,.workspace {width:min(1420px,93%);margin-inline:auto}
+.topbar .tools a {min-height:64px}
+.brand svg {width:34px}
+.workspace {display:grid;grid-template-columns:clamp(332px,28vw,396px) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:start;padding-bottom:44px}
+main {min-width:0;padding-top:22px}
+.library {position:sticky;top:0;min-width:0;padding:22px clamp(18px,2vw,32px) 0 0;border-right:1px solid var(--line)}
+.library-head,.section-head,.action-row,.search,.btn,.copy,.viewer-head,.viewer-actions,.gallery-heading,#coverDownload,#quickDownload,.preview-heading {display:flex;align-items:center;gap:10px}
+.library-head,.section-head {min-height:40px;margin-bottom:12px}
+.library-head h2,.preview-heading h2 {font-size:21px;font-weight:730;letter-spacing:-.035em}
 .library-head h2,.section-head #workDate,.preview-heading h2 {margin-right:auto}
-#count,#workDate {font-size:13px;letter-spacing:0;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-.library-head button,summary,#fullPreview {font-size:14px;font-weight:570}
+#count,#workDate {font-size:15px;letter-spacing:0;font-weight:520;color:var(--muted);font-variant-numeric:tabular-nums}
+.library-head button,summary,#fullPreview {font-size:15px;font-weight:590}
+.library-head button {min-height:40px}
 #toggleLibrary {display:none}
-.filters {display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:7px}
-.search,select {border:1px solid #d4ded9;background:white;border-radius:7px;height:39px;padding:0 10px;width:100%;font-size:14px}
+.filters {display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px}
+.search,select {border:1px solid #cbd6d2;background:white;border-radius:8px;height:44px;padding:0 11px;width:100%;font-size:15px}
 .search {color:var(--muted);min-width:0;gap:5px}
 .search:focus-within {border-color:var(--green)}
 .search input {flex:1;color:var(--ink);padding:0}
 .search input::placeholder {color:#63746e}
 select {appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23344842' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 7px center/18px;padding-right:24px;font-weight:550;text-overflow:ellipsis}
-.drafts {position:relative;margin:12px 0 0;overflow:auto;max-height:max(240px,calc(100dvh - 193px));scrollbar-width:thin;scrollbar-color:#c9d5cf transparent;overscroll-behavior:contain}
-.draft-group-title {position:absolute;top:0;left:0;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.draft-group {border-bottom:1px solid var(--line)}
-.draft-btn {width:100%;display:block;text-align:left;color:var(--ink);border-left:3px solid transparent;padding:9px 12px 10px;overflow-wrap:anywhere}
+.drafts {position:relative;margin-top:12px;overflow:auto;max-height:max(260px,calc(100dvh - 208px));scrollbar-width:thin;scrollbar-color:#c9d5cf transparent;overscroll-behavior:contain}
+.draft-group {padding:10px 6px 0 0}
+.draft-group-title {display:flex;align-items:center;gap:12px;font-size:14px;font-weight:590;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 4px}
+.draft-group-title:after {content:"";flex:1;border-top:1px solid var(--line)}
+.draft-btn {width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px;text-align:left;color:var(--ink);padding:12px 10px;border-radius:8px;overflow-wrap:anywhere}
 .draft-btn:focus-visible {outline-offset:-3px}
-.draft-btn:hover {background:#eef3f0}
-.draft-btn.is-active {background:#e2f1ea;border-color:var(--green);color:#053e33;border-radius:0 7px 7px 0}
-.draft-info {display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
-.draft-btn time {letter-spacing:0;font-variant-numeric:tabular-nums}
-.topic {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badge {flex-shrink:0;background:#d7eee4;color:#075d48;font-size:12px;line-height:20px;font-weight:690;padding:0 6px;border-radius:5px}
-.badge[data-kind="보완"] {background:#f6ebd5;color:#805618}
+.draft-btn:hover {background:var(--soft)}
+.draft-btn.is-active {background:#e4f3ed;color:#053e33;box-shadow:inset 3px 0 var(--green)}
+.badge {flex-shrink:0;background:#d3ede2;color:#075d48;font-size:13px;line-height:23px;font-weight:650;padding:0 8px;text-align:center;border-radius:5px;white-space:nowrap}
+.draft-btn .badge {padding:0;margin-top:1px}
+.badge[data-kind="보완"] {background:#faf0dc;color:#865618}
 .badge:empty {display:none}
-.draft-title {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4;font-size:15px;font-weight:550;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
-.is-active .draft-title {font-weight:680}
+.draft-title {font-size:17px;font-weight:540;letter-spacing:-.025em;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.is-active .draft-title {font-weight:690}
 #noMatch {color:var(--muted);text-align:center}
 #noMatch button {display:block;margin:12px auto;text-decoration:underline}
 .guide {position:relative;color:var(--muted)}
@@ -89,32 +90,34 @@ details[open]>summary:after {transform:rotate(225deg);margin-top:7px}
 .notice,.skin-contract.is-error strong,#imageState.failed {color:#a2391b}
 .notice {padding:9px 14px;background:#fff5dc;margin-bottom:8px;border-radius:7px;font-size:14px;font-weight:550}
 .notice a {text-decoration:underline;margin-left:6px}
-.sheet,.preview-pane,.code-output {background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.fields {padding:0 20px}
-.field {display:grid;grid-template-columns:74px minmax(0,1fr) 86px;gap:16px;align-items:center;min-height:50px;padding:7px 0;overflow-wrap:anywhere;font-weight:480}
-.field+.field {border-top:1px solid #e7edea}
-.field:first-child {padding-block:14px}
-.label {color:var(--muted);font-size:14px;font-weight:580}
-#title {font-size:clamp(20px,1.55vw,22px);font-weight:700;letter-spacing:-.035em;line-height:1.4;word-break:keep-all;text-wrap:pretty}
-#tags {line-height:1.55;word-break:keep-all}
-.copy,#quickDownload {justify-self:end;justify-content:center;gap:5px;border:1px solid #d6e0db;border-radius:7px;color:#23453c;background:white;font-size:14px;font-weight:570;min-height:35px;width:76px}
-.copy .icon,#quickDownload .icon {width:16px;height:16px}
-#quickDownload {width:86px}
+/* Give the title and artwork the full reading width. */
+.field {display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:12px;align-items:center;overflow-wrap:anywhere;font-weight:500}
+.headline {grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding-bottom:20px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+#title {font-size:clamp(25px,2vw,30px);font-weight:730;letter-spacing:-.04em;line-height:1.38;word-break:keep-all;text-wrap:balance}
+.label {color:var(--muted);font-size:15px;font-weight:560}
+#category,#tags {line-height:1.65;word-break:keep-all;padding-block:6px}
+.copy,#quickDownload {justify-self:end;justify-content:center;gap:5px;border-radius:7px;color:#37574d;font-size:15px;font-weight:570;min-height:44px;min-width:44px}
+.headline .copy {padding:0 10px;border:1px solid #d6e0db;white-space:nowrap}
 .copy:hover,#quickDownload:hover,.btn:not(.primary):hover {background:var(--lime);color:var(--green)}
-.pictures {padding:10px 0 7px}
-#strip {display:flex;gap:12px;overflow:auto;padding:3px;margin:-3px}
-#strip button {flex:0 0 clamp(64px,7vw,92px);font-size:12px;font-weight:560;color:var(--muted);border-radius:6px;cursor:zoom-in}
+.pictures {display:block;margin-top:9px;padding:6px 0 16px;border-top:1px solid var(--line)}
+.gallery-heading {margin-bottom:6px;font-size:15px;font-weight:600;flex-wrap:wrap}
+#quickDownload {margin-left:auto;padding:0 8px;color:var(--green)}
+#strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
+@media(min-width:681px){
+  #strip:has(>button:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #strip:has(>button:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+#strip button {font-size:14px;font-weight:540;color:var(--muted);border-radius:8px;cursor:zoom-in}
 #strip button:disabled {cursor:default;color:#a2391b;opacity:1}
-#strip img {display:block;width:100%;aspect-ratio: 1200 / 630;object-fit:contain;border-radius:6px;background:#f3f5f4;margin-bottom:3px;outline:1px solid #1833251f;outline-offset:-1px}
+#strip img {display:block;width:100%;aspect-ratio: 1200 / 630;object-fit:contain;border-radius:8px;background:#f4f6f5;margin-bottom:7px;outline:1px solid #1833251f;outline-offset:-1px}
 #strip button:hover img {outline:2px solid var(--green)}
 #coverDownload:not([href]),#quickDownload:not([href]) {visibility:hidden}
-.action-row {padding:12px 20px;border-top:1px solid var(--line);background:#fbfdfc;gap:10px;flex-wrap:wrap}
-.checks {margin-right:auto;font-size:13px;color:var(--muted);overflow-wrap:anywhere;max-width:100%;flex-wrap:wrap;gap:3px 12px}
-.review-gate {font-weight:600;color:#974117;font-size:14px}
+.action-row {position:sticky;top:0;z-index:2;padding:12px 0;border-block:1px solid var(--line);background:white;flex-wrap:wrap}
+.review-gate {margin-right:auto;font-weight:600;color:#974117;font-size:15px;overflow-wrap:anywhere}
 .review-gate[data-ready=true] {color:var(--green)}
-.review-gate[data-ready=true]:before {content:"✓";margin-right:5px}
+.review-gate[data-ready=true]:before {content:"✓";margin-right:6px}
 #retry {text-decoration:underline}
-.btn {padding:0 15px;min-height:40px;justify-content:center;border:1px solid #cdd8d1;color:var(--ink);font-size:14px;border-radius:8px;background:white}
+.btn {padding:0 17px;min-height:44px;justify-content:center;border:1px solid #cdd8d1;color:var(--ink);font-size:15px;border-radius:8px;background:white}
 .primary {background:var(--green);color:white;border-color:var(--green)}
 .primary:enabled:hover {background:#004e3c}
 #imageViewer {width:min(960px,94vw);max-height:94dvh;padding:0;border:0;border-radius:14px;background:white;color:var(--ink)}
@@ -130,8 +133,8 @@ body:has(#imageViewer[open]) {overflow:hidden}
 #coverPreview {max-width:100%;max-height:calc(90dvh - 154px);object-fit:contain}
 .status:not(:empty) {position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#173e34;color:white;font-size:14px;padding:12px 20px;border-radius:10px;z-index:4;max-width:92%;width:max-content;box-shadow:0 4px 18px #13241e26;pointer-events:none}
 .status[data-kind=error]:not(:empty) {position:static;transform:none;background:#fff2e7;color:#913818;margin-top:12px;box-shadow:none}
-.preview-heading {margin:10px 0 6px;gap:18px;flex-wrap:wrap}
-.preview-heading h2 {font-size:17px}
+.preview-heading {margin:18px 0 0;gap:20px;flex-wrap:wrap}
+#viewTitle {scroll-margin-top:105px}
 .options {color:var(--muted)}
 .options summary {width:fit-content;min-height:40px}
 .preview-heading:has(.options[open]) {display:grid;grid-template-columns:1fr auto;gap:6px}
@@ -142,68 +145,67 @@ body:has(#imageViewer[open]) {overflow:hidden}
 .ad-input,.code-output {width:100%;font:13px/1.6 ui-monospace,monospace;resize:vertical;padding:14px;color:var(--ink);overflow:auto}
 .ad-input {border:1px solid var(--line);border-radius:8px;height:92px;margin:8px 0}
 .preview-pane {background:white}
+.code-output {margin-top:14px;border:1px solid var(--line);border-radius:8px}
 .preview-frame,.code-output {height:80vh;min-height:460px}
 .preview-frame {display:block;width:100%;border:none}
 @media(max-width:1160px){
-  .workspace {grid-template-columns:292px minmax(0,1fr);gap:18px;width:95%}
-  .filters {grid-template-columns:minmax(0,1fr) 115px}
-  .search,select {font-size:13px;padding-left:8px}
-  .fields {padding:0 14px}
-  .field {grid-template-columns:62px minmax(0,1fr) 86px;gap:10px}
-  .checks {display:block}
-  .action-row {padding:10px 14px}
+  .workspace {grid-template-columns:315px minmax(0,1fr);gap:26px}
+  .library {padding-right:14px}
+  .filters {grid-template-columns:minmax(0,1fr) 117px}
+  .search,select {font-size:14px;padding-left:8px}
+  .draft-title {font-size:16px}
+  .field:not(.headline) {grid-template-columns:66px minmax(0,1fr) 44px}
+  #strip {gap:12px}
+  .btn {padding:0 12px}
 }
 @media(max-width:960px){
-  .workspace {display:block;width:94%;margin-top:8px}
-  .library {position:static;margin-bottom:6px;border-bottom:1px solid var(--line)}
-  .library-head {gap:18px;margin-bottom:4px}
-  .library-head h2 {font-size:17px}
-  .library-head button {min-height:40px}
+  .workspace {display:block;width:92%}
+  main {padding-top:10px}
+  .library {position:static;padding:6px 0;border:0;border-bottom:1px solid var(--line)}
+  .library-head {gap:18px;margin:0}
+  .library-head h2 {font-size:18px}
+  .library-head button {min-height:44px}
   #toggleLibrary {display:block;color:var(--ink)}
   .library:not(.expanded) #archive {display:none}
-  .drafts {max-height:42dvh}
-  .filters {grid-template-columns:minmax(0,1fr) 136px}
+  .drafts {max-height:46dvh}
+  .filters {grid-template-columns:minmax(0,1fr) 136px;margin-top:8px}
   .search input,select {font-size:16px}
-  .checks {display:flex}
 }
 @media(max-width:820px){
-  .topbar .tools a {min-height:40px}
+  .topbar .tools a {min-height:44px}
 }
 @media(max-width:680px){
   .topbar .brand {font-size:16px}
-  .section-head {margin:0 0 6px;gap:6px;flex-wrap:wrap}
-  .section-head h1 {font-size:16px}
+  .section-head {margin:0 0 6px;gap:8px;flex-wrap:wrap}
   .section-head .guide {margin-left:auto}
-  .section-head #workDate {font-size:12px}
+  .section-head #workDate {font-size:14px}
   .section-head:has([data-kind="보완"]) #workDate {order:5;width:100%}
-  .fields {padding:0 12px}
-  .field {grid-template-columns:minmax(0,1fr) 65px;gap:3px 8px;align-items:center;padding:8px 0;font-size:14px}
-  .field .label {font-size:12px;grid-column:1;line-height:1.3}
-  .field>:nth-child(2) {grid-column:1}
-  .field .copy {grid-column:2;grid-row:1/3;width:65px;min-height:40px;font-size:13px}
-  .field:first-child {padding-top:5px;gap:0 8px}
-  .field:first-child .copy {grid-row:1;min-height:34px}
-  #title {grid-column:1/-1;font-size:18px;line-height:1.35;word-break:keep-all;margin-top:3px}
-  .pictures {grid-template-columns:1fr 90px}
-  .pictures #strip {grid-column:1/-1;grid-row:2;gap:8px;padding-top:5px}
-  #strip button {flex:1 0 48px;max-width:24%}
-  #quickDownload {grid-column:2;grid-row:1;font-size:13px;width:auto;padding:0 3px;min-height:32px;border:0;color:var(--green)}
-  .action-row {padding:10px 12px 12px;gap:8px}
-  .checks {width:100%;gap:2px 8px}
-  .review-gate {font-size:13px}
-  .btn {padding:0 8px;font-size:14px;min-height:42px}
+  /* The standalone article already supplies its own reading margins. */
+  .preview-pane {margin-inline:calc(-4% / .92)}
+  .field:not(.headline) {grid-template-columns:60px minmax(0,1fr) 44px;gap:6px;font-size:15px}
+  .label {font-size:14px}
+  .headline {padding-bottom:12px;gap:6px;margin-bottom:4px}
+  .headline .copy {padding:0;border:0}
+  .headline .copy span {display:none}
+  #title {font-size:22px;text-wrap:pretty}
+  .pictures {margin-top:6px;padding:0 0 10px}
+  .gallery-heading {margin:0}
+  #strip {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+  #strip img {margin-bottom:3px}
+  .action-row {padding:8px 0;gap:6px 8px}
+  .review-gate {width:100%;font-size:14px}
+  .btn {padding:0 8px;font-size:14px}
   .action-row .btn {flex:1;white-space:nowrap}
   .action-row .primary {flex:1.35}
-  .preview-heading {gap:12px;margin:6px 0}
-  .preview-heading h2 {font-size:16px}
-  #fullPreview,.options summary {font-size:13px}
+  .preview-heading {gap:12px;margin:12px 0 0}
+  .preview-heading h2 {font-size:17px}
+  #fullPreview,.options summary {font-size:14px}
   .viewer-actions {gap:6px;padding:8px}
   #coverTitle {order:4;width:100%;text-align:center}
 }
 @media(max-width:370px){
-  .filters {grid-template-columns:minmax(0,1fr) 108px}
+  .filters {grid-template-columns:1fr}
   .preview-heading {gap:6px}
-  .section-head #workDate {order:5;width:100%}
   .topbar .brand {font-size:15px}
 }
   </style>
@@ -250,287 +252,287 @@ body:has(#imageViewer[open]) {overflow:hidden}
             <option value="archive">기존 IT·자격증 보관 글</option>
           </select>
         </div>
-        <div class="drafts" id="drafts"><section class="draft-group"><p class="draft-group-title">2026-12-16 · 2건</p>
-<button class="draft-btn" type="button" title="아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것" data-draft-id="2026-12-16" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-16">2026-12-16</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것</span></button>
-<button class="draft-btn" type="button" title="애플 로그인 이메일 오류: 새 도메인 확인 4곳" data-draft-id="2026-08-26" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-16">2026-12-16</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-26">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">애플 로그인 이메일 오류: 새 도메인 확인 4곳</span></button>
+        <div class="drafts" id="drafts"><section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-16">2026-12-16 · 2건</time></h3>
+<button class="draft-btn" type="button" title="아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것" data-draft-id="2026-12-16" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것</span></button>
+<button class="draft-btn" type="button" title="애플 로그인 이메일 오류: 새 도메인 확인 4곳" data-draft-id="2026-08-26" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-26">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">애플 로그인 이메일 오류: 새 도메인 확인 4곳</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-15 · 1건</p>
-<button class="draft-btn" type="button" title="볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검" data-draft-id="2026-11-30" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-15">2026-12-15</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-30">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-15">2026-12-15 · 1건</time></h3>
+<button class="draft-btn" type="button" title="볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검" data-draft-id="2026-11-30" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-30">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">볼륨 확장 안됨: 1TB 용량 확인 뒤 할당되지 않은 공간 점검</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-14 · 1건</p>
-<button class="draft-btn" type="button" title="시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법" data-draft-id="2026-09-03" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-14">2026-12-14</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-03">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-14">2026-12-14 · 1건</time></h3>
+<button class="draft-btn" type="button" title="시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법" data-draft-id="2026-09-03" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-03">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">시크릿 모드 기록은 어디까지 숨겨질까? 남는 흔적 확인법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-11 · 1건</p>
-<button class="draft-btn" type="button" title="im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험" data-draft-id="2026-08-08-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-11">2026-12-11</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-08">보완</span><span class="topic">업무 효율</span></span><span class="draft-title">im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-11">2026-12-11 · 1건</time></h3>
+<button class="draft-btn" type="button" title="im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험" data-draft-id="2026-08-08-automation" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-08">보완</span><span class="sr-only">업무 효율</span><span class="draft-title">im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-10 · 1건</p>
-<button class="draft-btn" type="button" title="Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위" data-draft-id="2026-07-24" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-10">2026-12-10</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-07-24">보완</span><span class="topic">업무 효율</span></span><span class="draft-title">Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-10">2026-12-10 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위" data-draft-id="2026-07-24" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-07-24">보완</span><span class="sr-only">업무 효율</span><span class="draft-title">Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-04 · 1건</p>
-<button class="draft-btn" type="button" title="Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준" data-draft-id="2026-09-18-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-04">2026-12-04</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-18">보완</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-04">2026-12-04 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준" data-draft-id="2026-09-18-automation" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-18">보완</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-03 · 1건</p>
-<button class="draft-btn" type="button" title="USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유" data-draft-id="2026-09-17" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-03">2026-12-03</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-17">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-03">2026-12-03 · 1건</time></h3>
+<button class="draft-btn" type="button" title="USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유" data-draft-id="2026-09-17" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-17">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-12-02 · 2건</p>
-<button class="draft-btn" type="button" title="압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리" data-draft-id="2026-09-29" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-02">2026-12-02</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-29">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리</span></button>
-<button class="draft-btn" type="button" title="Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서" data-draft-id="2026-09-07" aria-pressed="false"><span class="draft-info"><time datetime="2026-12-02">2026-12-02</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-07">보완</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-02">2026-12-02 · 2건</time></h3>
+<button class="draft-btn" type="button" title="압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리" data-draft-id="2026-09-29" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-29">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리</span></button>
+<button class="draft-btn" type="button" title="Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서" data-draft-id="2026-09-07" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-07">보완</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-27 · 1건</p>
-<button class="draft-btn" type="button" title="Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준" data-draft-id="2026-11-18" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-27">2026-11-27</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-18">보완</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-27">2026-11-27 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준" data-draft-id="2026-11-18" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-18">보완</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-26 · 2건</p>
-<button class="draft-btn" type="button" title="PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것" data-draft-id="2026-11-20-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-26">2026-11-26</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-20">보완</span><span class="topic">업무 효율</span></span><span class="draft-title">PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것</span></button>
-<button class="draft-btn" type="button" title="Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지" data-draft-id="2026-11-16" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-26">2026-11-26</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-16">보완</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-26">2026-11-26 · 2건</time></h3>
+<button class="draft-btn" type="button" title="PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것" data-draft-id="2026-11-20-automation" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-20">보완</span><span class="sr-only">업무 효율</span><span class="draft-title">PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것</span></button>
+<button class="draft-btn" type="button" title="Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지" data-draft-id="2026-11-16" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-11-16">보완</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-25 · 1건</p>
-<button class="draft-btn" type="button" title="Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기" data-draft-id="2026-11-25" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-25">2026-11-25</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-25">2026-11-25 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기" data-draft-id="2026-11-25" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-23 · 1건</p>
-<button class="draft-btn" type="button" title="Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서" data-draft-id="2026-11-23" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-23">2026-11-23</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-23">2026-11-23 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서" data-draft-id="2026-11-23" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-19 · 1건</p>
-<button class="draft-btn" type="button" title="Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서" data-draft-id="2026-07-20" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-19">2026-11-19</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-07-20">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-19">2026-11-19 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서" data-draft-id="2026-07-20" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-07-20">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-17 · 1건</p>
-<button class="draft-btn" type="button" title="비밀번호 특수문자, 왜 넣어도 무조건 안전하지 않을까?" data-draft-id="2026-09-10" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-17">2026-11-17</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-10">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">비밀번호 특수문자, 왜 넣어도 무조건 안전하지 않을까?</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-17">2026-11-17 · 1건</time></h3>
+<button class="draft-btn" type="button" title="비밀번호 특수문자, 왜 넣어도 무조건 안전하지 않을까?" data-draft-id="2026-09-10" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-10">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">비밀번호 특수문자, 왜 넣어도 무조건 안전하지 않을까?</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-13 · 1건</p>
-<button class="draft-btn" type="button" title="TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법" data-draft-id="2026-11-13-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-13">2026-11-13</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-13">2026-11-13 · 1건</time></h3>
+<button class="draft-btn" type="button" title="TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법" data-draft-id="2026-11-13-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-09 · 1건</p>
-<button class="draft-btn" type="button" title="IaC Generator로 기존 AWS 리소스 가져오기 전후 확인 순서" data-draft-id="2026-11-09" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-09">2026-11-09</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">IaC Generator로 기존 AWS 리소스 가져오기 전후 확인 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-09">2026-11-09 · 1건</time></h3>
+<button class="draft-btn" type="button" title="IaC Generator로 기존 AWS 리소스 가져오기 전후 확인 순서" data-draft-id="2026-11-09" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">IaC Generator로 기존 AWS 리소스 가져오기 전후 확인 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-06 · 1건</p>
-<button class="draft-btn" type="button" title="Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준" data-draft-id="2026-11-06-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-06">2026-11-06</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-06">2026-11-06 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준" data-draft-id="2026-11-06-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-03 · 1건</p>
-<button class="draft-btn" type="button" title="WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지" data-draft-id="2026-08-20" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-03">2026-11-03</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-20">보완</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-03">2026-11-03 · 1건</time></h3>
+<button class="draft-btn" type="button" title="WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지" data-draft-id="2026-08-20" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-20">보완</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-11-02 · 1건</p>
-<button class="draft-btn" type="button" title="1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해" data-draft-id="2026-10-01" aria-pressed="false"><span class="draft-info"><time datetime="2026-11-02">2026-11-02</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-10-01">보완</span><span class="topic">똑똑한 소비</span></span><span class="draft-title">1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-11-02">2026-11-02 · 1건</time></h3>
+<button class="draft-btn" type="button" title="1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해" data-draft-id="2026-10-01" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-10-01">보완</span><span class="sr-only">똑똑한 소비</span><span class="draft-title">1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-29 · 1건</p>
-<button class="draft-btn" type="button" title="CloudFormation 드리프트 감지: 콘솔 변경을 IaC로 되돌리는 기준" data-draft-id="2026-08-24" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-29">2026-10-29</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-24">보완</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">CloudFormation 드리프트 감지: 콘솔 변경을 IaC로 되돌리는 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-29">2026-10-29 · 1건</time></h3>
+<button class="draft-btn" type="button" title="CloudFormation 드리프트 감지: 콘솔 변경을 IaC로 되돌리는 기준" data-draft-id="2026-08-24" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-08-24">보완</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">CloudFormation 드리프트 감지: 콘솔 변경을 IaC로 되돌리는 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-28 · 1건</p>
-<button class="draft-btn" type="button" title="Workers Builds npm 버전 고정: engines 대신 확인할 설정과 잠금 파일" data-draft-id="2026-10-28" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-28">2026-10-28</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Workers Builds npm 버전 고정: engines 대신 확인할 설정과 잠금 파일</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-28">2026-10-28 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Workers Builds npm 버전 고정: engines 대신 확인할 설정과 잠금 파일" data-draft-id="2026-10-28" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Workers Builds npm 버전 고정: engines 대신 확인할 설정과 잠금 파일</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-27 · 1건</p>
-<button class="draft-btn" type="button" title="Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서" data-draft-id="2026-09-02" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-27">2026-10-27</time><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-02">보완</span><span class="topic">디지털 생활</span></span><span class="draft-title">Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-27">2026-10-27 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서" data-draft-id="2026-09-02" aria-pressed="false"><span class="badge" data-kind="보완" title="기존 글 보완 · 최초 발행 2026-09-02">보완</span><span class="sr-only">디지털 생활</span><span class="draft-title">Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-26 · 1건</p>
-<button class="draft-btn" type="button" title="JavaScript 날짜 하루 전 오류 해결: UTC 변환 전에 나눌 두 값" data-draft-id="2026-10-26" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-26">2026-10-26</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">JavaScript 날짜 하루 전 오류 해결: UTC 변환 전에 나눌 두 값</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-26">2026-10-26 · 1건</time></h3>
+<button class="draft-btn" type="button" title="JavaScript 날짜 하루 전 오류 해결: UTC 변환 전에 나눌 두 값" data-draft-id="2026-10-26" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">JavaScript 날짜 하루 전 오류 해결: UTC 변환 전에 나눌 두 값</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-23 · 1건</p>
-<button class="draft-btn" type="button" title="uv run·uvx 차이: AI가 만든 파이썬 스크립트 실행 기준" data-draft-id="2026-10-23-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-23">2026-10-23</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">uv run·uvx 차이: AI가 만든 파이썬 스크립트 실행 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-23">2026-10-23 · 1건</time></h3>
+<button class="draft-btn" type="button" title="uv run·uvx 차이: AI가 만든 파이썬 스크립트 실행 기준" data-draft-id="2026-10-23-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">uv run·uvx 차이: AI가 만든 파이썬 스크립트 실행 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-21 · 1건</p>
-<button class="draft-btn" type="button" title="Wrangler 소스맵 기본 업로드: 배포 성공 뒤에도 확인할 세 단계" data-draft-id="2026-10-21" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-21">2026-10-21</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Wrangler 소스맵 기본 업로드: 배포 성공 뒤에도 확인할 세 단계</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-21">2026-10-21 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Wrangler 소스맵 기본 업로드: 배포 성공 뒤에도 확인할 세 단계" data-draft-id="2026-10-21" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Wrangler 소스맵 기본 업로드: 배포 성공 뒤에도 확인할 세 단계</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-19 · 1건</p>
-<button class="draft-btn" type="button" title="Spark Hive 연결 오류: 버전 변경 전에 확인할 세 곳" data-draft-id="2026-10-19" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-19">2026-10-19</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Spark Hive 연결 오류: 버전 변경 전에 확인할 세 곳</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-19">2026-10-19 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Spark Hive 연결 오류: 버전 변경 전에 확인할 세 곳" data-draft-id="2026-10-19" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Spark Hive 연결 오류: 버전 변경 전에 확인할 세 곳</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-16 · 1건</p>
-<button class="draft-btn" type="button" title="PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준" data-draft-id="2026-10-16-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-16">2026-10-16</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">업무 효율</span></span><span class="draft-title">PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-16">2026-10-16 · 1건</time></h3>
+<button class="draft-btn" type="button" title="PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준" data-draft-id="2026-10-16-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">업무 효율</span><span class="draft-title">PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-14 · 1건</p>
-<button class="draft-btn" type="button" title="GitHub PR 제한: Draft까지 셀 때 확인할 설정과 기여자 예외" data-draft-id="2026-10-14" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-14">2026-10-14</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">GitHub PR 제한: Draft까지 셀 때 확인할 설정과 기여자 예외</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-14">2026-10-14 · 1건</time></h3>
+<button class="draft-btn" type="button" title="GitHub PR 제한: Draft까지 셀 때 확인할 설정과 기여자 예외" data-draft-id="2026-10-14" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">GitHub PR 제한: Draft까지 셀 때 확인할 설정과 기여자 예외</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-12 · 1건</p>
-<button class="draft-btn" type="button" title="OOMKilled 해결: 메모리 limit을 올리기 전에 구분할 세 가지" data-draft-id="2026-10-12" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-12">2026-10-12</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">OOMKilled 해결: 메모리 limit을 올리기 전에 구분할 세 가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-12">2026-10-12 · 1건</time></h3>
+<button class="draft-btn" type="button" title="OOMKilled 해결: 메모리 limit을 올리기 전에 구분할 세 가지" data-draft-id="2026-10-12" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">OOMKilled 해결: 메모리 limit을 올리기 전에 구분할 세 가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-09 · 1건</p>
-<button class="draft-btn" type="button" title="RAG 검색은 임베딩만으로 충분할까: BM25·재순위화 선택 기준" data-draft-id="2026-10-09-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-09">2026-10-09</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">RAG 검색은 임베딩만으로 충분할까: BM25·재순위화 선택 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-09">2026-10-09 · 1건</time></h3>
+<button class="draft-btn" type="button" title="RAG 검색은 임베딩만으로 충분할까: BM25·재순위화 선택 기준" data-draft-id="2026-10-09-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">RAG 검색은 임베딩만으로 충분할까: BM25·재순위화 선택 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-08 · 1건</p>
-<button class="draft-btn" type="button" title="RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?" data-draft-id="2026-10-08" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-08">2026-10-08</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">똑똑한 소비</span></span><span class="draft-title">RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-08">2026-10-08 · 1건</time></h3>
+<button class="draft-btn" type="button" title="RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?" data-draft-id="2026-10-08" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">똑똑한 소비</span><span class="draft-title">RAM이 크면 컴퓨터는 왜 무조건 빨라지지 않을까?</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-07 · 1건</p>
-<button class="draft-btn" type="button" title="Durable Objects 백그라운드 작업: 연결 종료 뒤 바뀐 유지 조건" data-draft-id="2026-10-07" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-07">2026-10-07</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/궁금한 IT 원리</span></span><span class="draft-title">Durable Objects 백그라운드 작업: 연결 종료 뒤 바뀐 유지 조건</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-07">2026-10-07 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Durable Objects 백그라운드 작업: 연결 종료 뒤 바뀐 유지 조건" data-draft-id="2026-10-07" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/궁금한 IT 원리</span><span class="draft-title">Durable Objects 백그라운드 작업: 연결 종료 뒤 바뀐 유지 조건</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-06 · 1건</p>
-<button class="draft-btn" type="button" title="와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리" data-draft-id="2026-10-06" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-06">2026-10-06</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-06">2026-10-06 · 1건</time></h3>
+<button class="draft-btn" type="button" title="와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리" data-draft-id="2026-10-06" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-10-02 · 1건</p>
-<button class="draft-btn" type="button" title="구조화 출력은 어디까지 믿을까: JSON 스키마와 Pydantic 검증 선택 기준" data-draft-id="2026-10-02-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-10-02">2026-10-02</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">구조화 출력은 어디까지 믿을까: JSON 스키마와 Pydantic 검증 선택 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-10-02">2026-10-02 · 1건</time></h3>
+<button class="draft-btn" type="button" title="구조화 출력은 어디까지 믿을까: JSON 스키마와 Pydantic 검증 선택 기준" data-draft-id="2026-10-02-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">구조화 출력은 어디까지 믿을까: JSON 스키마와 Pydantic 검증 선택 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-30 · 1건</p>
-<button class="draft-btn" type="button" title="Actions Node 20 종료: GitHub 워크플로 확인 순서" data-draft-id="2026-09-30" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-30">2026-09-30</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Actions Node 20 종료: GitHub 워크플로 확인 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-30">2026-09-30 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Actions Node 20 종료: GitHub 워크플로 확인 순서" data-draft-id="2026-09-30" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Actions Node 20 종료: GitHub 워크플로 확인 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-28 · 1건</p>
-<button class="draft-btn" type="button" title="SaaS 장애 복구 체크리스트: 로그인 정상 뒤 큐·중복 처리 확인법" data-draft-id="2026-09-28" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-28">2026-09-28</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">SaaS 장애 복구 체크리스트: 로그인 정상 뒤 큐·중복 처리 확인법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-28">2026-09-28 · 1건</time></h3>
+<button class="draft-btn" type="button" title="SaaS 장애 복구 체크리스트: 로그인 정상 뒤 큐·중복 처리 확인법" data-draft-id="2026-09-28" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">SaaS 장애 복구 체크리스트: 로그인 정상 뒤 큐·중복 처리 확인법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-23 · 1건</p>
-<button class="draft-btn" type="button" title="Copilot CLI C++ 인덱싱: 느린 코드 탐색 전 확인할 4가지" data-draft-id="2026-09-23" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-23">2026-09-23</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Copilot CLI C++ 인덱싱: 느린 코드 탐색 전 확인할 4가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-23">2026-09-23 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Copilot CLI C++ 인덱싱: 느린 코드 탐색 전 확인할 4가지" data-draft-id="2026-09-23" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Copilot CLI C++ 인덱싱: 느린 코드 탐색 전 확인할 4가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-22 · 1건</p>
-<button class="draft-btn" type="button" title="스마트폰 화면 자동 회전은 어떻게 방향을 알아챌까? 가속도 센서의 원리" data-draft-id="2026-09-22" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-22">2026-09-22</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">스마트폰 화면 자동 회전은 어떻게 방향을 알아챌까? 가속도 센서의 원리</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-22">2026-09-22 · 1건</time></h3>
+<button class="draft-btn" type="button" title="스마트폰 화면 자동 회전은 어떻게 방향을 알아챌까? 가속도 센서의 원리" data-draft-id="2026-09-22" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">스마트폰 화면 자동 회전은 어떻게 방향을 알아챌까? 가속도 센서의 원리</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-21 · 1건</p>
-<button class="draft-btn" type="button" title="배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법" data-draft-id="2026-09-21" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-21">2026-09-21</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-21">2026-09-21 · 1건</time></h3>
+<button class="draft-btn" type="button" title="배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법" data-draft-id="2026-09-21" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-16 · 1건</p>
-<button class="draft-btn" type="button" title="Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준" data-draft-id="2026-09-16" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-16">2026-09-16</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-16">2026-09-16 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준" data-draft-id="2026-09-16" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-15 · 1건</p>
-<button class="draft-btn" type="button" title="GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리" data-draft-id="2026-09-15" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-15">2026-09-15</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-15">2026-09-15 · 1건</time></h3>
+<button class="draft-btn" type="button" title="GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리" data-draft-id="2026-09-15" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-14 · 1건</p>
-<button class="draft-btn" type="button" title="App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건" data-draft-id="2026-09-14" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-14">2026-09-14</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-14">2026-09-14 · 1건</time></h3>
+<button class="draft-btn" type="button" title="App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건" data-draft-id="2026-09-14" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-12 · 1건</p>
-<button class="draft-btn" type="button" title="주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유" data-draft-id="2026-09-12-project" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-12">2026-09-12</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/프로젝트·회고</span></span><span class="draft-title">주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-12">2026-09-12 · 1건</time></h3>
+<button class="draft-btn" type="button" title="주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유" data-draft-id="2026-09-12-project" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/프로젝트·회고</span><span class="draft-title">주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-11 · 1건</p>
-<button class="draft-btn" type="button" title="AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준" data-draft-id="2026-09-11-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-11">2026-09-11</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-11">2026-09-11 · 1건</time></h3>
+<button class="draft-btn" type="button" title="AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준" data-draft-id="2026-09-11-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-09 · 1건</p>
-<button class="draft-btn" type="button" title="Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정" data-draft-id="2026-09-09" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-09">2026-09-09</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-09">2026-09-09 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정" data-draft-id="2026-09-09" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-08 · 1건</p>
-<button class="draft-btn" type="button" title="QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?" data-draft-id="2026-09-08" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-08">2026-09-08</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-08">2026-09-08 · 1건</time></h3>
+<button class="draft-btn" type="button" title="QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?" data-draft-id="2026-09-08" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-05 · 1건</p>
-<button class="draft-btn" type="button" title="주식 앱 실패 기준: 수익률보다 먼저 정한 이유" data-draft-id="2026-09-05-project" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-05">2026-09-05</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/프로젝트·회고</span></span><span class="draft-title">주식 앱 실패 기준: 수익률보다 먼저 정한 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-05">2026-09-05 · 1건</time></h3>
+<button class="draft-btn" type="button" title="주식 앱 실패 기준: 수익률보다 먼저 정한 이유" data-draft-id="2026-09-05-project" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/프로젝트·회고</span><span class="draft-title">주식 앱 실패 기준: 수익률보다 먼저 정한 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-04 · 1건</p>
-<button class="draft-btn" type="button" title="AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래" data-draft-id="2026-09-04-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-04">2026-09-04</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-04">2026-09-04 · 1건</time></h3>
+<button class="draft-btn" type="button" title="AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래" data-draft-id="2026-09-04-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-09-01 · 1건</p>
-<button class="draft-btn" type="button" title="브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?" data-draft-id="2026-09-01" aria-pressed="false"><span class="draft-info"><time datetime="2026-09-01">2026-09-01</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-09-01">2026-09-01 · 1건</time></h3>
+<button class="draft-btn" type="button" title="브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?" data-draft-id="2026-09-01" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-31 · 1건</p>
-<button class="draft-btn" type="button" title="GitHub Actions 러너 업데이트: 큐 대기 전에 확인할 5곳" data-draft-id="2026-08-31" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-31">2026-08-31</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">GitHub Actions 러너 업데이트: 큐 대기 전에 확인할 5곳</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-31">2026-08-31 · 1건</time></h3>
+<button class="draft-btn" type="button" title="GitHub Actions 러너 업데이트: 큐 대기 전에 확인할 5곳" data-draft-id="2026-08-31" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">GitHub Actions 러너 업데이트: 큐 대기 전에 확인할 5곳</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-29 · 1건</p>
-<button class="draft-btn" type="button" title="주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?" data-draft-id="2026-08-29-project" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-29">2026-08-29</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/프로젝트·회고</span></span><span class="draft-title">주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-29">2026-08-29 · 1건</time></h3>
+<button class="draft-btn" type="button" title="주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?" data-draft-id="2026-08-29-project" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/프로젝트·회고</span><span class="draft-title">주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-28 · 1건</p>
-<button class="draft-btn" type="button" title="Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이" data-draft-id="2026-08-28-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-28">2026-08-28</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-28">2026-08-28 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이" data-draft-id="2026-08-28-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-25 · 1건</p>
-<button class="draft-btn" type="button" title="좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유" data-draft-id="2026-08-25-project-revision" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-25">2026-08-25</time><span class="badge" data-kind="보완" title="보완">보완</span><span class="topic">실전 IT/프로젝트·회고</span></span><span class="draft-title">좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-25">2026-08-25 · 1건</time></h3>
+<button class="draft-btn" type="button" title="좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유" data-draft-id="2026-08-25-project-revision" aria-pressed="false"><span class="badge" data-kind="보완" title="보완">보완</span><span class="sr-only">실전 IT/프로젝트·회고</span><span class="draft-title">좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-22 · 1건</p>
-<button class="draft-btn" type="button" title="다운로드 폴더 자동 정리: 미리보기·중복 방지·원상복구까지" data-draft-id="2026-08-22-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-22">2026-08-22</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">업무 효율</span></span><span class="draft-title">다운로드 폴더 자동 정리: 미리보기·중복 방지·원상복구까지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-22">2026-08-22 · 1건</time></h3>
+<button class="draft-btn" type="button" title="다운로드 폴더 자동 정리: 미리보기·중복 방지·원상복구까지" data-draft-id="2026-08-22-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">업무 효율</span><span class="draft-title">다운로드 폴더 자동 정리: 미리보기·중복 방지·원상복구까지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-19 · 2건</p>
-<button class="draft-btn" type="button" title="스프링 트랜잭션 전파: REQUIRES_NEW 롤백 규칙 확인" data-draft-id="2026-08-19-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-19">2026-08-19</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">스프링 트랜잭션 전파: REQUIRES_NEW 롤백 규칙 확인</span></button>
-<button class="draft-btn" type="button" title="AI 코드 마이그레이션 기준: 5년짜리 테스트 교체를 2주로 줄인 조건" data-draft-id="2026-08-19" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-19">2026-08-19</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI 코드 마이그레이션 기준: 5년짜리 테스트 교체를 2주로 줄인 조건</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-19">2026-08-19 · 2건</time></h3>
+<button class="draft-btn" type="button" title="스프링 트랜잭션 전파: REQUIRES_NEW 롤백 규칙 확인" data-draft-id="2026-08-19-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">스프링 트랜잭션 전파: REQUIRES_NEW 롤백 규칙 확인</span></button>
+<button class="draft-btn" type="button" title="AI 코드 마이그레이션 기준: 5년짜리 테스트 교체를 2주로 줄인 조건" data-draft-id="2026-08-19" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI 코드 마이그레이션 기준: 5년짜리 테스트 교체를 2주로 줄인 조건</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-18 · 1건</p>
-<button class="draft-btn" type="button" title="Java JSON 파싱, JDK 28 내장 API가 생긴다: Jackson과 선택 기준" data-draft-id="2026-08-18" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-18">2026-08-18</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Java JSON 파싱, JDK 28 내장 API가 생긴다: Jackson과 선택 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-18">2026-08-18 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Java JSON 파싱, JDK 28 내장 API가 생긴다: Jackson과 선택 기준" data-draft-id="2026-08-18" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Java JSON 파싱, JDK 28 내장 API가 생긴다: Jackson과 선택 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-15 · 2건</p>
-<button class="draft-btn" type="button" title="AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식" data-draft-id="2026-08-15-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-15">2026-08-15</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식</span></button>
-<button class="draft-btn" type="button" title="AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지" data-draft-id="2026-08-15" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-15">2026-08-15</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-15">2026-08-15 · 2건</time></h3>
+<button class="draft-btn" type="button" title="AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식" data-draft-id="2026-08-15-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식</span></button>
+<button class="draft-btn" type="button" title="AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지" data-draft-id="2026-08-15" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-14 · 1건</p>
-<button class="draft-btn" type="button" title="CT 모니터링: Certificate Transparency 인증서 경보 확인 방법" data-draft-id="2026-08-14" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-14">2026-08-14</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/궁금한 IT 원리</span></span><span class="draft-title">CT 모니터링: Certificate Transparency 인증서 경보 확인 방법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-14">2026-08-14 · 1건</time></h3>
+<button class="draft-btn" type="button" title="CT 모니터링: Certificate Transparency 인증서 경보 확인 방법" data-draft-id="2026-08-14" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/궁금한 IT 원리</span><span class="draft-title">CT 모니터링: Certificate Transparency 인증서 경보 확인 방법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-13 · 1건</p>
-<button class="draft-btn" type="button" title="MCP Stateless 전환: 세션 없는 서버로 바꾸기 전 확인할 4가지" data-draft-id="2026-08-13" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-13">2026-08-13</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">MCP Stateless 전환: 세션 없는 서버로 바꾸기 전 확인할 4가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-13">2026-08-13 · 1건</time></h3>
+<button class="draft-btn" type="button" title="MCP Stateless 전환: 세션 없는 서버로 바꾸기 전 확인할 4가지" data-draft-id="2026-08-13" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">MCP Stateless 전환: 세션 없는 서버로 바꾸기 전 확인할 4가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-12 · 2건</p>
-<button class="draft-btn" type="button" title="OAuth 2.0 PKCE 구현 방법: 인가 코드 탈취 막는 리디렉션 URI 점검" data-draft-id="2026-08-12-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-12">2026-08-12</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">OAuth 2.0 PKCE 구현 방법: 인가 코드 탈취 막는 리디렉션 URI 점검</span></button>
-<button class="draft-btn" type="button" title="GitHub Copilot JetBrains 메모리·Ollama 차이와 설정 순서" data-draft-id="2026-08-12" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-12">2026-08-12</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">GitHub Copilot JetBrains 메모리·Ollama 차이와 설정 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-12">2026-08-12 · 2건</time></h3>
+<button class="draft-btn" type="button" title="OAuth 2.0 PKCE 구현 방법: 인가 코드 탈취 막는 리디렉션 URI 점검" data-draft-id="2026-08-12-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">OAuth 2.0 PKCE 구현 방법: 인가 코드 탈취 막는 리디렉션 URI 점검</span></button>
+<button class="draft-btn" type="button" title="GitHub Copilot JetBrains 메모리·Ollama 차이와 설정 순서" data-draft-id="2026-08-12" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">GitHub Copilot JetBrains 메모리·Ollama 차이와 설정 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-11 · 1건</p>
-<button class="draft-btn" type="button" title="CEVA 데이터 유출: 배송 정보는 어떻게 은행·유통·Steam으로 번졌나" data-draft-id="2026-08-11" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-11">2026-08-11</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활 정보</span></span><span class="draft-title">CEVA 데이터 유출: 배송 정보는 어떻게 은행·유통·Steam으로 번졌나</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-11">2026-08-11 · 1건</time></h3>
+<button class="draft-btn" type="button" title="CEVA 데이터 유출: 배송 정보는 어떻게 은행·유통·Steam으로 번졌나" data-draft-id="2026-08-11" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활 정보</span><span class="draft-title">CEVA 데이터 유출: 배송 정보는 어떻게 은행·유통·Steam으로 번졌나</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-10 · 1건</p>
-<button class="draft-btn" type="button" title="AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지" data-draft-id="2026-08-10" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-10">2026-08-10</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-10">2026-08-10 · 1건</time></h3>
+<button class="draft-btn" type="button" title="AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지" data-draft-id="2026-08-10" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-08 · 1건</p>
-<button class="draft-btn" type="button" title="청소년 AI 챗봇 안전 기준: 친구·상담사처럼 믿기 전에 확인할 것" data-draft-id="2026-08-08" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-08">2026-08-08</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활 정보</span></span><span class="draft-title">청소년 AI 챗봇 안전 기준: 친구·상담사처럼 믿기 전에 확인할 것</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-08">2026-08-08 · 1건</time></h3>
+<button class="draft-btn" type="button" title="청소년 AI 챗봇 안전 기준: 친구·상담사처럼 믿기 전에 확인할 것" data-draft-id="2026-08-08" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활 정보</span><span class="draft-title">청소년 AI 챗봇 안전 기준: 친구·상담사처럼 믿기 전에 확인할 것</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-07 · 1건</p>
-<button class="draft-btn" type="button" title="AEO란? AI 검색에 인용되는 글과 기존 SEO의 실제 차이" data-draft-id="2026-08-07" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-07">2026-08-07</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AEO란? AI 검색에 인용되는 글과 기존 SEO의 실제 차이</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-07">2026-08-07 · 1건</time></h3>
+<button class="draft-btn" type="button" title="AEO란? AI 검색에 인용되는 글과 기존 SEO의 실제 차이" data-draft-id="2026-08-07" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AEO란? AI 검색에 인용되는 글과 기존 SEO의 실제 차이</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-06 · 1건</p>
-<button class="draft-btn" type="button" title="GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤" data-draft-id="2026-08-06" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-06">2026-08-06</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활비 절약</span></span><span class="draft-title">GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-06">2026-08-06 · 1건</time></h3>
+<button class="draft-btn" type="button" title="GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤" data-draft-id="2026-08-06" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활비 절약</span><span class="draft-title">GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-05 · 2건</p>
-<button class="draft-btn" type="button" title="PostgreSQL EXPLAIN ANALYZE로 느린 쿼리 해결하기: 인덱스와 통계 읽는 법" data-draft-id="2026-08-05-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-05">2026-08-05</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">PostgreSQL EXPLAIN ANALYZE로 느린 쿼리 해결하기: 인덱스와 통계 읽는 법</span></button>
-<button class="draft-btn" type="button" title="GPT-5.6 가격 인하 뒤, 에이전트 비용을 줄이는 모델 분리법" data-draft-id="2026-08-05" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-05">2026-08-05</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">GPT-5.6 가격 인하 뒤, 에이전트 비용을 줄이는 모델 분리법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-05">2026-08-05 · 2건</time></h3>
+<button class="draft-btn" type="button" title="PostgreSQL EXPLAIN ANALYZE로 느린 쿼리 해결하기: 인덱스와 통계 읽는 법" data-draft-id="2026-08-05-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">PostgreSQL EXPLAIN ANALYZE로 느린 쿼리 해결하기: 인덱스와 통계 읽는 법</span></button>
+<button class="draft-btn" type="button" title="GPT-5.6 가격 인하 뒤, 에이전트 비용을 줄이는 모델 분리법" data-draft-id="2026-08-05" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">GPT-5.6 가격 인하 뒤, 에이전트 비용을 줄이는 모델 분리법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-04 · 1건</p>
-<button class="draft-btn" type="button" title="Word Copilot의 숨은 명령 위험을 막는 4가지 문서 검토 기준" data-draft-id="2026-08-04" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-04">2026-08-04</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">Word Copilot의 숨은 명령 위험을 막는 4가지 문서 검토 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-04">2026-08-04 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Word Copilot의 숨은 명령 위험을 막는 4가지 문서 검토 기준" data-draft-id="2026-08-04" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">Word Copilot의 숨은 명령 위험을 막는 4가지 문서 검토 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-03 · 1건</p>
-<button class="draft-btn" type="button" title="OHTTP를 한 줄로 테스트하는 pvcli: 프라이버시 프록시에서 먼저 확인할 경계" data-draft-id="2026-08-03" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-03">2026-08-03</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/궁금한 IT 원리</span></span><span class="draft-title">OHTTP를 한 줄로 테스트하는 pvcli: 프라이버시 프록시에서 먼저 확인할 경계</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-03">2026-08-03 · 1건</time></h3>
+<button class="draft-btn" type="button" title="OHTTP를 한 줄로 테스트하는 pvcli: 프라이버시 프록시에서 먼저 확인할 경계" data-draft-id="2026-08-03" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/궁금한 IT 원리</span><span class="draft-title">OHTTP를 한 줄로 테스트하는 pvcli: 프라이버시 프록시에서 먼저 확인할 경계</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-08-01 · 2건</p>
-<button class="draft-btn" type="button" title="여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험" data-draft-id="2026-08-01-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-01">2026-08-01</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">업무 효율</span></span><span class="draft-title">여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험</span></button>
-<button class="draft-btn" type="button" title="AI가 SRE의 알림을 줄여도, 장애 대응의 판단까지 대신할 수 없는 이유" data-draft-id="2026-08-01" aria-pressed="false"><span class="draft-info"><time datetime="2026-08-01">2026-08-01</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI가 SRE의 알림을 줄여도, 장애 대응의 판단까지 대신할 수 없는 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-08-01">2026-08-01 · 2건</time></h3>
+<button class="draft-btn" type="button" title="여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험" data-draft-id="2026-08-01-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">업무 효율</span><span class="draft-title">여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험</span></button>
+<button class="draft-btn" type="button" title="AI가 SRE의 알림을 줄여도, 장애 대응의 판단까지 대신할 수 없는 이유" data-draft-id="2026-08-01" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI가 SRE의 알림을 줄여도, 장애 대응의 판단까지 대신할 수 없는 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-31 · 1건</p>
-<button class="draft-btn" type="button" title="Google Forms의 Gemini 퀴즈 생성, 질문보다 먼저 확인할 4가지" data-draft-id="2026-07-31" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-31">2026-07-31</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">업무 효율</span></span><span class="draft-title">Google Forms의 Gemini 퀴즈 생성, 질문보다 먼저 확인할 4가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-31">2026-07-31 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Google Forms의 Gemini 퀴즈 생성, 질문보다 먼저 확인할 4가지" data-draft-id="2026-07-31" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">업무 효율</span><span class="draft-title">Google Forms의 Gemini 퀴즈 생성, 질문보다 먼저 확인할 4가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-30 · 1건</p>
-<button class="draft-btn" type="button" title="Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법" data-draft-id="2026-07-30" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-30">2026-07-30</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-30">2026-07-30 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법" data-draft-id="2026-07-30" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-29 · 2건</p>
-<button class="draft-btn" type="button" title="Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지" data-draft-id="2026-07-29-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-29">2026-07-29</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지</span></button>
-<button class="draft-btn" type="button" title="Codex Security 오픈소스 공개: 설치보다 먼저 확인할 접근권한과 CI 기준" data-draft-id="2026-07-29" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-29">2026-07-29</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Codex Security 오픈소스 공개: 설치보다 먼저 확인할 접근권한과 CI 기준</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-29">2026-07-29 · 2건</time></h3>
+<button class="draft-btn" type="button" title="Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지" data-draft-id="2026-07-29-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지</span></button>
+<button class="draft-btn" type="button" title="Codex Security 오픈소스 공개: 설치보다 먼저 확인할 접근권한과 CI 기준" data-draft-id="2026-07-29" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Codex Security 오픈소스 공개: 설치보다 먼저 확인할 접근권한과 CI 기준</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-28 · 1건</p>
-<button class="draft-btn" type="button" title="AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치" data-draft-id="2026-07-28" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-28">2026-07-28</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-28">2026-07-28 · 1건</time></h3>
+<button class="draft-btn" type="button" title="AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치" data-draft-id="2026-07-28" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-27 · 1건</p>
-<button class="draft-btn" type="button" title="Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법" data-draft-id="2026-07-27" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-27">2026-07-27</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-27">2026-07-27 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법" data-draft-id="2026-07-27" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-25 · 2건</p>
-<button class="draft-btn" type="button" title="AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험" data-draft-id="2026-07-25-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-25">2026-07-25</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험</span></button>
-<button class="draft-btn" type="button" title="GitHub Copilot AI 크레딧, 팀별 비용 한도는 어떻게 나눌까" data-draft-id="2026-07-25" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-25">2026-07-25</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/AI·개발 도구</span></span><span class="draft-title">GitHub Copilot AI 크레딧, 팀별 비용 한도는 어떻게 나눌까</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-25">2026-07-25 · 2건</time></h3>
+<button class="draft-btn" type="button" title="AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험" data-draft-id="2026-07-25-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험</span></button>
+<button class="draft-btn" type="button" title="GitHub Copilot AI 크레딧, 팀별 비용 한도는 어떻게 나눌까" data-draft-id="2026-07-25" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">GitHub Copilot AI 크레딧, 팀별 비용 한도는 어떻게 나눌까</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-23 · 1건</p>
-<button class="draft-btn" type="button" title="Firefox 153 컨테이너 탭, 계정은 나누고 쿠키는 어떻게 분리할까" data-draft-id="2026-07-23" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-23">2026-07-23</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">디지털 생활</span></span><span class="draft-title">Firefox 153 컨테이너 탭, 계정은 나누고 쿠키는 어떻게 분리할까</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-23">2026-07-23 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Firefox 153 컨테이너 탭, 계정은 나누고 쿠키는 어떻게 분리할까" data-draft-id="2026-07-23" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">Firefox 153 컨테이너 탭, 계정은 나누고 쿠키는 어떻게 분리할까</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-22 · 2건</p>
-<button class="draft-btn" type="button" title="Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현" data-draft-id="2026-07-22-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-22">2026-07-22</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현</span></button>
-<button class="draft-btn" type="button" title="AI 모델 평가가 운영망을 넘었다면: 샌드박스에 추가해야 할 4가지 경계" data-draft-id="2026-07-22" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-22">2026-07-22</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">AI 모델 평가가 운영망을 넘었다면: 샌드박스에 추가해야 할 4가지 경계</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-22">2026-07-22 · 2건</time></h3>
+<button class="draft-btn" type="button" title="Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현" data-draft-id="2026-07-22-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현</span></button>
+<button class="draft-btn" type="button" title="AI 모델 평가가 운영망을 넘었다면: 샌드박스에 추가해야 할 4가지 경계" data-draft-id="2026-07-22" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">AI 모델 평가가 운영망을 넘었다면: 샌드박스에 추가해야 할 4가지 경계</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-21 · 2건</p>
-<button class="draft-btn" type="button" title="2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서" data-draft-id="2026-07-21-guide" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-21">2026-07-21</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서</span></button>
-<button class="draft-btn" type="button" title="GitHub Copilot AI Credits 사용량 확인법: 예산 없이 결제 주기별로 보는 법" data-draft-id="2026-07-21" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-21">2026-07-21</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활비 절약</span></span><span class="draft-title">GitHub Copilot AI Credits 사용량 확인법: 예산 없이 결제 주기별로 보는 법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-21">2026-07-21 · 2건</time></h3>
+<button class="draft-btn" type="button" title="2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서" data-draft-id="2026-07-21-guide" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서</span></button>
+<button class="draft-btn" type="button" title="GitHub Copilot AI Credits 사용량 확인법: 예산 없이 결제 주기별로 보는 법" data-draft-id="2026-07-21" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활비 절약</span><span class="draft-title">GitHub Copilot AI Credits 사용량 확인법: 예산 없이 결제 주기별로 보는 법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-19 · 2건</p>
-<button class="draft-btn" type="button" title="웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험" data-draft-id="2026-07-19-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-19">2026-07-19</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">업무 효율</span></span><span class="draft-title">웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험</span></button>
-<button class="draft-btn" type="button" title="Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서" data-draft-id="2026-07-19" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-19">2026-07-19</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-19">2026-07-19 · 2건</time></h3>
+<button class="draft-btn" type="button" title="웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험" data-draft-id="2026-07-19-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">업무 효율</span><span class="draft-title">웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험</span></button>
+<button class="draft-btn" type="button" title="Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서" data-draft-id="2026-07-19" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-18 · 2건</p>
-<button class="draft-btn" type="button" title="Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록" data-draft-id="2026-07-18-automation" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-18">2026-07-18</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/개발 가이드</span></span><span class="draft-title">Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록</span></button>
-<button class="draft-btn" type="button" title="WordPress 7.0.2 보안 업데이트: Cloudflare WAF가 있어도 패치해야 하는 이유" data-draft-id="2026-07-18" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-18">2026-07-18</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">WordPress 7.0.2 보안 업데이트: Cloudflare WAF가 있어도 패치해야 하는 이유</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-18">2026-07-18 · 2건</time></h3>
+<button class="draft-btn" type="button" title="Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록" data-draft-id="2026-07-18-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/개발 가이드</span><span class="draft-title">Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록</span></button>
+<button class="draft-btn" type="button" title="WordPress 7.0.2 보안 업데이트: Cloudflare WAF가 있어도 패치해야 하는 이유" data-draft-id="2026-07-18" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">WordPress 7.0.2 보안 업데이트: Cloudflare WAF가 있어도 패치해야 하는 이유</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-17 · 1건</p>
-<button class="draft-btn" type="button" title="Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법" data-draft-id="2026-07-17" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-17">2026-07-17</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/궁금한 IT 원리</span></span><span class="draft-title">Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-17">2026-07-17 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법" data-draft-id="2026-07-17" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/궁금한 IT 원리</span><span class="draft-title">Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-16 · 1건</p>
-<button class="draft-btn" type="button" title="Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지" data-draft-id="2026-07-16" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-16">2026-07-16</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-16">2026-07-16 · 1건</time></h3>
+<button class="draft-btn" type="button" title="Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지" data-draft-id="2026-07-16" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-15 · 1건</p>
-<button class="draft-btn" type="button" title="250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법" data-draft-id="2026-07-15" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-15">2026-07-15</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-15">2026-07-15 · 1건</time></h3>
+<button class="draft-btn" type="button" title="250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법" data-draft-id="2026-07-15" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-14 · 1건</p>
-<button class="draft-btn" type="button" title="딥페이크 얼굴, 1시간 훈련하면 정말 두 배 더 잘 찾을까" data-draft-id="2026-07-14" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-14">2026-07-14</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활 정보</span></span><span class="draft-title">딥페이크 얼굴, 1시간 훈련하면 정말 두 배 더 잘 찾을까</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-14">2026-07-14 · 1건</time></h3>
+<button class="draft-btn" type="button" title="딥페이크 얼굴, 1시간 훈련하면 정말 두 배 더 잘 찾을까" data-draft-id="2026-07-14" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활 정보</span><span class="draft-title">딥페이크 얼굴, 1시간 훈련하면 정말 두 배 더 잘 찾을까</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-13 · 1건</p>
-<button class="draft-btn" type="button" title="러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지" data-draft-id="2026-07-13" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-13">2026-07-13</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/IT 트렌드 해설</span></span><span class="draft-title">러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-13">2026-07-13 · 1건</time></h3>
+<button class="draft-btn" type="button" title="러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지" data-draft-id="2026-07-13" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/IT 트렌드 해설</span><span class="draft-title">러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-12 · 1건</p>
-<button class="draft-btn" type="button" title="메타, &#x27;인스타 사진 AI 활용&#x27; 반발에 사흘 만에 자동 연동 중단" data-draft-id="2026-07-12" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-12">2026-07-12</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">생활 정보</span></span><span class="draft-title">메타, &#x27;인스타 사진 AI 활용&#x27; 반발에 사흘 만에 자동 연동 중단</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-12">2026-07-12 · 1건</time></h3>
+<button class="draft-btn" type="button" title="메타, &#x27;인스타 사진 AI 활용&#x27; 반발에 사흘 만에 자동 연동 중단" data-draft-id="2026-07-12" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">생활 정보</span><span class="draft-title">메타, &#x27;인스타 사진 AI 활용&#x27; 반발에 사흘 만에 자동 연동 중단</span></button>
 </section>
-<section class="draft-group"><p class="draft-group-title">2026-07-11 · 1건</p>
-<button class="draft-btn" type="button" title="미첼 하시모토 인터뷰: Ghostty, Zig, 오픈소스 유지보수" data-draft-id="2026-07-11" aria-pressed="false"><span class="draft-info"><time datetime="2026-07-11">2026-07-11</time><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="topic">실전 IT/궁금한 IT 원리</span></span><span class="draft-title">미첼 하시모토 인터뷰: Ghostty, Zig, 오픈소스 유지보수</span></button>
+<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-07-11">2026-07-11 · 1건</time></h3>
+<button class="draft-btn" type="button" title="미첼 하시모토 인터뷰: Ghostty, Zig, 오픈소스 유지보수" data-draft-id="2026-07-11" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/궁금한 IT 원리</span><span class="draft-title">미첼 하시모토 인터뷰: Ghostty, Zig, 오픈소스 유지보수</span></button>
 </section></div>
         <p id="noMatch" hidden>일치하는 원고가 없습니다. <button type="button" id="resetSearch">필터 지우기</button></p>
       </div>
     </aside>
     <main>
       <div class="section-head">
-        <h1 id="deskTitle">오늘 글 발행 준비</h1>
+        <h1 class="sr-only" id="deskTitle">오늘 글 발행 준비</h1>
         <span id="mode" class="badge"></span>
         <span id="workDate"></span>
         <details class="guide" >
@@ -546,37 +548,35 @@ body:has(#imageViewer[open]) {overflow:hidden}
       <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
       <section class="sheet" aria-label="티스토리 붙여넣기">
         <div class="fields">
-          <div class="field">
-            <span class="label">제목</span>
+          <div class="field headline">
             <h2 id="title">원고를 선택하세요</h2>
-            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>복사</button>
+            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사" title="제목 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>제목 복사</span></button>
           </div>
           <div class="field">
             <span class="label">카테고리</span>
             <span id="category"></span>
-            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>복사</button>
+            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사" title="카테고리 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
           </div>
           <div class="field">
             <span class="label">태그</span>
             <span id="tags"></span>
-            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>복사</button>
+            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사" title="태그 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
           </div>
           <section class="field pictures" id="imageCard" aria-label="원고 이미지" hidden>
-            <span class="label">이미지</span>
+            <div class="gallery-heading">
+              <span id="imageState" role="status"></span>
+              <button type="button" id="retry" hidden>다시 확인</button>
+              <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
+            </div>
             <div id="strip" aria-label="이미지 확대"></div>
-            <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
           </section>
         </div>
-        <div class="action-row">
-          <div class="checks">
-            <p class="review-gate" id="reviewGateStatus" data-ready="false">초안을 선택해 주세요.</p>
-            <span id="imageState" role="status"></span>
-            <button type="button" id="retry" hidden>다시 확인</button>
-          </div>
-          <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
-          <button class="btn primary" type="button" id="finalCopyButton" data-copy="final" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>최종 HTML 복사</button>
-        </div>
       </section>
+      <div class="action-row">
+        <p class="review-gate" id="reviewGateStatus" data-ready="false">초안을 선택해 주세요.</p>
+        <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
+        <button class="btn primary" type="button" id="finalCopyButton" data-copy="final" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>최종 HTML 복사</button>
+      </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div class="preview-heading">
       <h2 id="viewTitle">본문 미리보기</h2>
@@ -748,7 +748,8 @@ body:has(#imageViewer[open]) {overflow:hidden}
           if (!button.hidden) matches++;
         }
         group.hidden = matches === 0;
-        group.querySelector(".draft-group-title").textContent = group.querySelector("time").dateTime + " · " + matches + "건";
+        const date = group.querySelector("time");
+        date.textContent = date.dateTime + " · " + matches + "건";
         count += matches;
       }
       get("count").textContent = count;
@@ -756,10 +757,21 @@ body:has(#imageViewer[open]) {overflow:hidden}
       get("drafts").scrollTop = 0;
     }
 
+    function scrollToSelection(active) {
+      const group = active.closest(".draft-group");
+      const list = get("drafts");
+      list.scrollTop = group.offsetTop;
+      if (active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
+        list.scrollTop = active.offsetTop;
+      }
+    }
+
     function expandLibrary(open) {
       document.querySelector(".library").classList.toggle("expanded", open);
       get("toggleLibrary").setAttribute("aria-expanded", String(open));
       get("toggleLibrary").textContent = open ? "목록 닫기" : "목록 열기";
+      const active = document.querySelector(".draft-btn.is-active");
+      if (open && active?.offsetHeight) scrollToSelection(active);
     }
 
     function resetLibrary() {
@@ -799,6 +811,7 @@ body:has(#imageViewer[open]) {overflow:hidden}
       const state = get("imageState");
       viewer.close();
       strip.replaceChildren();
+      strip.scrollLeft = 0;
       const quick = get("quickDownload");
       quick.removeAttribute("href");
       state.className = "";
@@ -945,10 +958,24 @@ body:has(#imageViewer[open]) {overflow:hidden}
       return true;
     }
 
-    // The desk already shows the title. Keep the standalone preview intact.
+    // Measure the article, not the iframe viewport. Let the desk own scrolling.
+    let previewSize;
     els.previewFrame.addEventListener("load", () => {
+      previewSize?.disconnect();
       const doc = els.previewFrame.contentDocument;
+      const content = doc?.getElementById("content");
+      if (!content) return;
       doc?.querySelector("#content > .inner > .post-cover")?.remove();
+      content.style.paddingTop = "12px";
+      if (!window.ResizeObserver) return;
+      doc.body.style.minHeight = "0";
+      doc.documentElement.style.minHeight = "0";
+      previewSize = new ResizeObserver(() => {
+        if (els.previewPane.hidden || doc !== els.previewFrame.contentDocument) return;
+        const height = Math.ceil(content.getBoundingClientRect().bottom + doc.documentElement.scrollTop);
+        if (height > 0) els.previewFrame.style.height = height + "px";
+      });
+      previewSize.observe(content);
     });
 
     function setPreviewMode(showingPreview) {
@@ -1011,6 +1038,8 @@ body:has(#imageViewer[open]) {overflow:hidden}
       renderCover(draft.image_assets, revision, retry);
       setPreviewMode(false);
       els.previewButton.disabled = true;
+      previewSize?.disconnect();
+      els.previewFrame.style.removeProperty("height");
       els.previewFrame.removeAttribute("src");
       currentPreviewPath = "";
       els.htmlCode.value = "불러오는 중...";
@@ -1102,6 +1131,7 @@ body:has(#imageViewer[open]) {overflow:hidden}
         els.previewFrame.setAttribute("src", currentPreviewPath);
       }
       setPreviewMode(showingPreview);
+      get("viewTitle").scrollIntoView({block: "start"});
     });
 
     document.getElementById("drafts").addEventListener("click", (event) => {
@@ -1130,7 +1160,7 @@ body:has(#imageViewer[open]) {overflow:hidden}
     if (initialDraft) {
       selectDraft(initialDraft);
       const active = document.querySelector(".draft-btn.is-active");
-      if (active && requestedDraft) get("drafts").scrollTop = active.offsetTop;
+      if (active && requestedDraft) scrollToSelection(active);
     }
   </script>
 </body>

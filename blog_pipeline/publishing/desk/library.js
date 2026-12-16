@@ -21,7 +21,8 @@
           if (!button.hidden) matches++;
         }
         group.hidden = matches === 0;
-        group.querySelector(".draft-group-title").textContent = group.querySelector("time").dateTime + " · " + matches + "건";
+        const date = group.querySelector("time");
+        date.textContent = date.dateTime + " · " + matches + "건";
         count += matches;
       }
       get("count").textContent = count;
@@ -29,10 +30,21 @@
       get("drafts").scrollTop = 0;
     }
 
+    function scrollToSelection(active) {
+      const group = active.closest(".draft-group");
+      const list = get("drafts");
+      list.scrollTop = group.offsetTop;
+      if (active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
+        list.scrollTop = active.offsetTop;
+      }
+    }
+
     function expandLibrary(open) {
       document.querySelector(".library").classList.toggle("expanded", open);
       get("toggleLibrary").setAttribute("aria-expanded", String(open));
       get("toggleLibrary").textContent = open ? "목록 닫기" : "목록 열기";
+      const active = document.querySelector(".draft-btn.is-active");
+      if (open && active?.offsetHeight) scrollToSelection(active);
     }
 
     function resetLibrary() {
@@ -72,6 +84,7 @@
       const state = get("imageState");
       viewer.close();
       strip.replaceChildren();
+      strip.scrollLeft = 0;
       const quick = get("quickDownload");
       quick.removeAttribute("href");
       state.className = "";

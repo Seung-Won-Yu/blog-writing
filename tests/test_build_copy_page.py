@@ -11,6 +11,7 @@ from blog_pipeline.publishing.build_copy_page import (
     json_for_script,
     load_drafts,
     render,
+    render_preview_page,
     safe_image_assets,
     scheduled_label,
     sort_drafts,
@@ -739,7 +740,7 @@ class CopyPageTests(unittest.TestCase):
         self.assertNotIn('asset.kind.startsWith("story_")', html)
         self.assertNotIn("본문 1번 이미지 열기", html)
 
-    def test_compact_desk_distinguishes_draft_intent_and_retains_copy_actions(self):
+    def test_desk_groups_by_work_date_and_retains_copy_actions(self):
         day = "2026-12-16"
         page = render([
             dict(draft_id=day, publish_date=day, title="새 소식"),
@@ -748,6 +749,10 @@ class CopyPageTests(unittest.TestCase):
         ])
         archive = page.split('id="drafts">', 1)[1].split('id="noMatch"', 1)[0]
         self.assertEqual(archive.count('class="draft-group"'), 1)
+        self.assertEqual(archive.count('<time '), 1)
+        self.assertIn(f'<time datetime="{day}">{day} · 2건</time></h3>', archive)
+        self.assertEqual(archive.count('class="draft-title"'), 2)
+        self.assertNotIn("draft-group-title {position:absolute", page)
         self.assertIn('data-kind="새 글"', archive)
         self.assertIn('data-kind="보완"', archive)
         for field in ("title", "category", "tags"):
@@ -756,6 +761,15 @@ class CopyPageTests(unittest.TestCase):
         self.assertIn('id="coverDownload" download', page)
         self.assertIn('aria-label="다음 이미지"', page)
         self.assertIn('aria-label="이전 이미지"', page)
+
+    def test_continuous_preview_only_changes_embedded_layout(self):
+        page = render([])
+        self.assertIn("previewSize.observe(content)", page)
+        self.assertIn('els.previewFrame.style.removeProperty("height")', page)
+        self.assertIn("previewSize?.disconnect()", page)
+        standalone = render_preview_page({"title": "제목 유지"}, "<p>본문</p>")
+        self.assertIn('<h1>제목 유지</h1>', standalone)
+        self.assertNotIn("ResizeObserver", standalone)
 
     def test_body_preview_toggles_inline_next_to_copy_button(self):
         html = render([])

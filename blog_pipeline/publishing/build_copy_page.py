@@ -380,8 +380,8 @@ def render_draft_buttons(drafts):
     rendered = []
     for work_date, items in groups:
         rendered.append(
-            f'<section class="draft-group"><p class="draft-group-title">'
-            f'{esc(work_date)} · {len(items)}건</p>'
+            f'<section class="draft-group"><h3 class="draft-group-title">'
+            f'<time datetime="{esc(work_date)}">{esc(work_date)} · {len(items)}건</time></h3>'
         )
         for item in items:
             draft_id = str(item.get("draft_id") or item.get("day") or "")
@@ -394,9 +394,8 @@ def render_draft_buttons(drafts):
             rendered.append(
                 f'<button class="draft-btn" type="button" title="{esc(item.get("title"))}" '
                 f'data-draft-id="{esc(draft_id)}" aria-pressed="false">'
-                f'<span class="draft-info"><time datetime="{esc(work_date)}">{esc(work_date)}</time>'
                 f'<span class="badge" data-kind="{kind}" title="{esc(note)}">{kind}</span>'
-                f'<span class="topic">{esc(category)}</span></span>'
+                f'<span class="sr-only">{esc(category)}</span>'
                 f'<span class="draft-title">{esc(item.get("title"))}</span></button>'
             )
         rendered.append("</section>")
@@ -477,7 +476,7 @@ def render(drafts, skin_contract=None):
     </aside>
     <main>
       <div class="section-head">
-        <h1 id="deskTitle">오늘 글 발행 준비</h1>
+        <h1 class="sr-only" id="deskTitle">오늘 글 발행 준비</h1>
         <span id="mode" class="badge"></span>
         <span id="workDate"></span>
         <details class="guide" {guide_open}>
@@ -493,37 +492,35 @@ def render(drafts, skin_contract=None):
       <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
       <section class="sheet" aria-label="티스토리 붙여넣기">
         <div class="fields">
-          <div class="field">
-            <span class="label">제목</span>
+          <div class="field headline">
             <h2 id="title">원고를 선택하세요</h2>
-            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사">{copy_icon}복사</button>
+            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사" title="제목 복사">{copy_icon}<span>제목 복사</span></button>
           </div>
           <div class="field">
             <span class="label">카테고리</span>
             <span id="category"></span>
-            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사">{copy_icon}복사</button>
+            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사" title="카테고리 복사">{copy_icon}</button>
           </div>
           <div class="field">
             <span class="label">태그</span>
             <span id="tags"></span>
-            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사">{copy_icon}복사</button>
+            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사" title="태그 복사">{copy_icon}</button>
           </div>
           <section class="field pictures" id="imageCard" aria-label="원고 이미지" hidden>
-            <span class="label">이미지</span>
+            <div class="gallery-heading">
+              <span id="imageState" role="status"></span>
+              <button type="button" id="retry" hidden>다시 확인</button>
+              <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
+            </div>
             <div id="strip" aria-label="이미지 확대"></div>
-            <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
           </section>
         </div>
-        <div class="action-row">
-          <div class="checks">
-            <p class="review-gate" id="reviewGateStatus" data-ready="false">초안을 선택해 주세요.</p>
-            <span id="imageState" role="status"></span>
-            <button type="button" id="retry" hidden>다시 확인</button>
-          </div>
-          <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
-          <button class="btn primary" type="button" id="finalCopyButton" data-copy="final" disabled>{copy_icon}최종 HTML 복사</button>
-        </div>
       </section>
+      <div class="action-row">
+        <p class="review-gate" id="reviewGateStatus" data-ready="false">초안을 선택해 주세요.</p>
+        <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
+        <button class="btn primary" type="button" id="finalCopyButton" data-copy="final" disabled>{copy_icon}최종 HTML 복사</button>
+      </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div class="preview-heading">
       <h2 id="viewTitle">본문 미리보기</h2>
@@ -734,10 +731,24 @@ def render(drafts, skin_contract=None):
       return true;
     }}
 
-    // The desk already shows the title. Keep the standalone preview intact.
+    // Measure the article, not the iframe viewport. Let the desk own scrolling.
+    let previewSize;
     els.previewFrame.addEventListener("load", () => {{
+      previewSize?.disconnect();
       const doc = els.previewFrame.contentDocument;
+      const content = doc?.getElementById("content");
+      if (!content) return;
       doc?.querySelector("#content > .inner > .post-cover")?.remove();
+      content.style.paddingTop = "12px";
+      if (!window.ResizeObserver) return;
+      doc.body.style.minHeight = "0";
+      doc.documentElement.style.minHeight = "0";
+      previewSize = new ResizeObserver(() => {{
+        if (els.previewPane.hidden || doc !== els.previewFrame.contentDocument) return;
+        const height = Math.ceil(content.getBoundingClientRect().bottom + doc.documentElement.scrollTop);
+        if (height > 0) els.previewFrame.style.height = height + "px";
+      }});
+      previewSize.observe(content);
     }});
 
     function setPreviewMode(showingPreview) {{
@@ -800,6 +811,8 @@ def render(drafts, skin_contract=None):
       renderCover(draft.image_assets, revision, retry);
       setPreviewMode(false);
       els.previewButton.disabled = true;
+      previewSize?.disconnect();
+      els.previewFrame.style.removeProperty("height");
       els.previewFrame.removeAttribute("src");
       currentPreviewPath = "";
       els.htmlCode.value = "불러오는 중...";
@@ -891,6 +904,7 @@ def render(drafts, skin_contract=None):
         els.previewFrame.setAttribute("src", currentPreviewPath);
       }}
       setPreviewMode(showingPreview);
+      get("viewTitle").scrollIntoView({{block: "start"}});
     }});
 
     document.getElementById("drafts").addEventListener("click", (event) => {{
@@ -919,7 +933,7 @@ def render(drafts, skin_contract=None):
     if (initialDraft) {{
       selectDraft(initialDraft);
       const active = document.querySelector(".draft-btn.is-active");
-      if (active && requestedDraft) get("drafts").scrollTop = active.offsetTop;
+      if (active && requestedDraft) scrollToSelection(active);
     }}
   </script>
 </body>
