@@ -143,8 +143,7 @@ def review_result(report, review):
         def rank(pair):
             key, item = pair
             market = item["market"]
-            mix = report["market"]["lifetimes"][market["lifetime"]]
-            return (*key, 1 - mix["published"] / mix["target_per_20"], tie_break.get(market["group"], 0))
+            return (*key, market["lifetime"] == "evergreen", tie_break.get(market["group"], 0))
 
         ranked.sort(key=rank, reverse=True)
         if ranked:
@@ -193,7 +192,7 @@ def review_result(report, review):
     if ranked:
         return {"status": "SELECTED", "target": ranked[0][1],
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
-                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], opportunity=k[1],
+                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], gap=k[1], proof=k[3],
                                  demand=k[2], lifetime=i["market"]["lifetime"])
                             for k, i in ranked]}
     if new_first:

@@ -10,12 +10,13 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
+from ..trial import slot
 from .collect_news import fetch_url
 from .market_observations import normalize_term
 from .search_demand import ROOT
 
 KST = ZoneInfo("Asia/Seoul")
-CONDITION = re.compile(r"안됨|안될|차이|오류|계산|경우|사라|실패|초과|없이|중복|기준|불가|부분|복구|한개|1개|깨짐|변경|때|이유|전후|환불|비교|적용|안되|안돼|안되는|다른")
+CONDITION = re.compile(r"압축|화질|원본|복원|줄이기|잘림|손실|왜|환급|취소|안됨|안될|차이|오류|계산|경우|사라|실패|초과|없이|중복|기준|불가|부분|복구|한개|1개|깨짐|변경|때|이유|전후|환불|비교|적용|안되|안돼|안되는|다른")
 
 
 def discovery_seeds(root, day, lane):
@@ -27,7 +28,9 @@ def discovery_seeds(root, day, lane):
     else:
         topics = list(config)
     week = day.toordinal() // 7
-    return [(topic, config[topic][week % len(config[topic])]) for topic in topics]
+    # Rotate across adjacent days too, so Tuesday through Thursday do not reuse the same leads.
+    offset = day.weekday() if lane == "life" else 0
+    return [(topic, config[topic][(week + offset) % len(config[topic])]) for topic in topics]
 
 
 def collect(seeds, day, lane, fetch=fetch_url):
@@ -65,7 +68,13 @@ def collect(seeds, day, lane, fetch=fetch_url):
         groups.append(candidates)
     # Interleave topics. Autocomplete position is not a measure of monthly demand.
     rows = [row for group in zip_longest(*groups) for row in group if row]
-    return dict(day=str(day), lane=lane, sources=health, candidates=rows,
+    brief = slot(day)
+    if brief and (lane == "it") == (brief["track"] == "it"):
+        # A prompt for research, never evidence that anyone ran the experiment.
+        rows.sort(key=lambda row: not row["condition"])
+    else:
+        brief = None
+    return dict(day=str(day), lane=lane, brief=brief, sources=health, candidates=rows,
                 status="REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED")
 
 

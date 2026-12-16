@@ -1,6 +1,6 @@
 # 외부 수요에서 시작하는 생활 글 편집
 
-2026-12-17부터 평일 09시에는 외부에서 새 독자의 질문을 찾는다. 검색 유입이 없던 분야도 동등하게 조사한다.
+[4주 편성과 실험 증거·성과 보고](LAB_MONTH.md)를 함께 적용한다. 2026-12-17부터 평일 09시에는 외부에서 새 독자의 질문을 찾는다. 검색 유입이 없던 분야도 동등하게 조사한다.
 월~목 GPT-6.2 Sol Medium, 금요일 High를 유지한다. 티스토리와 SNS 게시는 사용자가 직접 한다.
 
 ## 09시 조사
@@ -25,8 +25,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 3. 서로 다른 질문 세 개 이상을 고른다. 경쟁 검색 결과를 직접 열어 빠진 조건을 기록하고
    준비할 차별점(예시 계산, 화면, 판별표, 검증 파일 등)을 정한다. 이미 충분히 답한 주제는 탈락시킨다.
    그 뒤에만 전체 worklist와 실제 블로그 본문·대기본을 비교한다. 클릭이 없어도 불이익 없이 조사한다.
-4. 최근 공개 신규 20편의 편성 목표는 생활 행정·서비스 6, 생활비 절약 5, 구매·소비 판단 2, 디지털 생활 2,
-   AI·업무 효율 1, 심화 IT 4편이다. 부족 분야를 조사하되 할당량을 채우려고 글을 만들지 않는다. 요일은 설명 방식에 적용한다.
+4. `market.trial.track`을 확인한다. practical 10회, experiment 6회, it 4회가 4주 목표다. 생활 분야는 독자의 질문에 맞춰 고른다.
    신규 원고의 `editorial.market_group`에 SELECTED의 `target.market.group`을 그대로 기록한다.
    편집용 `category`와 `content_label`은 유지하며 도우미와 인계에는 `tistory_category`를 사용한다.
    생활비 절약 → 생활비 절약, 생활 행정·서비스 → 생활 정보, 디지털 생활 → 디지털 생활,
@@ -58,14 +57,18 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 
 검토 파일의 신규 적격 항목마다 `external_demand`와 별도로 `market`에 다음 필드를 넣는다.
 
-- `group`, `keyword`, `cluster`(연관 글 주제), `lifetime`(evergreen, seasonal, experiment)을 기록한다. 최근 공개 신규 20편에서 각각 14·4·2편을 참고한다. 관련 글은 실제로 이어서 할 일이 있을 때 연결한다.
+- `group`, `keyword`, `cluster`(연관 글 주제), `lifetime`(evergreen, seasonal, experiment)을 기록한다. 유효 기간은 제작 유형과 독립적으로 기록한다. 반복 수요가 있는 실험은 evergreen이다. 관련 글은 실제로 이어서 할 일이 있을 때 연결한다.
 - `google_serp` 안에 `country`는 KR, `query`는 keyword와 동일한 검색어, `checked_on`은 오늘 날짜, `ai_overview`는 absent·partial·answers·unknown 중 하나로 기록한다. AI 개요가 질문을 충분히 해결하거나 상위 글에 같은 답이 있으면 탈락이다. 추가 가치가 분명할 때만 `covered`를 false로 둔다. `click_reason`에 검색 화면을 넘어서 글을 열 이유를 20자 이상 적는다.
 - `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목은 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 기타 other) 두 필드다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
 - 이 목록에서 서로 다른 사이트 두 곳을 직접 열어 `competitor_url`과 `second_competitor_url`에 실제 주소를 적는다. 별도 질문·공식 근거와 구분한다. `gap`(두 글에 빠진 조건), `comparison`(무엇을 같게 두고 무엇을 바꿀지), `reader_result`(독자가 가져갈 결과물)를 각각 20자 이상으로 쓴다.
-- `scores`는 정수로 demand 25, opportunity 25, gap 15, durability 15, proof 10, secondary 10점 이내다. 수요·진입 가능성·경쟁 공백·직접 검증은 모두 양수여야 한다. 다음이나 빙에서 추가 유입 단서를 직접 확인한 경우에만 `secondary_engine`(daum 또는 bing), `secondary_url`(발견한 원문), `secondary_reason`(20자 이상)을 넣고 채점한다. 미확인 시 secondary는 0이다.
+- `track`은 market.trial.track과 같게 한다. `test_plan`은 입력과 실행·검산 방법을 20자 이상으로 쓴다.
+- `scores`는 정수로 demand 25, gap 20, durability 20, proof 20, engineering 10, series 5점 이내다. 앞 네 항목은 양수다.
+  외부 구글 수요, 상위 결과에서 빠진 조건, 1년 이상 반복 가능성, 실제 검증 가능성, 기술 활용, 독립 후속 질문 순이다.
+  engineering 가점에는 `engineering_method`, series 가점에는 `followup_question`을 20자 이상 적는다. experiment와 it는 실제 기술 활용이 필수다.
+  다음·빙·네이버나 자사 검색 실적은 가점이 없다. 직접 비교를 만들 수 없거나 출시 소식으로 끝나면 탈락이다.
 - 구글 연간 관측이 없거나 최고치가 0이면 별도 실제 질문 `support_url`과 한계 `limitations`(20자 이상)를 기록한다. 이 경우 구글 자동완성에서 같은 표현을 관측했다면 수요는 최대 17점, 그 외는 12점이다. 구글 연간 최고치의 절반 이상인 달이 8개 미만이면 생활 주제의 계절성을 검토한다. 연중형 근거가 약하면 지속성은 최대 7점이다. 금요일은 두 시기의 독립 사례로 지속성을 확인한다.
-- 상위 5개 중 4개 이상이 공식 문서이면 진입 가능성은 최대 6점, 5건 미만이거나 AI 개요가 미확인이면 최대 10점, 개인 글·독립 매체가 없으면 최대 12점이다. 모두 편집 기준이며 순위나 방문자를 예측하지 않는다.
-- 총점, 구글 진입 가능성, 구글 수요, 경쟁 공백 순으로 비교한다. 동점이면 부족한 지속 기간 유형과 분야를 우선한다. 요일별 품질 검사도 유지한다. `source`는 월~목 `data/days/YYYY-MM-DD.json`, 금요일 `data/automation_cases/YYYY-MM-DD.json`이다.
+- 상위 5개 중 4개 이상이 공식 문서이면 경쟁 공백은 최대 6점, 5건 미만이거나 AI 개요가 미확인이면 최대 10점, 개인 글·독립 매체가 없으면 최대 12점이다. 모두 편집 기준이며 순위나 방문자를 예측하지 않는다.
+- 총점, 경쟁 공백, 구글 수요, 직접 검증 순으로 비교한다. 동점이면 연중형, 당일 조사 분야 순이다. 요일별 품질 검사도 유지한다. `source`는 월~목 `data/days/YYYY-MM-DD.json`, 금요일 `data/automation_cases/YYYY-MM-DD.json`이다.
 
 부적격 질문은 검토 파일 최상위 `rejected_new` 배열에 서로 다른 `question`, 확인한 원문 `url`,
 구체적 `reason`(20자 이상)을 남긴다. 적격과 탈락 합계가 세 건 이상이어야 한다. 같은 과제의 표현만 바꾸지 않는다.
@@ -81,7 +84,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 - 신규는 심화 IT와 evergreen으로 한정한다. `market.question_date`는 `external_demand.question_url`의 최근 365일 안 등록일이다.
   `archive_url`, `archive_date`는 같은 실패 조건을 겪은 별도 원문과 730일 이상 지난 등록일이다. 날짜는 YYYY-MM-DD로 쓴다. 이 과거 질문을 `support_url`로 활용할 수 있다.
 - `market`에 `surprise`, `lasting_principle`, `test_plan`, `failure_case`를 각각 10자 이상으로 적는다. 독자의 예상과 결과가 갈리는 이유를 제시하고 같은 입력에서 조건 하나를 바꾼다. 해결법만 다시 소개하는 글은 제외한다.
-- 실행 후 `.local-drafts/it-proof/DRAFT_ID.json`에 `draft_id`, `environment`, `input`, `command`, `output`, `failure`, `recovery`, `decision`을 실제 문자열로 기록한다. 정상 결과와 실패 결과는 달라야 한다. 공개 글에는 재현에 필요한 안전한 예제와 검증 범위를 담는다. 개인 정보와 원시 로그는 올리지 않는다.
+- 실행 후 LAB_MONTH의 공통 증거와 함께 `.local-drafts/it-proof/DRAFT_ID.json`에 `draft_id`, `environment`, `input`, `command`, `output`, `failure`, `recovery`, `decision`을 실제 문자열로 기록한다. 정상 결과와 실패 결과는 달라야 한다. 공개 글에는 재현에 필요한 안전한 예제와 검증 범위를 담는다. 개인 정보와 원시 로그는 올리지 않는다.
 
 ### 발행 후 점검
 

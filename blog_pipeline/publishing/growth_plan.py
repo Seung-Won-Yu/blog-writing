@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from ..trial import LIFE_START, REVIEW, slot
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PLAN = ROOT / "config/content_growth_trial.json"
@@ -55,6 +57,10 @@ def plan_for_day(plan, day):
         "target": None,
         "selection_command": "sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today",
     }
+    # Keep the original refresh trial and its queue available for historical dates.
+    if day >= LIFE_START and "weekday_modes_from" in plan:
+        result.update(started_on=str(LIFE_START), review_on=str(REVIEW), review_due=day >= REVIEW,
+                      trial_slot=slot(day), performance_command="sh scripts/blog-env python3 -m blog_pipeline.publishing.trial_report")
     if mode == "new_article" and "weekday_modes_from" in plan and day >= effective:
         result.update(
             collection_command=("sh scripts/blog-env python3 -m blog_pipeline.collection.collect_it"

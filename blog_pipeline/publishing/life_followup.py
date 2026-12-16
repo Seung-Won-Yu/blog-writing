@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import json
+from html import unescape
 import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -48,6 +49,32 @@ def schedule(records, today):
     return sorted(checks, key=lambda check: check["date"])
 
 
+def check_proof(root, draft, market):
+    """Validate the private reproduction notes against the actual reader-facing HTML."""
+    track = market["track"]
+    folder = "it-proof" if track == "it" else "life-proof"
+    proof = json.loads((root / ".local-drafts" / folder / (draft + ".json")).read_text())
+    fields = ["input", "variable", "before", "after", "decision", "limits"]
+    if track in ("experiment", "it"):
+        fields += ["environment", "command", "output"]
+    if track == "it":
+        fields += ["failure", "recovery"]
+    if (proof.get("draft_id") != draft or proof.get("track") != track
+            or proof.get("keyword") != market["keyword"]
+            or not all(isinstance(proof.get(k), str) and proof[k].strip() for k in fields)
+            or (track == "it" and proof["output"].strip() == proof["failure"].strip())):
+        raise ValueError("Record technical results and comparison evidence before handoff")
+
+    def compact(text):
+        return "".join(text.split())
+
+    html = (root / "docs/tistory" / (draft + ".html")).read_text()
+    body = compact(unescape(re.sub(r"<[^>]+>", " ", html)))
+    quotes = [compact(proof[k]) for k in ("before", "after", "decision", "limits")]
+    if len(set(quotes)) != len(quotes) or not all(len(q) >= 6 and q in body for q in quotes):
+        raise ValueError("Include both results, reader decision and limitations in the exported article")
+
+
 def prepare(root, records, draft, group, review=None):
     if not re.fullmatch(r"[0-9A-Za-z_-]+", draft) or group not in TARGETS:
         raise ValueError("Provide a valid draft ID and group")
@@ -58,7 +85,7 @@ def prepare(root, records, draft, group, review=None):
         raise ValueError("Follow-up group differs from the exported Tistory category")
     record = dict(group=group, title=meta["title"], draft_date=meta["publish_date"])
     day = dt.date.fromisoformat(record["draft_date"])
-    if day >= LIFE_START and draft not in records:
+    if day >= LIFE_START and (draft not in records or review is not None):
         from .selection_worklist import worklist, review_result
         if not review:
             raise ValueError("Provide --review with the validated selection file")
@@ -71,12 +98,8 @@ def prepare(root, records, draft, group, review=None):
                 or json.loads((root / expected).read_text()).get("draft_id") != draft):
             raise ValueError("Draft, group or source does not match selection")
         record.update(lifetime=market["lifetime"], cluster=market["cluster"], keyword=market["keyword"])
-        if group == IT_GROUP:
-            proof = json.loads((root / ".local-drafts/it-proof" / (draft + ".json")).read_text())
-            if (proof.get("draft_id") != draft or not all(isinstance(proof.get(k), str) and proof[k].strip()
-                    for k in ("environment", "input", "command", "output", "failure", "recovery", "decision"))
-                    or proof["output"].strip() == proof["failure"].strip()):
-                raise ValueError("Record technical results, failure and recovery before handoff")
+        check_proof(root, draft, market)
+        record["track"] = market["track"]
     if draft in records and any(records[draft].get(k) != v for k, v in record.items()):
         raise ValueError("Check the existing record before changing its identity")
     records.setdefault(draft, record)

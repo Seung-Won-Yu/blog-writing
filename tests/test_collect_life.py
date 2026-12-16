@@ -86,7 +86,9 @@ class TestLife(unittest.TestCase):
             cluster="쇼핑", support_url="https://help.org/return",
             limitations="월간 관측을 확보하지 못해 독립적인 추가 질문을 확인했습니다.",
             gap="배송비 부담 주체별로 소비자가 대조할 증빙 항목이 빠져 있다.",
-            scores=dict(demand=22, opportunity=24, gap=14, proof=9, durability=13, secondary=0),
+            scores=dict(demand=22, gap=19, proof=18, durability=13, engineering=10, series=0),
+            track="experiment", test_plan="같은 판매자 배송비 기준의 양쪽에서 최종 부담을 계산한다.",
+            engineering_method="정수 금액으로 경계 바로 아래와 위의 주문을 자동 검산한다.",
             comparison="같은 주문을 전체 취소한 경우와 한 상품만 취소한 경우로 비교한다.",
             reader_result="예상 환불액을 주문 내역과 대조할 수 있는 계산표를 남긴다.",
             google_serp=dict(country="KR", checked_on=str(DAY), query="반품 비용", covered=False,
@@ -153,7 +155,7 @@ class TestLife(unittest.TestCase):
             market = market_report(root, DAY)
             _, rows = life_shortlist(root, DAY, [], [], research_first=market["research_first"])
             self.assertEqual(len(rows), 18)
-            self.assertEqual([r["topic"] for r in rows[:3]], ["공공서비스","생활요금","구매와 반품"])
+            self.assertEqual([r["topic"] for r in rows[:3]], ["구매와 반품","공공서비스","생활요금"])
         other = dict(self.new, external_demand=dict(self.evidence, question="사진 저장 공간이 왜 그대로인가요?"),
                      market=dict(self.new["market"], group="디지털 생활", scores=self.new["market"]["scores"].copy()))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])

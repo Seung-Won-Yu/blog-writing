@@ -6,14 +6,15 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from ..collection.search_demand import evidence_host
+from ..trial import slot, LIFE_START, REVIEW
 from ..collection.google_discovery import read_inbox
 from ..collection.collect_life import recurring_leads
 from ..collection.market_observations import google_kr_chart, normalize_term, observations, technical_leads
 
 IT_GROUP = "심화 IT"
-TARGETS = {"생활 행정·서비스": 6, "생활비 절약": 5, "구매·소비 판단": 2, "디지털 생활": 2, "AI·업무 효율": 1, IT_GROUP: 4}
-LIFETIMES = {"evergreen": 14, "seasonal": 4, "experiment": 2}
-# Research these underrepresented reader needs before recurring tech topics.
+TARGETS = ("생활 행정·서비스", "생활비 절약", "구매·소비 판단", "디지털 생활", "AI·업무 효율", IT_GROUP)
+LIFETIMES = ("evergreen", "seasonal", "experiment")
+# Map publishing categories to public feed topics, independent of the experiment track.
 PRIORITY_TOPICS = {
     "생활 행정·서비스": ("이사와 민원", "폐가전과 배출", "공공서비스"),
     "생활비 절약": ("생활요금", "정기결제", "통신비", "교통"),
@@ -23,15 +24,7 @@ PRIORITY_TOPICS = {
 }
 
 
-def research_order(mix):
-    return sorted(
-        (group for group in PRIORITY_TOPICS
-         if mix[group]["published"] < mix[group]["target_per_20"]),
-        key=lambda group: mix[group]["published"] / mix[group]["target_per_20"],
-    )
-
-
-WEIGHTS = {"demand": 25, "opportunity": 25, "gap": 15, "durability": 15, "proof": 10, "secondary": 10}
+WEIGHTS = {"demand": 25, "gap": 20, "durability": 20, "proof": 20, "engineering": 10, "series": 5}
 
 
 def trends(base, day):
@@ -66,15 +59,20 @@ def market_report(root, day):
     base = Path(root) / ".local-drafts"
     try:
         records = json.loads((base / "followup.json").read_text())
-        published = sorted((r for r in records.values() if r.get("published_on") and r["published_on"] <= str(day)),
-                           key=lambda r: r["published_on"])[-20:]
+        published = [r for r in records.values() if r.get("published_on")
+                     and str(LIFE_START) <= r.get("draft_date", "") <= r["published_on"] <= str(day)
+                     and r["published_on"] < str(REVIEW)]
         recent = [r["group"] for r in published]
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         recent, published = [], []
-    mix = {k: {"target_per_20": n, "published": recent.count(k)} for k, n in TARGETS.items()}
+    brief = slot(day)
+    if brief:
+        brief["published"] = {k: sum(r.get("track") == k for r in published) for k in brief["target_per_20"]}
     friday = day.weekday() == 4
-    durations = {k: {"target_per_20": n, "published": sum(r.get("lifetime") == k for r in published)}
-                 for k, n in LIFETIMES.items()}
+    groups = list(PRIORITY_TOPICS)
+    if brief:
+        focus = ("생활비 절약", "디지털 생활", "AI·업무 효율", "구매·소비 판단", IT_GROUP)[day.weekday()]
+        groups.sort(key=lambda group: (group != focus, recent.count(group)))
     research = {}
     if friday:
         try:
@@ -85,12 +83,12 @@ def market_report(root, day):
             pass
     data = observations(base, day)
     return {"google": read_inbox(root, day, "it" if friday else "life"),
-            "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "mix": mix,
-            "lifetimes": durations, "lane": "developer_insight" if friday else "life",
+            "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "trial": brief,
+            "lane": "developer_insight" if friday else "life",
             "recurring": [] if friday else recurring_leads(data), "observations": data,
             "technical_leads": technical_leads(root, day) if friday else [],
             "research_first": [] if friday else [
-                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in research_order(mix)]}
+                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups]}
 
 
 def source_key(url):
@@ -123,7 +121,7 @@ def score(item, report):
             or not isinstance(market.get("gap"), str) or len(market["gap"].strip()) < 20
             or not isinstance(totals, dict) or totals.keys() != WEIGHTS.keys()
             or any(type(totals[k]) is not int or not 0 <= totals[k] <= cap for k, cap in WEIGHTS.items())
-            or not all(totals[k] for k in ("demand", "opportunity", "gap", "proof"))):
+            or not all(totals[k] for k in ("demand", "durability", "gap", "proof"))):
         raise ValueError("invalid_market_evidence")
     friday = dt.date.fromisoformat(report["selection_day"]).weekday() == 4
     if friday != (market["group"] == IT_GROUP):
@@ -173,12 +171,19 @@ def score(item, report):
     if (not all(explanation(market.get(k)) for k in ("comparison", "reader_result"))
             or market["comparison"].strip() == market["reader_result"].strip()):
         raise ValueError("original_comparison_and_takeaway_required")
-    points["opportunity"] = min(points["opportunity"], opportunity_cap(market, report))
-    if points["secondary"] and (market.get("secondary_engine") not in ("daum", "bing")
-                                or not evidence_host(market.get("secondary_url"))
-                                or not explanation(market.get("secondary_reason"))):
-        raise ValueError("verify_secondary_result_or_score_zero")
-    return sum(points.values()), points["opportunity"], points["demand"], points["gap"]
+    points["gap"] = min(points["gap"], opportunity_cap(market, report))
+    brief = slot(dt.date.fromisoformat(report["selection_day"]))
+    if not brief or market.get("track") != brief["track"]:
+        raise ValueError("check_trial_track")
+    if not explanation(market.get("test_plan")):
+        raise ValueError("reproduction_plan_required")
+    if points["engineering"] and not explanation(market.get("engineering_method")):
+        raise ValueError("engineering_method_required")
+    if points["series"] and not explanation(market.get("followup_question")):
+        raise ValueError("distinct_followup_required")
+    if brief["track"] in ("experiment", "it") and not points["engineering"]:
+        raise ValueError("experiment_method_required")
+    return sum(points.values()), points["gap"], points["demand"], points["proof"]
 
 
 def explanation(value):
@@ -214,4 +219,4 @@ def opportunity_cap(market, report):
         return 10
     if not any(r["type"] == "publisher" for r in top):
         return 12
-    return 25
+    return WEIGHTS["gap"]

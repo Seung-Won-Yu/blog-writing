@@ -3,7 +3,7 @@
   "started_on": "2026-10-12",
   "review_on": "2026-11-23",
   "timezone": "Asia/Seoul",
-  "purpose": "생활 속 불필요한 지출과 반복 작업을 줄이고 기기·앱 문제를 해결하도록 돕는다.",
+  "purpose": "개발자가 일상의 질문을 비교·실험하고 독자가 비용과 시간, 데이터를 지킬 수 있는 판단 기준을 남긴다.",
   "weekday_modes_from": "2026-12-17",
   "weekday_modes": {
     "monday": "new_article",

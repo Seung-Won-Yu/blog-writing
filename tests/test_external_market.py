@@ -106,7 +106,9 @@ class MarketTest(unittest.TestCase):
                         official_url="https://docs.python.org/3/faq/programming.html")
         market = dict(group="심화 IT", lifetime="evergreen", cluster="불변성", keyword="tuple",
                       competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
-                      gap=gap, scores=dict(WEIGHTS, secondary=0), comparison=gap,
+                      gap=gap, scores=WEIGHTS.copy(), comparison=gap, track="it",
+                      engineering_method="동일한 입력으로 두 종류의 연산을 실행해 예외 후 리스트를 대조한다.",
+                      followup_question="중첩된 리스트를 얕게 복사한 경우에도 원본이 달라지는가?",
                       reader_result="연산 전후의 값과 예외를 직접 대조하는 실행표를 작성한다.",
                       google_serp=dict(country="KR", checked_on=str(DAY), query="tuple",
                           click_reason=gap, ai_overview="partial", covered=False,
@@ -122,7 +124,7 @@ class MarketTest(unittest.TestCase):
     def test_friday_requires_independent_sources_and_experiment(self):
         report = worklist(self.plan, DAY, root=self.root)
         item = self.candidate()
-        self.assertEqual(score(item, report), (77, 25, 12, 15))
+        self.assertEqual(score(item, report), (87, 20, 12, 20))
         for field, bad in [("archive_date", "2026-01-01"), ("question_date", "2026-12-19"),
                            ("question_date", "2024-01-01"), ("surprise", ""), ("test_plan", ""),
                            ("archive_url", "https://stackoverflow.com/q/79883573?ref=1"),
@@ -150,16 +152,32 @@ class MarketTest(unittest.TestCase):
         self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
         proof = dict(draft_id=draft, environment="python", input="x", command="cmd", output="same",
-                     failure="same", recovery="recover", decision="decision")
+                     failure="same", recovery="recover", decision="원본 보존 여부를 먼저 확인한다",
+                     track="it", keyword="tuple", variable="연산자", before="기본 연산은 성공했다",
+                     after="복합 연산은 실패했다", limits="이 버전에서만 확인했다")
         path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
         records = {}
         with self.assertRaisesRegex(ValueError, "technical results"):
             prepare(self.root, records, draft, "심화 IT", review)
         self.assertFalse(records)
         path.write_text(json.dumps(dict(proof, failure="TypeError")))
+        html = self.root / f"docs/tistory/{draft}.html"
+        html.write_text("<p>결과가 없는 글</p>")
+        with self.assertRaisesRegex(ValueError, "both results"):
+            prepare(self.root, records, draft, "심화 IT", review)
+        html.write_text("<br>".join(proof[k] for k in ("before", "after", "decision", "limits")))
         prepare(self.root, records, draft, "심화 IT", review)
         prepare(self.root, records, draft, "심화 IT")
         self.assertEqual(records[draft]["lifetime"], "evergreen")
+
+    def test_no_old_scores_or_unsupported_technical_bonus(self):
+        report = worklist(self.plan, DAY, root=self.root)
+        item = self.candidate()
+        for bad in (dict(track="practical"), dict(scores=dict(WEIGHTS, engineering=0)),
+                    dict(engineering_method=""), dict(followup_question=""),
+                    dict(scores=dict(WEIGHTS, opportunity=10)), dict(scores=dict(WEIGHTS, proof=21))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                score(dict(item, market=dict(item["market"], **bad)), report)
 
     def test_google_only_no_naver_dependency(self):
         report = worklist(self.plan, DAY, root=self.root)
@@ -175,7 +193,7 @@ class MarketTest(unittest.TestCase):
         item["market"].pop("support_url")
         self.assertEqual(score(item, report)[2], 25)
         item["market"]["scores"]["secondary"] = 10
-        with self.assertRaisesRegex(ValueError, "secondary"):
+        with self.assertRaisesRegex(ValueError, "invalid_market_evidence"):
             score(item, report)
 
     def test_organic_competition_and_click_reason(self):
