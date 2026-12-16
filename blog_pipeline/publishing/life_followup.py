@@ -55,14 +55,21 @@ def check_proof(root, draft, market):
     folder = "it-proof" if track == "it" else "life-proof"
     proof = json.loads((root / ".local-drafts" / folder / (draft + ".json")).read_text())
     fields = ["input", "variable", "before", "after", "decision", "limits"]
-    if track in ("experiment", "it"):
-        fields += ["environment", "command", "output"]
+    research = track == "it" and market.get("evidence_mode") == "research"
     if track == "it":
+        if (market.get("evidence_mode") not in ("research", "run")
+                or proof.get("evidence_mode") != market["evidence_mode"]
+                or proof.get("study_url") != market["study_url"]):
+            raise ValueError("Match the selected agent method and study")
+        fields += ["metric", "scope", "artifact"]
+    if track == "experiment" or (track == "it" and not research):
+        fields += ["environment", "command", "output"]
+    if track == "it" and not research:
         fields += ["failure", "recovery"]
     if (proof.get("draft_id") != draft or proof.get("track") != track
             or proof.get("keyword") != market["keyword"]
             or not all(isinstance(proof.get(k), str) and proof[k].strip() for k in fields)
-            or (track == "it" and proof["output"].strip() == proof["failure"].strip())):
+            or (track == "it" and not research and proof["output"].strip() == proof["failure"].strip())):
         raise ValueError("Record technical results and comparison evidence before handoff")
 
     def compact(text):
@@ -70,6 +77,10 @@ def check_proof(root, draft, market):
 
     html = (root / "docs/tistory" / (draft + ".html")).read_text()
     body = compact(unescape(re.sub(r"<[^>]+>", " ", html)))
+    if track == "it":
+        links = re.findall(r"""href=["']([^"']+)["']""", unescape(html))
+        if proof["study_url"] not in links or compact(proof["metric"]) not in body:
+            raise ValueError("Cite the actual study and metric in the exported article")
     quotes = [compact(proof[k]) for k in ("before", "after", "decision", "limits")]
     if len(set(quotes)) != len(quotes) or not all(len(q) >= 6 and q in body for q in quotes):
         raise ValueError("Include both results, reader decision and limitations in the exported article")
@@ -100,6 +111,8 @@ def prepare(root, records, draft, group, review=None):
         record.update(lifetime=market["lifetime"], cluster=market["cluster"], keyword=market["keyword"])
         check_proof(root, draft, market)
         record["track"] = market["track"]
+        if group == IT_GROUP:
+            record.update(agent_field=market["agent_field"], evidence_mode=market["evidence_mode"])
     if draft in records and any(records[draft].get(k) != v for k, v in record.items()):
         raise ValueError("Check the existing record before changing its identity")
     records.setdefault(draft, record)

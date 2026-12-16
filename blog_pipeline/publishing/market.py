@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlsplit
 from ..collection.search_demand import evidence_host
 from ..trial import slot, LIFE_START, REVIEW
 from ..collection.google_discovery import read_inbox
+from ..collection.agent_research import FIELDS, focus
 from ..collection.collect_life import recurring_leads
 from ..collection.market_observations import google_kr_chart, normalize_term, observations, technical_leads
 
@@ -71,13 +72,16 @@ def market_report(root, day):
     friday = day.weekday() == 4
     groups = list(PRIORITY_TOPICS)
     if brief:
-        focus = ("생활비 절약", "디지털 생활", "AI·업무 효율", "구매·소비 판단", IT_GROUP)[day.weekday()]
-        groups.sort(key=lambda group: (group != focus, recent.count(group)))
+        focus_group = ("생활비 절약", "디지털 생활", "AI·업무 효율", "구매·소비 판단", IT_GROUP)[day.weekday()]
+        groups.sort(key=lambda group: (group != focus_group, recent.count(group)))
     research = {}
+    if friday and brief:
+        brief["agent_focus"] = focus(day)
+        brief["agent_fields"] = list(FIELDS)
     if friday:
         try:
             data = json.loads((base / "it-inbox/questions.json").read_text())
-            if data["day"] == str(day):
+            if data["day"] == str(day) and data.get("focus") == focus(day):
                 research = data
         except (OSError, TypeError, ValueError, KeyError):
             pass
@@ -126,21 +130,23 @@ def score(item, report):
     friday = dt.date.fromisoformat(report["selection_day"]).weekday() == 4
     if friday != (market["group"] == IT_GROUP):
         raise ValueError("friday_it_only" if friday else "weekday_life_only")
-    if friday and (market.get("lifetime") != "evergreen" or not evidence_host(market.get("archive_url"))
-                   or source_key(market["archive_url"]) in sources):
-        raise ValueError("recurring_it_question_required")
     if friday:
+        if (market.get("lifetime") != "evergreen" or market.get("agent_field") not in tuple(FIELDS)
+                or market.get("evidence_mode") not in ("research", "run")):
+            raise ValueError("agent_development_task_required")
+        study = source_key(market.get("study_url"))
+        if not study or study in sources or study == source_key(market.get("support_url")):
+            raise ValueError("independent_agent_evaluation_required")
         try:
-            archive = dt.date.fromisoformat(market["archive_date"])
-            recent = dt.date.fromisoformat(market["question_date"])
+            question = dt.date.fromisoformat(market["question_date"])
             day = dt.date.fromisoformat(report["selection_day"])
-            if not (0 <= (day - recent).days <= 365 and (day - archive).days >= 730):
+            if not 0 <= (day - question).days <= 180 or market.get("checked_on") != str(day):
                 raise ValueError
         except (ValueError, TypeError, KeyError):
-            raise ValueError("verify_it_question_dates") from None
-    if friday and not all(isinstance(market.get(key), str) and len(market[key].strip()) >= 10
-                          for key in ("test_plan", "failure_case", "surprise", "lasting_principle")):
-        raise ValueError("technical_comparison_required")
+            raise ValueError("verify_agent_question_and_sources") from None
+        if not all(explanation(market.get(k)) for k in ("developer_task", "metric", "controls",
+                                                        "failure_case", "lasting_principle")):
+            raise ValueError("agent_evaluation_plan_required")
     term = market.get("keyword")
     lifetime = market.get("lifetime")
     if (not isinstance(term, str) or not term.strip() or lifetime not in LIFETIMES

@@ -126,6 +126,9 @@ def build_report(records, exports, today, extra=None):
             pages = exports.get("trial", {}).get("pages", {})
             result["pages"][url] = dict(track=track, published_on=str(published),
                                         window_metrics=pages.get(url, pages.get(url + "/")))
+            if track == "it":
+                result["pages"][url].update(agent_field=record.get("agent_field"),
+                                            evidence_mode=record.get("evidence_mode"))
         ages = {}
         for n in INTERVALS:
             due = 0

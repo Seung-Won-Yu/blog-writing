@@ -1,4 +1,4 @@
-"""Friday discovery. Pair recent public questions with older, independent problems."""
+"""Friday agent research. Legacy question comparisons remain available for historical reviews."""
 import datetime as dt
 import gzip
 from html import unescape
@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from . import collect_automation, google_discovery
+from . import agent_research, collect_automation, google_discovery
 from .collect_news import fetch_url, parse_feed
 from .search_demand import ROOT, evidence_host
 
@@ -184,20 +184,14 @@ def main():
     target.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(KST)
     google = google_discovery.run("it", now.date())
-    try:
-        archive = archive_entries(target / "archive.json", now)
-        status = "ok" if archive else "empty"
-    except ERRORS + (TypeError, AttributeError):
-        archive, status = [], "invalid"
-    result = collect_questions(now, archive=archive)
-    result["local_archive"] = status
+    result = agent_research.collect(now)
     result["google_count"] = len(google["candidates"])
     tmp = target / "questions.tmp"
     tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2))
     tmp.replace(target / "questions.json")
-    print(json.dumps(dict(day=result["day"], google_count=result["google_count"], questions=len(result["questions"]), sources=result["sources"],
-                          discovery=len(result["discovery"]), comparisons=len(result["comparisons"]),
-                          archive_status=result["archive_status"], local_archive=result["local_archive"])))
+    print(json.dumps(dict(day=result["day"], focus=result["focus"], google_count=result["google_count"],
+                          questions=len(result["questions"]), papers=len(result["papers"]),
+                          sources=result["sources"]), ensure_ascii=False))
     return collect_automation.main(["--today", "--output-dir", str(target)])
 
 

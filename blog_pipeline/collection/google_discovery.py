@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
-from ..trial import slot
+from ..trial import LIFE_START, slot
 from .collect_news import fetch_url
 from .market_observations import normalize_term
 from .search_demand import ROOT
@@ -21,7 +21,8 @@ CONDITION = re.compile(r"압축|화질|원본|복원|줄이기|잘림|손실|왜
 
 def discovery_seeds(root, day, lane):
     # Only versioned public topic phrases may leave the machine.
-    config = json.loads((root / "config/google_discovery.json").read_text())[lane]
+    catalog = json.loads((root / "config/google_discovery.json").read_text())
+    config = catalog[lane]
     if lane == "life":
         focus = json.loads((root / "config/life_sources.json").read_text())["focus"]
         topics = focus[day.weekday()] if day.weekday() < 4 else list(config)
@@ -30,7 +31,29 @@ def discovery_seeds(root, day, lane):
     week = day.toordinal() // 7
     # Rotate across adjacent days too, so Tuesday through Thursday do not reuse the same leads.
     offset = day.weekday() if lane == "life" else 0
-    return [(topic, config[topic][(week + offset) % len(config[topic])]) for topic in topics]
+    seeds = [(topic, config[topic][(week + offset) % len(config[topic])]) for topic in topics]
+    if lane == "life" and (slot(day) or {}).get("track") == "experiment" and catalog.get("lab"):
+        # Each fortnight has one Thursday and two Wednesday experiments.
+        fortnight, offset = divmod((day - LIFE_START).days, 14)
+        index = 3 * fortnight + (0 if offset == 0 else 1 if offset == 6 else 2)
+        seeds.insert(0, ("생활 실험", catalog["lab"][index % len(catalog["lab"])]))
+    return seeds
+
+
+def review_groups(rows, brief):
+    """Offer one starting question per task family, preserving the raw demand evidence."""
+    families = {}
+    for row in rows:
+        topic = row["topic"]
+        family = "취소·환불" if topic in ("구매와 반품", "소비자 분쟁", "정기결제") else topic
+        if re.search(r"디시|참교육|쿠폰 받|크랙|갤러리 추천", row["keyword"]):
+            continue
+        families.setdefault(family, []).append(row["keyword"])
+    order = []
+    if brief and brief["track"] == "experiment":
+        order = ["생활 실험", "시간 절약", "저장 공간"]
+    keys = sorted(families, key=lambda key: order.index(key) if key in order else len(order))
+    return [dict(family=k, keyword=families[k][0], related=families[k][1:], needs_review=True) for k in keys]
 
 
 def collect(seeds, day, lane, fetch=fetch_url):
@@ -69,12 +92,10 @@ def collect(seeds, day, lane, fetch=fetch_url):
     # Interleave topics. Autocomplete position is not a measure of monthly demand.
     rows = [row for group in zip_longest(*groups) for row in group if row]
     brief = slot(day)
-    if brief and (lane == "it") == (brief["track"] == "it"):
-        # A prompt for research, never evidence that anyone ran the experiment.
-        rows.sort(key=lambda row: not row["condition"])
-    else:
+    if brief and (lane == "it") != (brief["track"] == "it"):
         brief = None
     return dict(day=str(day), lane=lane, brief=brief, sources=health, candidates=rows,
+                review_groups=review_groups(rows, brief),
                 status="REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED")
 
 

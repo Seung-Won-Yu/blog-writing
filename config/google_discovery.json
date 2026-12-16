@@ -15,10 +15,11 @@
     "공공서비스": ["무인민원발급기", "정부24 인쇄"]
   },
   "it": {
-    "데이터 보존": ["엑셀 csv", "파이썬 얕은 복사", "이미지 exif", "python csv 인코딩"],
-    "실행 환경": ["도커 localhost", "docker volume"],
-    "버전 관리": ["gitignore 적용", "git stash", "git restore", "git 파일 삭제 복구"],
-    "데이터 처리": ["sql left join", "파이썬 튜플"],
-    "비동기 실행": ["javascript foreach", "파이썬 비동기"]
-  }
+    "스킬 호출": ["codex skills", "claude code skills", "agent skills", "스킬 만들기"],
+    "개발 과제": ["claude code 코드 리뷰", "ai 코드 리뷰", "codex 코드 리뷰", "coding agent"],
+    "모델 선택": ["코딩 ai 비교", "코딩 모델 비교", "LLM 벤치마크", "ai 모델 비교"],
+    "비용과 맥락": ["claude code 토큰", "codex 사용량", "context window", "프롬프트 캐싱"],
+    "평가와 재현": ["SWE bench", "agent eval", "terminal bench", "LLM 평가"]
+  },
+  "lab": ["사진 인화 사이즈", "엑셀 파일 용량 줄이기", "와이파이 속도 측정", "동영상 용량 줄이기", "사진 파일 변환", "문서 스캔 해상도"]
 }

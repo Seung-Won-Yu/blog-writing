@@ -91,7 +91,9 @@ class MarketTest(unittest.TestCase):
         self.assertTrue(result["comparisons"][0]["recent"]["url"].endswith("/1"))
         self.assertTrue(result["comparisons"][0]["needs_review"])
         self.save(".local-drafts/it-inbox/questions.json", result)
-        self.assertTrue(worklist(self.plan, DAY, root=self.root, market_only=True)["market"]["technical_research"])
+        self.assertFalse(worklist(self.plan, DAY, root=self.root, market_only=True)["market"]["technical_research"])
+        self.save(".local-drafts/it-inbox/questions.json", dict(day=str(DAY), focus="skills", questions=[]))
+        self.assertEqual(worklist(self.plan, DAY, root=self.root, market_only=True)["market"]["technical_research"]["focus"], "skills")
         next_week = worklist(self.plan, DAY + dt.timedelta(days=7), root=self.root, market_only=True)
         self.assertFalse(next_week["market"]["technical_research"])
         self.assertNotIn("queries", next_week)
@@ -99,23 +101,25 @@ class MarketTest(unittest.TestCase):
         self.assertEqual(technical_leads(self.root, DAY), [])
 
     def candidate(self):
-        gap = "같은 입력에서 실패한 뒤 원본이 바뀌는지 비교하고 복구한다."
-        evidence = dict(question="튜플에 든 리스트를 바꾸면 어떻게 되나요?", basis="external",
+        gap = "같은 과제에서 스킬을 활성화했을 때 발생하는 호출 오류를 비교한다."
+        evidence = dict(question="코딩 스킬을 등록해도 호출되지 않는 이유는 뭔가요?", basis="external",
                         question_url="https://stackoverflow.com/questions/79883573/title",
                         checked_on=str(DAY), existing_page_urls=[], intent_gap=gap,
-                        official_url="https://docs.python.org/3/faq/programming.html")
-        market = dict(group="심화 IT", lifetime="evergreen", cluster="불변성", keyword="tuple",
+                        official_url="https://agentskills.io/specification")
+        market = dict(group="심화 IT", lifetime="evergreen", cluster="스킬 검증", keyword="skills",
                       competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
                       gap=gap, scores=WEIGHTS.copy(), comparison=gap, track="it",
-                      engineering_method="동일한 입력으로 두 종류의 연산을 실행해 예외 후 리스트를 대조한다.",
-                      followup_question="중첩된 리스트를 얕게 복사한 경우에도 원본이 달라지는가?",
-                      reader_result="연산 전후의 값과 예외를 직접 대조하는 실행표를 작성한다.",
-                      google_serp=dict(country="KR", checked_on=str(DAY), query="tuple",
+                      engineering_method="기준 요청과 비대상 요청을 함께 입력해 혼동 행렬로 검산한다.",
+                      followup_question="작업 설명을 바꾸면 과거 성공한 요청이 여전히 통과하는가?",
+                      reader_result="기대 호출과 실제 호출을 대조하는 과제별 평가표를 작성한다.",
+                      google_serp=dict(country="KR", checked_on=str(DAY), query="skills",
                           click_reason=gap, ai_overview="partial", covered=False,
                           results=[dict(type="publisher", url=f"https://{h}.org/article")
                                    for h in ("one", "two", "three", "four", "five")]), limitations=gap, test_plan=gap, surprise=gap,
-                      lasting_principle=gap, failure_case=gap, archive_url=OLD["url"],
-                      question_date="2026-02-05", archive_date="2011-03-15", support_url=OLD["url"])
+                      lasting_principle=gap, failure_case=gap, agent_field="skills",
+                      developer_task=gap, controls=gap, metric="실제 호출 중 올바른 호출의 비율인 정밀도를 측정한다.",
+                      evidence_mode="run", checked_on=str(DAY), study_url="https://arxiv.org/abs/2603.15401",
+                      question_date="2026-11-05", support_url="https://forum.example.org/skills")
         return dict(market=market, external_demand=evidence, queries=[], action="new_article",
                     decision="gap_confirmed", reason=gap, distinct_outcome=gap, existing_page_urls=[],
                     official_evidence=[evidence["official_url"]], public_evidence="catalog.json",
@@ -125,9 +129,9 @@ class MarketTest(unittest.TestCase):
         report = worklist(self.plan, DAY, root=self.root)
         item = self.candidate()
         self.assertEqual(score(item, report), (87, 20, 12, 20))
-        for field, bad in [("archive_date", "2026-01-01"), ("question_date", "2026-12-19"),
-                           ("question_date", "2024-01-01"), ("surprise", ""), ("test_plan", ""),
-                           ("archive_url", "https://stackoverflow.com/q/79883573?ref=1"),
+        for field, bad in [("checked_on", "2026-01-01"), ("question_date", "2026-12-19"),
+                           ("question_date", "2024-01-01"), ("controls", ""), ("metric", ""), ("agent_field","python"), ("evidence_mode","summary"), ("test_plan", ""),
+                           ("study_url", "https://stackoverflow.com/q/79883573?ref=1"),
                            ("support_url", ""), ("group", "생활비 절약"), ("lifetime", "seasonal"),
                            ("second_competitor_url", "https://one.org/other")]:
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -136,7 +140,7 @@ class MarketTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "weekday_life_only"):
             score(item, report)
         item["market"]["group"] = "생활비 절약"
-        report["market"]["observations"]["keywords"]["tuple"] = dict(google_annual=dict(peak=100, months_at_half_peak=4))
+        report["market"]["observations"]["keywords"]["skills"] = dict(google_annual=dict(peak=100, months_at_half_peak=4))
         with self.assertRaisesRegex(ValueError, "check_seasonality"):
             score(item, report)
 
@@ -151,9 +155,10 @@ class MarketTest(unittest.TestCase):
         self.save(item["source"], dict(draft_id=draft))
         self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
-        proof = dict(draft_id=draft, environment="python", input="x", command="cmd", output="same",
+        proof = dict(draft_id=draft, evidence_mode="run", study_url=item["market"]["study_url"],
+                     metric="정밀도", scope="sample", artifact="table", environment="python", input="x", command="cmd", output="same",
                      failure="same", recovery="recover", decision="원본 보존 여부를 먼저 확인한다",
-                     track="it", keyword="tuple", variable="연산자", before="기본 연산은 성공했다",
+                     track="it", keyword="skills", variable="연산자", before="기본 연산은 성공했다",
                      after="복합 연산은 실패했다", limits="이 버전에서만 확인했다")
         path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
         records = {}
@@ -162,10 +167,11 @@ class MarketTest(unittest.TestCase):
         self.assertFalse(records)
         path.write_text(json.dumps(dict(proof, failure="TypeError")))
         html = self.root / f"docs/tistory/{draft}.html"
-        html.write_text("<p>결과가 없는 글</p>")
+        citation = '<a href="https://arxiv.org/abs/2603.15401">정밀도</a>'
+        html.write_text(citation + "<p>결과가 없는 글</p>")
         with self.assertRaisesRegex(ValueError, "both results"):
             prepare(self.root, records, draft, "심화 IT", review)
-        html.write_text("<br>".join(proof[k] for k in ("before", "after", "decision", "limits")))
+        html.write_text(citation + "<br>".join(proof[k] for k in ("before", "after", "decision", "limits")))
         prepare(self.root, records, draft, "심화 IT", review)
         prepare(self.root, records, draft, "심화 IT")
         self.assertEqual(records[draft]["lifetime"], "evergreen")
@@ -184,12 +190,12 @@ class MarketTest(unittest.TestCase):
         item = self.candidate()
         base = score(item, report)
         terms = report["market"]["observations"]["keywords"]
-        terms["tuple"] = dict(annual={"peak": 100, "months_at_half_peak": 1},
+        terms["skills"] = dict(annual={"peak": 100, "months_at_half_peak": 1},
                               volume={"naver_30d": [100000, 100000]})
         self.assertEqual(score(item, report), base)
-        report["market"]["google"]["candidates"] = [dict(keyword="Tuple")]
+        report["market"]["google"]["candidates"] = [dict(keyword="Skills")]
         self.assertEqual(score(item, report)[2], 17)
-        terms["tuple"]["google_annual"] = dict(peak=40, months_at_half_peak=10)
+        terms["skills"]["google_annual"] = dict(peak=40, months_at_half_peak=10)
         item["market"].pop("support_url")
         self.assertEqual(score(item, report)[2], 25)
         item["market"]["scores"]["secondary"] = 10
