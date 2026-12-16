@@ -1,8 +1,8 @@
 # 궁금한 IT 원리 편집 계약
 
-2026-10-12 운영 전환 이후 정규 화·목 예약은 `agent/CONTENT_GROWTH_TRIAL.md`의
-기존 글 개선을 수행한다. 아래 신규 원리·오해·하루 원리툰 계약은 기존 원고 검증과
-사용자가 별도로 요청한 제작용으로 보존하며, 정규 예약에서 새 글을 만들라는 지시가 아니다.
+2026-12-17부터 화·목은 새 글을 우선한다. `agent/SEARCH_DEMAND.md`의 당일 생활 후보와 실제 관측 검색어로
+시작해 기존 공개 글과 검수 대기본의 답을 대조한 뒤 직접 조사한다. 아이디어 뱅크는 보조 자료다. `config/search_opportunities.json`은 30일 이내 자료만 기존 글 보호·중복 확인에 참고한다.
+원고의 내부 분류를 유지하고 티스토리 인계 시에는 생활 탐구 등 실제 분류를 안내한다.
 
 시작 시 `agent/BROWSER_QA.md`를 읽고 제작 전 검수 환경 확인과 누락 QA 재개 규칙을 우선 적용합니다.
 
@@ -39,7 +39,7 @@
 
 ## 주제 선정
 
-1. `editorial/curiosity/IDEA_BANK.md`, 최근 365일의 제목·`primary_query`·`topic_key`, `config/tistory_public_posts.json`, 30일 이내의 `config/search_opportunities.json`을 읽습니다. 아이디어 뱅크는 후보이지 발행 약속이 아니며, 이미 답한 질문·검색 의도가 겹치는 질문·근거가 빈약한 질문은 건너뜁니다.
+1. `editorial/curiosity/IDEA_BANK.md`, 최근 365일의 제목·`primary_query`·`topic_key`, `config/tistory_public_posts.json`, `selection_worklist`의 생활 후보와 유효한 관측 질문을 읽습니다. 아이디어 뱅크는 후보이지 발행 약속이 아니며, 이미 답한 질문·검색 의도가 겹치는 질문·근거가 빈약한 질문은 건너뜁니다.
 
 2. 후보는 공통 60점과 당일 역할 40점을 합친 100점 기준에서 75점 이상이어야
    합니다. 공통 점수만 높은 질문이 다른 요일 역할로 섞이지 않게 당일 역할의
@@ -133,7 +133,7 @@
 - `publication_mode`: `manual_review`
 - `scheduled_at`: `YYYY-MM-DDT09:00:00+09:00` — Codex 제작 시작 기준이며 티스토리 예약 시각이 아님
 - `generation.provider`: `codex-agent`
-- `generation.model`: 실제 사용한 `gpt-5.6-sol`
+- `generation.model`: 실제 사용한 모델 ID (현재 예약은 `gpt-6.2-sol`)
 - `generation.revision`: 7 이상
 
 원고 저장 직후 아래 사전검사를 실행합니다.

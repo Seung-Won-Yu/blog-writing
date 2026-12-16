@@ -3,12 +3,13 @@
   "started_on": "2026-10-12",
   "review_on": "2026-11-23",
   "timezone": "Asia/Seoul",
-  "purpose": "AI와 디지털 도구를 쉽게 활용하고 막히는 문제를 해결하도록 돕는다.",
+  "purpose": "생활 속 불필요한 지출과 반복 작업을 줄이고 기기·앱 문제를 해결하도록 돕는다.",
+  "weekday_modes_from": "2026-12-17",
   "weekday_modes": {
     "monday": "new_article",
-    "tuesday": "refresh_existing",
+    "tuesday": "new_article",
     "wednesday": "new_article",
-    "thursday": "refresh_existing",
+    "thursday": "new_article",
     "friday": "new_article",
     "saturday": "off",
     "sunday": "off"

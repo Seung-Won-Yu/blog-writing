@@ -821,8 +821,8 @@ def render(drafts, skin_contract=None):
     <header class="masthead">
       <p class="eyebrow">DAILY PUBLISH DESK</p>
       <h1>오늘 글 발행 준비</h1>
-      <p class="lead">월·수·금은 새 글, 화·목은 기존 글 개선입니다. 오전 9시에 제작·검수를 시작하며 티스토리 발행과 본문 교체는 직접 확인 후 진행합니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
-      <p class="lead"><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CONTENT_GROWTH_TRIAL.md">새 글 3편·기존 글 개선 2회 — 현재 운영 기준</a></p>
+      <p class="lead">월~금은 새 글을 우선합니다. 화요일은 생활 속 원리, 목요일은 생활 속 오해 검증입니다. 오전 9시에 제작·검수를 시작하며 티스토리 발행과 본문 교체는 직접 확인 후 진행합니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
+      <p class="lead"><a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CONTENT_GROWTH_TRIAL.md">요일별 주제와 새 글 선정 기준</a></p>
       {skin_status}
     </header>
 

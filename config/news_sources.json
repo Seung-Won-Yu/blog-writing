@@ -9,6 +9,7 @@
     "min_selected": 3
   },
   "interest_keywords": [
+    "저장 공간", "구독", "배터리", "와이파이", "통신비", "해지", "아이폰", "갤럭시",
     "AI",
     "에이전트",
     "agent",
@@ -215,6 +216,18 @@
     "research_selection_penalty": 2
   },
   "sources": [
+    {
+      "id": "samsung-korea", "name": "삼성전자 뉴스룸", "group": "official",
+      "type": "rss", "url": "https://news.samsung.com/kr/feed", "weight": 5,
+      "include_title_keywords": ["갤럭시", "저장", "충전", "설정", "배터리", "스마트싱스", "구독"],
+      "manual_review": true, "enabled": true
+    },
+    {
+      "id": "apple-korea", "name": "Apple 한국", "group": "official",
+      "type": "rss", "url": "https://www.apple.com/kr/newsroom/rss-feed.rss", "weight": 5,
+      "include_title_keywords": ["iPhone", "iCloud", "iOS", "사진", "구독", "Apple Pay", "결제"],
+      "manual_review": true, "enabled": true
+    },
     {
       "id": "aitimes",
       "name": "AI타임스",

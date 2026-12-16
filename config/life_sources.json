@@ -1,0 +1,30 @@
+{
+  "feeds": {
+    "Google 트렌드 한국": "https://trends.google.com/trending/rss?geo=KR",
+    "삼성전자 뉴스룸": "https://news.samsung.com/kr/feed",
+    "Apple 한국": "https://www.apple.com/kr/newsroom/rss-feed.rss",
+    "Google 한국": "https://blog.google/intl/ko-kr/rss/",
+    "Google Workspace": "https://workspaceupdates.googleblog.com/feeds/posts/default",
+    "Macworld": "https://www.macworld.com/feed",
+    "Android Authority": "https://www.androidauthority.com/feed/",
+    "How-To Geek": "https://www.howtogeek.com/feed/"
+  },
+  "topics": {
+    "통신비": ["알뜰폰 요금제 위약금", "알뜰폰|통신비|통신 요금제|로밍|선택약정|통신 위약금|데이터 요금|mobile plan"],
+    "정기결제": ["구독 해지 환불", "환불|구독|정기결제|자동결제|자동갱신|해지|subscription|refund"],
+    "교통": ["교통비 환급 K패스", "교통비|교통카드|K-?패스|기후동행|환승|교통 요금"],
+    "생활요금": ["전기요금 가스요금 할인", "전기요금|관리비|가스요금|난방비|전기료|전기세"],
+    "구매와 반품": ["반품 배송비", "반품|교환비|배송비|택배|수거|결제취소"],
+    "저장 공간": ["스마트폰 사진 저장공간", "저장 공간|저장공간|백업|용량|동기화|저장 위치|icloud|storage|backup|syncing|photos|1tb|931gb"],
+    "휴대폰 사용": ["스마트폰 배터리 충전 수명", "배터리|충전|충전기|와이파이|공유기|battery|charg(ing|er)|wi-?fi"],
+    "계정 관리": ["카카오톡 계정 로그인 오류", "로그인|비밀번호|계정|시크릿|인증번호|password|incognito|로그아웃|appleid"],
+    "시간 절약": ["회의록 문서 요약 자동화", "회의록|자동화|엑셀|스캔|pdf|문서|받은편지함|sheets|drive|gmail|calendar|google meet|meeting notes|transcript|ocr|spreadsheets"]
+  },
+  "focus": [
+    ["휴대폰 사용", "저장 공간", "계정 관리", "구매와 반품"],
+    ["휴대폰 사용", "생활요금", "저장 공간", "교통"],
+    ["정기결제", "통신비", "교통", "생활요금", "저장 공간"],
+    ["구매와 반품", "생활요금", "정기결제", "교통", "통신비"],
+    ["시간 절약", "저장 공간", "계정 관리"]
+  ]
+}

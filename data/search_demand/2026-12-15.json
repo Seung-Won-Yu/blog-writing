@@ -21,6 +21,10 @@
     {
       "query": "애플 프라이빗 메일 확인",
       "observed": true
+    },
+    {
+      "query": "1tb 용량",
+      "observed": true
     }
   ]
 }

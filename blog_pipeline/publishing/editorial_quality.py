@@ -1716,8 +1716,21 @@ def _source_freshness_reasons(source, identity):
     scheduled = scheduled.astimezone(timezone.utc)
     if published > scheduled + timedelta(hours=6):
         return ["quality_source_freshness"]
-    # The approved growth trial permits durable Monday problems backed by
-    # currently valid documents; Wednesday still requires a recent change.
+    # Wednesday news still needs a recent change. A settings comparison
+    # instead needs a dated recheck, official evidence and a concrete decision table.
+    editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else {}
+    if (identity.publish_date >= "2026-12-16"
+            and editorial_lane_for_identity(identity) == "change_explainer"
+            and editorial.get("comparison_basis") == "documented_setting_change"
+            and editorial.get("article_shape") == "troubleshooting"
+            and editorial.get("sources_checked_on") == identity.publish_date
+            and isinstance(item.get("references"), list) and isinstance(item.get("content"), list)
+            and any(ref.get("url") == item.get("url") and ref.get("kind") == "official"
+                    for ref in item.get("references", []) if isinstance(ref, dict))
+            and any(block.get("t") == "table" and block.get("reusable") is True
+                    and isinstance(block.get("rows"), list) and len(block["rows"]) >= 2
+                    for block in item.get("content", []) if isinstance(block, dict))):
+        return []
     if (
         identity.content_type == "daily_news"
         and date.fromisoformat(identity.publish_date) >= date(2026, 10, 12)

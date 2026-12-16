@@ -1,0 +1,105 @@
+import datetime as dt
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import tempfile
+import unittest
+
+from blog_pipeline.collection.collect_life import collect, KST, sources
+from blog_pipeline.collection.search_demand import ROOT, source_demand_reasons
+from blog_pipeline.publishing.selection_worklist import worklist, review_result, life_shortlist
+
+
+DAY = dt.date(2026, 12, 17)
+NOW = dt.datetime.combine(DAY, dt.time(9), tzinfo=KST)
+CONFIG = json.loads((ROOT / "config/life_sources.json").read_text())
+
+
+def feed(entries):
+    return "<rss><channel>" + "".join(
+        f"<item><title>{title}</title><link>https://test.org/{i}</link><pubDate>{date}</pubDate></item>"
+        for i, (title, date) in enumerate(entries)) + "</channel></rss>"
+
+
+class TestLife(unittest.TestCase):
+    def test_weekend_off_and_weekday_focus(self):
+        self.assertEqual(collect(CONFIG, NOW + dt.timedelta(days=2), self.fail)["status"], "OFF")
+        self.assertEqual(len(dict(sources(CONFIG))), 17)
+        for i in range(5):
+            now = NOW + dt.timedelta(days=i-3)
+            result = collect(CONFIG, now, lambda url: "<rss/>")
+            self.assertEqual(result["focus"], CONFIG["focus"][i])
+            self.assertEqual(result["status"], "DIRECT_RESEARCH_REQUIRED")
+
+    def test_one_failure_noise_duplicates_and_expired_items(self):
+        def fetch(url):
+            if url == CONFIG["feeds"]["Apple 한국"]:
+                raise OSError("offline")
+            if url == CONFIG["feeds"]["삼성전자 뉴스룸"]:
+                return "<bad"
+            return feed([("반품 배송비 확인 - A", DAY), ("반품 배송비 확인 - B", DAY),
+                         ("학교 전기요금", DAY), ("battery earbuds", DAY),
+                         ("사진 용량 특가", DAY), ("통신비", "2026-11-30"),
+                         ("교통카드", "2026-12-18"), ("월간 구독 취소", DAY)])
+        inbox = collect(CONFIG, NOW, fetch)
+        self.assertEqual([r["topic"] for r in inbox["candidates"]], ["구매와 반품", "정기결제"])
+        self.assertEqual(sum(bool(v["error"]) for v in inbox["sources"].values()), 2)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"config").mkdir()
+            (root/"config/life_sources.json").write_text(json.dumps(CONFIG))
+            path = root/".local-drafts/life-inbox/2026-12-17.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(inbox))
+            status, rows = life_shortlist(root, DAY, [{"query":"반품", "current_clicks":1}], [])
+            self.assertEqual(status, "REVIEW_REQUIRED")
+            self.assertEqual([r["topic_signal"] for r in rows], ["topic_click", "external_only"])
+            self.assertNotIn("query", rows[0])
+            self.assertEqual(life_shortlist(root, DAY+dt.timedelta(days=1), [], [])[1], [])
+            path.write_text(json.dumps(dict(inbox, day="2026-12-15")))
+            self.assertEqual(life_shortlist(root, DAY, [], [])[1], [])
+
+    def setUp(self):
+        self.evidence = dict(basis="external", checked_on=str(DAY), question="반품 배송비는 언제 면제되나요?",
+            question_url="https://community.example.org/question", official_url="https://example.com/policy",
+            intent_gap="기존 주문 안내에는 빠진 반품 비용 부담 조건을 비교해 판별한다.", existing_page_urls=[])
+        self.new = dict(queries=[], decision="gap_confirmed", action="new_article", source="data/days/2026-12-17.json",
+            reason=self.evidence["intent_gap"], existing_page_urls=[], distinct_outcome=self.evidence["intent_gap"],
+            public_evidence="catalog.json", official_evidence=[self.evidence["official_url"]], external_demand=self.evidence)
+        self.report = dict(selection_day=str(DAY), snapshot="ref", queries=[dict(query="구독 환불")])
+
+    def test_external_demand_independent_of_snapshot_and_traceable_to_cited_source(self):
+        with tempfile.TemporaryDirectory() as folder:
+            ref = "data/search_demand/2026-12-15.json"
+            report = worklist({"demand_snapshot":ref}, DAY, root=folder)
+            self.assertTrue(report["refresh_due"])
+            self.assertEqual(review_result(report, dict(snapshot=ref, reviews=[self.new]))["status"], "SELECTED")
+        identity = SimpleNamespace(publish_date=str(DAY), content_type="daily_news")
+        source = dict(editorial=dict(search_demand=self.evidence),
+                      news=[dict(references=[dict(kind="official",url=self.evidence["official_url"])])])
+        self.assertEqual(source_demand_reasons(source, identity), [])
+        for bad in [dict(query="구독 환불"), dict(current_clicks=10), dict(checked_on="2026-12-16"),
+                    dict(question_url="https://example.com/q"), dict(question_url="https://news.google.com/articles/x"),
+                    dict(question_url=""), dict(existing_page_urls=["https://external.org/1"])]:
+            evidence = dict(self.evidence, **bad)
+            source["editorial"]["search_demand"] = evidence
+            self.assertTrue(source_demand_reasons(source, identity))
+            review = dict(snapshot="ref", reviews=[dict(self.new, external_demand=evidence)])
+            self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
+        source["editorial"]["search_demand"] = self.evidence
+        source["news"][0]["references"] = []
+        self.assertTrue(source_demand_reasons(source, identity))
+
+    def test_new_beats_earlier_refresh_and_fallback_requires_three_distinct_rejections(self):
+        refresh = dict(action="refresh_existing", page_url="https://won0322.tistory.com/226",
+                       queries=["구독 환불"], decision="gap_confirmed", source="data/days/2026-10-02.json",
+                       reason=self.new["reason"], public_evidence="public.json",official_evidence=self.new["official_evidence"])
+        review = dict(snapshot="ref", reviews=[refresh, self.new])
+        self.assertEqual(review_result(self.report, review)["target"], self.new)
+        review["reviews"] = [refresh]
+        rejected = [dict(question=q, url="https://example.com/why", reason=self.new["reason"])
+                    for q in ["통신비 할인 가능 여부", "사진 저장공간 부족", "교통카드 할인 조건"]]
+        review["rejected_new"] = rejected[:2] + [rejected[0]]
+        self.assertEqual(review_result(self.report, review)["reason"], "three_new_questions_required")
+        review["rejected_new"] = rejected
+        self.assertEqual(review_result(self.report, review)["target"], refresh)

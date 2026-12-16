@@ -4,16 +4,13 @@
 
 이 문서는 운영자를 위한 실행 기록과 절차를 모았습니다. 이전 편성의 실행 예시도 포함합니다. 현재 날짜의 작업 유형은 아래 `growth_plan` 명령으로 확인합니다. 원본 검색 통계는 개인 작업 환경에만 보관합니다.
 
-## 현재 운영: 새 글 3편 + 기존 글 개선 2회
+## 평일 새 글 우선
 
-2026-10-12부터 월·수·금은 새 글, 화·목은 기존 공개 글 개선을 09:00 KST에 시작합니다.
-AI와 디지털 도구를 쉽게 활용하고 막히는 문제를 해결하는 글에 집중합니다.
-검색 반응·독자 질문·실제 사용 근거로 주제를 고르며 8.5 자동 점수를 성장이나
-AdSense 승인으로 해석하지 않습니다. 첫 개선 큐는 im-not-ai(`/197`), 시크릿 모드(`/221`),
-WMIC(`/209`)이며 기존 URL과 원고 날짜를 유지합니다. 티스토리 발행·본문 교체는 사용자가 합니다.
-
-[6주 운영 계약](agent/CONTENT_GROWTH_TRIAL.md)과 [계획·성과 기준·개선 큐](config/content_growth_trial.json)를
-기준으로 2026-11-23에 성과를 점검합니다. 자동으로 이전 편성에 되돌아가지는 않습니다.
+2026-12-17부터 월~금 09:00 KST에 [요일별 역할](agent/CONTENT_GROWTH_TRIAL.md)에 맞는 새 글을 우선합니다.
+생활 수집 후보와 관측 검색어에서 출발해 기존 글과 구별되는 질문과 확인 가능한 결과를 찾습니다.
+독립된 결과가 없고 기존 글의 공백을 확인한 경우 기존 URL과 원고 날짜를 유지해 보완합니다.
+[계획과 개선 큐](config/content_growth_trial.json)에는 과거 편성 기록도 남겨 둡니다.
+티스토리 발행과 본문 교체는 사용자가 직접 합니다.
 
 ```bash
 sh scripts/blog-env python3 -m blog_pipeline.publishing.growth_plan --today
@@ -82,9 +79,9 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 [![Collect Monday Wednesday news candidates](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-news.yml/badge.svg)](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-news.yml)
 [![Collect Friday developer insight candidates](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-automation.yml/badge.svg)](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-automation.yml)
 
-하루의 생활연구소의 디지털 생활 콘텐츠를 제작합니다. 월요일은 오래 검색되는 문제 해결, 수요일은 실제 변화에 따른 확인·대응, 금요일은 AI·개발 도구의 구체적인 활용·선택을 다룹니다. 화·목은 기존 글의 독자 질문·실행 안내·실제 근거를 보완합니다.
+하루의 생활연구소의 디지털 생활 콘텐츠를 제작합니다. 월요일은 오래 검색되는 문제 해결, 수요일은 실제 변화에 따른 확인·대응, 금요일은 AI·개발 도구의 구체적인 활용·선택을 다룹니다. 화요일은 생활 속 원리를 설명하고 목요일은 오해와 예외를 검증합니다.
 
-모든 글은 같은 모바일 레이아웃·이미지 규격·광고 위치·출처 표기·발행 도우미를 공유하지만, 독자와 전개를 하나의 만능 템플릿으로 통일하지 않습니다. [요일별 독자 약속](agent/WEEKLY_READER_PROMISES.md)에 따라 월요일은 문제 해결, 수요일은 변화 대응, 금요일은 도구 활용·판단을 제공합니다. 화·목 개선본은 실행 요일과 관계없이 원래 글의 독자 경로를 유지합니다. 원리·오해 검증·토요일 프로젝트 규칙은 기존 발행본 검증 및 별도 요청용으로 남깁니다.
+모든 글은 같은 모바일 레이아웃·이미지 규격·광고 위치·출처 표기·발행 도우미를 공유하지만, 독자와 전개를 하나의 만능 템플릿으로 통일하지 않습니다. [요일별 독자 약속](agent/WEEKLY_READER_PROMISES.md)에 따라 월요일은 문제 해결, 수요일은 변화 대응, 금요일은 도구 활용·판단을 제공합니다. 기존 글 보완본은 실행 요일과 관계없이 원래 글의 독자 경로를 유지합니다. 토요일 프로젝트 규칙은 기존 발행본 검증 및 별도 요청용으로 남깁니다.
 
 [월~금 파이프라인 운영 계약](agent/WEEKLY_PIPELINE.md)은 월·수·금 06:30 후보 수집, 월~금 09:00 글 제작 시작, 10시 전후 사용자 수동 발행이라는 경계를 고정합니다. 월요일과 수요일은 같은 후보 원천을 보더라도 점수 가중치와 최소 통과선을 다르게 적용하고, 화·목·금은 각 역할에 맞는 별도 입력과 선정표를 사용합니다. 화·목의 직접 선정 점수와 하드 게이트는 원고의 `editorial.selection_evaluation`에 남아 품질 가드가 합계까지 다시 확인합니다. 과거 토요일 묶음의 비공개 정보 검사는 이력 검증용으로 유지합니다.
 
@@ -140,14 +137,11 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
   → 티스토리 복사용 결과 제작
   → 테스트·GitHub Pages 배포 확인
 
-화·목 09:00 KST · Codex 기존 글 개선
-  → 성장 계획의 미완료 기존 URL·원고 ID 선택
-  → 실제 검색 반응과 공개 본문의 공백 확인
-  → 원래 답·실행 증거를 보존하며 이해도·실행 안내·링크 보완
-  → 유효한 이미지 재사용, 낡은 화면이나 설명 공백만 교체
-  → 기존 ID로 원고·번들·실화면 QA 검증
-  → 교체용 표시와 대상 URL을 포함해 Pages 도우미에 인계
-  → 당일 신규 원고 생성·티스토리 자동 저장 없음
+화·목 09:00 KST · Codex 새 글 제작
+  → 관측 질문과 공개 본문·검수 대기본의 차이 확인
+  → 원리와 1분 확인 또는 오해와 예외 직접 조사
+  → 당일 ID로 원고·이미지·번들·실화면 검수
+  → Pages 도우미에 인계
 
 금요일 06:30 KST · GitHub Actions
   → GitHub Trending·공식 문서·공개 저장소·연구 후보 수집
@@ -172,20 +166,20 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 
 ```
 
-월·수·금 신규 역할과 기존 카테고리는 유지합니다. 화·목 개선본은 원래 글의 역할·카테고리·날짜를 지킵니다. 이번 전환으로 티스토리 카테고리를 일괄 변경하거나 기존 글을 삭제하지 않습니다.
+기존 글 보완본은 원래 글의 역할·카테고리·날짜를 지킵니다. 이번 전환으로 티스토리 카테고리를 일괄 변경하거나 기존 글을 삭제하지 않습니다.
 
 GitHub Actions의 정기 작업은 뉴스·개발·자동화 후보 수집, 중복 제거, 우선순위 계산까지만 수행하며 저장소 실행·글·이미지를 생성하지 않습니다. 후보 페이지는 주제를 고르는 편집용 레이더입니다. Codex 예약 작업도 티스토리에 자동 발행하지 않으며, 사용자는 배포된 도우미에서 최종 HTML을 복사해 직접 발행합니다. 미래 정규 초안의 `publication_mode: manual_review`와 09:00 `scheduled_at`은 Codex 제작 시작 기준이며 티스토리 예약 시각이 아닙니다.
 
 검증된 결과의 GitHub 전송은 `blog_pipeline.publishing.repository_sync`가 담당합니다. 활성 09:00 Codex 예약은 로컬 가드와 단일 커밋이 끝난 뒤 `origin/main` 한 곳만 이 명령으로 전송하도록 외부 쓰기 범위를 명시하며, 원시 push·강제 push·rebase·reset은 허용하지 않습니다. 전송 subprocess는 예약 환경의 `GH_TOKEN`·`GITHUB_TOKEN` 덮어쓰기를 제거해 저장된 Git credential helper를 사용하고, DNS가 막힌 샌드박스의 `gh auth status`만으로 토큰 만료를 단정하지 않습니다. 과거 토요일 묶음의 비공개 증거 유출 검사도 이력 검증용으로 유지합니다. DNS·연결 실패·timeout·HTTP 5xx만 최대 5회 재시도하며 백오프 대기 합계는 45초입니다. 정리된 환경의 실제 push가 반환한 인증·권한·non-fast-forward 오류만 즉시 중단합니다. 최종 실패 시 로컬 커밋을 보존하므로 다음 예약 실행에서 이어서 전송할 수 있습니다.
 
-월·수·금 첫 후보가 탈락하면 해당 수집기를 한 번 다시 돌리고 공식 문서·원출처·독립 자료에서 질문을 더 찾습니다. 화·목은 기존 글의 공백을 추가 조사하며 개선 큐가 비어도 새 글로 빈도를 채우지 않습니다. 근거와 실제 검수가 부족하면 미완료 범위를 기록합니다.
+월·수·금 첫 후보가 탈락하면 해당 수집기를 한 번 다시 돌리고 공식 문서·원출처·독립 자료에서 질문을 더 찾습니다. 평일 모두 09시 생활 수집 결과를 공식 자료와 독립 근거로 직접 확인합니다. 근거와 실제 검수가 부족하면 미완료 범위를 기록합니다.
 
 ## 콘텐츠 성장 원칙
 
 현재는 신규 제작과 기존 글 개선을 다음처럼 연결합니다.
 
 - 월요일 문제 해결: 특정 독자가 반복해서 겪는 사용·설정·개발 문제를 해결 순서와 확인 결과까지 설명
-- 화·목 기존 글 개선: 검색 반응이 있는 답을 보존하면서 부족한 이해·실행·확인 안내를 보강
+- 화·목 새 글은 생활 원리와 오해를 직접 확인하는 방법을 설명
 - 수요일 IT 트렌드 해설: 최근 변화가 기존 사용·개발 흐름에서 바꾸는 조건과 지금 확인할 행동을 설명
 - 금요일 AI·개발 도구: 구체적인 작업에서 도구·스킬·문서를 어떻게 활용하고 선택할지 실제 근거로 설명
 
@@ -216,10 +210,10 @@ python3 -m blog_pipeline.collection.analyze_search_performance \
 
 2026-10-28부터 예약 편집은 [실제 검색어 선정 계약](agent/SEARCH_DEMAND.md)을
 우선합니다. `sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today`로
-관측한 검색어·클릭·노출을 먼저 읽고 기존 글과 다른 질문인지 대조한 뒤 수집기에서
-근거를 찾습니다. `data/search_demand/`의 날짜별 관측은 검색어 합계이며 위의 페이지
-보호 큐와 수치를 합치지 않습니다. 2026-10-29 이후 신규 원고는 보존된 실제 검색어와
-`editorial.search_demand`가 일치해야 가드를 통과합니다. 별도 질문이 없으면 기존 글을
+관측한 검색어와 `sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life`의
+생활 후보를 함께 봅니다. 원시 수치와 생활 후보함은 로컬에 보존합니다. 자사 검색어는
+선정 영수증으로 검증하고, 외부 질문은 독립적인 질문 원문과 공식 자료로 검증합니다.
+새 질문 세 개 이상을 직접 조사해도 별도 결과가 없을 때만 기존 글을
 개선하고 새 글 수를 채우기 위한 가설 기사는 만들지 않습니다.
 
 개선 큐가 비면 `growth_plan`은 `DISCOVERY_REQUIRED`와 실행할 선정 명령을 반환합니다.

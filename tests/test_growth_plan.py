@@ -40,6 +40,24 @@ class GrowthPlanTests(unittest.TestCase):
         for item in plan["refresh_queue"]:
             self.assertTrue((ROOT / item["source"]).is_file(), item["source"])
 
+    def test_new_weekdays_keep_history_and_do_not_route_to_refresh_queue(self):
+        plan = json.loads(DEFAULT_PLAN.read_text(encoding="utf-8"))
+        plan["refresh_queue"] = self.plan["refresh_queue"]
+        self.assertEqual(plan_for_day(plan, dt.date(2026, 12, 15))["mode"], "refresh_existing")
+        for i, mode in enumerate(["new_article"] * 2 + ["off"] * 2 + ["new_article"] * 5):
+            result = plan_for_day(plan, dt.date(2026, 12, 17) + dt.timedelta(days=i))
+            self.assertEqual(result["mode"], mode)
+            if mode == "new_article":
+                self.assertIn("collect_life", result["collection_command"])
+            else:
+                self.assertNotIn("collection_command", result)
+            self.assertIsNone(result["target"])
+        for key, value in (("sunday", "new_article"), ("thursday", "refresh_existing")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                bad = copy.deepcopy(plan)
+                bad["weekday_modes"][key] = value
+                plan_for_day(bad, dt.date(2026, 12, 17))
+
     def test_week_is_three_new_two_refresh_and_no_weekend(self):
         modes = [
             plan_for_day(self.plan, dt.date(2026, 10, 12) + dt.timedelta(days=i))["mode"]

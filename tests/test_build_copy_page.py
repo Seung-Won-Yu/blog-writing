@@ -549,7 +549,7 @@ class CopyPageTests(unittest.TestCase):
 
         self.assertIn('name="robots" content="noindex,nofollow,noarchive"', html)
         self.assertIn("오늘 글 발행 준비", html)
-        self.assertIn("월·수·금은 새 글, 화·목은 기존 글 개선", html)
+        self.assertIn("월~금은 새 글을 우선합니다. 화요일은 생활 속 원리, 목요일은 생활 속 오해 검증", html)
         self.assertIn("CONTENT_GROWTH_TRIAL.md", html)
         self.assertIn("토요일 프로젝트 글", html)
         self.assertNotIn("수요일 개발 가이드", html)

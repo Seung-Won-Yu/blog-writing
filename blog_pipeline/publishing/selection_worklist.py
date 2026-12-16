@@ -8,7 +8,9 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ..collection.search_demand import ROOT, load_snapshot, demand_report
+from ..collection.search_demand import (
+    ROOT, LIFE_START, load_snapshot, demand_report, external_demand_valid, evidence_host,
+)
 
 GENERIC = {"사용법", "설치", "방법", "오류", "기록", "보는", "선택", "차이", "대체", "하기"}
 
@@ -17,8 +19,35 @@ def compact(value):
     return re.sub(r"[^a-z0-9가-힣]", "", str(value).casefold())
 
 
+def life_shortlist(root, day, queries, sources):
+    """Only join broad topics locally. Never send observed queries to a feed."""
+    if day.weekday() >= 5:
+        return "OFF", []
+    try:
+        inbox = json.loads((Path(root) / ".local-drafts/life-inbox" / f"{day}.json").read_text())
+        config = json.loads((Path(root) / "config/life_sources.json").read_text())
+        if inbox["day"] != str(day) or not inbox["candidates"]:
+            return "DIRECT_RESEARCH_REQUIRED", []
+        result = []
+        for row in inbox["candidates"][:18]:
+            pattern = re.compile(config["topics"][row["topic"]][1], re.I)
+            matched = [q for q in queries if pattern.search(q["query"])]
+            interest = ("topic_click" if any(q["current_clicks"] for q in matched)
+                        else "topic_impression" if matched else "external_only")
+            nearby = [identity for identity, title, _, _ in sources if pattern.search(title)]
+            result.append(dict(row, topic_signal=interest, compare_drafts=nearby[-4:]))
+        return "REVIEW_REQUIRED", result
+    except (ValueError, OSError, KeyError, TypeError, IndexError, re.error):
+        return "DIRECT_RESEARCH_REQUIRED", []
+
+
 def worklist(plan, day, *, root=ROOT):
-    report = demand_report(load_snapshot(plan["demand_snapshot"], root=root), day)
+    try:
+        report = demand_report(load_snapshot(plan["demand_snapshot"], root=root), day)
+    except (FileNotFoundError, ValueError) as exc:
+        if day < LIFE_START:
+            raise
+        report = dict(queries=[], query_count=0, refresh_due=True, observation_unavailable=str(exc))
     queued = {i["draft_id"]: i for i in plan.get("refresh_queue", [])}
     sources = []
     for folder in ("days", "automation_cases", "guides"):
@@ -45,12 +74,27 @@ def worklist(plan, day, *, root=ROOT):
                           "refresh_eligible": entry.get("status") != "ready_for_review", "lexical_score": score})
         row["source_hints"] = sorted(hints, key=lambda h: (-h["lexical_score"], h["draft_id"]))[:3]
     report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"], "selection_day": day.isoformat()})
+    report["life_status"], report["life_candidates"] = life_shortlist(root, day, report["queries"], sources)
     report["protected_handoffs"] = [i["source"] for i in plan.get("refresh_queue", []) if i.get("status") == "ready_for_review"]
     report["published_handoffs"] = [i["page_url"] for i in plan.get("refresh_queue", []) if i.get("status") == "published"]
     report["handoff_reconcile_command"] = "sh scripts/blog-env python3 -m blog_pipeline.publishing.reconcile_handoffs --apply"
     report["limits"] = "보존한 유효 검색어 전체다. 어휘 힌트는 의미·공개 URL·검색어별 페이지 성과의 증거가 아니다. URL은 실제 공개 본문으로 확인한다."
     report["next_action"] = "검수 대기본을 제외하고 다음 검색어/별도 후속 과제를 조사한다. 공개 조회 실패 시 public_article을 사용한다. 후보를 선택하거나 --check-review가 EXHAUSTED를 반환하기 전에 종료하지 않는다."
+    if day >= LIFE_START:
+        report["next_action"] = ("당일 생활 후보와 관측 검색어에서 별도 질문 3개 이상을 조사한다. "
+                                 "수집 실패 시 직접 조사한다. 주제 일치는 개별 제목의 유입 근거가 아니다. "
+                                 "새 글을 우선하고 기존 글 보완 전 rejected_new에 탈락 근거를 기록한다.")
     return report
+
+
+def rejected_count(review):
+    seen = set()
+    for row in review.get("rejected_new", []):
+        if (isinstance(row, dict) and isinstance(row.get("reason"), str) and len(row["reason"].strip()) >= 20
+                and isinstance(row.get("question"), str) and len(compact(row["question"])) >= 6
+                and evidence_host(row.get("url"))):
+            seen.add(compact(row["question"]))
+    return len(seen)
 
 
 def review_result(report, review):
@@ -60,9 +104,24 @@ def review_result(report, review):
     actual = {r["query"] for r in report["queries"]}
     covered = set()
     allowed = {"already_answered", "pending_handoff", "unrelated", "source_unavailable", "gap_confirmed"}
-    for item in review.get("reviews", []):
+    reviews = review.get("reviews", [])
+    new_first = report.get("selection_day", "") >= LIFE_START.isoformat()
+    if new_first:
+        reviews = sorted(reviews, key=lambda item: item.get("action") != "new_article")
+    for item in reviews:
         queries = set(item.get("queries", []))
-        if not queries or not queries <= actual or item.get("decision") not in allowed or len(item.get("reason", "").strip()) < 20:
+        if "external_demand" in item:
+            evidence = item["external_demand"]
+            if (not new_first or queries or item.get("action") != "new_article"
+                    or item.get("decision") != "gap_confirmed"
+                    or not external_demand_valid(evidence, dt.date.fromisoformat(report["selection_day"]))
+                    or evidence["existing_page_urls"] != item.get("existing_page_urls")
+                    or not isinstance(item.get("official_evidence"), list)
+                    or evidence["official_url"] not in item["official_evidence"]):
+                return {"status": "RESEARCH_REQUIRED", "reason": "invalid_external_demand"}
+        elif not queries or not queries <= actual:
+            return {"status": "RESEARCH_REQUIRED", "reason": "invalid_review"}
+        if item.get("decision") not in allowed or len(item.get("reason", "").strip()) < 20:
             return {"status": "RESEARCH_REQUIRED", "reason": "invalid_review"}
         covered.update(queries)
         if item["decision"] == "pending_handoff" and item.get("page_url") in report.get("published_handoffs", []):
@@ -77,6 +136,8 @@ def review_result(report, review):
                     for url in item["existing_page_urls"]:
                         validate_url(url)
                 else:
+                    if new_first and rejected_count(review) < 3:
+                        return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
                     validate_url(item.get("page_url", ""))
             except ValueError:
                 return {"status": "RESEARCH_REQUIRED", "reason": "public_url_required"}
@@ -86,6 +147,8 @@ def review_result(report, review):
             if item["source"] in blocked:
                 return {"status": "RESEARCH_REQUIRED", "reason": "pending_handoff_protected"}
             return {"status": "SELECTED", "target": item}
+    if new_first and rejected_count(review) < 3:
+        return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
     missing = sorted(actual - covered)
     research = review.get("direct_research", [])
     if missing or len({r.get("url") for r in research if r.get("url", "").startswith("https://") and len(r.get("finding", "")) >= 20}) < 3:

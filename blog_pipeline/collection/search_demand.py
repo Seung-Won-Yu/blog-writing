@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 POLICY_START = dt.date(2026, 10, 29)
 PROPERTY = "https://won0322.tistory.com/"
 MAX_AGE_DAYS = 30
+LIFE_START = dt.date(2026, 12, 17)
 
 
 def private_snapshot_path(reference, *, root=ROOT):
@@ -170,8 +172,40 @@ def demand_report(snapshot, day):
     }
 
 
+def evidence_host(url):
+    """Require a public source link, not an aggregator, credential or search redirect."""
+    if not isinstance(url, str) or re.search(r"\s", url):
+        return None
+    try:
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").removeprefix("www.")
+        if (parsed.scheme == "https" and "." in host and parsed.username is None
+                and host not in ("news.google.com", "google.com", "won0322.tistory.com")
+                and parsed.path.strip("/")):
+            return host
+    except ValueError:
+        pass
+    return None
+
+
+def external_demand_valid(evidence, day):
+    """Validate provenance separately from GSC. The editor must still read both sources."""
+    fields = {"basis", "checked_on", "question", "question_url", "official_url",
+              "existing_page_urls", "intent_gap"}
+    if (day < LIFE_START or not isinstance(evidence, dict) or set(evidence) != fields
+            or evidence["basis"] != "external" or evidence["checked_on"] != day.isoformat()
+            or not isinstance(evidence["question"], str) or len(evidence["question"].strip()) < 8
+            or not isinstance(evidence["intent_gap"], str) or len(evidence["intent_gap"].strip()) < 20
+            or not isinstance(evidence["existing_page_urls"], list)
+            or any(not isinstance(u, str) or not re.fullmatch(r"https://won0322\.tistory\.com/[0-9]+/?", u)
+                   for u in evidence["existing_page_urls"])):
+        return False
+    hosts = {evidence_host(evidence[k]) for k in ("question_url", "official_url")}
+    return len(hosts) == 2 and None not in hosts
+
+
 def source_demand_reasons(source, identity, *, root=ROOT):
-    """New weekday articles must cite a fresh archived query, not a hypothesis."""
+    """Check observed queries or a separate, dated external question and official source."""
     day = dt.date.fromisoformat(identity.publish_date)
     if day < POLICY_START or identity.content_type not in {"daily_news", "automation_case"}:
         return []
@@ -179,6 +213,14 @@ def source_demand_reasons(source, identity, *, root=ROOT):
     if not isinstance(editorial, dict) or not isinstance(editorial.get("search_demand"), dict):
         return ["quality_observed_search_demand"]
     evidence = editorial["search_demand"]
+    if evidence.get("basis") == "external":
+        news = source.get("news")
+        if (external_demand_valid(evidence, day) and isinstance(news, list) and len(news) == 1
+                and isinstance(news[0], dict) and isinstance(news[0].get("references"), list)
+                and any(isinstance(r, dict) and r.get("url") == evidence["official_url"]
+                        and r.get("kind") in ("official", "documentation") for r in news[0]["references"])):
+            return []
+        return ["quality_external_search_demand"]
     try:
         snapshot = load_snapshot(evidence.get("snapshot"), root=root, prefer_private=False)
         rows = (receipt_queries(snapshot, day) if snapshot.get('metric_scope') == 'selected_query_presence'

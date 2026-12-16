@@ -214,6 +214,7 @@ class AutomationScoringTests(unittest.TestCase):
                 "uv-releases",
                 "actions-runner-releases",
                 "github-changelog-automation",
+                "google-workspace-updates",
             },
         )
         source_ids = {source["id"] for source in config["sources"]}

@@ -2530,6 +2530,26 @@ class EditorialQualityTests(unittest.TestCase):
         self.assertEqual(["quality_source_freshness"], _source_freshness_reasons(
             source, resolve_draft_identity("2026-10-21")))
 
+    def test_wednesday_setting_comparison_requires_checked_official_source_and_table(self):
+        day = "2026-12-16"
+        identity = resolve_draft_identity(day)
+        source = valid_daily_source(day)
+        item = source["news"][0]
+        item["published_at"] = "2026-09-21T00:00:00+09:00"
+        item["references"] = [{"url": item["url"], "kind": "official"}]
+        source["editorial"].update(comparison_basis="documented_setting_change",
+                                   article_shape="troubleshooting", sources_checked_on=day)
+        item["content"] = [{"t": "table", "reusable": True, "rows": [["a"], ["b"]]}]
+        self.assertEqual([], _source_freshness_reasons(source, identity))
+        for target, key, value in [(item, "references", []), (item, "content", []),
+                                   (item, "published_at", "2026-12-17T09:00:00+09:00"),
+                                   (source["editorial"], "article_shape", "change_impact"),
+                                   (source["editorial"], "sources_checked_on", "2026-12-15")]:
+            original = target[key]
+            target[key] = value
+            self.assertEqual(["quality_source_freshness"], _source_freshness_reasons(source, identity))
+            target[key] = original
+
     def test_growth_trial_monday_still_rejects_invalid_or_future_dates(self):
         for stamp in ("invalid", "2026-09-21T09:00:00", "2026-10-20T09:00:00+09:00"):
             with self.subTest(stamp=stamp):

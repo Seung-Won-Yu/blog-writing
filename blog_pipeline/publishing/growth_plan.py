@@ -1,4 +1,4 @@
-"""Read-only routing for the three-new/two-refresh editorial experiment."""
+"""Read-only routing for the dated weekday editorial schedule."""
 
 from __future__ import annotations
 
@@ -25,11 +25,17 @@ def plan_for_day(plan, day):
     if review <= started:
         raise ValueError("review_on must follow started_on")
     modes = plan["weekday_modes"]
-    expected = dict(zip(WEEKDAYS, (
+    trial_modes = dict(zip(WEEKDAYS, (
         "new_article", "refresh_existing", "new_article", "refresh_existing",
         "new_article", "off", "off",
     )))
-    if modes != expected:
+    if "weekday_modes_from" in plan:
+        effective = dt.date.fromisoformat(plan["weekday_modes_from"])
+        if effective < started or modes != dict(zip(WEEKDAYS, ["new_article"] * 5 + ["off"] * 2)):
+            raise ValueError("Expected five new weekday slots from the transition date")
+        if day < effective:
+            modes = trial_modes
+    elif modes != trial_modes:
         raise ValueError("Expected three new articles and two refresh slots, weekdays only")
     mode = modes[WEEKDAYS[day.weekday()]] if day >= started else "off"
     age = (day - observed).days
@@ -49,6 +55,14 @@ def plan_for_day(plan, day):
         "target": None,
         "selection_command": "sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today",
     }
+    if mode == "new_article" and "weekday_modes_from" in plan and day >= effective:
+        result.update(
+            collection_command="sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life",
+            selection_state="DISCOVERY_REQUIRED",
+            evidence_scope="historical_page_totals",
+            next_action="Collect today's life leads, then compare observed queries and independent public questions. "
+                        "Check selection_worklist for current query freshness and three rejected questions before refresh.",
+        )
     if mode != "refresh_existing":
         return result
 

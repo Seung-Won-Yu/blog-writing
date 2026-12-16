@@ -7,7 +7,13 @@
 
 2026-10-29부터 `agent/SEARCH_DEMAND.md`를 읽고 `search_demand --today`로
 실제 검색어·기존 글의 공백부터 선정한다. 아래 `selected` 우선 검토는 이미 고른
-검색 의도에 맞는 근거 후보 안에서만 적용한다. 직접 리서치도 검색어에서 출발한다.
+검색 의도에 맞는 근거 후보 안에서만 적용한다. 평일 공통 생활 수집기와 외부 질문도 함께 조사한다.
+
+2026-12-16부터 수요일에 최근 7일 변화가 없을 때는 설정 전후의 비용·작업 결과가
+달라지는 별도 질문을 먼저 찾는다. 이 경우에만 아래 최근 발표 조건 대신 당일 재확인한
+공식 원문(주 출처와 official 참조의 URL 일치), 2행 이상 reusable 비교표와
+`editorial.comparison_basis=documented_setting_change`, `article_shape=troubleshooting`,
+`sources_checked_on=원고 날짜`를 요구한다. 발표일과 재확인일은 구분한다.
 `editorial.search_demand`를 이미지 제작 전 source 가드로 확인한다. 신규 질문이
 없으면 기존 글 개선 경로를 따르며 편집 가설만으로 다른 발표를 선택하지 않는다.
 

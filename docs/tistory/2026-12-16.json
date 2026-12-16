@@ -1,0 +1,96 @@
+{
+  "title": "아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것",
+  "title_candidates": [
+    "아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것",
+    "iCloud 사진이 동기화할 때 삭제와 최적화가 바꾸는 것",
+    "아이폰 사진 삭제와 iCloud 저장 공간 최적화: 아이폰 사진을 지우면 iCloud 원본은 남을까?"
+  ],
+  "category": "IT 트렌드 해설",
+  "draft_id": "2026-12-16",
+  "publish_date": "2026-12-16",
+  "content_type": "daily_news",
+  "content_label": "IT 트렌드 해설",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-12-16T09:00:00+09:00",
+  "tags": [
+    "아이폰 사진 삭제",
+    "iCloud 사진",
+    "아이폰 저장 공간",
+    "저장 공간 최적화",
+    "사진 동기화",
+    "최근 삭제된 항목"
+  ],
+  "meta_description": "iCloud 사진을 켠 iPhone에서 동기화 중인 사진을 지우면 iCloud와 같은 Apple 계정으로 동기화하는 다른 기기에서도 삭제돼요. 사진을 남기면서 iPhone 공간만 확보하고 싶다면, 기… 사진 한 장을 지우기 전에 iPhone과 iCloud에 각각 남은 공간을 확인해 보…",
+  "key_summary": [
+    "1. iCloud 사진이 동기화할 때 삭제와 최적화가 바꾸는 것",
+    "직접 얻는 결과: iCloud 사진의 삭제와 저장 공간 최적화의 차이를 알고, 기기 용량·iCloud 용량·동기화 상태를 대조해 다음 행동을 고른다."
+  ],
+  "publish_checklist": [
+    "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
+    "본문 이미지가 정상 표시되는지 확인하기",
+    "원문 링크와 핵심 사실을 직접 대조해 확인하기",
+    "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
+    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
+    "추천 제목: 아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것"
+  ],
+  "generation_provider": "codex-agent",
+  "estimated_read_minutes": 8,
+  "reader_scores": {
+    "general_reader_understanding": 10.0,
+    "public_readability": 10.0
+  },
+  "quality_reasons": [],
+  "publish_ready": true,
+  "source": "data/days/2026-12-16.json",
+  "source_page": null,
+  "html": "docs/tistory/2026-12-16.html",
+  "before_ad_html": "docs/tistory/2026-12-16-before-ad.html",
+  "after_ad_html": "docs/tistory/2026-12-16-after-ad.html",
+  "adfit_html": "docs/tistory/2026-12-16-adfit.html",
+  "source_sha256": "7e9725943dc249734adab956826add66a870409c7c00fb425006d58457ae5e03",
+  "html_sha256": "ec3abb18be95827d7cc3a9139cad7cdd3ac0b391e0fb48a179ee56363c25ff3b",
+  "adfit_sha256": "654292923ebd6ad27d214865d3fae9e988f1a18191c0de95f445660ecc3b7a2a",
+  "image_assets": [
+    {
+      "kind": "cover",
+      "title": "대표 이미지",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/아이폰-사진-대표.webp",
+      "path": "docs/tistory/assets/2026-12-16/아이폰-사진-대표.webp",
+      "original_url": "",
+      "alt": "구름과 아이폰 화면 사이에 걸쳐 있는 노을 사진 한 장. iCloud 사진을 쓰면 아이폰 사진 삭제가 같은 보관함의 다른 기기에도 반영됩니다.",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "kind": "visual_1",
+      "title": "본문 이해 이미지 1",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/사진-삭제와-최적화.webp",
+      "path": "docs/tistory/assets/2026-12-16/사진-삭제와-최적화.webp",
+      "original_url": "",
+      "alt": "아이폰 사진 삭제는 동기화된 양쪽에서 사라지고 최적화는 기기에 작은 사본과 iCloud에 원본을 남기는 비교",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "kind": "visual_2",
+      "title": "본문 이해 이미지 2",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/아이폰과-iCloud-남은-용량.webp",
+      "path": "docs/tistory/assets/2026-12-16/아이폰과-iCloud-남은-용량.webp",
+      "original_url": "",
+      "alt": "아이폰 저장 공간이 거의 찼지만 iCloud에 여유가 있는 가상의 사용량 비교",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "kind": "visual_3",
+      "title": "본문 이해 이미지 3",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/iCloud-복구-예외.webp",
+      "path": "docs/tistory/assets/2026-12-16/iCloud-복구-예외.webp",
+      "original_url": "",
+      "alt": "Apple 지원 문서에서 iCloud 용량 한도 초과 시 삭제된 사진이 즉시 제거된다고 안내하는 부분",
+      "width": 1200,
+      "height": 687
+    }
+  ]
+}

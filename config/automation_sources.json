@@ -520,7 +520,7 @@
       "group": "official",
       "type": "atom",
       "source_kind": "official_guide",
-      "url": "https://feeds.feedburner.com/GoogleAppsUpdates",
+      "url": "https://workspaceupdates.googleblog.com/feeds/posts/default",
       "weight": 5,
       "max_items": 10,
       "max_summary_chars": 900,
@@ -539,7 +539,7 @@
         "broad_appeal": 8
       },
       "manual_review": true,
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "power-automate-blog",
