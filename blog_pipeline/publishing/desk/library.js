@@ -21,6 +21,7 @@
           if (!button.hidden) matches++;
         }
         group.hidden = matches === 0;
+        group.querySelector(".draft-group-title").textContent = group.querySelector("time").dateTime + " · " + matches + "건";
         count += matches;
       }
       get("count").textContent = count;
@@ -53,12 +54,26 @@
       }
     });
 
+    const viewer = get("imageViewer");
+    viewer.addEventListener("click", event => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    });
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") get("nextImage").click();
+      if (event.key === "ArrowLeft") get("previousImage").click();
+    });
     let imagesReady = false;
     let loadFailed = false;
     function renderCover(assets, revision, retry) {
       const strip = get("strip");
       const state = get("imageState");
+      viewer.close();
       strip.replaceChildren();
+      const quick = get("quickDownload");
+      quick.removeAttribute("href");
       state.className = "";
       imagesReady = false;
       const cover = selectCoverAsset(assets);
@@ -68,13 +83,19 @@
         return;
       }
       const ordered = [cover, ...assets.filter(a => a !== cover)];
-      let active = 0;
+      let active = -1;
+      get("previousImage").disabled = get("nextImage").disabled = ordered.length < 2;
+      get("previousImage").onclick = () => show((active + ordered.length - 1) % ordered.length);
+      get("nextImage").onclick = () => show((active + 1) % ordered.length);
+      const imageLabel = index => ordered[index].kind === "cover" ? "대표" :
+        "본문 " + (index + (cover.kind === "cover" ? 0 : 1));
       const photos = [];
       function show(index) {
         active = index;
         const asset = ordered[index];
         const photo = photos[index];
-        const label = asset.kind === "cover" ? "대표 이미지" : "본문 " + (index + (cover.kind === "cover" ? 0 : 1));
+        const label = imageLabel(index) + " 이미지";
+        get("position").textContent = (index + 1) + " / " + ordered.length;
         els.coverPreview.alt = asset.alt || asset.title || label;
         els.coverPreview.hidden = photo.failed;
         if (!photo.failed) els.coverPreview.src = photo.src;
@@ -87,7 +108,7 @@
           els.coverDownload.download = current.draft_id + "-" + filenameFromUrl(photo.src);
           els.coverDownload.setAttribute("aria-label", label + " 다운로드");
         }
-        Array.from(strip.children).forEach((b,i) => b.setAttribute("aria-pressed", String(i === index)));
+        if (!viewer.open) viewer.showModal();
       }
       function update() {
         const loaded = photos.filter(photo => photo.loaded).length;
@@ -102,7 +123,9 @@
       ordered.forEach((asset, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.setAttribute("aria-label", asset.title || "이미지 " + (index + 1));
+        button.setAttribute("aria-label", imageLabel(index) + " 이미지 확대");
+        button.setAttribute("aria-haspopup", "dialog");
+        button.title = asset.alt || asset.title || imageLabel(index);
         const photo = new Image();
         photos.push(photo);
         photo.alt = "";
@@ -112,8 +135,15 @@
           if (revision !== selectionRevision || photo.loaded || photo.failed) return;
           photo.loaded = ok;
           photo.failed = !ok;
-          if (!ok) button.textContent = "실패";
-          if (index === active) show(index);
+          if (!ok) {
+            button.textContent = imageLabel(index) + " 실패";
+            button.disabled = true;
+          } else if (index === 0) {
+            quick.href = photo.src;
+            quick.download = current.draft_id + "-" + filenameFromUrl(photo.src);
+            quick.lastChild.textContent = asset.kind === "cover" ? "대표 저장" : "사진 저장";
+          }
+          if (viewer.open && index === active) show(index);
           update();
         }
         photo.onload = () => finish(photo.naturalWidth > 0);
@@ -121,10 +151,9 @@
         const url = new URL(asset.preview_src || asset.url, location.href);
         if (retry) url.searchParams.set("retry", Date.now());
         photo.src = url.href;
-        button.append(photo);
+        button.append(photo, imageLabel(index));
         button.addEventListener("click", () => show(index));
         strip.append(button);
       });
-      show(0);
       update();
     }

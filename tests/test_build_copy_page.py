@@ -739,6 +739,24 @@ class CopyPageTests(unittest.TestCase):
         self.assertNotIn('asset.kind.startsWith("story_")', html)
         self.assertNotIn("본문 1번 이미지 열기", html)
 
+    def test_compact_desk_distinguishes_draft_intent_and_retains_copy_actions(self):
+        day = "2026-12-16"
+        page = render([
+            dict(draft_id=day, publish_date=day, title="새 소식"),
+            dict(draft_id="2026-08-26", publish_date="2026-08-26", title="기존 원고",
+                 refreshed_on=day, replacement_target_url="https://won0322.tistory.com/214"),
+        ])
+        archive = page.split('id="drafts">', 1)[1].split('id="noMatch"', 1)[0]
+        self.assertEqual(archive.count('class="draft-group"'), 1)
+        self.assertIn('data-kind="새 글"', archive)
+        self.assertIn('data-kind="보완"', archive)
+        for field in ("title", "category", "tags"):
+            self.assertIn(f'class="copy" data-copy="{field}"', page)
+        self.assertIn('id="quickDownload" download', page)
+        self.assertIn('id="coverDownload" download', page)
+        self.assertIn('aria-label="다음 이미지"', page)
+        self.assertIn('aria-label="이전 이미지"', page)
+
     def test_body_preview_toggles_inline_next_to_copy_button(self):
         html = render([])
 
@@ -759,14 +777,18 @@ class CopyPageTests(unittest.TestCase):
         self.assertIn('els.previewFrame.setAttribute("src", currentPreviewPath);', html)
         self.assertIn('showingPreview && !els.previewFrame.hasAttribute("src")', html)
         self.assertIn('els.previewButton.addEventListener("click"', html)
-        self.assertNotIn('els.previewFrame.addEventListener("load"', html)
+        self.assertIn('doc.scrollingElement.scrollTop += article.getBoundingClientRect().top', html)
+        self.assertNotIn('#article-view"', html.split('currentPreviewPath = draft.preview_path')[1].split('setPreviewMode(true)')[0])
         self.assertNotIn("updatePreviewNote", html)
         self.assertIn('els.previewPane.hidden = !showingPreview;', html)
         self.assertIn('els.htmlCode.hidden = showingPreview;', html)
         self.assertIn('els.previewButton.textContent = showingPreview', html)
         self.assertIn('els.previewButton.setAttribute("aria-expanded"', html)
         self.assertNotIn("previewDialog", html)
-        self.assertNotIn("showModal", html)
+        # The article stays inline. Only the optional photo viewer can be modal.
+        self.assertEqual(html.count("<dialog "), 1)
+        self.assertIn('<dialog id="imageViewer"', html)
+        self.assertIn("viewer.showModal()", html)
         self.assertIn(".action-row {", html)
         self.assertIn(".preview-pane {", html)
         self.assertIn("textarea[hidden], .preview-pane[hidden] { display: none; }", html)

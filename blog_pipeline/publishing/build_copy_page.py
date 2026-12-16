@@ -385,16 +385,19 @@ def render_draft_buttons(drafts):
         )
         for item in items:
             draft_id = str(item.get("draft_id") or item.get("day") or "")
-            refresh_note = (
-                f'<small>기존 글 보완 · 최초 발행 {esc(item.get("publish_date"))}</small>'
-                if valid_refresh_date(item.get("refreshed_on")) else ""
-            )
+            refreshed = valid_refresh_date(item.get("refreshed_on"))
+            replacement = bool(refreshed or item.get("replacement_target_url")
+                               or item.get("artifact_type") == "published_revision")
+            kind = "보완" if replacement else "새 글"
+            note = f'기존 글 보완 · 최초 발행 {item.get("publish_date")}' if refreshed else kind
+            category = item.get("category") or item.get("content_label") or "뉴스 심층글"
             rendered.append(
-                f'<button class="draft-btn" type="button" '
+                f'<button class="draft-btn" type="button" title="{esc(item.get("title"))}" '
                 f'data-draft-id="{esc(draft_id)}" aria-pressed="false">'
-                f'<span><b>{esc(item.get("category") or item.get("content_label") or "뉴스 심층글")}</b>'
-                f'<time datetime="{esc(work_date)}">{esc(work_date)}</time></span>'
-                f'<small>{esc(item.get("title"))}</small>{refresh_note}</button>'
+                f'<span class="draft-info"><time datetime="{esc(work_date)}">{esc(work_date)}</time>'
+                f'<span class="badge" data-kind="{kind}" title="{esc(note)}">{kind}</span>'
+                f'<span class="topic">{esc(category)}</span></span>'
+                f'<span class="draft-title">{esc(item.get("title"))}</span></button>'
             )
         rendered.append("</section>")
     return "\n".join(rendered)
@@ -457,15 +460,17 @@ def render(drafts, skin_contract=None):
         <button type="button" id="toggleLibrary" aria-controls="archive" aria-expanded="false">목록 열기</button>
       </div>
       <div id="archive">
-        <label class="search">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-          <input id="search" type="search" aria-label="제목, 날짜, 태그 검색" placeholder="제목, 날짜, 태그 검색">
-        </label>
-        <select aria-label="카테고리 필터" id="categoryFilter">
-          <option value="">전체 카테고리</option>
-          <optgroup label="새 글 카테고리">{category_options}</optgroup>
-          <option value="archive">기존 IT·자격증 보관 글</option>
-        </select>
+        <div class="filters">
+          <label class="search">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="search" type="search" aria-label="제목, 날짜, 태그 검색" placeholder="제목, 날짜, 태그 검색">
+          </label>
+          <select aria-label="카테고리 필터" id="categoryFilter">
+            <option value="">전체 카테고리</option>
+            <optgroup label="새 글 카테고리">{category_options}</optgroup>
+            <option value="archive">기존 IT·자격증 보관 글</option>
+          </select>
+        </div>
         <div class="drafts" id="drafts">{buttons or '<p>아직 생성된 초안이 없습니다.</p>'}</div>
         <p id="noMatch" hidden>일치하는 원고가 없습니다. <button type="button" id="resetSearch">필터 지우기</button></p>
       </div>
@@ -473,6 +478,8 @@ def render(drafts, skin_contract=None):
     <main>
       <div class="section-head">
         <h1 id="deskTitle">오늘 글 발행 준비</h1>
+        <span id="mode" class="badge"></span>
+        <span id="workDate"></span>
         <details class="guide" {guide_open}>
           <summary>발행 안내</summary>
           <div>
@@ -483,23 +490,28 @@ def render(drafts, skin_contract=None):
           </div>
         </details>
       </div>
-      <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget">수정할 공개 글 확인</a> · 새 글로 발행하지 마세요.</p>
+      <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
       <section class="sheet" aria-label="티스토리 붙여넣기">
-        <div class="overview">
-          <div class="metadata">
-            <div class="byline"><span id="workDate"></span><span id="mode"></span></div>
+        <div class="fields">
+          <div class="field">
+            <span class="label">제목</span>
             <h2 id="title">원고를 선택하세요</h2>
-            <button type="button" class="text-copy" data-copy="title" aria-label="추천 제목 복사">{copy_icon}제목 복사</button>
-            <div class="field"><span>카테고리</span><b id="category"></b><button type="button" data-copy="category" aria-label="카테고리 복사" title="카테고리 복사">{copy_icon}</button></div>
-            <div class="field"><span>태그</span><span id="tags"></span><button type="button" data-copy="tags" aria-label="태그 복사" title="태그 복사">{copy_icon}</button></div>
+            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사">{copy_icon}복사</button>
           </div>
-          <section id="imageCard" aria-label="원고 이미지" hidden>
-            <div class="art"><img id="coverPreview" alt="대표 이미지 미리보기"></div>
-            <div id="strip" aria-label="이미지 선택"></div>
-            <div class="image-footer">
-              <span><span id="imageLabel"></span><span id="coverTitle"></span></span>
-              <a id="coverDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>다운로드</a>
-            </div>
+          <div class="field">
+            <span class="label">카테고리</span>
+            <span id="category"></span>
+            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사">{copy_icon}복사</button>
+          </div>
+          <div class="field">
+            <span class="label">태그</span>
+            <span id="tags"></span>
+            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사">{copy_icon}복사</button>
+          </div>
+          <section class="field pictures" id="imageCard" aria-label="원고 이미지" hidden>
+            <span class="label">이미지</span>
+            <div id="strip" aria-label="이미지 확대"></div>
+            <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
           </section>
         </div>
         <div class="action-row">
@@ -513,8 +525,11 @@ def render(drafts, skin_contract=None):
         </div>
       </section>
       <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="preview-heading">
+      <h2 id="viewTitle">본문 미리보기</h2>
+      <a id="fullPreview" target="_blank" rel="noopener" hidden>새 창에서 보기 ↗</a>
       <details class="options" id="options">
-        <summary>발행 설정과 광고 태그</summary>
+        <summary>발행 설정</summary>
         <div class="option-body">
           <p><b>발행 방식</b> <span id="schedule"></span></p>
           <p><b>독자 품질</b> <span id="readerScores"></span></p>
@@ -524,7 +539,7 @@ def render(drafts, skin_contract=None):
           <button class="btn" type="button" id="buildFinalButton" disabled>최종 HTML 만들기</button>
         </div>
       </details>
-      <div class="section-head"><h2 id="viewTitle">본문 미리보기</h2><a id="fullPreview" target="_blank" rel="noopener" hidden>새 창에서 보기 ↗</a></div>
+      </div>
       <label class="sr-only" for="htmlCode">최종 블로그 본문 HTML</label>
       <textarea class="code-output" id="htmlCode" spellcheck="false" readonly></textarea>
       <section class="preview-pane" id="previewPane" aria-label="블로그 본문 미리보기" hidden>
@@ -532,6 +547,20 @@ def render(drafts, skin_contract=None):
       </section>
     </main>
   </div>
+  <dialog id="imageViewer" aria-labelledby="imageLabel">
+    <div class="viewer-head">
+      <h2 id="imageLabel">대표 이미지</h2>
+      <span id="position"></span>
+      <form method="dialog"><button type="submit" class="btn" autofocus>닫기</button></form>
+    </div>
+    <div class="art"><img id="coverPreview" alt="대표 이미지 미리보기"></div>
+    <div class="viewer-actions">
+      <button type="button" id="previousImage" aria-label="이전 이미지">←</button>
+      <button type="button" id="nextImage" aria-label="다음 이미지">→</button>
+      <span id="coverTitle"></span>
+      <a id="coverDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>다운로드</a>
+    </div>
+  </dialog>
   <script>
     const drafts = {payload};
     const latest = {json_for_script(latest)};
@@ -705,6 +734,16 @@ def render(drafts, skin_contract=None):
       return true;
     }}
 
+    // A fragment navigation would scroll the entire desk past the copy controls.
+    // Move only the embedded preview. Standalone previews retain their title.
+    els.previewFrame.addEventListener("load", () => {{
+      const doc = els.previewFrame.contentDocument;
+      const article = doc?.getElementById("article-view");
+      if (article && doc.scrollingElement) {{
+        doc.scrollingElement.scrollTop += article.getBoundingClientRect().top;
+      }}
+    }});
+
     function setPreviewMode(showingPreview) {{
       get("viewTitle").textContent = showingPreview ? "본문 미리보기" : "최종 HTML";
       els.previewPane.hidden = !showingPreview;
@@ -716,21 +755,26 @@ def render(drafts, skin_contract=None):
     async function selectDraft(draftId, retry = false) {{
       const draft = byId.get(draftId);
       if (!draft) return;
-      if (current && draftId !== current.draft_id) window.scrollTo(0, 0);
+      if (current && !retry) window.scrollTo(0, 0);
+      if (get("archive").contains(document.activeElement) && get("toggleLibrary").offsetWidth) {{
+        get("toggleLibrary").focus({{preventScroll: true}});
+      }}
       const revision = ++selectionRevision;
       current = draft;
       loadFailed = false;
       structuralError = false;
       get("retry").hidden = true;
+      get("options").open = false;
       get("fullPreview").hidden = true;
       setStatus("");
       expandLibrary(false);
       get("deskTitle").textContent = (draft.refreshed_on || draft.publish_date) === today ? "오늘 글 발행 준비" : "글 발행 준비";
+      const replacement = draft.replacement_target_url || draft.refreshed_on || draft.artifact_type === "published_revision";
       const writeLink = document.querySelector(".write");
       writeLink.href = draft.replacement_target_url || "https://won0322.tistory.com/manage/newpost/";
       writeLink.firstChild.textContent = draft.replacement_target_url ? "기존 글 열기" : "티스토리 글쓰기";
-      get("mode").textContent = draft.replacement_target_url || draft.refreshed_on ? "" :
-        activeCategories.has(draft.category) ? draft.category : "보관 글";
+      get("mode").dataset.kind = replacement ? "보완" : "새 글";
+      get("mode").textContent = replacement ? "기존 글 보완" : "새 글";
       const address = new URL(location.href);
       if (draftId === latest) address.searchParams.delete("draft");
       else address.searchParams.set("draft", draftId);
@@ -742,7 +786,7 @@ def render(drafts, skin_contract=None):
       }});
       els.title.textContent = draft.title || "";
       els.workDate.textContent = draft.refreshed_on
-        ? draft.refreshed_on + " · 기존 글 보완 (최초 발행 " + draft.publish_date + ")"
+        ? draft.refreshed_on + " · 최초 " + draft.publish_date
         : draft.publish_date || "";
       els.category.textContent = draft.category || "";
       els.tags.textContent = draft.tags || "";
@@ -876,7 +920,11 @@ def render(drafts, skin_contract=None):
 
     const requestedDraft = new URLSearchParams(window.location.search).get("draft");
     const initialDraft = byId.has(requestedDraft) ? requestedDraft : latest;
-    if (initialDraft) selectDraft(initialDraft);
+    if (initialDraft) {{
+      selectDraft(initialDraft);
+      const active = document.querySelector(".draft-btn.is-active");
+      if (active && requestedDraft) get("drafts").scrollTop = active.offsetTop;
+    }}
   </script>
 </body>
 </html>
