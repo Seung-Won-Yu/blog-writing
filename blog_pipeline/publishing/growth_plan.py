@@ -57,10 +57,13 @@ def plan_for_day(plan, day):
     }
     if mode == "new_article" and "weekday_modes_from" in plan and day >= effective:
         result.update(
-            collection_command="sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life",
+            collection_command=("sh scripts/blog-env python3 -m blog_pipeline.collection.collect_it"
+                                if day.weekday() == 4 else "sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life"),
+            editorial_lane="developer_insight" if day.weekday() == 4 else "life",
+            selection_command="sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today --market-only",
             selection_state="DISCOVERY_REQUIRED",
-            evidence_scope="historical_page_totals",
-            next_action="Collect today's life leads, then compare observed queries and independent public questions. "
+            evidence_scope="external_market",
+            next_action="Compare independent public questions, exact keyword volumes, 12 complete months and two competitors. "
                         "Check selection_worklist for current query freshness and three rejected questions before refresh.",
         )
     if mode != "refresh_existing":

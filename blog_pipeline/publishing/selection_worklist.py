@@ -39,17 +39,21 @@ def life_shortlist(root, day, queries, sources, *, research_first=()):
                 first.append(lead)
         for row in (first + [row for row in rows[:18] if row not in first])[:18]:
             pattern = re.compile(config["topics"][row["topic"]][1], re.I)
-            matched = [q for q in queries if pattern.search(q["query"])]
-            interest = ("topic_click" if any(q["current_clicks"] for q in matched)
-                        else "topic_impression" if matched else "external_only")
             nearby = [identity for identity, title, _, _ in sources if pattern.search(title)]
-            result.append(dict(row, topic_signal=interest, compare_drafts=nearby[-4:]))
+            result.append(dict(row, compare_drafts=nearby[-4:]))
         return "REVIEW_REQUIRED", result
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error):
         return "DIRECT_RESEARCH_REQUIRED", []
 
 
-def worklist(plan, day, *, root=ROOT):
+def worklist(plan, day, *, root=ROOT, market_only=False):
+    if market_only and day >= LIFE_START:
+        market = market_report(root, day)
+        status, candidates = ("NOT_APPLICABLE", []) if day.weekday() == 4 else life_shortlist(
+            root, day, [], [], research_first=market["research_first"])
+        return dict(status="REVIEW_REQUIRED", selection_day=str(day), snapshot=plan["demand_snapshot"],
+                    market=market, life_status=status, life_candidates=candidates)
+
     try:
         report = demand_report(load_snapshot(plan["demand_snapshot"], root=root), day)
     except (FileNotFoundError, ValueError) as exc:
@@ -83,7 +87,7 @@ def worklist(plan, day, *, root=ROOT):
         row["source_hints"] = sorted(hints, key=lambda h: (-h["lexical_score"], h["draft_id"]))[:3]
     report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"], "selection_day": day.isoformat()})
     report["market"] = market_report(root, day)
-    report["life_status"], report["life_candidates"] = life_shortlist(
+    report["life_status"], report["life_candidates"] = ("NOT_APPLICABLE", []) if day >= LIFE_START and day.weekday() == 4 else life_shortlist(
         root, day, report["queries"], sources,
         research_first=report["market"]["research_first"] if day >= LIFE_START else (),
     )
@@ -93,8 +97,8 @@ def worklist(plan, day, *, root=ROOT):
     report["limits"] = "보존한 유효 검색어 전체다. 어휘 힌트는 의미·공개 URL·검색어별 페이지 성과의 증거가 아니다. URL은 실제 공개 본문으로 확인한다."
     report["next_action"] = "검수 대기본을 제외하고 다음 검색어/별도 후속 과제를 조사한다. 공개 조회 실패 시 public_article을 사용한다. 후보를 선택하거나 --check-review가 EXHAUSTED를 반환하기 전에 종료하지 않는다."
     if day >= LIFE_START:
-        report["selection_rule"] = "외부 수요와 경쟁 결과의 공백을 먼저 확인한다. 블로그 관측은 최대 5점이다."
-        report["next_action"] = "research_first의 분야별로 일상 질문을 먼저 조사한다. 피드가 비면 직접 검색한다. 외부 질문 3개 이상을 비교하고 모두 탈락한 경우에만 기존 글을 보완한다."
+        report["selection_rule"] = "외부 수요와 경쟁 결과의 공백을 먼저 확인한다. 기존 유입은 신규 선정에서 제외한다."
+        report["next_action"] = "금요일은 심화 IT, 월~목은 생활 질문을 조사한다. 피드가 비면 직접 검색한다. 외부 질문 3개 이상을 비교하고 모두 탈락한 경우에만 기존 글을 보완한다."
     return report
 
 
@@ -124,7 +128,7 @@ def review_result(report, review):
         for item in reviews:
             if item.get("action") == "new_article" and item.get("decision") == "gap_confirmed":
                 try:
-                    key = score(item, actual)
+                    key = score(item, report)
                 except ValueError as exc:
                     return {"status": "RESEARCH_REQUIRED", "reason": str(exc)}
                 question = compact(item["external_demand"].get("question", ""))
@@ -136,8 +140,13 @@ def review_result(report, review):
             return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
         priority = report.get("market", {}).get("research_first", [])
         tie_break = {entry["group"]: len(priority) - i for i, entry in enumerate(priority)}
-        ranked.sort(key=lambda pair: (*pair[0][:3], tie_break.get(pair[1]["market"]["group"], 0)),
-                    reverse=True)
+        def rank(pair):
+            key, item = pair
+            market = item["market"]
+            mix = report["market"]["lifetimes"][market["lifetime"]]
+            return (*key, 1 - mix["published"] / mix["target_per_20"], tie_break.get(market["group"], 0))
+
+        ranked.sort(key=rank, reverse=True)
         if ranked:
             reviews = [item for _, item in ranked]
 
@@ -184,7 +193,7 @@ def review_result(report, review):
     if ranked:
         return {"status": "SELECTED", "target": ranked[0][1],
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
-                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], blog=k[3])
+                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], lifetime=i["market"]["lifetime"])
                             for k, i in ranked]}
     if new_first:
         return {"status": "EXHAUSTED", "rejected_new": len(rejected), "note": "외부 질문 검토 결과. 발행 완료를 뜻하지 않는다."}
@@ -218,8 +227,8 @@ def main(argv=None):
     day = args.day or dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     try:
         plan = json.loads((ROOT / "config/content_growth_trial.json").read_text())
-        report = worklist(plan, day)
-        if args.market_only:
+        report = worklist(plan, day, market_only=args.market_only)
+        if args.market_only and day < LIFE_START:
             report = {k: report[k] for k in ("status", "selection_day", "snapshot", "market", "life_status", "life_candidates", "refresh_due")}
         if args.check_review:
             report = review_result(report, json.loads(args.check_review.read_text()))

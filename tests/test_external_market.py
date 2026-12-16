@@ -1,0 +1,156 @@
+import datetime as dt
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock
+
+from blog_pipeline.collection.collect_it import collect_questions, archive_entries, KST
+from blog_pipeline.collection.market_observations import observations, technical_leads
+from blog_pipeline.collection.collect_life import recurring_leads
+from blog_pipeline.publishing.market import score, WEIGHTS
+from blog_pipeline.publishing.life_followup import prepare
+from blog_pipeline.publishing.selection_worklist import worklist, review_result
+
+DAY = dt.date(2026, 12, 18)
+NOW = dt.datetime.combine(DAY, dt.time(9), KST)
+OLD = dict(title="Why does += change a list inside a tuple?", url="https://bugs.python.org/issue11562",
+           tag="python", published_at="2011-03-15T22:20:00Z")
+
+
+class MarketTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.base = self.root / ".local-drafts"
+        self.plan = dict(demand_snapshot="missing.json")
+
+    def save(self, name, obj):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(obj))
+        return path
+
+    def test_masked_and_stale_measurements(self):
+        self.save(".local-drafts/market/demand/2026-12-16.json", dict(observed_on="2026-12-16",
+            volume=[dict(url="https://app.mgunexcel.com/keyword",
+                         series={"A B": ["<10", 20], "cd": ["<10", "<10"], "bad": [False, 1]})],
+            annual=[dict(url="https://datalab.naver.com/keyword/trendResult.naver", end_month="2026-11",
+                         series={"ab": [50]*7 + [100] + [0]*4, "cd": [0]*12, "ef": [90]*11})]))
+        data = observations(self.base, DAY)
+        self.assertEqual(len(data["invalid"]), 2)
+        self.assertEqual(data["keywords"]["ab"]["volume"]["naver_30d"], [20, 29])
+        self.assertEqual(data["keywords"]["cd"]["volume"]["naver_30d"], [0, 18])
+        self.assertEqual([r["months"] for r in recurring_leads(data)], [8])
+        self.assertFalse(observations(self.base, DAY - dt.timedelta(days=3))["keywords"])
+        self.assertNotIn("volume", observations(self.base, dt.date(2027, 1, 16))["keywords"]["ab"])
+        self.assertFalse(observations(self.base, dt.date(2027, 2, 1))["keywords"])
+
+    def test_new_topics_and_edits_of_old_questions(self):
+        def feed(url):
+            if not url.endswith("/git"):
+                return "<rss/>"
+            def entry(i, title, date):
+                return (f'<entry><title>{title}</title><link href="https://stackoverflow.com/questions/{i}/title"/>'
+                        f'<updated>2026-12-17T10:00:00Z</updated><published>{date}T10:00:00Z</published></entry>')
+            return ("<feed>" + entry(1, "Edited today", "2014-10-01")
+                    + entry(2, "Release v2.0", "2026-12-16")
+                    + entry(3, "Why is the log different after a merge?", "2026-12-16") + "</feed>")
+        result = collect_questions(NOW, feed, Mock(return_value={"items": []}))
+        self.assertEqual(len(result["questions"]), 2)
+        self.assertEqual(len(result["discovery"]), 1)
+        self.assertIn("/3/", result["discovery"][0]["url"])
+        self.assertFalse(result["comparisons"])
+
+    def test_backoff_and_unavailable_feeds(self):
+        api = Mock(return_value={"backoff": 33})
+        result = collect_questions(NOW, Mock(side_effect=OSError()), api)
+        api.assert_called_once()
+        self.assertEqual(result["archive_status"], "deferred")
+        self.assertFalse(result["comparisons"])
+        self.assertTrue(all(row.get("error") for row in result["sources"].values()))
+
+    def test_real_issue_archive_and_unrelated_hits(self):
+        path = self.save(".local-drafts/it-inbox/archive.json", [OLD])
+        archive = archive_entries(path, NOW)
+        def lookup(tag, title, end, start):
+            name = {"tuple": "Why does += on a tuple raise TypeError?",
+                    "localhost": "Access denied for user at localhost from container",
+                    "headed": "Playwright headed vs headless screenshots",
+                    "undefined": "Angular object prototype null or undefined"}.get(title)
+            if not name:
+                return {"items": []}
+            row = dict(creation_date=int(end.timestamp())-1, question_id=1 if end == NOW else 2,
+                       title=name, tags=[tag])
+            return {"items": [dict(row, closed_date=1, question_id=3), row]}
+        result = collect_questions(NOW, lambda url: "<rss/>", lookup, archive)
+        self.assertEqual(len(result["comparisons"]), 1)
+        self.assertEqual(result["comparisons"][0]["older"], OLD)
+        self.assertTrue(result["comparisons"][0]["recent"]["url"].endswith("/1"))
+        self.assertTrue(result["comparisons"][0]["needs_review"])
+        self.save(".local-drafts/it-inbox/questions.json", result)
+        self.assertTrue(worklist(self.plan, DAY, root=self.root, market_only=True)["market"]["technical_research"])
+        next_week = worklist(self.plan, DAY + dt.timedelta(days=7), root=self.root, market_only=True)
+        self.assertFalse(next_week["market"]["technical_research"])
+        self.assertNotIn("queries", next_week)
+        self.assertEqual(next_week["life_status"], "NOT_APPLICABLE")
+        self.assertEqual(technical_leads(self.root, DAY), [])
+
+    def candidate(self):
+        gap = "같은 입력에서 실패한 뒤 원본이 바뀌는지 비교하고 복구한다."
+        evidence = dict(question="튜플에 든 리스트를 바꾸면 어떻게 되나요?", basis="external",
+                        question_url="https://stackoverflow.com/questions/79883573/title",
+                        checked_on=str(DAY), existing_page_urls=[], intent_gap=gap,
+                        official_url="https://docs.python.org/3/faq/programming.html")
+        market = dict(group="심화 IT", lifetime="evergreen", cluster="불변성", keyword="tuple",
+                      competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
+                      gap=gap, scores=WEIGHTS.copy(), limitations=gap, test_plan=gap, surprise=gap,
+                      lasting_principle=gap, failure_case=gap, archive_url=OLD["url"],
+                      question_date="2026-02-05", archive_date="2011-03-15", support_url=OLD["url"])
+        return dict(market=market, external_demand=evidence, queries=[], action="new_article",
+                    decision="gap_confirmed", reason=gap, distinct_outcome=gap, existing_page_urls=[],
+                    official_evidence=[evidence["official_url"]], public_evidence="catalog.json",
+                    source="data/automation_cases/2026-12-18.json")
+
+    def test_friday_requires_independent_sources_and_experiment(self):
+        report = worklist(self.plan, DAY, root=self.root)
+        item = self.candidate()
+        self.assertEqual(score(item, report), (85, 15, 20))
+        for field, bad in [("archive_date", "2026-01-01"), ("question_date", "2026-12-19"),
+                           ("question_date", "2024-01-01"), ("surprise", ""), ("test_plan", ""),
+                           ("archive_url", "https://stackoverflow.com/q/79883573?ref=1"),
+                           ("support_url", ""), ("group", "생활비 절약"), ("lifetime", "seasonal"),
+                           ("second_competitor_url", "https://one.org/other")]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                score(dict(item, market=dict(item["market"], **{field:bad})), report)
+        report["selection_day"] = "2026-12-17"
+        with self.assertRaisesRegex(ValueError, "weekday_life_only"):
+            score(item, report)
+        item["market"]["group"] = "생활비 절약"
+        report["market"]["observations"]["keywords"]["tuple"] = dict(annual=dict(peak=100, months_at_half_peak=4))
+        with self.assertRaisesRegex(ValueError, "check_seasonality"):
+            score(item, report)
+
+    def test_friday_handoff_uses_source_id_and_actual_proof(self):
+        draft = "2026-12-18-automation"
+        self.save("config/content_growth_trial.json", self.plan)
+        item = self.candidate()
+        review = dict(snapshot=self.plan["demand_snapshot"], reviews=[item], rejected_new=[
+            dict(question=q, reason=item["reason"], url=f"https://example.org/{i}") for i, q in
+            enumerate(["깃에 이미 올린 파일은 왜 추적되나요?", "비동기 반복문은 왜 먼저 끝나나요?"])])
+        self.assertEqual(review_result(worklist(self.plan, DAY, root=self.root), review)["status"], "SELECTED")
+        self.save(item["source"], dict(draft_id=draft))
+        self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
+                                                   publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
+        proof = dict(draft_id=draft, environment="python", input="x", command="cmd", output="same",
+                     failure="same", recovery="recover", decision="decision")
+        path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
+        records = {}
+        with self.assertRaisesRegex(ValueError, "technical results"):
+            prepare(self.root, records, draft, "심화 IT", review)
+        self.assertFalse(records)
+        path.write_text(json.dumps(dict(proof, failure="TypeError")))
+        prepare(self.root, records, draft, "심화 IT", review)
+        prepare(self.root, records, draft, "심화 IT")
+        self.assertEqual(records[draft]["lifetime"], "evergreen")

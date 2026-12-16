@@ -55,7 +55,7 @@ class TestLife(unittest.TestCase):
             path.write_text(json.dumps(inbox))
             status, rows = life_shortlist(root, DAY, [{"query":"반품", "current_clicks":1}], [])
             self.assertEqual(status, "REVIEW_REQUIRED")
-            self.assertEqual([r["topic_signal"] for r in rows], ["topic_click", "external_only"])
+            self.assertTrue(all("topic_signal" not in r for r in rows))
             self.assertNotIn("query", rows[0])
             self.assertEqual(life_shortlist(root, DAY+dt.timedelta(days=1), [], [])[1], [])
             path.write_text(json.dumps(dict(inbox, day="2026-12-15")))
@@ -82,11 +82,20 @@ class TestLife(unittest.TestCase):
             reason=self.evidence["intent_gap"], existing_page_urls=[], distinct_outcome=self.evidence["intent_gap"],
             public_evidence="catalog.json", official_evidence=[self.evidence["official_url"]], external_demand=self.evidence)
         self.new["market"] = dict(group="구매·소비 판단", competitor_url="https://shop.org/post",
+            second_competitor_url="https://shop2.org/post", keyword="반품 비용", lifetime="evergreen",
+            cluster="쇼핑", support_url="https://help.org/return",
+            limitations="월간 관측을 확보하지 못해 독립적인 추가 질문을 확인했습니다.",
             gap="배송비 부담 주체별로 소비자가 대조할 증빙 항목이 빠져 있다.",
             scores=dict(demand=28, gap=17, problem=19, proof=14, durability=9))
         self.rejected = [dict(question=q, url="https://community.example.org/q", reason=self.new["reason"])
                          for q in ("통신비 할인 가능 여부", "사진 저장공간 부족")]
-        self.report = dict(selection_day=str(DAY), snapshot="ref", queries=[dict(query="구독 환불")])
+        from blog_pipeline.publishing.market import market_report
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.report = dict(selection_day=str(DAY), snapshot="ref", queries=[dict(query="구독 환불")],
+                           market=market_report(folder.name, DAY))
+        self.report["market"]["observations"]["keywords"] = {"반품비용": {
+            "annual": {"months_at_half_peak": 12, "peak": 60}, "volume": {"naver_30d":[220,220]}}}
 
     def test_external_demand_independent_of_snapshot_and_traceable_to_cited_source(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -138,27 +147,30 @@ class TestLife(unittest.TestCase):
             market = market_report(root, DAY)
             _, rows = life_shortlist(root, DAY, [], [], research_first=market["research_first"])
             self.assertEqual(len(rows), 18)
-            self.assertEqual([r["topic"] for r in rows[:3]], ["생활요금","공공서비스","구매와 반품"])
+            self.assertEqual([r["topic"] for r in rows[:3]], ["공공서비스","생활요금","구매와 반품"])
         other = dict(self.new, external_demand=dict(self.evidence, question="사진 저장 공간이 왜 그대로인가요?"),
                      market=dict(self.new["market"], group="디지털 생활", scores=self.new["market"]["scores"].copy()))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
+        market["observations"] = self.report["market"]["observations"]
         report = dict(self.report, market=market)
         self.assertEqual(review_result(report, review)["target"], self.new)
         other["market"]["scores"]["demand"] += 1
         self.assertEqual(review_result(report, review)["target"], other)
 
-    def test_ranking_caps_blog_signal_and_checks_all_candidates(self):
+    def test_ranking_ignores_blog_signal_and_checks_all_candidates(self):
         other = dict(self.new, external_demand=dict(self.evidence, question="구독을 중단하면 잔여 기간도 환불되나요?"),
                      market=dict(self.new["market"], observed_query="구독 환불",
                                  scores=dict(self.new["market"]["scores"], demand=21)))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
         result = review_result(self.report, review)
         self.assertEqual(result["target"], self.new)
-        self.assertEqual([r["total"] for r in result["ranking"]], [87, 85])
+        self.assertEqual([r["total"] for r in result["ranking"]], [87, 80])
+        other["market"]["scores"]["demand"] = 27
+        self.assertEqual(review_result(self.report, review)["target"], self.new)
         other["market"]["scores"]["demand"] = 30
         self.assertEqual(review_result(self.report, review)["target"], other)
         other["market"]["observed_query"] = "unverified"
-        self.assertEqual(review_result(self.report, review)["ranking"][0]["blog"], 0)
+        self.assertNotIn("blog", review_result(self.report, review)["ranking"][0])
         for value in (31, -1, True, "10", 2.2):
             other["market"]["scores"]["demand"] = value
             self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")

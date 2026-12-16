@@ -10,6 +10,7 @@ CATEGORIES = {
     "디지털 생활": "디지털 생활",
     "구매·소비 판단": "똑똑한 소비",
     "AI·업무 효율": "업무 효율",
+    "심화 IT": "실전 IT/AI·개발 도구",
 }
 LEGACY = json.loads((Path(__file__).resolve().parents[2] / "config/tistory_legacy_categories.json").read_text())
 
@@ -21,6 +22,8 @@ def publication_category(day):
         group = (day.get("editorial") or {}).get("market_group")
         if not isinstance(group, str) or group not in CATEGORIES:
             raise ValueError("editorial.market_group must match a selected market group")
+        if (day["content_type"] == "automation_case") != (group == "심화 IT"):
+            raise ValueError("Only Friday technical articles use 심화 IT")
         return CATEGORIES[group]
     return LEGACY.get(day.get("draft_id") or day.get("revision_of"))
 

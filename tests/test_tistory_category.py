@@ -8,11 +8,15 @@ from blog_pipeline.publishing.build_copy_page import load_drafts
 class TistoryCategoryTests(unittest.TestCase):
     def test_market_selection_and_publication_categories_agree(self):
         self.assertEqual(set(TARGETS), set(CATEGORIES))
-        self.assertEqual(list(CATEGORIES.values()), ["생활비 절약", "생활 정보", "디지털 생활", "똑똑한 소비", "업무 효율"])
+        self.assertEqual(list(CATEGORIES.values()), ["생활비 절약", "생활 정보", "디지털 생활", "똑똑한 소비", "업무 효율", "실전 IT/AI·개발 도구"])
         for content in ("daily_news", "automation_case"):
             day = dict(publish_date="2026-12-18", content_type=content, category="AI·개발 도구")
             for group, category in CATEGORIES.items():
                 day["editorial"] = {"market_group": group}
+                if (content == "automation_case") != (group == "심화 IT"):
+                    with self.assertRaises(ValueError):
+                        publication_category(day)
+                    continue
                 self.assertEqual(publication_category(day), category)
                 self.assertEqual(display_category(dict(day, tistory_category=category), "2026-12-18"), category)
             for invalid in (None, "", "생활 탐구", "실전 IT"):
@@ -44,6 +48,7 @@ class TistoryCategoryTests(unittest.TestCase):
                    content_label="IT 트렌드 해설", reader_access={"quick_summary":["테스트"]})
         for group, category in CATEGORIES.items():
             day["editorial"] = {"market_group": group}
+            day["content_type"] = "automation_case" if group == "심화 IT" else "daily_news"
             self.assertIn(f'class="digest-section-label">{category}</p>', build_project_reader_aid(day))
         old = dict(day, publish_date="2026-07-01", series="프로젝트 제작기", episode=2)
         self.assertIn("프로젝트 제작기 · 2편", build_project_reader_aid(old))

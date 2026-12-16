@@ -15,7 +15,7 @@
    127.0.0.1이다. 의존성은 없을 때만 requirements-browser.txt와 Chromium only-shell을
    준비한다. bind·실행 권한이 제한되면 같은 명령의 정식 승인을 요청한다.
    명시적 거절은 우회하지 않으며 개인 프로필·쿠키·계정·전역 권한은 변경하지 않는다.
-3. 매 평일 09시 생활 후보를 먼저 수집하고 공개 반영 상태를 갱신한다.
+3. 09시 월~목은 생활 후보를 수집한다. 금요일에는 아래 첫 줄을 `sh scripts/blog-env python3 -m blog_pipeline.collection.collect_it`로 바꾼다.
 
    ```bash
    sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life
@@ -52,7 +52,7 @@
    `search_refresh_attempt: {status: "unavailable", checked_at: 실제시간대포함시각,
    reason: 20자이상구체적접근불가사유}`가 필요하다. 어제의 실패를 복사하지 않는다.
 5. 외부 추세와 공개 질문에서 새 질문 3개 이상을 조사해 실제 공개 본문과 공식 자료에 대조한다.
-   SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 자사 통계는 선택적이다. 수집이 비면 직접 조사한다.
+   SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 신규 선정에서 자사 통계를 제외한다. 금요일은 두 시기의 IT 사례와 실행 증거를 확인한다. 검수 후 신규는 SEARCH_DEMAND의 `life_followup --prepare`에 선정 파일을 `--review`로 전달한다. 수집이 비면 직접 조사한다.
    기존 글 보완이나 소진 판단 전에는 rejected_new에 서로 다른 탈락 근거 세 건 이상을 남긴다.
    어휘 힌트는 URL 매핑이나 유입 통계가 아니다. 공개 읽기 실패에는 public_article의
    숫자 URL 조회를 쓰며 실제 보안 거절은 우회하지 않는다. ready_for_review는 재작성하지

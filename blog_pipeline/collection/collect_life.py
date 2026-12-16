@@ -14,6 +14,7 @@ from xml.etree.ElementTree import ParseError
 
 from .collect_news import fetch_url, parse_feed
 from .search_demand import ROOT
+from .market_observations import observations
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -145,9 +146,24 @@ def collect(config, now, fetch=fetch_url):
                 status="REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED", candidates=rows)
 
 
+def recurring_leads(data):
+    """Surface year-round needs even when not mentioned in the news."""
+    rows = []
+    for entry in data["keywords"].values():
+        annual = entry.get("annual", {})
+        if annual.get("months_at_half_peak", 0) >= 8:
+            rows.append(dict(keyword=entry["keyword"], signal="annual_research",
+                             months=annual["months_at_half_peak"], url=annual["url"],
+                             naver_30d=entry.get("volume", {}).get("naver_30d")))
+    return sorted(rows, key=lambda r: (-r["months"], -(r["naver_30d"] or [0])[0]))
+
+
 def main():
     config = json.loads((ROOT / "config/life_sources.json").read_text())
     result = collect(config, datetime.now(KST))
+    if result["status"] != "OFF":
+        data = observations(ROOT / ".local-drafts", datetime.fromisoformat(result["day"]).date())
+        result["recurring"] = recurring_leads(data)
     target = ROOT / ".local-drafts" / "life-inbox" / (result["day"] + ".json")
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix(".tmp")
@@ -155,7 +171,7 @@ def main():
     temp.replace(target)
     print(json.dumps({"status": result["status"], "path": str(target.relative_to(ROOT)),
                       "counts": {k: v["matched"] for k, v in result.get("sources", {}).items()},
-                      "candidates": len(result["candidates"])}, ensure_ascii=False))
+                      "recurring": len(result.get("recurring", [])), "candidates": len(result["candidates"])}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

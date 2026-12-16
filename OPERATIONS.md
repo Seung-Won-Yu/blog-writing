@@ -79,7 +79,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 [![Collect Monday Wednesday news candidates](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-news.yml/badge.svg)](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-news.yml)
 [![Collect Friday developer insight candidates](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-automation.yml/badge.svg)](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/collect-automation.yml)
 
-하루의 생활연구소의 디지털 생활 콘텐츠를 제작합니다. 월요일은 오래 검색되는 문제 해결, 수요일은 실제 변화에 따른 확인·대응, 금요일은 AI·개발 도구의 구체적인 활용·선택을 다룹니다. 화요일은 생활 속 원리를 설명하고 목요일은 오해와 예외를 검증합니다.
+하루의 생활연구소의 디지털 생활 콘텐츠를 제작합니다. 월요일은 오래 검색되는 문제 해결, 수요일은 실제 변화에 따른 확인·대응, 금요일은 개발자가 반복해서 겪는 문제를 재현하고 예상과 결과가 달라지는 이유를 다룹니다. 화요일은 생활 속 원리를 설명하고 목요일은 오해와 예외를 검증합니다.
 
 모든 글은 같은 모바일 레이아웃·이미지 규격·광고 위치·출처 표기·발행 도우미를 공유하지만, 독자와 전개를 하나의 만능 템플릿으로 통일하지 않습니다. [요일별 독자 약속](agent/WEEKLY_READER_PROMISES.md)에 따라 월요일은 문제 해결, 수요일은 변화 대응, 금요일은 도구 활용·판단을 제공합니다. 기존 글 보완본은 실행 요일과 관계없이 원래 글의 독자 경로를 유지합니다. 토요일 프로젝트 규칙은 기존 발행본 검증 및 별도 요청용으로 남깁니다.
 
@@ -189,7 +189,7 @@ GitHub Actions의 정기 작업은 뉴스·개발·자동화 후보 수집, 중�
 
 대표 이미지는 포괄적인 AI·노트북 장면 대신 글 고유의 실제 대상·질감·사용 흔적을 한 장면에 두고, 본문 이미지는 흐름·비교·실제 증거를 설명합니다. 이미지 alt와 파일명에도 실제 주제를 기록해 이미지 검색과 접근성을 함께 챙깁니다.
 
-월·수 글은 100점 편집 점수에서 75점 이상이면서 반복 검색 질문·공식 근거·원문에 없던 기여·기존 글 비중복을 모두 만족해야 합니다. 화·목 지식글도 75점 이상이면서 12개월 지속 질문·공식 문서나 표준·쉬운 원리 설명·최근 365일 비중복을 모두 만족해야 합니다. 금요일 글은 개발자 관련성·공식 또는 원출처 3개 이상·새 지도나 비교 기준·최근 180일 비중복을 모두 만족해야 하며 실행이 필요한 주장만 직접 검증합니다. 기준을 통과하지 못한 날은 `NO_PUBLISH_QUALITY`로 보류하며, 발행 횟수를 채우려고 글을 만들지 않습니다.
+월·수 글은 100점 편집 점수에서 75점 이상이면서 반복 검색 질문·공식 근거·원문에 없던 기여·기존 글 비중복을 모두 만족해야 합니다. 화·목 지식글도 75점 이상이면서 12개월 지속 질문·공식 문서나 표준·쉬운 원리 설명·최근 365일 비중복을 모두 만족해야 합니다. 금요일 글은 개발자 관련성·공식 또는 원출처 3개 이상·새 지도나 비교 기준·최근 180일 비중복을 모두 만족해야 하며 같은 입력으로 결과와 실패 및 복구를 직접 검증합니다. 기준을 통과하지 못한 날은 `NO_PUBLISH_QUALITY`로 보류하며, 발행 횟수를 채우려고 글을 만들지 않습니다.
 
 운영 판단은 하루 수익이나 새 글 직후의 순간 유입이 아니라 최근 28일과 이전 28일을 같은 길이로 비교합니다.
 
@@ -210,8 +210,7 @@ python3 -m blog_pipeline.collection.analyze_search_performance \
 
 2026-10-28부터 예약 편집은 [실제 검색어 선정 계약](agent/SEARCH_DEMAND.md)을
 우선합니다. `sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today`로
-관측한 검색어와 `sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life`의
-생활 후보를 함께 봅니다. 원시 수치와 생활 후보함은 로컬에 보존합니다. 자사 검색어는
+관측한 검색어는 기존 글 점검에 씁니다. 신규는 월~목 `collect_life`, 금요일 `collect_it`로 외부 질문을 수집해 비교합니다. 원시 수치와 생활 후보함은 로컬에 보존합니다. 자사 검색어는
 선정 영수증으로 검증하고, 외부 질문은 독립적인 질문 원문과 공식 자료로 검증합니다.
 새 질문 세 개 이상을 직접 조사해도 별도 결과가 없을 때만 기존 글을
 개선하고 새 글 수를 채우기 위한 가설 기사는 만들지 않습니다.

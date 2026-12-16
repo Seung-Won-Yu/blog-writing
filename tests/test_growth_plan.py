@@ -48,7 +48,7 @@ class GrowthPlanTests(unittest.TestCase):
             result = plan_for_day(plan, dt.date(2026, 12, 17) + dt.timedelta(days=i))
             self.assertEqual(result["mode"], mode)
             if mode == "new_article":
-                self.assertIn("collect_life", result["collection_command"])
+                self.assertIn("collect_it" if i % 7 == 1 else "collect_life", result["collection_command"])
             else:
                 self.assertNotIn("collection_command", result)
             self.assertIsNone(result["target"])

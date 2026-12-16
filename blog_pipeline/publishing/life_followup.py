@@ -3,13 +3,15 @@ import argparse
 import datetime as dt
 import json
 import re
+from pathlib import Path
 from zoneinfo import ZoneInfo
 from xml.etree.ElementTree import ParseError
 from http.client import HTTPException
 
 from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
-from .market import TARGETS
+from .market import TARGETS, IT_GROUP, LIFETIMES
+from ..collection.search_demand import LIFE_START
 from .tistory_category import CATEGORIES
 
 RSS = "https://won0322.tistory.com/rss"
@@ -46,7 +48,7 @@ def schedule(records, today):
     return sorted(checks, key=lambda check: check["date"])
 
 
-def prepare(root, records, draft, group):
+def prepare(root, records, draft, group, review=None):
     if not re.fullmatch(r"[0-9A-Za-z_-]+", draft) or group not in TARGETS:
         raise ValueError("Provide a valid draft ID and group")
     meta = json.loads((root / "docs/tistory" / (draft + ".json")).read_text())
@@ -55,6 +57,26 @@ def prepare(root, records, draft, group):
     if meta.get("tistory_category") and meta["tistory_category"] != CATEGORIES[group]:
         raise ValueError("Follow-up group differs from the exported Tistory category")
     record = dict(group=group, title=meta["title"], draft_date=meta["publish_date"])
+    day = dt.date.fromisoformat(record["draft_date"])
+    if day >= LIFE_START and draft not in records:
+        from .selection_worklist import worklist, review_result
+        if not review:
+            raise ValueError("Provide --review with the validated selection file")
+        plan = json.loads((root / "config/content_growth_trial.json").read_text())
+        selected = review_result(worklist(plan, day, root=root), review).get("target", {})
+        market = selected.get("market", {})
+        expected = ("data/automation_cases/" if group == IT_GROUP else "data/days/") + str(day) + ".json"
+        if (market.get("group") != group or market.get("lifetime") not in LIFETIMES
+                or selected.get("source") != expected
+                or json.loads((root / expected).read_text()).get("draft_id") != draft):
+            raise ValueError("Draft, group or source does not match selection")
+        record.update(lifetime=market["lifetime"], cluster=market["cluster"], keyword=market["keyword"])
+        if group == IT_GROUP:
+            proof = json.loads((root / ".local-drafts/it-proof" / (draft + ".json")).read_text())
+            if (proof.get("draft_id") != draft or not all(isinstance(proof.get(k), str) and proof[k].strip()
+                    for k in ("environment", "input", "command", "output", "failure", "recovery", "decision"))
+                    or proof["output"].strip() == proof["failure"].strip()):
+                raise ValueError("Record technical results, failure and recovery before handoff")
     if draft in records and any(records[draft].get(k) != v for k, v in record.items()):
         raise ValueError("Check the existing record before changing its identity")
     records.setdefault(draft, record)
@@ -69,13 +91,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare")
     parser.add_argument("--group", choices=TARGETS)
+    parser.add_argument("--review", type=Path)
     parser.add_argument("--sync", action="store_true")
     args = parser.parse_args()
     today = dt.datetime.now(KST).date()
     path = ROOT / ".local-drafts/followup.json"
     records = json.loads(path.read_text()) if path.exists() else {}
     if args.prepare:
-        prepare(ROOT, records, args.prepare, args.group)
+        prepare(ROOT, records, args.prepare, args.group, json.loads(args.review.read_text()) if args.review else None)
     status = "LOCAL"
     if args.sync:
         try:

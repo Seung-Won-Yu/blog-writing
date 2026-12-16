@@ -681,7 +681,9 @@ def build_project_reader_aid(day):
         return ""
     category = publication_category(day)
     series = (
-        (category if category in CATEGORIES.values() else "")
+        (category if category in CATEGORIES.values()
+         and (category != CATEGORIES["심화 IT"] or (day.get("editorial") or {}).get("market_group") == "심화 IT")
+         else "")
         or plain(day.get("series"))
         or plain(day.get("content_label"))
         or "이 글의 핵심"
@@ -951,7 +953,8 @@ def render_post(draft_id, day):
             category = publication_category(day)
             section_heading = (
                 "활용 방법과 선택 기준"
-                if category in CATEGORIES.values() and identity.content_label == "개발·AI 인사이트"
+                if category in CATEGORIES.values() and category != CATEGORIES["심화 IT"]
+                and identity.content_label == "개발·AI 인사이트"
                 else identity.content_label
             )
             analysis_label = (

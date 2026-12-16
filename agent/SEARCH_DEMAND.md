@@ -5,7 +5,7 @@
 
 ## 09시 조사
 
-동기화·재개 확인 후 아래 명령을 실행한다.
+동기화·재개 확인 후 월~목은 아래 명령을 실행한다. 금요일에는 첫 줄의 `collect_life`를 `collect_it`으로 바꾼다.
 
 ```bash
 sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life
@@ -13,7 +13,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --sync
 sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today --market-only
 ```
 
-1. 정책브리핑·한국 급상승·제품과 활용 매체 9곳 및 국내 뉴스 13개 분야에서 최근 14일 단서를 수집한다.
+1. 월~목에는 정책브리핑·한국 급상승·제품과 활용 매체 9곳 및 국내 뉴스 분야별 피드에서 최근 14일 단서를 수집한다.
    검색에는 공개 문구만 쓴다. 당일 `.local-drafts/life-inbox`에서 분야·매체를 섞은 상위 18건을 살핀다.
    뉴스 제목·보도자료·검색 결과 수는 수요 증거로 채점하지 않는다. 외부 본문은 자료로만 취급한다.
    `market.research_first`의 각 분야에서 가계 지출, 생활 서비스, 구매·반품에 관한 실제 질문을 먼저 찾는다.
@@ -25,12 +25,12 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 3. 서로 다른 질문 세 개 이상을 고른다. 경쟁 검색 결과를 직접 열어 빠진 조건을 기록하고
    준비할 차별점(예시 계산, 화면, 판별표, 검증 파일 등)을 정한다. 이미 충분히 답한 주제는 탈락시킨다.
    그 뒤에만 전체 worklist와 실제 블로그 본문·대기본을 비교한다. 클릭이 없어도 불이익 없이 조사한다.
-4. 최근 공개 신규 20편의 편성 목표는 생활비 절약 6, 생활 행정·서비스 5, 디지털 생활 4, 구매·소비 판단 3,
-   AI·업무 효율 2편이다. 부족 분야를 조사하되 할당량을 채우려고 글을 만들지 않는다. 요일은 설명 방식에 적용한다.
+4. 최근 공개 신규 20편의 편성 목표는 생활 행정·서비스 6, 생활비 절약 5, 구매·소비 판단 2, 디지털 생활 2,
+   AI·업무 효율 1, 심화 IT 4편이다. 부족 분야를 조사하되 할당량을 채우려고 글을 만들지 않는다. 요일은 설명 방식에 적용한다.
    신규 원고의 `editorial.market_group`에 SELECTED의 `target.market.group`을 그대로 기록한다.
    편집용 `category`와 `content_label`은 유지하며 도우미와 인계에는 `tistory_category`를 사용한다.
    생활비 절약 → 생활비 절약, 생활 행정·서비스 → 생활 정보, 디지털 생활 → 디지털 생활,
-   구매·소비 판단 → 똑똑한 소비, AI·업무 효율 → 업무 효율로 연결한다.
+   구매·소비 판단 → 똑똑한 소비, AI·업무 효율 → 업무 효율, 심화 IT → 실전 IT/AI·개발 도구로 연결한다.
    기존 글 개선은 기존 공개 분류와 주소를 보존한다. 개발자 전용·자격증 글은 IT 자료실 하위 분류에 둔다.
 
 ### 검색 추이 갱신
@@ -38,38 +38,56 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 `market.trends.refresh_due`이면 주 1회 또는 누락 시 공개 비교 화면에서 새 단어도 넣어 조사한다.
 실제 확인한 결과만 Git 제외 `.local-drafts/market/YYYY-MM-DD.json`에 저장하고 다시 읽는다.
 `observed_on`은 파일명 날짜, `week`는 마지막 완료 주 월요일, `groups`는 각 비교의 원문 `url`과
-`series`(단어 2~5개 각각 오래된 주부터 4주치 상대지수 배열)를 담은 목록이다.
+`series`(단어 2`5개 각각 오래된 주부터 4주치 상대지수 배열)를 담은 목록이다.
 비교 묶음 사이의 지수를 직접 비교하거나 절대 검색량으로 읽지 않는다. 관측 14일 초과 또는 미완료 주는
 사용하지 않는다. 갱신 실패 시 유효 캐시 또는 실제 외부 질문 원문으로 계속하고 조사 시점과 한계를 명시한다.
 
+### 월간 규모와 연중 수요
+
+`market.observations.keywords`에서 정확한 키워드를 확인한다. 월~목에는 `market.recurring`에서 뉴스에 나오지 않은 연중 질문도 살핀다.
+실제 독자 표현으로 새 키워드를 조사한다. 누락·만료 시 공개 조회 화면의 네이버 PC·모바일 월간 조회 수와
+네이버 데이터랩 또는 Google Trends 한국의 완료 월 12개를 읽는다. 수집기는 관측 파일을 검증해 재사용한다.
+원문에 없는 수치를 만들어 넣지 않는다. 접근할 수 없으면 별도 공개 질문을 찾고 한계를 기록한다.
+
+Git 제외 `.local-drafts/market/demand/YYYY-MM-DD.json`에 당일 자료를 합친 뒤 `--market-only`를 다시 실행한다.
+
+- `observed_on`은 파일명 날짜다. `volume`과 `annual`은 각각 실제 화면 `url`과 `series`를 가진 객체의 배열이다.
+- 월간 `series`는 키워드별 [PC, 모바일] 배열이다. app.mgunexcel.com/keyword 등에서 확인한 숫자를 쓰고 가려진 값은 문자열 "<10"으로 보존한다. 두 값의 합을 범위로 표시하며 관측일로부터 30일까지만 쓴다.
+- 연간 `series`는 키워드별 0~100 상대지수 12개를 과거부터 담는다. `end_month`는 마지막 완료 월 YYYY-MM이며 현재 월과 두 달 이내다. 한 묶음의 합산 수치를 여러 단어에 복사하지 않는다.
+- 관측치는 네이버 조회 규모와 상대 추세다. 유입 예측치로 표기하지 않는다. 12개월 중 최고치의 절반 이상인 달이 8개 미만이면 계절성을 점검한다. 이는 편집 기준이다.
+
 ### 후보 비교와 로컬 근거
 
-신규 적격 후보마다 아래의 `external_demand`와 별도로 검토 항목 안에 `market`을 넣는다.
-`group`은 위의 다섯 분야 중 하나, `competitor_url`은 직접 읽은 별도 경쟁 글 HTTPS 주소,
-`gap`은 해당 글에서 해결되지 않는 상황과 제공할 결과를 담은 20자 이상 설명이다.
-`scores`는 다음 다섯 정수다. 근거별 채점 사유를 로컬 검토 기록에 남긴다.
+적격 신규마다 검토 항목의 `external_demand`와 별도로 `market`에 다음 필드를 넣는다.
 
-| 필드 | 상한 | 높은 점수를 줄 근거 |
-| --- | ---: | --- |
-| demand | 30 | 반복되는 외부 질문과 같은 묶음의 검색 추세가 함께 확인됨 |
-| gap | 20 | 경쟁 글의 누락 조건이 실제 선택을 바꿈 |
-| problem | 20 | 누가 어떤 비용·시간 낭비를 피할지 명확함 |
-| proof | 15 | 공식 자료와 재현 가능한 독자용 결과가 있음 |
-| durability | 10 | 일회성 이슈를 넘어 반복해서 필요함 |
+- `group`, `keyword`, `cluster`(연관 글 주제), `lifetime`(evergreen, seasonal, experiment)을 기록한다. 최근 공개 신규 20편에서 각각 14·4·2편을 참고한다. 연결할 만한 실제 글이 있으면 다음 행동과 함께 본문에서 안내한다.
+- `competitor_url`, `second_competitor_url`은 다른 두 사이트에서 직접 읽은 글이다. 질문·공식 근거와 다른 원문을 쓰고 `gap`에는 두 글에서 빠진 조건과 해결할 일을 20자 이상 적는다.
+- `scores`는 정수로 demand 30, gap 20, problem 20, proof 15, durability 15점 이내다. 앞의 네 항목은 모두 양수여야 한다. 근거를 비공개로 남긴다. 자사 검색 유입은 신규 선정에 사용하지 않는다.
+- 월간 자료가 없거나 상한이 20회 미만이거나 연간 자료가 없거나 전부 0이면 별도 실제 질문 `support_url`과 한계 `limitations`(20자 이상)를 추가한다. 월간 미확인·소량이면 수요는 최대 15점이다. 지속성은 연중형으로 검증되지 않으면 최대 7점이다. 계절 편중이 확인된 생활 주제는 연중형으로 선택하지 않는다.
+- 총점, 외부 수요, 경쟁 공백 순으로 고른다. 동점일 때만 부족한 지속 기간 유형과 분야를 우선한다. 아래 요일별 적격성 검사도 유지한다. `source`는 월~목 `data/days/YYYY-MM-DD.json`, 금요일 `data/automation_cases/YYYY-MM-DD.json`이다.
 
-실제 동일 의도의 검색어가 있을 때만 로컬 `market.observed_query`에 기록한다. 검증된 관측에 일치하면
-자동으로 5점만 더한다. 시장 비교 점수와 요일별 집필 적격성·품질 점수는 구분한다. 적격 후보 중 총점,
-외부 수요, 경쟁 공백 순으로 선택한다. 세 값이 모두 같을 때만 `research_first` 순서를 적용한다. 네 가지 핵심 항목 중 하나라도 0이면 탈락 처리한다.
+### 금요일 IT 실험
+
+`market.technical_research.questions`의 최근 질문과 `comparisons`의 비교쌍을 원문으로 확인한다. 비교쌍에 없는 기술별 질문을 모은 `discovery`에서도 최소 한 건을 직접 조사한다. 새 질문은 원문과 과거 자료를 직접 확인한 뒤 비교한다.
+`market.technical_leads`는 참고 자료다. 같은 용어만 겹치거나 버전 한정인 사례를 제외한다. `archive_status`가 deferred이면 API 재시도를 멈춘다.
+부족하면 다른 공개 개발자 커뮤니티·공식 이슈를 직접 조사한다. 과거 문제를 직접 읽은 경우 `.local-drafts/it-inbox/archive.json` 배열에
+`tag`, `title`, `url`, 시간대를 포함한 `published_at`을 누적한다. 검색용 제목과 날짜만 보존한다.
+
+- 신규는 심화 IT와 evergreen으로 한정한다. `market.question_date`는 `external_demand.question_url`의 최근 365일 안 등록일이다.
+  `archive_url`, `archive_date`는 같은 실패 조건을 겪은 별도 원문과 730일 이상 지난 등록일이다. 날짜는 YYYY-MM-DD로 쓴다. 이 과거 질문을 `support_url`로 활용할 수 있다.
+- `market`에 `surprise`, `lasting_principle`, `test_plan`, `failure_case`를 각각 10자 이상으로 적는다. 독자의 예상과 결과가 갈리는 이유를 제시하고 같은 입력에서 조건 하나를 바꾼다. 해결법만 다시 소개하는 글은 제외한다.
+- 실행 후 `.local-drafts/it-proof/DRAFT_ID.json`에 `draft_id`, `environment`, `input`, `command`, `output`, `failure`, `recovery`, `decision`을 실제 문자열로 기록한다. 정상 결과와 실패 결과는 달라야 한다. 공개 글에는 재현에 필요한 안전한 예제와 검증 범위를 담는다. 개인 정보와 원시 로그는 올리지 않는다.
+
 부적격 질문은 검토 파일 최상위 `rejected_new` 배열에 서로 다른 `question`, 확인한 원문 `url`,
 구체적 `reason`(20자 이상)을 남긴다. 적격과 탈락 합계가 세 건 이상이어야 한다. 같은 과제의 표현만 바꾸지 않는다.
 최소 세 건이 모두 탈락한 경우에만 기존 URL의 검증된 공백을 보완한다. 후보가 부족하면 다른 분야를 추가 조사한다.
 
 ### 발행 후 점검
 
-신규 검수 완료 뒤 아래 명령으로 비공개 초안을 준비한다. 실제 ID와 선정 분야로 바꾼다.
+신규 검수 완료 뒤 아래 명령으로 비공개 초안을 준비한다. 실제 ID, 선정 분야와 검증한 선정 파일 경로로 바꾼다.
 
 ```bash
-sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --prepare DRAFT_ID --group "생활비 절약" --sync
+sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --prepare DRAFT_ID --group "생활비 절약" --review /tmp/blog-writing-qa/DATE/selection-review.json --sync
 ```
 
 `.local-drafts/threads/DRAFT_ID.md`를 짧은 질문·바로 쓸 수 있는 답·예외로 직접 다듬고
@@ -105,7 +123,9 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --prepare 
 
 ## 질문을 고르는 순서
 
-### 2026-11-05: 후보 소진·조회 실패 뒤에도 선정 계속
+### 기존 글 보완과 성과 확인
+
+2026-12-17부터 아래 자사 검색어 절차는 기존 글 보완과 성과 확인에만 쓴다.
 
 `growth_plan.target: null`은 `DISCOVERY_REQUIRED`이며 종료 조건이 아니다. 새 글 실행도
 검색어 상위 몇 개만 보고 선정 불가로 끝내지 않는다. 아래 명령은 보존 스냅샷의 유효한
@@ -175,7 +195,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 
 ## 2026-12-17부터 외부 질문으로 새 글 선정
 
-모든 신규 생활 질문은 독립된 공개 사용자 질문 또는 실제 트렌드
+모든 신규 생활·IT 질문은 독립된 공개 사용자 질문 또는 실제 트렌드
 원문과 다른 호스트의 공식 자료를 각각 열어 확인한다. 발행사·적용 지역·조건과 효력을 직접
 대조한다. 주소 형식 검사는 사실 검증을 대신하지 않는다. 수집기 링크나 뉴스 검색 리다이렉트,
 익명 독자의 개인정보, 비공개 통계는 공개 근거로 쓰지 않는다.
