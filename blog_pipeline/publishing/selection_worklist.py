@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .market import market_report, score
+from .tistory_category import CATEGORIES
 from ..collection.search_demand import (
     ROOT, LIFE_START, load_snapshot, demand_report, external_demand_valid, evidence_host,
 )
@@ -170,6 +171,7 @@ def review_result(report, review):
                 return {"status": "SELECTED", "target": item}
     if ranked:
         return {"status": "SELECTED", "target": ranked[0][1],
+                "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
                 "ranking": [dict(question=i["external_demand"]["question"], total=k[0], blog=k[3])
                             for k, i in ranked]}
     if new_first:

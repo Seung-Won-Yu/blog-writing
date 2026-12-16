@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .tistory_category import checklist_label, publication_category
 from .draft_identity import (
     category_for_content_type,
     category_for_identity,
@@ -432,7 +433,7 @@ def build_publish_checklist(day):
         "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
         "원문 링크와 핵심 사실을 직접 대조해 확인하기",
         "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-        f"태그 입력 후 카테고리를 {category}로 지정하기",
+        checklist_label(publication_category(day) or category),
         f"추천 제목: {titles[0]}" if titles else "추천 제목 확인하기",
     ]
     if is_lead_story(day):
@@ -1108,6 +1109,7 @@ def write_post(
             )
         day = canonical_day
         canonical_source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    publication_category(day)  # Validate before writing any artifacts.
     publish_date = identity.publish_date
     content_type = identity.content_type
     content_label = identity.content_label
@@ -1255,6 +1257,7 @@ def write_post(
                 "title": post_title(day),
                 "title_candidates": build_title_candidates(day),
                 "category": category,
+                "tistory_category": publication_category(day) or category,
                 "draft_id": draft_id,
                 "publish_date": publish_date,
                 "content_type": content_type,

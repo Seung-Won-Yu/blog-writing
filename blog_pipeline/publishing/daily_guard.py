@@ -13,6 +13,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 from blog_pipeline.collection.news_pipeline import validate_day_id
+from .tistory_category import publication_category
 from .draft_identity import (
     category_for_identity,
     publication_mode_for_identity,
@@ -1023,6 +1024,7 @@ def _inspect_draft_state(draft_id, *, root=ROOT, window_days=14):
             )
 
             try:
+                from ..collection.search_demand import LIFE_START
                 expected_meta = {
                     "source": identity.source,
                     "draft_id": identity.draft_id,
@@ -1035,6 +1037,8 @@ def _inspect_draft_state(draft_id, *, root=ROOT, window_days=14):
                     "title": post_title(source),
                     "image_assets": build_image_assets(source),
                 }
+                if date.fromisoformat(identity.publish_date) >= LIFE_START:
+                    expected_meta["tistory_category"] = publication_category(source) or source.get("category")
             except SCHEMA_EXCEPTIONS:
                 reasons.append("invalid_publish_metadata")
             else:

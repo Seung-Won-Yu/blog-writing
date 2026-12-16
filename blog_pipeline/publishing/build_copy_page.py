@@ -10,6 +10,7 @@ from .draft_identity import editorial_lane_for_identity, resolve_draft_identity
 from .editorial_quality import PUBLISH_GATE_START
 from .export_tistory import TISTORY_ADFIT_MARKER, safe_http_url
 from .skin_contract import inspect_skin_contract
+from .tistory_category import checklist_label, display_category
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -162,6 +163,11 @@ def load_drafts():
         content_label = str(meta.get("content_label") or identity.content_label)
         scheduled_at = str(meta.get("scheduled_at") or "")
         publication_mode = str(meta.get("publication_mode") or "scheduled")
+        category = display_category(meta, draft_id)
+        checklist = [
+            checklist_label(category) if line.startswith("태그 입력 후 카테고리") else line
+            for line in meta.get("publish_checklist") or []
+        ]
         drafts.append(
             {
                 "day": draft_id,
@@ -177,11 +183,11 @@ def load_drafts():
                 ),
                 "title": meta.get("title") or draft_id,
                 "title_candidates": meta.get("title_candidates") or [],
-                "category": meta.get("category") or "",
+                "category": category,
                 "tags": ", ".join(meta.get("tags") or []),
                 "meta_description": meta.get("meta_description") or "",
                 "key_summary": meta.get("key_summary") or [],
-                "publish_checklist": meta.get("publish_checklist") or [],
+                "publish_checklist": checklist,
                 "image_assets": safe_image_assets(meta.get("image_assets")),
                 "generation_provider": meta.get("generation_provider") or "unknown",
                 "reader_scores": dict(meta.get("reader_scores") or {}),
@@ -308,7 +314,7 @@ def render_preview_page(draft, fragment):
             <div class="inner">
               <span class="category">{esc(draft.get("category") or "본문 미리보기")}</span>
               <h1>{esc(draft.get("title"))}</h1>
-              <span class="meta"><span class="date">{esc(draft.get("publish_date"))}{'' if draft.get("content_label") == 'IT 트렌드 해설' else ' · ' + esc(draft.get("content_label"))}</span></span>
+              <span class="meta"><span class="date">{esc(draft.get("publish_date"))}</span></span>
             </div>
           </div>
           <div class="entry-content" id="article-view">
@@ -366,7 +372,7 @@ def render_draft_buttons(drafts):
             rendered.append(
                 f'<button class="draft-btn" type="button" '
                 f'data-draft-id="{esc(draft_id)}" aria-pressed="false">'
-                f'<span><b>{esc(item.get("content_label") or "뉴스 심층글")}</b>'
+                f'<span><b>{esc(item.get("category") or item.get("content_label") or "뉴스 심층글")}</b>'
                 f'<em>{esc(item.get("scheduled_label"))}</em></span>'
                 f'<small>{esc(item.get("title"))}</small>{refresh_note}</button>'
             )
@@ -839,7 +845,7 @@ def render(drafts, skin_contract=None):
           <section class="publish-fields" aria-label="발행 정보">
             <div class="field"><span class="label">추천 제목</span><span class="value title-value" id="title"></span><button class="btn dark" type="button" data-copy="title">복사</button></div>
             <div class="field"><span class="label">제작·보완일</span><span class="value" id="workDate"></span></div>
-            <div class="field"><span class="label">카테고리</span><span class="value" id="category"></span><button class="btn" type="button" data-copy="category">복사</button></div>
+            <div class="field"><span class="label">티스토리 분류</span><span class="value" id="category"></span><button class="btn" type="button" data-copy="category">복사</button></div>
             <div class="field"><span class="label">태그</span><span class="value" id="tags"></span><button class="btn" type="button" data-copy="tags">복사</button></div>
             <div class="field"><span class="label">발행 방식</span><span class="value" id="schedule"></span><button class="btn" type="button" data-copy="schedule">복사</button></div>
             <div class="field"><span class="label">독자 품질</span><span class="value" id="readerScores"></span></div>
@@ -1120,7 +1126,7 @@ def render(drafts, skin_contract=None):
         els.previewFrame.setAttribute("src", currentPreviewPath);
         setPreviewMode(true);
         updateCopyState();
-        setStatus((draft.refreshed_on || draft.publish_date) + " · " + draft.content_label + " 초안을 불러왔습니다.");
+        setStatus((draft.refreshed_on || draft.publish_date) + " · " + (draft.category || draft.content_label) + " 초안을 불러왔습니다.");
       }} catch (error) {{
         if (revision !== selectionRevision) return;
         currentBaseHtml = "";

@@ -10,6 +10,7 @@ from http.client import HTTPException
 from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
 from .market import TARGETS
+from .tistory_category import CATEGORIES
 
 RSS = "https://won0322.tistory.com/rss"
 KST = ZoneInfo("Asia/Seoul")
@@ -51,6 +52,8 @@ def prepare(root, records, draft, group):
     meta = json.loads((root / "docs/tistory" / (draft + ".json")).read_text())
     if meta["draft_id"] != draft or not meta["publish_ready"]:
         raise ValueError("Only prepare reviewed drafts")
+    if meta.get("tistory_category") and meta["tistory_category"] != CATEGORIES[group]:
+        raise ValueError("Follow-up group differs from the exported Tistory category")
     record = dict(group=group, title=meta["title"], draft_date=meta["publish_date"])
     if draft in records and any(records[draft].get(k) != v for k, v in record.items()):
         raise ValueError("Check the existing record before changing its identity")
