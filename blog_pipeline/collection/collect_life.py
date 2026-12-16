@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from html import unescape
 import json
 import re
 from urllib.parse import quote
@@ -23,6 +24,25 @@ def sources(config):
                                   + quote(terms + " when:14d") + "&hl=ko&gl=KR&ceid=KR:ko")
 
 
+def policy_items(text):
+    """Read only numbered policy links with an explicit publication date."""
+    rows = []
+    for path, block in re.findall(r'<a\b[^>]*href="(/news/policyNewsView\.do\?newsId=\d+)"[^>]*>(.*?)</a>', text, re.S):
+        title = re.search(r"<strong[^>]*>(.*?)</strong>", block, re.S)
+        date = re.search(r">\s*(20\d\d\.\d\d\.\d\d)\s*<", block)
+        if not title or not date:
+            continue
+        try:
+            when = datetime.strptime(date[1], "%Y.%m.%d").replace(tzinfo=KST)
+        except ValueError:
+            continue
+        rows.append(dict(title=unescape(re.sub("<[^>]+>", "", title[1])).strip(),
+                         url="https://www.korea.kr" + path, published_at=when.isoformat()))
+    if not rows:
+        raise ValueError("Policy list has no dated entries")
+    return rows
+
+
 def collect(config, now, fetch=fetch_url):
     """Keep recent headlines as leads only. One feed failure must not block the rest."""
     day = now.astimezone(KST).date()
@@ -34,7 +54,9 @@ def collect(config, now, fetch=fetch_url):
     def read(pair):
         name, url = pair
         try:
-            return name, parse_feed(fetch(url), url, KST), None
+            text = fetch(url)
+            rows = policy_items(text) if name == "정책브리핑" else parse_feed(text, url, KST)
+            return name, rows, None
         except (ValueError, OSError, ParseError, LookupError, HTTPException, OverflowError) as exc:
             return name, [], type(exc).__name__
 
@@ -76,6 +98,8 @@ def collect(config, now, fetch=fetch_url):
     rows.sort(key=lambda x: (x["rank_group"], not x["in_focus"]))
     for row in rows:
         del row["rank_group"]
+        row["signal"] = ("trend" if row["source"] == "Google 트렌드 한국" else
+                         "policy" if row["source"] == "정책브리핑" else "lead")
     return dict(day=str(day), fetched_at=now.isoformat(), focus=focus, sources=health,
                 status="REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED", candidates=rows)
 

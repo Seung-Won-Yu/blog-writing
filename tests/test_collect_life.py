@@ -24,7 +24,7 @@ def feed(entries):
 class TestLife(unittest.TestCase):
     def test_weekend_off_and_weekday_focus(self):
         self.assertEqual(collect(CONFIG, NOW + dt.timedelta(days=2), self.fail)["status"], "OFF")
-        self.assertEqual(len(dict(sources(CONFIG))), 17)
+        self.assertEqual(len(dict(sources(CONFIG))), 22)
         for i in range(5):
             now = NOW + dt.timedelta(days=i-3)
             result = collect(CONFIG, now, lambda url: "<rss/>")
@@ -33,6 +33,8 @@ class TestLife(unittest.TestCase):
 
     def test_one_failure_noise_duplicates_and_expired_items(self):
         def fetch(url):
+            if url == CONFIG["feeds"]["정책브리핑"]:
+                return '<a href="/news/policyNewsView.do?newsId=123"><strong>정책 소식</strong><span>2026.12.16</span></a>'
             if url == CONFIG["feeds"]["Apple 한국"]:
                 raise OSError("offline")
             if url == CONFIG["feeds"]["삼성전자 뉴스룸"]:
@@ -66,6 +68,11 @@ class TestLife(unittest.TestCase):
         self.new = dict(queries=[], decision="gap_confirmed", action="new_article", source="data/days/2026-12-17.json",
             reason=self.evidence["intent_gap"], existing_page_urls=[], distinct_outcome=self.evidence["intent_gap"],
             public_evidence="catalog.json", official_evidence=[self.evidence["official_url"]], external_demand=self.evidence)
+        self.new["market"] = dict(group="구매·소비 판단", competitor_url="https://shop.org/post",
+            gap="배송비 부담 주체별로 소비자가 대조할 증빙 항목이 빠져 있다.",
+            scores=dict(demand=28, gap=17, problem=19, proof=14, durability=9))
+        self.rejected = [dict(question=q, url="https://community.example.org/q", reason=self.new["reason"])
+                         for q in ("통신비 할인 가능 여부", "사진 저장공간 부족")]
         self.report = dict(selection_day=str(DAY), snapshot="ref", queries=[dict(query="구독 환불")])
 
     def test_external_demand_independent_of_snapshot_and_traceable_to_cited_source(self):
@@ -73,7 +80,7 @@ class TestLife(unittest.TestCase):
             ref = "data/search_demand/2026-12-15.json"
             report = worklist({"demand_snapshot":ref}, DAY, root=folder)
             self.assertTrue(report["refresh_due"])
-            self.assertEqual(review_result(report, dict(snapshot=ref, reviews=[self.new]))["status"], "SELECTED")
+            self.assertEqual(review_result(report, dict(snapshot=ref, reviews=[self.new], rejected_new=self.rejected))["status"], "SELECTED")
         identity = SimpleNamespace(publish_date=str(DAY), content_type="daily_news")
         source = dict(editorial=dict(search_demand=self.evidence),
                       news=[dict(references=[dict(kind="official",url=self.evidence["official_url"])])])
@@ -84,7 +91,7 @@ class TestLife(unittest.TestCase):
             evidence = dict(self.evidence, **bad)
             source["editorial"]["search_demand"] = evidence
             self.assertTrue(source_demand_reasons(source, identity))
-            review = dict(snapshot="ref", reviews=[dict(self.new, external_demand=evidence)])
+            review = dict(snapshot="ref", reviews=[dict(self.new, external_demand=evidence)], rejected_new=self.rejected)
             self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
         source["editorial"]["search_demand"] = self.evidence
         source["news"][0]["references"] = []
@@ -94,7 +101,7 @@ class TestLife(unittest.TestCase):
         refresh = dict(action="refresh_existing", page_url="https://won0322.tistory.com/226",
                        queries=["구독 환불"], decision="gap_confirmed", source="data/days/2026-10-02.json",
                        reason=self.new["reason"], public_evidence="public.json",official_evidence=self.new["official_evidence"])
-        review = dict(snapshot="ref", reviews=[refresh, self.new])
+        review = dict(snapshot="ref", reviews=[refresh, self.new], rejected_new=self.rejected)
         self.assertEqual(review_result(self.report, review)["target"], self.new)
         review["reviews"] = [refresh]
         rejected = [dict(question=q, url="https://example.com/why", reason=self.new["reason"])
@@ -103,3 +110,32 @@ class TestLife(unittest.TestCase):
         self.assertEqual(review_result(self.report, review)["reason"], "three_new_questions_required")
         review["rejected_new"] = rejected
         self.assertEqual(review_result(self.report, review)["target"], refresh)
+
+    def test_ranking_caps_blog_signal_and_checks_all_candidates(self):
+        other = dict(self.new, external_demand=dict(self.evidence, question="구독을 중단하면 잔여 기간도 환불되나요?"),
+                     market=dict(self.new["market"], observed_query="구독 환불",
+                                 scores=dict(self.new["market"]["scores"], demand=21)))
+        review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
+        result = review_result(self.report, review)
+        self.assertEqual(result["target"], self.new)
+        self.assertEqual([r["total"] for r in result["ranking"]], [87, 85])
+        other["market"]["scores"]["demand"] = 30
+        self.assertEqual(review_result(self.report, review)["target"], other)
+        other["market"]["observed_query"] = "unverified"
+        self.assertEqual(review_result(self.report, review)["ranking"][0]["blog"], 0)
+        for value in (31, -1, True, "10", 2.2):
+            other["market"]["scores"]["demand"] = value
+            self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
+        other["market"]["scores"]["demand"] = 20
+        other["market"]["competitor_url"] = self.evidence["official_url"]
+        self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
+
+    def test_no_blog_only_selection_or_repetition(self):
+        review = dict(snapshot="ref", reviews=[self.new], rejected_new=self.rejected[:1])
+        self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
+        review["reviews"].append(self.new)
+        self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
+        blog_only = dict(self.new, queries=["구독 환불"])
+        del blog_only["external_demand"]
+        self.assertEqual(review_result(self.report, dict(snapshot="ref", reviews=[blog_only]))["status"],
+                         "RESEARCH_REQUIRED")

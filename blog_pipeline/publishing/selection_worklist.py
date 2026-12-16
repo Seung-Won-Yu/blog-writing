@@ -1,4 +1,4 @@
-"""Build a complete query-first review list; lexical hints are not query-page metrics."""
+"""Compare external questions before checking blog history; lexical hints are not query-page metrics."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .market import market_report, score
 from ..collection.search_demand import (
     ROOT, LIFE_START, load_snapshot, demand_report, external_demand_valid, evidence_host,
 )
@@ -80,21 +81,21 @@ def worklist(plan, day, *, root=ROOT):
     report["handoff_reconcile_command"] = "sh scripts/blog-env python3 -m blog_pipeline.publishing.reconcile_handoffs --apply"
     report["limits"] = "보존한 유효 검색어 전체다. 어휘 힌트는 의미·공개 URL·검색어별 페이지 성과의 증거가 아니다. URL은 실제 공개 본문으로 확인한다."
     report["next_action"] = "검수 대기본을 제외하고 다음 검색어/별도 후속 과제를 조사한다. 공개 조회 실패 시 public_article을 사용한다. 후보를 선택하거나 --check-review가 EXHAUSTED를 반환하기 전에 종료하지 않는다."
+    report["market"] = market_report(root, day)
     if day >= LIFE_START:
-        report["next_action"] = ("당일 생활 후보와 관측 검색어에서 별도 질문 3개 이상을 조사한다. "
-                                 "수집 실패 시 직접 조사한다. 주제 일치는 개별 제목의 유입 근거가 아니다. "
-                                 "새 글을 우선하고 기존 글 보완 전 rejected_new에 탈락 근거를 기록한다.")
+        report["selection_rule"] = "외부 수요와 경쟁 결과의 공백을 먼저 확인한다. 블로그 관측은 최대 5점이다."
+        report["next_action"] = "독립된 외부 질문 3개 이상을 비교한다. 수집 부족 시 직접 조사하고 모두 탈락한 경우에만 기존 글을 보완한다."
     return report
 
 
-def rejected_count(review):
+def rejected_questions(review):
     seen = set()
     for row in review.get("rejected_new", []):
         if (isinstance(row, dict) and isinstance(row.get("reason"), str) and len(row["reason"].strip()) >= 20
                 and isinstance(row.get("question"), str) and len(compact(row["question"])) >= 6
                 and evidence_host(row.get("url"))):
             seen.add(compact(row["question"]))
-    return len(seen)
+    return seen
 
 
 def review_result(report, review):
@@ -106,8 +107,27 @@ def review_result(report, review):
     allowed = {"already_answered", "pending_handoff", "unrelated", "source_unavailable", "gap_confirmed"}
     reviews = review.get("reviews", [])
     new_first = report.get("selection_day", "") >= LIFE_START.isoformat()
+    rejected = rejected_questions(review)
+    ranked = []
     if new_first:
-        reviews = sorted(reviews, key=lambda item: item.get("action") != "new_article")
+        seen = set(rejected)
+        for item in reviews:
+            if item.get("action") == "new_article" and item.get("decision") == "gap_confirmed":
+                try:
+                    key = score(item, actual)
+                except ValueError as exc:
+                    return {"status": "RESEARCH_REQUIRED", "reason": str(exc)}
+                question = compact(item["external_demand"].get("question", ""))
+                if len(question) < 6 or question in seen:
+                    return {"status": "RESEARCH_REQUIRED", "reason": "duplicate_or_short_question"}
+                seen.add(question)
+                ranked.append((key, item))
+        if len(seen) < 3:
+            return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
+        ranked.sort(key=lambda pair: pair[0][:3], reverse=True)
+        if ranked:
+            reviews = [item for _, item in ranked]
+
     for item in reviews:
         queries = set(item.get("queries", []))
         if "external_demand" in item:
@@ -136,7 +156,7 @@ def review_result(report, review):
                     for url in item["existing_page_urls"]:
                         validate_url(url)
                 else:
-                    if new_first and rejected_count(review) < 3:
+                    if new_first and len(rejected) < 3:
                         return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
                     validate_url(item.get("page_url", ""))
             except ValueError:
@@ -146,9 +166,14 @@ def review_result(report, review):
             blocked = set(report.get("protected_handoffs", []))
             if item["source"] in blocked:
                 return {"status": "RESEARCH_REQUIRED", "reason": "pending_handoff_protected"}
-            return {"status": "SELECTED", "target": item}
-    if new_first and rejected_count(review) < 3:
-        return {"status": "RESEARCH_REQUIRED", "reason": "three_new_questions_required"}
+            if not ranked:
+                return {"status": "SELECTED", "target": item}
+    if ranked:
+        return {"status": "SELECTED", "target": ranked[0][1],
+                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], blog=k[3])
+                            for k, i in ranked]}
+    if new_first:
+        return {"status": "EXHAUSTED", "rejected_new": len(rejected), "note": "외부 질문 검토 결과. 발행 완료를 뜻하지 않는다."}
     missing = sorted(actual - covered)
     research = review.get("direct_research", [])
     if missing or len({r.get("url") for r in research if r.get("url", "").startswith("https://") and len(r.get("finding", "")) >= 20}) < 3:
@@ -172,12 +197,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--today", action="store_true")
     parser.add_argument("--day", type=dt.date.fromisoformat)
-    parser.add_argument("--check-review", type=Path)
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--check-review", type=Path)
+    options.add_argument("--market-only", action="store_true")
     args = parser.parse_args(argv)
     day = args.day or dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     try:
         plan = json.loads((ROOT / "config/content_growth_trial.json").read_text())
         report = worklist(plan, day)
+        if args.market_only:
+            report = {k: report[k] for k in ("status", "selection_day", "snapshot", "market", "life_status", "life_candidates", "refresh_due")}
         if args.check_review:
             report = review_result(report, json.loads(args.check_review.read_text()))
     except (OSError, ValueError, KeyError, TypeError) as exc:

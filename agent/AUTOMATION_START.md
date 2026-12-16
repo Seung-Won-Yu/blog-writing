@@ -19,6 +19,8 @@
 
    ```bash
    sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life
+   sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --sync
+   sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --market-only
    sh scripts/blog-env python3 -m blog_pipeline.publishing.reconcile_handoffs --apply --report /tmp/blog-writing-qa/DATE/handoff-reconciliation.json
    sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today
    sh scripts/blog-env python3 -m blog_pipeline.publishing.growth_plan --today
@@ -46,11 +48,11 @@
    새 스냅샷 활성화 뒤 worklist를 다시 만든다. 행 수는 현재 결과를 읽으며 42·49개로
    고정하지 않는다. 관측 날짜만 고쳐 캐시를 최신처럼 만들지 않는다.
    브라우저·로그인 접근이 없으면 실제 오류와 KST 시각을 기록하고 유효한 캐시로 계속한다.
-   갱신 대상인 캐시로 EXHAUSTED를 결론내려면 selection-review.json에
+   통계 갱신 실패 시 selection-review.json에
    `search_refresh_attempt: {status: "unavailable", checked_at: 실제시간대포함시각,
    reason: 20자이상구체적접근불가사유}`가 필요하다. 어제의 실패를 복사하지 않는다.
-5. life_candidates와 검색어에서 새 질문 3개 이상을 조사해 실제 공개 본문과 공식 자료에 대조한다.
-   관측이 없으면 SEARCH_DEMAND의 외부 질문 경로를 확인한다. 수집이 비면 직접 조사한다.
+5. 외부 추세와 공개 질문에서 새 질문 3개 이상을 조사해 실제 공개 본문과 공식 자료에 대조한다.
+   SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 자사 통계는 선택적이다. 수집이 비면 직접 조사한다.
    기존 글 보완이나 소진 판단 전에는 rejected_new에 서로 다른 탈락 근거 세 건 이상을 남긴다.
    어휘 힌트는 URL 매핑이나 유입 통계가 아니다. 공개 읽기 실패에는 public_article의
    숫자 URL 조회를 쓰며 실제 보안 거절은 우회하지 않는다. ready_for_review는 재작성하지
@@ -58,7 +60,7 @@
    같은 질문이 있으면 다음 신규 후보를 확인한다. 새 글 역할에 맞는 별도 결과가 없으면 확인된 공백의
    `demand_selected_refresh`를 수행한다. 최근 변화나 검색 수요를 꾸며 글 수를 채우지 않는다.
    review를 selection_worklist --check-review로 검사한다. SELECTED는 집필의 시작이다.
-   미선정 종료는 전체 유효 검색어·공식 자료 세 곳의 실제 검토 후 EXHAUSTED일 때만 한다.
+   미선정 종료는 외부 비교와 기존 글 공백 확인 후 EXHAUSTED일 때만 한다.
 6. 자사 관측을 근거로 선정한 경우에만 `import_search_demand --snapshot data/search_demand/실제관측일.json
    --register-query "선정한 기술 질문"`으로 그 질문의 관측 여부만 공개 근거에 등록한다.
    이는 로컬 원시 관측에 실제 양수 노출이 있는 질문만 허용하며 수치를 내보내지 않는다.
