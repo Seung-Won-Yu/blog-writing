@@ -17,6 +17,10 @@
     {
       "query": "볼륨 확장 안됨",
       "observed": true
+    },
+    {
+      "query": "애플 프라이빗 메일 확인",
+      "observed": true
     }
   ]
 }

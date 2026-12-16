@@ -224,6 +224,18 @@
         },
         {
           "t": "p",
+          "text": "가린 이메일로 가입한 유료 서비스의 청구 내역을 찾는다면, 먼저 앞 표에서 해당 앱에 공유한 주소를 확인한다. 실제 이메일로 새 계정을 만들면 기존 구독이 보이지 않을 수 있으므로 원래의 Apple 로그인 경로로 접속해 본다. 메일 전달 설정과 결제 내역은 따로 확인해야 한다."
+        },
+        {
+          "t": "p",
+          "text": "Apple을 통해 결제했다면 reportaproblem.apple.com의 구매 내역에서 금액으로 검색한다. iPhone에서는 App Store → 내 사진 또는 이니셜 → 앱 및 구입 내역 → 구입 내역으로 확인할 수 있다. 내역이 없으면 구매 때 다른 Apple 계정을 사용했는지도 확인한다. 릴레이 주소 자체가 별도의 App Store 결제 계정이라는 뜻은 아니다."
+        },
+        {
+          "t": "p",
+          "text": "이 안내는 Apple 공식 구매 내역 문서와의 비교다. 조회 결과만으로 구독 해지가 완료됐다고 판단하지 않는다. 서비스에서 직접 결제한 내역까지 Apple 구매 목록에 있다고 가정하지 말고, 영수증의 청구 주체와 서비스 계정의 구독 상태를 대조한다. 해결되지 않으면 서비스에 가린 주소와 주문 정보를 비공개로 문의하며 카드 번호나 인증 코드는 보내지 않는다."
+        },
+        {
+          "t": "p",
           "text": "문제를 확인하려고 Apple 로그인 연결이나 앱 계정을 먼저 삭제하지 않는다. 오류가 난 시각, 가입 거절인지 메일 미수신인지, 주소의 도메인만 정리해 문의하면 원인을 좁히기 쉽다. 전체 이메일·인증 코드·메일 본문은 공개 댓글에 올리지 않는다. 아래는 Apple 공식 안내를 대조한 절차이며, 실제 계정 설정 변경이나 메일 발송 실험을 수행한 결과는 아니다."
         },
         {
@@ -371,11 +383,6 @@
           "kind": "official"
         },
         {
-          "title": "Create and edit Hide My Email addresses on iCloud.com",
-          "url": "https://support.apple.com/en-ie/guide/icloud/mm1a876f7aed/icloud",
-          "kind": "official"
-        },
-        {
           "title": "Apple Won't Change Hide My Email Domain After Backlash",
           "url": "https://www.macrumors.com/2026/08/24/apple-hide-my-email-domain/",
           "kind": "independent"
@@ -389,6 +396,11 @@
           "kind": "official",
           "title": "Apple: 새 Apple 계정 생성과 이메일·전화번호 확인",
           "url": "https://support.apple.com/en-us/108647"
+        },
+        {
+          "title": "Apple: 구매 내역 확인과 다른 계정 점검",
+          "url": "https://support.apple.com/en-us/118212",
+          "kind": "official"
         }
       ]
     }
