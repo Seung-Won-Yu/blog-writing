@@ -14,7 +14,7 @@ class TestMarketFollowup(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / ".local-drafts/market/2026-12-16.json"
             path.parent.mkdir(parents=True)
-            group = dict(url="https://datalab.naver.com/keyword/trendResult.naver?hashKey=test",
+            group = dict(url="https://trends.google.com/trends/explore?geo=KR&q=a,b",
                          series=dict(a=[28, 30, 32, 15], b=[2, 3, 8, 5]))
             data = dict(week="2026-12-07", observed_on=str(day), groups=[group])
             path.write_text(json.dumps(data))

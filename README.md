@@ -33,7 +33,7 @@ python3 -m examples.editorial_handoff
 
 | 단계 | 구현에서 내린 결정 | 코드와 검증 |
 | --- | --- | --- |
-| 주제 선정 | [생활 주제 수집기](blog_pipeline/collection/collect_life.py)로 외부 질문을 찾고 [검색 수요와 경쟁 글의 공백](agent/SEARCH_DEMAND.md)을 비교합니다. 금요일은 [IT 수집기](blog_pipeline/collection/collect_it.py)로 최근 질문과 과거 사례를 대조하고 재현합니다. 신규 선정에서 자사 유입을 제외합니다. 새 글을 우선하고 서로 다른 질문 세 개 이상이 탈락하면 기존 글의 빈틈을 검토합니다. | [검토 목록](blog_pipeline/publishing/selection_worklist.py) · [테스트](tests/test_selection_worklist.py) |
+| 주제 선정 | [생활 주제 수집기](blog_pipeline/collection/collect_life.py)와 [구글 한국어 자동완성](blog_pipeline/collection/google_discovery.py)으로 직접 비교해 볼 질문을 찾고 [검색 수요와 경쟁 글의 공백](agent/SEARCH_DEMAND.md)을 비교합니다. 금요일은 [IT 수집기](blog_pipeline/collection/collect_it.py)로 최근 질문과 과거 사례를 대조하고 재현합니다. 구글 상위 문서와 AI 개요에 빠진 조건, 직접 확인한 결과를 중시합니다. 네이버 검색량과 자사 유입을 채점하지 않습니다. 새 글을 우선하고 서로 다른 질문 세 개 이상이 탈락하면 기존 글의 빈틈을 검토합니다. | [검토 목록](blog_pipeline/publishing/selection_worklist.py) · [테스트](tests/test_selection_worklist.py) |
 | 원고 제작 | AI가 조사와 초안 작성을 돕습니다. 입력한 원고와 저장한 원본의 일치 여부를 확인하고 티스토리용 HTML을 만듭니다. | [HTML 변환](blog_pipeline/publishing/export_tistory.py) · [원본 검사](blog_pipeline/publishing/daily_guard.py) |
 | 화면 검수 | 전용 Chromium에서 1280×900과 390×844로 글을 엽니다. 표 너비, 코드 스크롤, 이미지와 캡션을 확인하고 사람이 캡처를 검토합니다. | [화면 검사](blog_pipeline/publishing/browser_qa.py) · [실제 브라우저 테스트](tests/test_browser_qa_live.py) |
 | 배포와 발행 | GitHub Actions가 테스트와 이미지 검사를 거쳐 Pages에 발행 준비 도구를 배포합니다. 편집자가 티스토리 공개 여부를 결정합니다. | [배포 워크플로](.github/workflows/publish-drafts.yml) · [공개 파일 대조](blog_pipeline/publishing/pages_smoke.py) |

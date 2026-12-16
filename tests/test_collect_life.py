@@ -86,7 +86,13 @@ class TestLife(unittest.TestCase):
             cluster="쇼핑", support_url="https://help.org/return",
             limitations="월간 관측을 확보하지 못해 독립적인 추가 질문을 확인했습니다.",
             gap="배송비 부담 주체별로 소비자가 대조할 증빙 항목이 빠져 있다.",
-            scores=dict(demand=28, gap=17, problem=19, proof=14, durability=9))
+            scores=dict(demand=22, opportunity=24, gap=14, proof=9, durability=13, secondary=0),
+            comparison="같은 주문을 전체 취소한 경우와 한 상품만 취소한 경우로 비교한다.",
+            reader_result="예상 환불액을 주문 내역과 대조할 수 있는 계산표를 남긴다.",
+            google_serp=dict(country="KR", checked_on=str(DAY), query="반품 비용", covered=False,
+                click_reason="구매자가 주문 내역을 대입해 비용을 나눌 수 있는 계산표가 없다.",
+                ai_overview="partial", results=[dict(type="publisher", url=f"https://{h}.org/post")
+                                               for h in ("shop","shop2","a","b","c")]))
         self.rejected = [dict(question=q, url="https://community.example.org/q", reason=self.new["reason"])
                          for q in ("통신비 할인 가능 여부", "사진 저장공간 부족")]
         from blog_pipeline.publishing.market import market_report
@@ -95,7 +101,7 @@ class TestLife(unittest.TestCase):
         self.report = dict(selection_day=str(DAY), snapshot="ref", queries=[dict(query="구독 환불")],
                            market=market_report(folder.name, DAY))
         self.report["market"]["observations"]["keywords"] = {"반품비용": {
-            "annual": {"months_at_half_peak": 12, "peak": 60}, "volume": {"naver_30d":[220,220]}}}
+            "google_annual": {"months_at_half_peak": 12, "peak": 60}, "volume": {"naver_30d":[220,220]}}}
 
     def test_external_demand_independent_of_snapshot_and_traceable_to_cited_source(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -160,18 +166,18 @@ class TestLife(unittest.TestCase):
     def test_ranking_ignores_blog_signal_and_checks_all_candidates(self):
         other = dict(self.new, external_demand=dict(self.evidence, question="구독을 중단하면 잔여 기간도 환불되나요?"),
                      market=dict(self.new["market"], observed_query="구독 환불",
-                                 scores=dict(self.new["market"]["scores"], demand=21)))
+                                 scores=dict(self.new["market"]["scores"], demand=15)))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
         result = review_result(self.report, review)
         self.assertEqual(result["target"], self.new)
-        self.assertEqual([r["total"] for r in result["ranking"]], [87, 80])
-        other["market"]["scores"]["demand"] = 27
+        self.assertEqual([r["total"] for r in result["ranking"]], [82, 75])
+        other["market"]["scores"]["demand"] = 21
         self.assertEqual(review_result(self.report, review)["target"], self.new)
-        other["market"]["scores"]["demand"] = 30
+        other["market"]["scores"]["demand"] = 25
         self.assertEqual(review_result(self.report, review)["target"], other)
         other["market"]["observed_query"] = "unverified"
         self.assertNotIn("blog", review_result(self.report, review)["ranking"][0])
-        for value in (31, -1, True, "10", 2.2):
+        for value in (26, -1, True, "10", 2.2):
             other["market"]["scores"]["demand"] = value
             self.assertEqual(review_result(self.report, review)["status"], "RESEARCH_REQUIRED")
         other["market"]["scores"]["demand"] = 20

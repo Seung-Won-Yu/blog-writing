@@ -16,6 +16,7 @@
    준비한다. bind·실행 권한이 제한되면 같은 명령의 정식 승인을 요청한다.
    명시적 거절은 우회하지 않으며 개인 프로필·쿠키·계정·전역 권한은 변경하지 않는다.
 3. 09시 월~목은 생활 후보를 수집한다. 금요일에는 아래 첫 줄을 `sh scripts/blog-env python3 -m blog_pipeline.collection.collect_it`로 바꾼다.
+   구글 한국 검색을 먼저 확인한다. 자동완성은 조사 단서이며 네이버 검색량은 채점하지 않는다. 상위 결과와 AI 개요를 확인하고 조건을 바꾼 직접 비교와 독자가 재사용할 결과가 있는 질문을 선정한다. 구체적인 필드와 기준은 agent/SEARCH_DEMAND.md를 따른다.
 
    ```bash
    sh scripts/blog-env python3 -m blog_pipeline.collection.collect_life

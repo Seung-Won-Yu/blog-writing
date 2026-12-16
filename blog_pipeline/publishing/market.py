@@ -1,13 +1,14 @@
 """External discovery and editorial scoring. The numbers are judgements, not traffic forecasts."""
 import datetime as dt
 import json
-from pathlib import Path
-from urllib.parse import urlsplit
 import re
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
 
 from ..collection.search_demand import evidence_host
+from ..collection.google_discovery import read_inbox
 from ..collection.collect_life import recurring_leads
-from ..collection.market_observations import normalize_term, observations, technical_leads
+from ..collection.market_observations import google_kr_chart, normalize_term, observations, technical_leads
 
 IT_GROUP = "심화 IT"
 TARGETS = {"생활 행정·서비스": 6, "생활비 절약": 5, "구매·소비 판단": 2, "디지털 생활": 2, "AI·업무 효율": 1, IT_GROUP: 4}
@@ -30,7 +31,7 @@ def research_order(mix):
     )
 
 
-WEIGHTS = {"demand": 30, "gap": 20, "problem": 20, "proof": 15, "durability": 15}
+WEIGHTS = {"demand": 25, "opportunity": 25, "gap": 15, "durability": 15, "proof": 10, "secondary": 10}
 
 
 def trends(base, day):
@@ -46,7 +47,7 @@ def trends(base, day):
                     or (day - week).days > 20 or not data["groups"]):
                 continue
             for group in data["groups"]:
-                if evidence_host(group["url"]) not in {"datalab.naver.com", "trends.google.com"}:
+                if not google_kr_chart(group["url"]):
                     raise ValueError
                 series = group["series"]
                 if not isinstance(series, dict) or not 2 <= len(series) <= 5:
@@ -83,7 +84,8 @@ def market_report(root, day):
         except (OSError, TypeError, ValueError, KeyError):
             pass
     data = observations(base, day)
-    return {"technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "mix": mix,
+    return {"google": read_inbox(root, day, "it" if friday else "life"),
+            "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "mix": mix,
             "lifetimes": durations, "lane": "developer_insight" if friday else "life",
             "recurring": [] if friday else recurring_leads(data), "observations": data,
             "technical_leads": technical_leads(root, day) if friday else [],
@@ -100,7 +102,9 @@ def source_key(url):
         m = re.match(r"^/(?:questions|q)/(\d+)(?:/|$)", parts.path)
         if m:
             return (host, m[1])
-    return (host, parts.path.rstrip("/"), parts.query)
+    query = tuple(sorted((k, v) for k, v in parse_qsl(parts.query)
+                         if not k.lower().startswith("utm_") and k.lower() not in {"srsltid", "gclid", "fbclid"}))
+    return (host, parts.path.rstrip("/"), query)
 
 
 def score(item, report):
@@ -119,7 +123,7 @@ def score(item, report):
             or not isinstance(market.get("gap"), str) or len(market["gap"].strip()) < 20
             or not isinstance(totals, dict) or totals.keys() != WEIGHTS.keys()
             or any(type(totals[k]) is not int or not 0 <= totals[k] <= cap for k, cap in WEIGHTS.items())
-            or not all(totals[k] for k in ("demand", "gap", "problem", "proof"))):
+            or not all(totals[k] for k in ("demand", "opportunity", "gap", "proof"))):
         raise ValueError("invalid_market_evidence")
     friday = dt.date.fromisoformat(report["selection_day"]).weekday() == 4
     if friday != (market["group"] == IT_GROUP):
@@ -149,22 +153,65 @@ def score(item, report):
             or second in (evidence.get("question_url"), evidence.get("official_url"))):
         raise ValueError("second_competitor_required")
     facts = report["market"].get("observations", {}).get("keywords", {}).get(normalize_term(term), {})
-    annual = facts.get("annual", {})
-    volume = facts.get("volume", {}).get("naver_30d")
-    support = market.get("support_url")
-    if not annual or not volume or volume[1] < 20 or annual["peak"] == 0:
-        # Sparse Korean queries (especially technical topics) need independent corroboration.
-        if (not evidence_host(support) or source_key(support) in sources or evidence_host(support) in {
-                evidence_host(evidence.get("official_url")),
-                evidence_host(competitor), evidence_host(second)}
-                or not isinstance(market.get("limitations"), str) or len(market["limitations"].strip()) < 20):
+    annual = facts.get("google_annual", {})
+    suggested = any(normalize_term(row["keyword"]) == normalize_term(term)
+                    for row in report["market"].get("google", {}).get("candidates", []))
+    points = totals.copy()
+    if not annual.get("peak"):
+        support = market.get("support_url")
+        if (not evidence_host(support) or source_key(support) in sources
+                or evidence_host(support) in {evidence_host(evidence.get("official_url")),
+                                              evidence_host(competitor), evidence_host(second)}
+                or not explanation(market.get("limitations"))):
             raise ValueError("additional_demand_evidence_required")
+        points["demand"] = min(points["demand"], 17 if suggested else 12)
     persistent = annual.get("months_at_half_peak", 0) >= 8
     if lifetime == "evergreen" and not friday and annual.get("peak") and not persistent:
         raise ValueError("check_seasonality")
-    points = totals.copy()
-    if not volume or volume[1] < 20:
-        points["demand"] = min(points["demand"], 15)
     if (not persistent and not friday) or lifetime != "evergreen":
         points["durability"] = min(points["durability"], 7)
-    return sum(points.values()), points["demand"], points["gap"]
+    if (not all(explanation(market.get(k)) for k in ("comparison", "reader_result"))
+            or market["comparison"].strip() == market["reader_result"].strip()):
+        raise ValueError("original_comparison_and_takeaway_required")
+    points["opportunity"] = min(points["opportunity"], opportunity_cap(market, report))
+    if points["secondary"] and (market.get("secondary_engine") not in ("daum", "bing")
+                                or not evidence_host(market.get("secondary_url"))
+                                or not explanation(market.get("secondary_reason"))):
+        raise ValueError("verify_secondary_result_or_score_zero")
+    return sum(points.values()), points["opportunity"], points["demand"], points["gap"]
+
+
+def explanation(value):
+    return isinstance(value, str) and len(value.strip()) >= 20
+
+
+def opportunity_cap(market, report):
+    """Require a reason to click beyond the visible answers, even for popular topics."""
+    search = market.get("google_serp")
+    if (not isinstance(search, dict) or search.get("checked_on") != report["selection_day"]
+            or search.get("query") != market["keyword"] or search.get("country") != "KR"
+            or not explanation(search.get("click_reason"))):
+        raise ValueError("inspect_google_kr_results")
+    if search.get("covered") is not False or search.get("ai_overview") == "answers":
+        raise ValueError("existing_answer_sufficient")
+    if search.get("ai_overview") not in ("absent", "partial", "unknown"):
+        raise ValueError("check_ai_overview")
+    rows = search.get("results")
+    if not isinstance(rows, list) or not 3 <= len(rows) <= 10:
+        raise ValueError("review_organic_results")
+    keys = set()
+    for row in rows:
+        if (not isinstance(row, dict) or row.get("type") not in ("publisher", "official", "community", "other")
+                or not source_key(row.get("url"))):
+            raise ValueError("invalid_organic_result")
+        keys.add(source_key(row["url"]))
+    if len(keys) != len(rows) or not all(source_key(market[k]) in keys for k in ("competitor_url", "second_competitor_url")):
+        raise ValueError("read_two_distinct_google_results")
+    top = rows[:5]
+    if sum(r["type"] == "official" for r in top) >= 4:
+        return 6
+    if search["ai_overview"] == "unknown" or len(top) < 5:
+        return 10
+    if not any(r["type"] == "publisher" for r in top):
+        return 12
+    return 25

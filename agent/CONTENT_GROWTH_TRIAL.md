@@ -37,6 +37,8 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.growth_plan --today
 `new_article`이면 기존 개선 큐가 남아 있어도 당일 새 질문을 찾는다. `target: null`은 정상이다.
 `off`는 정규 제작을 하지 않는다. 전환 전 화·목의 `refresh_existing` 기록은 유지한다.
 
+구글 한국 검색을 먼저 확인한다. 자동완성은 조사 단서이며 네이버 검색량은 채점하지 않는다. 상위 결과와 AI 개요를 확인하고 조건을 바꾼 직접 비교와 독자가 재사용할 결과가 있는 질문을 선정한다. 구체적인 필드와 기준은 agent/SEARCH_DEMAND.md를 따른다.
+
 ## 수집과 선정
 
 다음 예약부터 `agent/SEARCH_DEMAND.md`를 읽고 `search_demand --today`를 실행한다.

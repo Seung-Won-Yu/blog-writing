@@ -208,6 +208,8 @@ python3 -m blog_pipeline.collection.analyze_search_performance \
 
 입력 예시는 `config/search_performance.example.csv`입니다. 결과는 `config/search_opportunities.json`과 `reports/search-refresh-queue.md`에 저장됩니다. `protect_existing`, `refresh_existing`, `retitle_existing`, `merge_existing` 대상과 충돌하는 새 글은 제외하며 30일 지난 성과는 최신 점수에 쓰지 않습니다. 현재 보호 큐의 수치는 페이지 합계이고 `query`는 편집용 주제 힌트입니다. 정확한 검색어×페이지 CSV와 합쳐 가짜 관측값을 만들지 않습니다. CSV 재분석이 보호 큐를 대체하므로 재분석 뒤 현재 계획의 기존 글 보호 대상도 대조합니다. 이 분류는 Google 순위 공식이 아닌 내부 휴리스틱입니다.
 
+구글 한국 검색을 먼저 확인한다. 자동완성은 조사 단서이며 네이버 검색량은 채점하지 않는다. 상위 결과와 AI 개요를 확인하고 조건을 바꾼 직접 비교와 독자가 재사용할 결과가 있는 질문을 선정한다. 구체적인 필드와 기준은 agent/SEARCH_DEMAND.md를 따른다.
+
 2026-10-28부터 예약 편집은 [실제 검색어 선정 계약](agent/SEARCH_DEMAND.md)을
 우선합니다. `sh scripts/blog-env python3 -m blog_pipeline.collection.search_demand --today`로
 관측한 검색어는 기존 글 점검에 씁니다. 신규는 월~목 `collect_life`, 금요일 `collect_it`로 외부 질문을 수집해 비교합니다. 원시 수치와 생활 후보함은 로컬에 보존합니다. 자사 검색어는

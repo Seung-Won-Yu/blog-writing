@@ -8,6 +8,7 @@ from unittest.mock import Mock
 from blog_pipeline.collection.collect_it import collect_questions, archive_entries, KST
 from blog_pipeline.collection.market_observations import observations, technical_leads
 from blog_pipeline.collection.collect_life import recurring_leads
+from blog_pipeline.collection import google_discovery as google
 from blog_pipeline.publishing.market import score, WEIGHTS
 from blog_pipeline.publishing.life_followup import prepare
 from blog_pipeline.publishing.selection_worklist import worklist, review_result
@@ -42,7 +43,7 @@ class MarketTest(unittest.TestCase):
         self.assertEqual(len(data["invalid"]), 2)
         self.assertEqual(data["keywords"]["ab"]["volume"]["naver_30d"], [20, 29])
         self.assertEqual(data["keywords"]["cd"]["volume"]["naver_30d"], [0, 18])
-        self.assertEqual([r["months"] for r in recurring_leads(data)], [8])
+        self.assertEqual(recurring_leads(data), [])
         self.assertFalse(observations(self.base, DAY - dt.timedelta(days=3))["keywords"])
         self.assertNotIn("volume", observations(self.base, dt.date(2027, 1, 16))["keywords"]["ab"])
         self.assertFalse(observations(self.base, dt.date(2027, 2, 1))["keywords"])
@@ -105,7 +106,12 @@ class MarketTest(unittest.TestCase):
                         official_url="https://docs.python.org/3/faq/programming.html")
         market = dict(group="심화 IT", lifetime="evergreen", cluster="불변성", keyword="tuple",
                       competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
-                      gap=gap, scores=WEIGHTS.copy(), limitations=gap, test_plan=gap, surprise=gap,
+                      gap=gap, scores=dict(WEIGHTS, secondary=0), comparison=gap,
+                      reader_result="연산 전후의 값과 예외를 직접 대조하는 실행표를 작성한다.",
+                      google_serp=dict(country="KR", checked_on=str(DAY), query="tuple",
+                          click_reason=gap, ai_overview="partial", covered=False,
+                          results=[dict(type="publisher", url=f"https://{h}.org/article")
+                                   for h in ("one", "two", "three", "four", "five")]), limitations=gap, test_plan=gap, surprise=gap,
                       lasting_principle=gap, failure_case=gap, archive_url=OLD["url"],
                       question_date="2026-02-05", archive_date="2011-03-15", support_url=OLD["url"])
         return dict(market=market, external_demand=evidence, queries=[], action="new_article",
@@ -116,7 +122,7 @@ class MarketTest(unittest.TestCase):
     def test_friday_requires_independent_sources_and_experiment(self):
         report = worklist(self.plan, DAY, root=self.root)
         item = self.candidate()
-        self.assertEqual(score(item, report), (85, 15, 20))
+        self.assertEqual(score(item, report), (77, 25, 12, 15))
         for field, bad in [("archive_date", "2026-01-01"), ("question_date", "2026-12-19"),
                            ("question_date", "2024-01-01"), ("surprise", ""), ("test_plan", ""),
                            ("archive_url", "https://stackoverflow.com/q/79883573?ref=1"),
@@ -128,7 +134,7 @@ class MarketTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "weekday_life_only"):
             score(item, report)
         item["market"]["group"] = "생활비 절약"
-        report["market"]["observations"]["keywords"]["tuple"] = dict(annual=dict(peak=100, months_at_half_peak=4))
+        report["market"]["observations"]["keywords"]["tuple"] = dict(google_annual=dict(peak=100, months_at_half_peak=4))
         with self.assertRaisesRegex(ValueError, "check_seasonality"):
             score(item, report)
 
@@ -154,3 +160,65 @@ class MarketTest(unittest.TestCase):
         prepare(self.root, records, draft, "심화 IT", review)
         prepare(self.root, records, draft, "심화 IT")
         self.assertEqual(records[draft]["lifetime"], "evergreen")
+
+    def test_google_only_no_naver_dependency(self):
+        report = worklist(self.plan, DAY, root=self.root)
+        item = self.candidate()
+        base = score(item, report)
+        terms = report["market"]["observations"]["keywords"]
+        terms["tuple"] = dict(annual={"peak": 100, "months_at_half_peak": 1},
+                              volume={"naver_30d": [100000, 100000]})
+        self.assertEqual(score(item, report), base)
+        report["market"]["google"]["candidates"] = [dict(keyword="Tuple")]
+        self.assertEqual(score(item, report)[2], 17)
+        terms["tuple"]["google_annual"] = dict(peak=40, months_at_half_peak=10)
+        item["market"].pop("support_url")
+        self.assertEqual(score(item, report)[2], 25)
+        item["market"]["scores"]["secondary"] = 10
+        with self.assertRaisesRegex(ValueError, "secondary"):
+            score(item, report)
+
+    def test_organic_competition_and_click_reason(self):
+        report = worklist(self.plan, DAY, root=self.root)
+        item = self.candidate()
+        search = item["market"]["google_serp"]
+        for changes in [dict(ai_overview="answers"), dict(covered=True), dict(country="US"),
+                        dict(query="list"), dict(click_reason=""), dict(checked_on="2026-12-17"),
+                        dict(results=search["results"][:1]*5),
+                        dict(results=search["results"][:2] + [dict(search["results"][0], url="https://one.org/article?utm_source=x")]), dict(results=search["results"][1:])]:
+            with self.assertRaises(ValueError):
+                score(dict(item, market=dict(item["market"], google_serp=dict(search, **changes))), report)
+        for r in search["results"][:4]:
+            r["type"] = "official"
+        self.assertEqual(score(item, report)[1], 6)
+        item["market"]["reader_result"] = item["market"]["comparison"]
+        with self.assertRaisesRegex(ValueError, "original"):
+            score(item, report)
+
+    def test_suggestions_are_fresh_separated_and_not_counts(self):
+        from urllib.error import HTTPError
+        reply = json.dumps(["Git ", ["git stash", "git  stash", "git stash 복구", "not git", 99]])
+        fetch = Mock(return_value=reply)
+        rows = google.collect([("개발", "Git")], DAY, "it", fetch)
+        self.assertIn("gl=kr", fetch.call_args.args[0])
+        self.assertEqual([r["keyword"] for r in rows["candidates"]], ["git stash 복구", "git stash"])
+        self.save(f".local-drafts/google-inbox/{DAY}-it.json", rows)
+        self.assertEqual(worklist(self.plan, DAY, root=self.root, market_only=True)["market"]["google"], rows)
+        self.assertFalse(google.read_inbox(self.root, DAY, "life")["candidates"])
+        self.assertFalse(google.read_inbox(self.root, DAY + dt.timedelta(days=1), "it")["candidates"])
+        fetch = Mock(side_effect=HTTPError("url", 429, "slow", {}, None))
+        report = google.collect([("a", "a"), ("b", "b")], DAY, "it", fetch)
+        self.assertEqual(report["status"], "DIRECT_RESEARCH_REQUIRED")
+        fetch.assert_called_once()
+
+    def test_annual_google_korea_and_naver_are_separate(self):
+        groups = [dict(url=u, end_month="2026-11", series={"abc": [v]*12}) for u,v in [
+            ("https://datalab.naver.com/keyword/trendResult.naver", 90),
+            ("https://trends.google.com/trends/explore?geo=US", 40),
+            ("https://trends.google.com/trends/explore?geo=KR", 15)]]
+        self.save(f".local-drafts/market/demand/{DAY}.json", dict(observed_on=str(DAY), annual=groups))
+        data = observations(self.base, DAY)
+        self.assertEqual(data["keywords"]["abc"]["google_annual"]["peak"], 15)
+        self.assertEqual(data["keywords"]["abc"]["annual"]["peak"], 90)
+        self.assertEqual(len(data["invalid"]), 1)
+        self.assertEqual(recurring_leads(data)[0]["months"], 12)

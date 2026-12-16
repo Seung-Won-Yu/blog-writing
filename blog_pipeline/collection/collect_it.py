@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from . import collect_automation
+from . import collect_automation, google_discovery
 from .collect_news import fetch_url, parse_feed
 from .search_demand import ROOT, evidence_host
 
@@ -183,6 +183,7 @@ def main():
     target = ROOT / ".local-drafts/it-inbox"
     target.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(KST)
+    google = google_discovery.run("it", now.date())
     try:
         archive = archive_entries(target / "archive.json", now)
         status = "ok" if archive else "empty"
@@ -190,10 +191,11 @@ def main():
         archive, status = [], "invalid"
     result = collect_questions(now, archive=archive)
     result["local_archive"] = status
+    result["google_count"] = len(google["candidates"])
     tmp = target / "questions.tmp"
     tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2))
     tmp.replace(target / "questions.json")
-    print(json.dumps(dict(day=result["day"], questions=len(result["questions"]), sources=result["sources"],
+    print(json.dumps(dict(day=result["day"], google_count=result["google_count"], questions=len(result["questions"]), sources=result["sources"],
                           discovery=len(result["discovery"]), comparisons=len(result["comparisons"]),
                           archive_status=result["archive_status"], local_archive=result["local_archive"])))
     return collect_automation.main(["--today", "--output-dir", str(target)])

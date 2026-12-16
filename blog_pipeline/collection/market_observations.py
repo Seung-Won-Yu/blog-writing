@@ -3,12 +3,20 @@ import datetime as dt
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 
 from .search_demand import evidence_host
 
 
 def normalize_term(term):
     return re.sub(r"\s+", "", term).casefold()
+
+
+def google_kr_chart(url):
+    if evidence_host(url) != "trends.google.com":
+        return False
+    params = parse_qs(urlsplit(url).query)
+    return params.get("geo") == ["KR"] and not params.get("gprop")
 
 
 def volume_range(pc, mobile):
@@ -74,7 +82,12 @@ def observations(base, day):
                             info.update(end_month=group["end_month"], low=min(values), peak=max(values),
                                         months_at_half_peak=sum(0 < max(values) <= 2*v for v in values))
                         entry = terms.setdefault(normalize_term(term), dict(keyword=term))
-                        entry.setdefault(kind, info)
+                        if kind == "annual" and google_kr_chart(url):
+                            entry.setdefault("google_annual", info)
+                        elif kind == "volume" or evidence_host(url) == "datalab.naver.com":
+                            entry.setdefault(kind, info)
+                        else:
+                            invalid.append(f"{path.name}/{kind}/{term}")
                     except (ValueError, TypeError):
                         invalid.append(f"{path.name}/{kind}/{term}")
     return {"keywords": terms, "invalid": invalid}

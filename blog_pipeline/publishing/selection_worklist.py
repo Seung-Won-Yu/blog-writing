@@ -193,7 +193,8 @@ def review_result(report, review):
     if ranked:
         return {"status": "SELECTED", "target": ranked[0][1],
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
-                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], lifetime=i["market"]["lifetime"])
+                "ranking": [dict(question=i["external_demand"]["question"], total=k[0], opportunity=k[1],
+                                 demand=k[2], lifetime=i["market"]["lifetime"])
                             for k, i in ranked]}
     if new_first:
         return {"status": "EXHAUSTED", "rejected_new": len(rejected), "note": "외부 질문 검토 결과. 발행 완료를 뜻하지 않는다."}

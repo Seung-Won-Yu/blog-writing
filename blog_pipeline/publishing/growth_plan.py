@@ -63,7 +63,7 @@ def plan_for_day(plan, day):
             selection_command="sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --today --market-only",
             selection_state="DISCOVERY_REQUIRED",
             evidence_scope="external_market",
-            next_action="Compare independent public questions, exact keyword volumes, 12 complete months and two competitors. "
+            next_action="Check Korean Google suggestions, trends, the first organic results and two competing pages. Require an original comparison and reader takeaway. "
                         "Check selection_worklist for current query freshness and three rejected questions before refresh.",
         )
     if mode != "refresh_existing":
