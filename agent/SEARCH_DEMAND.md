@@ -26,6 +26,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
    준비할 차별점(예시 계산, 화면, 판별표, 검증 파일 등)을 정한다. 이미 충분히 답한 주제는 탈락시킨다.
    그 뒤에만 전체 worklist와 실제 블로그 본문·대기본을 비교한다. 클릭이 없어도 불이익 없이 조사한다.
 4. `market.trial.track`을 확인한다. practical 10회, experiment 6회, it 4회가 4주 목표다. 생활 분야는 독자의 질문에 맞춰 고른다.
+   신규 SELECTED의 `writing_brief`에서 비교 질문과 독자가 가져갈 결과물을 확인한다. LAB_MONTH에 따라 이미지 생성 전과 HTML 내보내기 후 본문을 대조한다.
    신규 원고의 `editorial.market_group`에 SELECTED의 `target.market.group`을 그대로 기록한다.
    편집용 `category`와 `content_label`은 유지하며 도우미와 인계에는 `tistory_category`를 사용한다.
    생활비 절약 → 생활비 절약, 생활 행정·서비스 → 생활 정보, 디지털 생활 → 디지털 생활,

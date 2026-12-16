@@ -10,7 +10,7 @@ from blog_pipeline.collection.market_observations import observations, technical
 from blog_pipeline.collection.collect_life import recurring_leads
 from blog_pipeline.collection import google_discovery as google
 from blog_pipeline.publishing.market import score, WEIGHTS
-from blog_pipeline.publishing.life_followup import prepare
+from blog_pipeline.publishing.life_followup import check_selected, prepare
 from blog_pipeline.publishing.selection_worklist import worklist, review_result
 
 DAY = dt.date(2026, 12, 18)
@@ -151,29 +151,53 @@ class MarketTest(unittest.TestCase):
         review = dict(snapshot=self.plan["demand_snapshot"], reviews=[item], rejected_new=[
             dict(question=q, reason=item["reason"], url=f"https://example.org/{i}") for i, q in
             enumerate(["깃에 이미 올린 파일은 왜 추적되나요?", "비동기 반복문은 왜 먼저 끝나나요?"])])
-        self.assertEqual(review_result(worklist(self.plan, DAY, root=self.root), review)["status"], "SELECTED")
-        self.save(item["source"], dict(draft_id=draft))
+        result = review_result(worklist(self.plan, DAY, root=self.root), review)
+        self.assertEqual(result["status"], "SELECTED")
+        self.assertIn("오호출", result["writing_brief"]["angle"])
+        self.assertEqual(result["writing_brief"]["metric"], item["market"]["metric"])
         self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
         proof = dict(draft_id=draft, evidence_mode="run", study_url=item["market"]["study_url"],
-                     metric="정밀도", scope="sample", artifact="table", environment="python", input="x", command="cmd", output="same",
-                     failure="same", recovery="recover", decision="원본 보존 여부를 먼저 확인한다",
-                     track="it", keyword="skills", variable="연산자", before="기본 연산은 성공했다",
-                     after="복합 연산은 실패했다", limits="이 버전에서만 확인했다")
+                     metric="정밀도는 전체 호출 중 올바른 호출의 비율", scope="합성 요청 두 건만 사용했다",
+                     artifact="각 요청에 기대한 호출과 실제 호출을 적는다", environment="fixture",
+                     input="두 요청", command="test", output="same", failure="same", recovery="다시 실행",
+                     decision="호출 로그와 검출 결과를 따로 보세요", track="it", keyword="skills",
+                     variable="스킬 사용", before="기본 설정에서 결함 한 건을 찾았다",
+                     after="스킬을 켜도 한 건만 찾았다", limits="요청 유형이 달라지면 결과도 달라진다")
         path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
+        source = dict(draft_id=draft, publish_date=str(DAY), content_type="automation_case",
+                      content_label="개발·AI 인사이트", format="lead-story-v1",
+                      editorial=dict(search_demand=item["external_demand"], opening=proof["decision"],
+                                     market_group="심화 IT"),
+                      verification=dict(mode="executed", source_urls=[proof["study_url"]]),
+                      news=[dict(content=[dict(t="p", text=proof[k]) for k in
+                                ("before", "after", "metric", "scope", "artifact", "limits")],
+                                 references=[dict(title="공식", url=item["external_demand"]["official_url"]),
+                                             dict(title="논문", url=proof["study_url"])])])
+        self.save(item["source"], source)
         records = {}
         with self.assertRaisesRegex(ValueError, "technical results"):
+            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+        path.write_text(json.dumps(dict(proof, failure="오호출")))
+        check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+        from blog_pipeline.publishing.export_tistory import render_post
+        html = self.root / f"docs/tistory/{draft}.html"
+        rendered = render_post(draft, source)
+        html.write_text(rendered.replace(proof["after"], ""))
+        with self.assertRaisesRegex(ValueError, "after"):
             prepare(self.root, records, draft, "심화 IT", review)
         self.assertFalse(records)
-        path.write_text(json.dumps(dict(proof, failure="TypeError")))
-        html = self.root / f"docs/tistory/{draft}.html"
-        citation = '<a href="https://arxiv.org/abs/2603.15401">정밀도</a>'
-        html.write_text(citation + "<p>결과가 없는 글</p>")
-        with self.assertRaisesRegex(ValueError, "both results"):
-            prepare(self.root, records, draft, "심화 IT", review)
-        html.write_text(citation + "<br>".join(proof[k] for k in ("before", "after", "decision", "limits")))
+        html.write_text(rendered)
         prepare(self.root, records, draft, "심화 IT", review)
         prepare(self.root, records, draft, "심화 IT")
+        html.write_text(rendered.replace(proof["scope"], ""))
+        with self.assertRaisesRegex(ValueError, "review"):
+            prepare(self.root, records, draft, "심화 IT")
+        for bad, error in [(dict(verification=dict(mode="source_research")), "verification"),
+                           (dict(editorial=dict(source["editorial"], search_demand={})), "search_demand")]:
+            self.save(item["source"], dict(source, **bad))
+            with self.assertRaisesRegex(ValueError, error):
+                check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
         self.assertEqual(records[draft]["lifetime"], "evergreen")
 
     def test_no_old_scores_or_unsupported_technical_bonus(self):

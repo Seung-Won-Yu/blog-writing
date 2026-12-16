@@ -105,6 +105,58 @@ class TestLife(unittest.TestCase):
         self.report["market"]["observations"]["keywords"] = {"반품비용": {
             "google_annual": {"months_at_half_peak": 12, "peak": 60}, "volume": {"naver_30d":[220,220]}}}
 
+    def test_life_check_before_images_then_export(self):
+        from blog_pipeline.publishing.export_tistory import render_post
+        from blog_pipeline.publishing.life_followup import check_selected, prepare
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def save(path, payload):
+                path = root / path
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(payload))
+            save("config/content_growth_trial.json", dict(demand_snapshot="none.json"))
+            review = dict(snapshot="none.json", reviews=[self.new], rejected_new=self.rejected)
+            day, group = str(DAY), self.new["market"]["group"]
+            result = review_result(worklist(dict(demand_snapshot="none.json"), DAY, root=root), review)
+            self.assertEqual(result["writing_brief"]["reader_tool"], self.new["market"]["reader_result"])
+            proof = dict(draft_id=day, track="experiment", keyword="반품 비용", input="가상 주문",
+                         variable="취소 범위", before="모두 취소하면 3만 원", after="한 건만 취소하면 1만 원",
+                         decision="부분 취소라면 배송비부터 확인하세요", limits="한 판매자의 예시입니다",
+                         reader_check="주문 내역에서 배송비를 찾아보세요", environment="fixture",
+                         command="compare", output="30000/10000")
+            save(f".local-drafts/life-proof/{day}.json", proof)
+            source = dict(draft_id=day, publish_date=day, content_type="daily_news", format="lead-story-v1",
+                          editorial=dict(search_demand=self.evidence, market_group=group, opening=proof["decision"]),
+                          news=[dict(content=[dict(t="p", text=proof[k]) for k in
+                                    ("before", "after", "limits", "reader_check")],
+                                     references=[dict(title="공식", url=self.evidence["official_url"])])])
+            save(self.new["source"], source)
+            check_selected(root, DAY, day, group, review, source_only=True)
+            self.assertFalse((root / "docs").exists())
+            save(f"docs/tistory/{day}.json", dict(draft_id=day, title="반품 배송비", publish_date=day,
+                                                 publish_ready=True, tistory_category="똑똑한 소비"))
+            html = root / f"docs/tistory/{day}.html"
+            rendered = render_post(day, source)
+            quote = proof["reader_check"]
+            for replacement in ['<span hidden>'+quote+'</span>', '<script>'+quote+'</script>',
+                                '<span style="display: none">'+quote+'</span>', '<!--'+quote+'-->',
+                                '<span class="digest-references">'+quote+'</span>',
+                                '<span class="digest-related-posts">'+quote+'</span>']:
+                html.write_text(rendered.replace(quote, replacement))
+                with self.subTest(replacement=replacement), self.assertRaisesRegex(ValueError, "reader_check"):
+                    prepare(root, {}, day, group, review)
+            html.write_text(rendered.replace("digest-lead", "other"))
+            with self.assertRaisesRegex(ValueError, "decision"):
+                prepare(root, {}, day, group, review)
+            html.write_text(rendered.replace("href=", "data-href="))
+            with self.assertRaisesRegex(ValueError, "공식"):
+                prepare(root, {}, day, group, review)
+            html.write_text(rendered.replace(quote, "주문 내역에서 <strong>배송비</strong>를 찾아보세요"))
+            records = {}
+            prepare(root, records, day, group, review)
+            self.assertEqual(records[day]["track"], "experiment")
+
     def test_external_demand_independent_of_snapshot_and_traceable_to_cited_source(self):
         with tempfile.TemporaryDirectory() as folder:
             ref = "data/search_demand/2026-12-15.json"

@@ -67,17 +67,18 @@ class AgentEditionTest(unittest.TestCase):
             html.parent.mkdir(parents=True)
             market = dict(track="it", keyword="스킬", evidence_mode="research",
                           study_url="https://arxiv.org/abs/2603.15401")
-            proof = dict(**market, draft_id="d", input="요청", variable="스킬 사용", metric="호출 정밀도",
-                         scope="범위", artifact="평가표", before="스킬 없이 실행한 결과", after="스킬이 있을 때의 결과",
+            proof = dict(**market, draft_id="d", input="요청", variable="스킬 사용", metric="총 호출 중 올바른 호출의 비율",
+                         scope="두 작업의 공개 평가", artifact="요청별로 호출 여부를 기록한다", before="스킬 없이 실행한 결과", after="스킬이 있을 때의 결과",
                          decision="독립 테스트로 한 번 더 확인", limits="과제별로 결과가 달랐다")
             (folder / "d.json").write_text(json.dumps(proof))
-            body = " ".join(proof[k] for k in ("before", "after", "decision", "limits"))
+            body = ('<p class="digest-lead">' + proof["decision"] + '</p>'
+                    + "".join("<p>" + proof[k] + "</p>" for k in ("before", "after", "limits", "scope", "artifact")))
             citation = f'<a href="{market["study_url"]}">출처</a>'
             for suffix in [citation, proof["metric"]]:
-                html.write_text(body + suffix)
-                with self.assertRaisesRegex(ValueError, "Cite"):
+                html.write_text(body + "<p>" + suffix + "</p>")
+                with self.assertRaisesRegex(ValueError, "Cite|metric"):
                     check_proof(root, "d", market)
-            html.write_text(body + citation + proof["metric"])
+            html.write_text(body + citation + "<p>" + proof["metric"] + "</p>")
             check_proof(root, "d", market)
             with self.assertRaisesRegex(ValueError, "Match"):
                 check_proof(root, "d", dict(market, evidence_mode="run"))

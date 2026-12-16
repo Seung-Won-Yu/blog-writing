@@ -2,7 +2,7 @@
 import argparse
 import datetime as dt
 import json
-from html import unescape
+import hashlib
 import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -11,6 +11,7 @@ from http.client import HTTPException
 
 from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
+from .writing import check_copy
 from .market import TARGETS, IT_GROUP, LIFETIMES
 from ..collection.search_demand import LIFE_START
 from .tistory_category import CATEGORIES
@@ -49,7 +50,7 @@ def schedule(records, today):
     return sorted(checks, key=lambda check: check["date"])
 
 
-def check_proof(root, draft, market):
+def check_proof(root, draft, market, *, html=None, official_url=None):
     """Validate the private reproduction notes against the actual reader-facing HTML."""
     track = market["track"]
     folder = "it-proof" if track == "it" else "life-proof"
@@ -62,28 +63,56 @@ def check_proof(root, draft, market):
                 or proof.get("study_url") != market["study_url"]):
             raise ValueError("Match the selected agent method and study")
         fields += ["metric", "scope", "artifact"]
+    else:
+        fields.append("reader_check")
     if track == "experiment" or (track == "it" and not research):
         fields += ["environment", "command", "output"]
     if track == "it" and not research:
         fields += ["failure", "recovery"]
+    missing = [k for k in fields if not isinstance(proof.get(k), str) or not proof[k].strip()]
+    if missing:
+        raise ValueError("비공개 검증 기록에 필요한 항목 " + ", ".join(missing))
     if (proof.get("draft_id") != draft or proof.get("track") != track
             or proof.get("keyword") != market["keyword"]
-            or not all(isinstance(proof.get(k), str) and proof[k].strip() for k in fields)
             or (track == "it" and not research and proof["output"].strip() == proof["failure"].strip())):
         raise ValueError("Record technical results and comparison evidence before handoff")
 
-    def compact(text):
-        return "".join(text.split())
+    if html is None:
+        html = (root / "docs/tistory" / (draft + ".html")).read_text()
+    check_copy(html, proof, official_url)
 
-    html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    body = compact(unescape(re.sub(r"<[^>]+>", " ", html)))
-    if track == "it":
-        links = re.findall(r"""href=["']([^"']+)["']""", unescape(html))
-        if proof["study_url"] not in links or compact(proof["metric"]) not in body:
-            raise ValueError("Cite the actual study and metric in the exported article")
-    quotes = [compact(proof[k]) for k in ("before", "after", "decision", "limits")]
-    if len(set(quotes)) != len(quotes) or not all(len(q) >= 6 and q in body for q in quotes):
-        raise ValueError("Include both results, reader decision and limitations in the exported article")
+
+def check_selected(root, day, draft, group, review, *, source_only=False):
+    from .selection_worklist import worklist, review_result
+    if not re.fullmatch(r"[0-9A-Za-z_-]+", draft):
+        raise ValueError("Provide a valid draft ID")
+    if not review or day < LIFE_START:
+        raise ValueError("Provide --review with the validated selection file")
+    plan = json.loads((root / "config/content_growth_trial.json").read_text())
+    result = review_result(worklist(plan, day, root=root), review)
+    selected = result.get("target", {})
+    market = selected.get("market", {})
+    expected = ("data/automation_cases/" if group == IT_GROUP else "data/days/") + str(day) + ".json"
+    if (market.get("group") != group or market.get("lifetime") not in LIFETIMES
+            or selected.get("source") != expected):
+        raise ValueError("Draft, group or source does not match selection. " + result.get("reason", ""))
+    source = json.loads((root / expected).read_text())
+    if (source.get("draft_id") != draft or source.get("publish_date") != str(day)
+            or source.get("editorial", {}).get("market_group") != group
+            or source.get("editorial", {}).get("search_demand") != selected["external_demand"]):
+        raise ValueError("선정한 질문·공식 근거와 원고의 editorial.search_demand, market_group 및 원고 ID·날짜를 대조하세요.")
+    if group == IT_GROUP:
+        verification = source.get("verification", {})
+        expected_mode = "executed" if market["evidence_mode"] == "run" else "source_research"
+        if verification.get("mode") != expected_mode or market["study_url"] not in verification.get("source_urls", []):
+            raise ValueError("금요일 verification.mode 및 source_urls를 선정한 검증 방식·연구와 맞추세요.")
+    if source_only:
+        from .export_tistory import render_post
+        html = render_post(draft, source)
+    else:
+        html = (root / "docs/tistory" / (draft + ".html")).read_text()
+    check_proof(root, draft, market, html=html, official_url=selected["external_demand"]["official_url"])
+    return market
 
 
 def prepare(root, records, draft, group, review=None):
@@ -96,26 +125,23 @@ def prepare(root, records, draft, group, review=None):
         raise ValueError("Follow-up group differs from the exported Tistory category")
     record = dict(group=group, title=meta["title"], draft_date=meta["publish_date"])
     day = dt.date.fromisoformat(record["draft_date"])
-    if day >= LIFE_START and (draft not in records or review is not None):
-        from .selection_worklist import worklist, review_result
-        if not review:
-            raise ValueError("Provide --review with the validated selection file")
-        plan = json.loads((root / "config/content_growth_trial.json").read_text())
-        selected = review_result(worklist(plan, day, root=root), review).get("target", {})
-        market = selected.get("market", {})
-        expected = ("data/automation_cases/" if group == IT_GROUP else "data/days/") + str(day) + ".json"
-        if (market.get("group") != group or market.get("lifetime") not in LIFETIMES
-                or selected.get("source") != expected
-                or json.loads((root / expected).read_text()).get("draft_id") != draft):
-            raise ValueError("Draft, group or source does not match selection")
+    if day >= LIFE_START:
+        html = root / "docs/tistory" / (draft + ".html")
+        digest = hashlib.sha256(html.read_bytes()).hexdigest()
+        previous = records.get(draft, {})
+        if not review and previous.get("reviewed_html") == digest:
+            market = previous
+        else:
+            market = check_selected(root, day, draft, group, review)
         record.update(lifetime=market["lifetime"], cluster=market["cluster"], keyword=market["keyword"])
-        check_proof(root, draft, market)
         record["track"] = market["track"]
         if group == IT_GROUP:
             record.update(agent_field=market["agent_field"], evidence_mode=market["evidence_mode"])
     if draft in records and any(records[draft].get(k) != v for k, v in record.items()):
         raise ValueError("Check the existing record before changing its identity")
     records.setdefault(draft, record)
+    if day >= LIFE_START:
+        records[draft]["reviewed_html"] = digest
     path = root / ".local-drafts/threads" / (draft + ".md")
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
@@ -125,12 +151,24 @@ def prepare(root, records, draft, group, review=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prepare")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--prepare")
+    action.add_argument("--check-source", type=dt.date.fromisoformat, metavar="YYYY-MM-DD")
     parser.add_argument("--group", choices=TARGETS)
     parser.add_argument("--review", type=Path)
     parser.add_argument("--sync", action="store_true")
     args = parser.parse_args()
     today = dt.datetime.now(KST).date()
+    if args.check_source:
+        if not args.review or not args.group or args.sync:
+            parser.error("--check-source requires --review and --group without --sync")
+        folder = "automation_cases" if args.group == IT_GROUP else "days"
+        source = json.loads((ROOT / "data" / folder / (str(args.check_source) + ".json")).read_text())
+        draft = source["draft_id"]
+        check_selected(ROOT, args.check_source, draft, args.group,
+                       json.loads(args.review.read_text()), source_only=True)
+        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft)))
+        return
     path = ROOT / ".local-drafts/followup.json"
     records = json.loads(path.read_text()) if path.exists() else {}
     if args.prepare:
