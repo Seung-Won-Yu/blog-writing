@@ -10,9 +10,8 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from . import agent_research, collect_automation, google_discovery
 from .collect_news import fetch_url, parse_feed
-from .search_demand import ROOT, evidence_host
+from .search_demand import evidence_host
 
 KST = ZoneInfo("Asia/Seoul")
 # Each experiment is an editorial hypothesis. Never count one as a user question.
@@ -180,20 +179,9 @@ def collect_questions(now, fetch=fetch_url, lookup=search, archive=()):
 
 
 def main():
-    target = ROOT / ".local-drafts/it-inbox"
-    target.mkdir(parents=True, exist_ok=True)
-    now = dt.datetime.now(KST)
-    google = google_discovery.run("it", now.date())
-    result = agent_research.collect(now)
-    result["google_count"] = len(google["candidates"])
-    tmp = target / "questions.tmp"
-    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2))
-    tmp.replace(target / "questions.json")
-    print(json.dumps(dict(day=result["day"], focus=result["focus"], google_count=result["google_count"],
-                          questions=len(result["questions"]), papers=len(result["papers"]),
-                          sources=result["sources"]), ensure_ascii=False))
-    return collect_automation.main(["--today", "--output-dir", str(target)])
+    from .weekday import run
+    print(json.dumps(run("it", dt.datetime.now(KST)), ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

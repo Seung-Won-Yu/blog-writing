@@ -165,9 +165,9 @@ def main():
         folder = "automation_cases" if args.group == IT_GROUP else "days"
         source = json.loads((ROOT / "data" / folder / (str(args.check_source) + ".json")).read_text())
         draft = source["draft_id"]
-        check_selected(ROOT, args.check_source, draft, args.group,
-                       json.loads(args.review.read_text()), source_only=True)
-        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft, edit_notes=editing_notes(source)), ensure_ascii=False))
+        market = check_selected(ROOT, args.check_source, draft, args.group,
+                                json.loads(args.review.read_text()), source_only=True)
+        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft, edit_notes=editing_notes(source, market)), ensure_ascii=False))
         return
     path = ROOT / ".local-drafts/followup.json"
     records = json.loads(path.read_text()) if path.exists() else {}

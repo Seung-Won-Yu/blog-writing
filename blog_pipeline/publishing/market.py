@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlsplit
 from ..collection.search_demand import evidence_host
 from ..trial import slot, LIFE_START, REVIEW
 from ..collection.google_discovery import read_inbox
+from ..collection.inbox_io import previous
 from ..collection.agent_research import FIELDS, focus
 from ..collection.collect_life import recurring_leads
 from ..collection.market_observations import google_kr_chart, normalize_term, observations, technical_leads
@@ -78,15 +79,13 @@ def market_report(root, day):
     if friday and brief:
         brief["agent_focus"] = focus(day)
         brief["agent_fields"] = list(FIELDS)
-    if friday:
-        try:
-            data = json.loads((base / "it-inbox/questions.json").read_text())
-            if data["day"] == str(day) and data.get("focus") == focus(day):
-                research = data
-        except (OSError, TypeError, ValueError, KeyError):
-            pass
+    inbox = previous(base / ("it-inbox/questions.json" if friday else f"life-inbox/{day}.json"), day)
+    if friday and inbox.get("focus") == focus(day):
+        research = inbox
+    collection = inbox.get("collection") or {"status": "DIRECT_RESEARCH_REQUIRED",
+                                              "manual": ["당일 수집 상태를 확인하고 공개 자료에서 질문을 직접 찾는다."]}
     data = observations(base, day)
-    return {"google": read_inbox(root, day, "it" if friday else "life"),
+    return {"collection": collection, "google": read_inbox(root, day, "it" if friday else "life"),
             "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "trial": brief,
             "lane": "developer_insight" if friday else "life",
             "recurring": [] if friday else recurring_leads(data), "observations": data,
@@ -106,6 +105,8 @@ def source_key(url):
             return (host, m[1])
     query = tuple(sorted((k, v) for k, v in parse_qsl(parts.query)
                          if not k.lower().startswith("utm_") and k.lower() not in {"srsltid", "gclid", "fbclid"}))
+    if host == "github.com" and re.fullmatch(r"/[^/]+/[^/]+/issues/[0-9]+/?", parts.path):
+        return (host, parts.path.rstrip("/").casefold())
     return (host, parts.path.rstrip("/"), query)
 
 
@@ -189,6 +190,9 @@ def score(item, report):
         raise ValueError("distinct_followup_required")
     if brief["track"] in ("experiment", "it") and not points["engineering"]:
         raise ValueError("experiment_method_required")
+    claims = [market[k] for k in ("gap", "comparison", "reader_result", "test_plan")]
+    if len({normalize_term(text).rstrip(".!?") for text in claims}) != len(claims):
+        raise ValueError("distinct_gap_comparison_result_and_test_required")
     return sum(points.values()), points["gap"], points["demand"], points["proof"]
 
 
@@ -218,6 +222,11 @@ def opportunity_cap(market, report):
         keys.add(source_key(row["url"]))
     if len(keys) != len(rows) or not all(source_key(market[k]) in keys for k in ("competitor_url", "second_competitor_url")):
         raise ValueError("read_two_distinct_google_results")
+    competitors = {source_key(market[k]) for k in ("competitor_url", "second_competitor_url")}
+    findings = [row.get("finding") for row in rows if source_key(row["url"]) in competitors]
+    if (not all(explanation(text) for text in findings)
+            or len({normalize_term(text).rstrip(".!?") for text in findings}) != 2):
+        raise ValueError("record_two_competitor_findings")
     top = rows[:5]
     if sum(r["type"] == "official" for r in top) >= 4:
         return 6

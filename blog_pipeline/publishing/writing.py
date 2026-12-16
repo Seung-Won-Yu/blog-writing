@@ -33,6 +33,9 @@ def writing_brief(item):
                  comparison=market["comparison"], verify=market["test_plan"],
                  reader_tool=market["reader_result"], angle=ANGLES[angle],
                  official_url=evidence["official_url"])
+    brief["competition"] = [{"url": row["url"], "finding": row["finding"]}
+                            for row in market["google_serp"]["results"] if row.get("finding")]
+    brief["click_reason"] = market["google_serp"]["click_reason"]
     if market["track"] == "it":
         brief.update({key: market[key] for key in (
             "developer_task", "metric", "controls", "failure_case", "study_url", "evidence_mode")})
@@ -57,7 +60,7 @@ def excerpt_pattern(quote):
     return re.compile(left + re.escape(quote) + right)
 
 
-def editing_notes(source):
+def editing_notes(source, market=None):
     """Non-blocking prompts for the editor. Do not impose a fixed voice or length."""
     editorial = source["editorial"]
     opening = editorial.get("opening") or ""
@@ -75,6 +78,19 @@ def editing_notes(source):
             seen.add(key)
     if any(len(compact(s)) > 65 for s in re.split(r"(?<=[.!?。！？])\s+", opening)):
         notes.append("첫 문단에 긴 문장이 있습니다. 선택과 이유를 모바일에서 한 호흡씩 읽을 수 있게 나눠 보세요.")
+    if market:
+        promise = compact(headline + market["reader_result"])
+        blocks = [block for article in source.get("news", []) for block in article.get("content", [])]
+        if re.search(r"비교표|계산표|결과표|판정표|평가표|판별표|조건표", promise):
+            if not any(b.get("t") == "table" and b.get("headers") and b.get("rows") for b in blocks):
+                notes.append("비교에 쓸 표를 약속했습니다. 값과 단위를 복사할 수 있는 표를 넣거나 실제 제공하는 자료에 맞게 약속을 바꾸세요.")
+        if re.search(r"예제코드|실행코드|코드예제|테스트스크립트", promise):
+            if not any(b.get("t") == "code" and (b.get("text") or "").strip() for b in blocks):
+                notes.append("실행 예제를 약속했습니다. 복사할 코드와 예상 출력을 확인하세요.")
+        if market.get("track") == "it" and market.get("evidence_mode") == "research":
+            prose = " ".join(filter(None, parts + [b.get("text") for b in blocks if b.get("t") == "p"]))
+            if re.search(r"직접\s*(?:돌려|실행|실험|측정|테스트)|제가\s*(?:돌린|실행한|측정한)", prose):
+                notes.append("연구 해설입니다. 누가 측정했는지 밝히고 연구 결과와 독자에게 제안하는 실험을 구분하세요.")
     return notes
 
 

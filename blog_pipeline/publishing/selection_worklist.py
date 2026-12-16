@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .market import market_report, score
+from .market import market_report, score, source_key
 from .writing import writing_brief
 from .tistory_category import CATEGORIES
 from ..collection.search_demand import (
@@ -104,12 +104,14 @@ def worklist(plan, day, *, root=ROOT, market_only=False):
 
 
 def rejected_questions(review):
-    seen = set()
+    seen = {}
     for row in review.get("rejected_new", []):
         if (isinstance(row, dict) and isinstance(row.get("reason"), str) and len(row["reason"].strip()) >= 20
                 and isinstance(row.get("question"), str) and len(compact(row["question"])) >= 6
                 and evidence_host(row.get("url"))):
-            seen.add(compact(row["question"]))
+            key = source_key(row["url"])
+            if key not in seen.values():
+                seen.setdefault(compact(row["question"]), key)
     return seen
 
 
@@ -126,6 +128,7 @@ def review_result(report, review):
     ranked = []
     if new_first:
         seen = set(rejected)
+        links = set(rejected.values())
         for item in reviews:
             if item.get("action") == "new_article" and item.get("decision") == "gap_confirmed":
                 try:
@@ -135,6 +138,10 @@ def review_result(report, review):
                 question = compact(item["external_demand"].get("question", ""))
                 if len(question) < 6 or question in seen:
                     return {"status": "RESEARCH_REQUIRED", "reason": "duplicate_or_short_question"}
+                link = source_key(item["external_demand"].get("question_url"))
+                if link in links:
+                    return {"status": "RESEARCH_REQUIRED", "reason": "duplicate_question_source"}
+                links.add(link)
                 seen.add(question)
                 ranked.append((key, item))
         if len(seen) < 3:
@@ -144,7 +151,9 @@ def review_result(report, review):
         def rank(pair):
             key, item = pair
             market = item["market"]
-            return (*key, market["lifetime"] == "evergreen", tie_break.get(market["group"], 0))
+            focus = (report["market"].get("trial") or {}).get("agent_focus")
+            return (*key, market["lifetime"] == "evergreen", bool(focus and market.get("agent_field") == focus),
+                    tie_break.get(market["group"], 0))
 
         ranked.sort(key=rank, reverse=True)
         if ranked:
@@ -191,7 +200,21 @@ def review_result(report, review):
             if not ranked:
                 return {"status": "SELECTED", "target": item}
     if ranked:
-        return {"status": "SELECTED", "target": ranked[0][1],
+        # Apply after evidence caps. A large headline demand cannot hide a missing experiment.
+        held = []
+        eligible = []
+        for key, item in ranked:
+            _, gap, demand, proof = key
+            weak = [k for k, value, minimum in (("gap", gap, 8), ("demand", demand, 8), ("proof", proof, 12))
+                    if value < minimum]
+            if weak:
+                held.append(dict(question=item["external_demand"]["question"], weak=weak))
+            else:
+                eligible.append((key, item))
+        if not eligible:
+            return {"status": "RESEARCH_REQUIRED", "reason": "weak_reader_value", "held": held}
+        ranked = eligible
+        return {"status": "SELECTED", "target": ranked[0][1], "held": held,
                 "writing_brief": writing_brief(ranked[0][1]),
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
                 "ranking": [dict(question=i["external_demand"]["question"], total=k[0], gap=k[1], proof=k[3],

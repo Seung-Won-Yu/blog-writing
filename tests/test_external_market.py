@@ -108,14 +108,16 @@ class MarketTest(unittest.TestCase):
                         official_url="https://agentskills.io/specification")
         market = dict(group="심화 IT", lifetime="evergreen", cluster="스킬 검증", keyword="skills",
                       competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
-                      gap=gap, scores=WEIGHTS.copy(), comparison=gap, track="it",
+                      gap=gap, scores=WEIGHTS.copy(), comparison="같은 모델의 동일한 요청에서 스킬 사용 여부만 바꾼다.", track="it",
                       engineering_method="기준 요청과 비대상 요청을 함께 입력해 혼동 행렬로 검산한다.",
                       followup_question="작업 설명을 바꾸면 과거 성공한 요청이 여전히 통과하는가?",
                       reader_result="기대 호출과 실제 호출을 대조하는 과제별 평가표를 작성한다.",
                       google_serp=dict(country="KR", checked_on=str(DAY), query="skills",
                           click_reason=gap, ai_overview="partial", covered=False,
-                          results=[dict(type="publisher", url=f"https://{h}.org/article")
-                                   for h in ("one", "two", "three", "four", "five")]), limitations=gap, test_plan=gap, surprise=gap,
+                          results=[dict(type="publisher", url=f"https://{h}.org/article",
+                                        finding={"one":"적용 단계와 로그 조회 방법은 설명했지만 오호출 비교가 없다.",
+                                                 "two":"성공한 작업은 소개하지만 스킬이 빠진 과제의 결과가 없다."}.get(h))
+                                   for h in ("one", "two", "three", "four", "five")]), limitations=gap, test_plan="스킬을 불러야 하는 요청과 무관한 요청의 로그를 대조한다.", surprise=gap,
                       lasting_principle=gap, failure_case=gap, agent_field="skills",
                       developer_task=gap, controls=gap, metric="실제 호출 중 올바른 호출의 비율인 정밀도를 측정한다.",
                       evidence_mode="run", checked_on=str(DAY), study_url="https://arxiv.org/abs/2603.15401",

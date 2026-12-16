@@ -42,6 +42,12 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 
 ### 구글 한국 수집과 추세
 
+예약 명령은 구글, 생활 피드 또는 금요일 개발 이슈·논문·보조 자료를 채널별 최대 45초로 병렬 실행한다.
+`market.collection`에서 counts, failures, retained_today와 manual을 먼저 본다. 보조 수집이 실패해도 다른 채널로 계속한다.
+REVIEW_REQUIRED는 조사 단서가 있다는 뜻이다. DIRECT_RESEARCH_REQUIRED이거나 manual이 있으면 비어 있는 자료를 공개 검색으로 직접 찾는다.
+재실행 때 같은 날짜의 정상 결과를 보존한다. 구글은 실패 분야만 한 번 더 시도한다. 403·429에는 같은 요청을 반복하거나 우회하지 않는다.
+실제 자료와 경쟁 글을 확인하지 못하면 검색 수치나 사례를 지어내지 않는다.
+
 두 수집기는 `config/google_discovery.json`의 공개 표현만 한국어 자동완성에 보낸다. 동일 날짜·분야 결과는 `.local-drafts/google-inbox`에 보관한다.
 조사는 `market.google.review_groups`에서 서로 다른 세 분야부터 시작한다. 생활 실험일에는 별색 인쇄나 파일 변환처럼 결과를 직접 확인할 수 있는 단서도 순환한다. 취소·환불 묶음의 유사 표현만으로 세 후보를 채우지 않는다.
 `market.google.candidates` 전체는 원래 관측한 표현이다. 추천 순서나 결과 수를 검색량으로 쓰지 않는다. 차단·빈 응답 시 직접 공개 질문과 구글 결과를 확인한다. 차단을 우회하지 않는다.
@@ -61,7 +67,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
 
 - `group`, `keyword`, `cluster`(연관 글 주제), `lifetime`(evergreen, seasonal, experiment)을 기록한다. 유효 기간은 제작 유형과 독립적으로 기록한다. 반복 수요가 있는 실험은 evergreen이다. 관련 글은 실제로 이어서 할 일이 있을 때 연결한다.
 - `google_serp` 안에 `country`는 KR, `query`는 keyword와 동일한 검색어, `checked_on`은 오늘 날짜, `ai_overview`는 absent·partial·answers·unknown 중 하나로 기록한다. AI 개요가 질문을 충분히 해결하거나 상위 글에 같은 답이 있으면 탈락이다. 추가 가치가 분명할 때만 `covered`를 false로 둔다. `click_reason`에 검색 화면을 넘어서 글을 열 이유를 20자 이상 적는다.
-- `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목은 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 기타 other) 두 필드다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
+- `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목에는 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 기타 other)을 넣는다. 직접 읽은 경쟁 글 두 건에는 각각 `finding`을 추가한다. 해당 글이 실제로 해결한 부분과 빠진 조건을 20자 이상, 서로 다르게 요약한다. 원문 문장을 복사하지 않는다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
 - 이 목록에서 서로 다른 사이트 두 곳을 직접 열어 `competitor_url`과 `second_competitor_url`에 실제 주소를 적는다. 별도 질문·공식 근거와 구분한다. `gap`(두 글에 빠진 조건), `comparison`(무엇을 같게 두고 무엇을 바꿀지), `reader_result`(독자가 가져갈 결과물)를 각각 20자 이상으로 쓴다.
 - `track`은 market.trial.track과 같게 한다. `test_plan`은 입력과 실행·검산 방법을 20자 이상으로 쓴다.
 - `scores`는 정수로 demand 25, gap 20, durability 20, proof 20, engineering 10, series 5점 이내다. 앞 네 항목은 양수다.
@@ -70,10 +76,12 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
   다음·빙·네이버나 자사 검색 실적은 가점이 없다. 직접 비교를 만들 수 없거나 출시 소식으로 끝나면 탈락이다.
 - 구글 연간 관측이 없거나 최고치가 0이면 별도 실제 질문 `support_url`과 한계 `limitations`(20자 이상)를 기록한다. 이 경우 구글 자동완성에서 같은 표현을 관측했다면 수요는 최대 17점, 그 외는 12점이다. 구글 연간 최고치의 절반 이상인 달이 8개 미만이면 생활 주제의 계절성을 검토한다. 연중형 근거가 약하면 지속성은 최대 7점이다. 금요일은 버전이 교체돼도 다시 쓸 수 있는 검증법과 개발 과제로 지속성을 확인한다.
 - 상위 5개 중 4개 이상이 공식 문서이면 경쟁 공백은 최대 6점, 5건 미만이거나 AI 개요가 미확인이면 최대 10점, 개인 글·독립 매체가 없으면 최대 12점이다. 모두 편집 기준이며 순위나 방문자를 예측하지 않는다.
-- 총점, 경쟁 공백, 구글 수요, 직접 검증 순으로 비교한다. 동점이면 연중형, 당일 조사 분야 순이다. 요일별 품질 검사도 유지한다. `source`는 월~목 `data/days/YYYY-MM-DD.json`, 금요일 `data/automation_cases/YYYY-MM-DD.json`이다.
+- 검색량이 커도 검증할 내용이 빈약한 후보를 걸러내기 위해 조정 후 gap 8/20, demand 8/25, proof 12/20을 최소선으로 둔다. 이 수치는 편집 기준이며 실제 검색량이 아니다. gap, comparison, reader_result, test_plan은 서로 다른 근거로 작성한다.
+  `held`에는 기준 미달 후보와 사유가 나온다. 전부 보류된 `weak_reader_value`는 조사 계속 신호다. 점수만 높이지 말고 다른 질문을 비교한다. 실제로 탈락한 후보는 rejected_new로 옮긴다.
+- 통과한 후보를 총점, 경쟁 공백, 구글 수요, 직접 검증 순으로 비교한다. 동점이면 연중형, 당일 조사 분야 순이다. 요일별 품질 검사도 유지한다. `source`는 월~목 `data/days/YYYY-MM-DD.json`, 금요일 `data/automation_cases/YYYY-MM-DD.json`이다.
 
 부적격 질문은 검토 파일 최상위 `rejected_new` 배열에 서로 다른 `question`, 확인한 원문 `url`,
-구체적 `reason`(20자 이상)을 남긴다. 적격과 탈락 합계가 세 건 이상이어야 한다. 같은 과제의 표현만 바꾸지 않는다.
+구체적 `reason`(20자 이상)을 남긴다. 적격과 탈락 합계가 세 건 이상이어야 한다. 같은 과제의 표현만 바꾸지 않는다. 적격·탈락 전체에서 질문 원문 주소를 세 개 이상 확보한다. 같은 원문에 추적값이나 앵커만 바꾸면 한 건이다.
 최소 세 건이 모두 탈락한 경우에만 기존 URL의 검증된 공백을 보완한다. 후보가 부족하면 다른 분야를 추가 조사한다.
 
 ### 금요일 개발자가 쓰는 에이전트

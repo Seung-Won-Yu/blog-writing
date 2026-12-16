@@ -38,7 +38,8 @@ class ReaderDecisionTests(unittest.TestCase):
             check_copy(self.html, dict(self.proof, after="100 KB인 원본과"))
 
     def test_writing_prompts_change_by_day_and_mode(self):
-        market = dict(gap="비교 없음", comparison="두 조건", test_plan="검산", reader_result="계산표")
+        market = dict(gap="비교 없음", comparison="두 조건", test_plan="검산", reader_result="계산표",
+                      google_serp=dict(results=[], click_reason="대조"))
         def brief(day, track, **values):
             return writing_brief(dict(market=dict(market, track=track, **values),
                                 external_demand=dict(question="선택 기준", official_url="https://example.org",
@@ -58,3 +59,12 @@ class ReaderDecisionTests(unittest.TestCase):
         repeated = dict(clean, headline=sentence, action=sentence, opening=sentence + " " + "긴 문장" * 25)
         self.assertEqual(len(editing_notes(dict(editorial=repeated))), 3)
         self.assertEqual(repeated["action"], sentence)
+
+    def test_review_the_actual_reader_promise(self):
+        market = dict(reader_result="결과표와 예제 코드를 함께 싣는다.", track="it", evidence_mode="research")
+        blocks = []
+        source = dict(editorial=dict(opening="직접 측정한 결과입니다."), news=[dict(content=blocks)])
+        self.assertEqual(len(editing_notes(source, market)), 3)
+        source["editorial"]["opening"] = "논문 저자가 측정한 결과입니다."
+        blocks.extend([dict(t="table", headers=["항목"], rows=[["호출"]]), dict(t="code", text="print(1)")])
+        self.assertFalse(editing_notes(source, market))

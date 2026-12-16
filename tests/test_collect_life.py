@@ -93,10 +93,12 @@ class TestLife(unittest.TestCase):
             reader_result="예상 환불액을 주문 내역과 대조할 수 있는 계산표를 남긴다.",
             google_serp=dict(country="KR", checked_on=str(DAY), query="반품 비용", covered=False,
                 click_reason="구매자가 주문 내역을 대입해 비용을 나눌 수 있는 계산표가 없다.",
-                ai_overview="partial", results=[dict(type="publisher", url=f"https://{h}.org/post")
+                ai_overview="partial", results=[dict(type="publisher", url=f"https://{h}.org/post",
+                             finding={"shop":"배송비 조건은 있지만 부분 취소한 사례가 빠져 있다.",
+                                      "shop2":"전체 환불 금액을 계산했지만 쿠폰 회수는 다루지 않았다."}.get(h))
                                                for h in ("shop","shop2","a","b","c")]))
-        self.rejected = [dict(question=q, url="https://community.example.org/q", reason=self.new["reason"])
-                         for q in ("통신비 할인 가능 여부", "사진 저장공간 부족")]
+        self.rejected = [dict(question=q, url=f"https://community.example.org/q/{i}", reason=self.new["reason"])
+                         for i, q in enumerate(("통신비 할인 가능 여부", "사진 저장공간 부족"))]
         from blog_pipeline.publishing.market import market_report
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -186,8 +188,8 @@ class TestLife(unittest.TestCase):
         review = dict(snapshot="ref", reviews=[refresh, self.new], rejected_new=self.rejected)
         self.assertEqual(review_result(self.report, review)["target"], self.new)
         review["reviews"] = [refresh]
-        rejected = [dict(question=q, url="https://example.com/why", reason=self.new["reason"])
-                    for q in ["통신비 할인 가능 여부", "사진 저장공간 부족", "교통카드 할인 조건"]]
+        rejected = [dict(question=q, url=f"https://example.com/why/{i}", reason=self.new["reason"])
+                    for i, q in enumerate(["통신비 할인 가능 여부", "사진 저장공간 부족", "교통카드 할인 조건"])]
         review["rejected_new"] = rejected[:2] + [rejected[0]]
         self.assertEqual(review_result(self.report, review)["reason"], "three_new_questions_required")
         review["rejected_new"] = rejected
@@ -208,7 +210,7 @@ class TestLife(unittest.TestCase):
             _, rows = life_shortlist(root, DAY, [], [], research_first=market["research_first"])
             self.assertEqual(len(rows), 18)
             self.assertEqual([r["topic"] for r in rows[:3]], ["구매와 반품","공공서비스","생활요금"])
-        other = dict(self.new, external_demand=dict(self.evidence, question="사진 저장 공간이 왜 그대로인가요?"),
+        other = dict(self.new, external_demand=dict(self.evidence, question_url="https://community.example.org/second", question="사진 저장 공간이 왜 그대로인가요?"),
                      market=dict(self.new["market"], group="디지털 생활", scores=self.new["market"]["scores"].copy()))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
         market["observations"] = self.report["market"]["observations"]
@@ -218,7 +220,7 @@ class TestLife(unittest.TestCase):
         self.assertEqual(review_result(report, review)["target"], other)
 
     def test_ranking_ignores_blog_signal_and_checks_all_candidates(self):
-        other = dict(self.new, external_demand=dict(self.evidence, question="구독을 중단하면 잔여 기간도 환불되나요?"),
+        other = dict(self.new, external_demand=dict(self.evidence, question_url="https://community.example.org/second", question="구독을 중단하면 잔여 기간도 환불되나요?"),
                      market=dict(self.new["market"], observed_query="구독 환불",
                                  scores=dict(self.new["market"]["scores"], demand=15)))
         review = dict(snapshot="ref", reviews=[other, self.new], rejected_new=self.rejected[:1])
@@ -247,3 +249,29 @@ class TestLife(unittest.TestCase):
         del blog_only["external_demand"]
         self.assertEqual(review_result(self.report, dict(snapshot="ref", reviews=[blog_only]))["status"],
                          "RESEARCH_REQUIRED")
+
+    def test_substantive_competition_and_distinct_questions(self):
+        review = dict(snapshot="ref", reviews=[self.new], rejected_new=self.rejected)
+        result = review_result(self.report, review)
+        self.assertEqual(len(result["writing_brief"]["competition"]), 2)
+        duplicate = dict(self.rejected[1], url=self.rejected[0]["url"] + "?utm_source=repost")
+        result = review_result(self.report, dict(review, rejected_new=[self.rejected[0], duplicate]))
+        self.assertEqual(result["reason"], "three_new_questions_required")
+        market = self.new["market"]
+        market["google_serp"]["results"][0].pop("finding")
+        self.assertEqual(review_result(self.report, review)["reason"], "record_two_competitor_findings")
+
+    def test_weak_topic_cannot_buy_a_win_with_popularity(self):
+        market = self.new["market"]
+        weak = dict(self.new, external_demand=dict(self.evidence, question_url="https://community.example.org/other",
+                                                 question="배송비를 결제한 뒤 쿠폰을 쓰면 환불되나요?"),
+                    market=dict(market, scores=dict(demand=25, gap=20, proof=11, durability=20, engineering=10, series=5),
+                                followup_question="다음 주문에서 남은 쿠폰의 유효기간은 어떤 규칙으로 계산할까?"))
+        review = dict(snapshot="ref", reviews=[weak, self.new], rejected_new=self.rejected[:1])
+        result = review_result(self.report, review)
+        self.assertEqual(result["target"], self.new)
+        self.assertEqual(result["held"][0]["weak"], ["proof"])
+        result = review_result(self.report, dict(review, reviews=[weak], rejected_new=self.rejected))
+        self.assertEqual(result["reason"], "weak_reader_value")
+        weak["market"]["test_plan"] = market["comparison"]
+        self.assertEqual(review_result(self.report, review)["reason"], "distinct_gap_comparison_result_and_test_required")

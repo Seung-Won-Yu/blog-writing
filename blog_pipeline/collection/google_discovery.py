@@ -12,6 +12,8 @@ from zoneinfo import ZoneInfo
 
 from ..trial import LIFE_START, slot
 from .collect_news import fetch_url
+from .inbox_io import save
+from .agent_research import focus
 from .market_observations import normalize_term
 from .search_demand import ROOT
 
@@ -40,20 +42,39 @@ def discovery_seeds(root, day, lane):
     return seeds
 
 
-def review_groups(rows, brief):
-    """Offer one starting question per task family, preserving the raw demand evidence."""
+# Choose questions for investigation, never infer popularity from completion order.
+NOISE = re.compile(r"디시|참교육|쿠폰|크랙|갤러리 추천|불법 다운로드|할인코드|프로모션 코드")
+TASK = re.compile(r"사용법|설정|방법|검증|측정|예시|실험|자동화|테스트|잘리|metrics?|example|testing|compar", re.I)
+LIST_ONLY = re.compile(r"추천|모음|순위|베스트|사이트|다운로드|초기화|갤러리|reddit", re.I)
+FOCUS_ORDER = {"skills": "스킬 호출", "models": "모델 선택", "workflows": "개발 과제", "evals": "평가와 재현"}
+
+
+def review_groups(rows, brief, day=None):
+    """Keep the raw observations separate from question-first editorial ordering."""
     families = {}
     for row in rows:
         topic = row["topic"]
         family = "취소·환불" if topic in ("구매와 반품", "소비자 분쟁", "정기결제") else topic
-        if re.search(r"디시|참교육|쿠폰 받|크랙|갤러리 추천", row["keyword"]):
+        if NOISE.search(row["keyword"]):
             continue
-        families.setdefault(family, []).append(row["keyword"])
+        families.setdefault(family, []).append(row)
     order = []
     if brief and brief["track"] == "experiment":
         order = ["생활 실험", "시간 절약", "저장 공간"]
-    keys = sorted(families, key=lambda key: order.index(key) if key in order else len(order))
-    return [dict(family=k, keyword=families[k][0], related=families[k][1:], needs_review=True) for k in keys]
+    if brief and brief["track"] == "it" and day:
+        order = [FOCUS_ORDER[focus(day)]]
+
+    def priority(row):
+        term = row["keyword"]
+        return (bool(LIST_ONLY.search(term)), not row.get("condition"), not TASK.search(term))
+
+    groups = []
+    for family, candidates in families.items():
+        ranked = sorted(candidates, key=priority)
+        groups.append(dict(family=family, keyword=ranked[0]["keyword"],
+                           related=[r["keyword"] for r in ranked[1:]], needs_review=True))
+    return sorted(groups, key=lambda r: (bool(LIST_ONLY.search(r["keyword"])),
+                                        order.index(r["family"]) if r["family"] in order else len(order)))
 
 
 def collect(seeds, day, lane, fetch=fetch_url):
@@ -95,7 +116,7 @@ def collect(seeds, day, lane, fetch=fetch_url):
     if brief and (lane == "it") != (brief["track"] == "it"):
         brief = None
     return dict(day=str(day), lane=lane, brief=brief, sources=health, candidates=rows,
-                review_groups=review_groups(rows, brief),
+                review_groups=review_groups(rows, brief, day),
                 status="REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED")
 
 
@@ -104,9 +125,11 @@ def read_inbox(root, day, lane):
     try:
         data = json.loads(path.read_text())
         if (data["day"] == str(day) and data["lane"] == lane and isinstance(data["candidates"], list)
-                and all(isinstance(r, dict) and isinstance(r.get("keyword"), str) and r.get("signal") == "google_kr_suggestion"
+                and all(isinstance(r, dict) and isinstance(r.get("topic"), str) and isinstance(r.get("keyword"), str) and r.get("signal") == "google_kr_suggestion"
                         for r in data["candidates"])
                 and isinstance(data["sources"], dict) and all(isinstance(v, dict) for v in data["sources"].values())):
+            data["status"] = "REVIEW_REQUIRED" if data["candidates"] else "DIRECT_RESEARCH_REQUIRED"
+            data["review_groups"] = review_groups(data["candidates"], slot(day), day)
             return data
     except (OSError, ValueError, TypeError, KeyError):
         pass
@@ -116,13 +139,27 @@ def read_inbox(root, day, lane):
 def run(lane, day, root=ROOT):
     target = root / ".local-drafts/google-inbox" / f"{day}-{lane}.json"
     current = read_inbox(root, day, lane)
-    if current.get("candidates") or any(s.get("deferred") for s in current.get("sources", {}).values()):
+    health = current.get("sources", {})
+    if any(s.get("deferred") for s in health.values()):
         return current
-    result = collect(discovery_seeds(root, day, lane), day, lane)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(".tmp")
-    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    temp.replace(target)
+    seeds = discovery_seeds(root, day, lane)
+    active = dict(seeds)
+    health = {k: v for k, v in health.items() if k in active and active[k] == v.get("seed")}
+    pending = [(topic, seed) for topic, seed in seeds
+               if topic not in health or (health[topic].get("error") and not health[topic].get("retried"))]
+    if not pending and len(health) == len(current.get("sources", {})):
+        return current
+    result = collect(pending, day, lane)
+    for topic, state in result["sources"].items():
+        if topic in health:
+            state["retried"] = True
+    result["sources"] = {**health, **result["sources"]}
+    existing = [r for r in current["candidates"] if r["topic"] in health and active[r["topic"]] == r.get("seed")]
+    seen = {normalize_term(r["keyword"]) for r in existing}
+    result["candidates"] = existing + [r for r in result["candidates"] if normalize_term(r["keyword"]) not in seen]
+    result["review_groups"] = review_groups(result["candidates"], result["brief"], day)
+    result["status"] = "REVIEW_REQUIRED" if result["candidates"] else "DIRECT_RESEARCH_REQUIRED"
+    save(target, result)
     return result
 
 

@@ -42,7 +42,7 @@ def recent(stamp, now, days):
     return date.tzinfo is not None and now - dt.timedelta(days=days) <= date <= now
 
 
-def collect(now, fetch=fetch_url, *, edition=None):
+def collect(now, fetch=fetch_url, *, edition=None, channel="all"):
     day = now.date()
     lead = focus(edition or day)
     topics = sorted(FIELDS, key=lambda field: field != lead)
@@ -50,7 +50,7 @@ def collect(now, fetch=fetch_url, *, edition=None):
               for k in topics]
     health, questions, papers = {}, {}, {}
     repos = " ".join("repo:" + repo for repo in REPOS)
-    for field in topics:
+    for field in topics if channel in ("all", "issues") else ():
         query = f"is:issue {repos} in:title {FIELDS[field][0]} created:>={day - dt.timedelta(days=180)}"
         url = "https://api.github.com/search/issues?" + urlencode(dict(q=query, sort="comments", per_page=15))
         health[field] = {"count": 0}
@@ -78,7 +78,7 @@ def collect(now, fetch=fetch_url, *, edition=None):
             if isinstance(exc, HTTPError) and exc.code in (403, 429):
                 health[field]["deferred"] = True
                 break
-    for url in PAPERS:
+    for url in PAPERS if channel in ("all", "papers") else ():
         health[url] = {"count": 0}
         try:
             for row in parse_feed(fetch(url, timeout=8, max_attempts=1), url):
@@ -98,6 +98,7 @@ def collect(now, fetch=fetch_url, *, edition=None):
         except ERRORS as exc:
             health[url]["error"] = type(exc).__name__
             if isinstance(exc, HTTPError) and exc.code in (403, 429):
+                health[url]["deferred"] = True
                 break
     return dict(day=str(day), focus=lead, briefs=briefs, questions=list(questions.values()),
                 papers=list(papers.values()), sources=health,

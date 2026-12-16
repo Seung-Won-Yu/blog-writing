@@ -13,9 +13,6 @@ from zoneinfo import ZoneInfo
 from xml.etree.ElementTree import ParseError
 
 from .collect_news import fetch_url, parse_feed
-from .search_demand import ROOT
-from .market_observations import observations
-from . import google_discovery
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -159,22 +156,8 @@ def recurring_leads(data):
 
 
 def main():
-    config = json.loads((ROOT / "config/life_sources.json").read_text())
-    result = collect(config, datetime.now(KST))
-    if result["status"] != "OFF":
-        data = observations(ROOT / ".local-drafts", datetime.fromisoformat(result["day"]).date())
-        result["recurring"] = recurring_leads(data)
-        google = google_discovery.run("life", datetime.fromisoformat(result["day"]).date())
-        result["google_status"] = google["status"]
-        result["google_count"] = len(google["candidates"])
-    target = ROOT / ".local-drafts" / "life-inbox" / (result["day"] + ".json")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(".tmp")
-    temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    temp.replace(target)
-    print(json.dumps({"status": result["status"], "path": str(target.relative_to(ROOT)),
-                      "counts": {k: v["matched"] for k, v in result.get("sources", {}).items()},
-                      "google_count": result.get("google_count", 0), "recurring": len(result.get("recurring", [])), "candidates": len(result["candidates"])}, ensure_ascii=False))
+    from .weekday import run
+    print(json.dumps(run("life", datetime.now(KST)), ensure_ascii=False))
 
 
 if __name__ == "__main__":
