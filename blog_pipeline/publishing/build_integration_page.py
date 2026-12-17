@@ -777,6 +777,9 @@ def render(posts):
     }
 
     els.imageMarkup.addEventListener("input", () => {
+      if (current && !els.imageMarkup.value.trim()) {
+        window.localStorage.removeItem("tistory-integration-image-" + current.slug);
+      }
       rebuildAfterInput();
     });
     els.adMarkup.addEventListener("input", () => {

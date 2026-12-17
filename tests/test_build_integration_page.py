@@ -129,6 +129,8 @@ class IntegrationPageTests(unittest.TestCase):
         self.assertIn('els.previewFrame.srcdoc = currentFinalHtml;', page)
         self.assertIn('sandbox=""', page)
         self.assertIn('els.imageMarkup.addEventListener("input"', page)
+        self.assertIn('if (current && !els.imageMarkup.value.trim())', page)
+        self.assertIn('window.localStorage.removeItem("tistory-integration-image-" + current.slug)', page)
         self.assertIn('buildFinalHtml(false);', page)
         self.assertIn('data-copy="final" disabled', page)
         self.assertIn('document.execCommand("copy")', page)
