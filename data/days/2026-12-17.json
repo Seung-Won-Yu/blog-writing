@@ -1,0 +1,544 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "content_type": "daily_news",
+  "content_label": "궁금한 IT 원리",
+  "category": "궁금한 IT 원리",
+  "weekday": "목",
+  "publication_mode": "manual_review",
+  "draft_id": "2026-12-17",
+  "publish_date": "2026-12-17",
+  "date_label": "2026. 12. 17",
+  "scheduled_at": "2026-12-17T09:00:00+09:00",
+  "primary_query": "스캔 PDF 압축",
+  "tags": [
+    "스캔 PDF",
+    "PDF 압축",
+    "작은 글씨",
+    "스캔 해상도",
+    "문서 제출",
+    "파일 크기"
+  ],
+  "generation": {
+    "provider": "codex-agent",
+    "model": "gpt-6.2-sol",
+    "revision": 7,
+    "image_provider": "mixed",
+    "image_policy": "webp-v2"
+  },
+  "editorial": {
+    "headline": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
+    "opening": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요. 같은 A4 샘플에서 150ppi 사본은 옅은 숫자까지 읽혔지만 72ppi 사본은 뭉개졌어요. 이때 읽어야 하는 건 맨 아래의 작은 소수점이에요.",
+    "closing": "사본이 용량 한도 안에 들어오고 상대가 확인해야 할 숫자와 기호를 원본과 똑같이 읽을 수 있으면 그 파일을 제출하세요. 원본에서부터 글자가 흐리다면 압축을 반복하기보다 종이 원본을 다시 스캔하는 편이 낫습니다.",
+    "action": "원본과 사본을 같은 배율로 열어 가장 작은 숫자를 비교하세요.",
+    "audience_problem": "제출 PDF의 용량을 줄이면서 금액과 날짜를 읽을 수 있어야 하는 독자가 결정 기준을 찾습니다.",
+    "reader_takeaway": "제출용 스캔의 용량을 조금 줄인 뒤 가장 작은 숫자가 원본과 같은지 비교하고, 두 기준을 모두 통과한 사본을 고르세요.",
+    "why_now": "스캔 PDF의 제출 크기 제한과 가독성은 도구가 바뀌어도 남는 문제예요.",
+    "topic_key": "scan-pdf-downsample-small-print-byte-limit",
+    "reader_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
+    "entities": [
+      "스캔 PDF",
+      "촘촘한 점"
+    ],
+    "coverage": [
+      "question",
+      "mechanism",
+      "example",
+      "misconception",
+      "evidence",
+      "takeaway"
+    ],
+    "article_shape": "decision_guide",
+    "weekly_lane": "curiosity_myth_history",
+    "reader_hook": {
+      "scene": "온라인 제출 화면에서 스캔 PDF 용량 초과가 뜨고, 아래쪽에 아주 작은 숫자가 있어요.",
+      "stakes": "용량 한도를 맞춰도 옅은 숫자나 소수점이 뭉개지면 문서를 다시 보내야 해요.",
+      "payoff": "가장 작은 숫자가 남는지 용량과 함께 판별하는 방법을 얻어요.",
+      "open_question": "점 수를 얼마나 줄이면 같은 A4 문서의 숫자가 뭉개질까요?"
+    },
+    "reader_path": {
+      "reader_level": "general",
+      "entry_heading": "제출할 사본에서 가장 작은 숫자 찾기",
+      "immediate_answer": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요.",
+      "action_steps": [
+        "원본을 그대로 두고, 같은 원본에서 압축 강도가 다른 사본을 따로 만드세요.",
+        "파일의 속성이나 정보에서 사본 크기를 보고 제출 화면에 적힌 한도와 비교하세요.",
+        "원본과 압축본을 같은 배율로 열고 가장 작은 숫자와 소수점이 원본과 같은지 읽어 보세요."
+      ],
+      "completion_check": "사본이 용량 한도 안에 들어오고 상대가 확인해야 할 숫자와 기호를 원본과 똑같이 읽을 수 있으면 그 파일을 제출하세요.",
+      "advanced_heading": "확대해도 숫자가 돌아오지 않는 이유"
+    },
+    "revisit": {
+      "quick_answer": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요. 같은 A4 샘플에서 150ppi 사본은 옅은 숫자까지 읽혔지만 72ppi 사본은 뭉개졌어요.",
+      "reuse_case": "제출 한도에 맞는 스캔 사본을 여러 선택지에서 고를 때.",
+      "failure_case": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요.",
+      "artifact_type": "decision_matrix",
+      "update_triggers": [
+        "PDF 도구의 해상도 옵션 변경",
+        "제출처의 용량 기준 변경"
+      ]
+    },
+    "search_intent": {
+      "query": "스캔 PDF 압축",
+      "reader_need": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
+      "answer_format": "세 해상도의 실측 크기와 동일 위치 확대 및 선택표"
+    },
+    "original_value": {
+      "durable_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
+      "source_gap": "검색 개요와 경쟁 문서는 일반 지침이나 색 공간 비교를 주고 동일 문서에서 해상도별 작은 숫자와 바이트 결과를 함께 보여주지 않는다.",
+      "contribution": "같은 A4 샘플의 해상도만 바꿔 실측 바이트와 옅은 숫자의 동일 위치 확대를 함께 제시한다.",
+      "proof_method": "executed_test",
+      "reader_outcome": "정확한 바이트와 같은 배율의 작은 숫자를 보고 제출 사본을 고를 수 있다.",
+      "limits": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요."
+    },
+    "value_review": {
+      "primary_reader": "용량 제한 화면에서 스캔 PDF를 다시 저장해야 하는 비개발자",
+      "reader_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
+      "source_gap": "검색 개요와 경쟁 문서는 일반 지침이나 색 공간 비교를 주고 동일 문서에서 해상도별 작은 숫자와 바이트 결과를 함께 보여주지 않는다.",
+      "selection_reason": "해상도만 바꾼 실제 파일에서 옅은 작은 숫자가 사라지는 지점과 바이트 한도를 함께 판단할 수 있다.",
+      "contributions": [
+        {
+          "basis": "documented",
+          "excerpt": "Adobe의 PDF 최적화 설정에서도 이미지의 픽셀 수를 줄이는 옵션과 압축 방식을 따로 고를 수 있어요.",
+          "limit_excerpt": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요.",
+          "source_urls": [
+            "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html"
+          ]
+        }
+      ]
+    },
+    "selection_evaluation": {
+      "policy": "curiosity_myth_history-v1",
+      "criteria": {
+        "evergreen_question": 20,
+        "verifiable_sources": 20,
+        "simple_explanation": 10,
+        "cluster_depth": 8,
+        "belief_fact_boundary": 15,
+        "historical_evidence": 15,
+        "direct_check": 9
+      },
+      "total": 97,
+      "threshold": 75,
+      "hard_gates": {
+        "role_specific_nonzero": true,
+        "evidence_ready": true,
+        "duplicate_free": true
+      },
+      "decision": "selected",
+      "rejected_reasons": []
+    },
+    "market_group": "디지털 생활",
+    "search_demand": {
+      "basis": "external",
+      "checked_on": "2026-12-17",
+      "question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
+      "question_url": "https://www.reddit.com/r/pdf/comments/1s9u7no/very_minimal_compression/",
+      "official_url": "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html",
+      "existing_page_urls": [],
+      "intent_gap": "제출 한도와 스캔 속 가장 작은 숫자의 읽기 여부를 동시에 검증할 해상도별 같은 부분 확대가 필요하다."
+    },
+    "sources_checked_on": "2026-12-17"
+  },
+  "reader_access": {
+    "quick_summary": [
+      "원본을 남겨 두고 압축 강도가 다른 사본을 만드세요.",
+      "같은 샘플에서도 150ppi와 72ppi의 읽힘은 달랐어요.",
+      "제출 한도와 가장 작은 숫자의 가독성을 함께 확인하세요."
+    ],
+    "glossary": [
+      {
+        "term": "ppi",
+        "meaning": "종이 길이 1인치에 대응하는 이미지의 점 개수예요."
+      },
+      {
+        "term": "바이트",
+        "meaning": "파일의 실제 크기를 셀 때 쓰는 단위예요."
+      }
+    ]
+  },
+  "related_posts": [
+    {
+      "title": "압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리",
+      "url": "https://won0322.tistory.com/239",
+      "role": "foundation",
+      "reason": "풀면 원래 파일로 돌아오는 압축과 점을 줄여 세부가 사라지는 압축의 차이를 이해하는 데 도움이 돼요."
+    },
+    {
+      "title": "1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해",
+      "url": "https://won0322.tistory.com/241",
+      "role": "next_step",
+      "reason": "제출 화면과 파일 속성의 용량 단위가 다를 때 바이트로 맞춰 보는 원리를 설명해요."
+    }
+  ],
+  "news": [
+    {
+      "title_kr": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
+      "blurb_kr": "같은 A4 문서의 해상도만 바꿔 파일 크기와 작은 숫자를 비교했어요. 제출 한도와 가독성을 함께 확인하는 표를 남겼습니다.",
+      "url": "https://lookscanned.io/ko/blog/black-and-white-scanned-pdf",
+      "source": "Look Scanned",
+      "published_at": "2026-09-20T00:00:00+00:00",
+      "date_precision": "day",
+      "references": [
+        {
+          "title": "Acrobat Pro PDF 최적화 설정",
+          "url": "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html",
+          "publisher": "Adobe",
+          "kind": "official"
+        },
+        {
+          "title": "스캔 PDF에서 색 공간을 바꾼 대조 실험",
+          "url": "https://lookscanned.io/ko/blog/black-and-white-scanned-pdf",
+          "publisher": "Look Scanned",
+          "kind": "independent"
+        },
+        {
+          "title": "작은 글자가 있는 스캔 PDF의 업로드 한도 질문",
+          "url": "https://www.reddit.com/r/pdf/comments/1s9u7no/very_minimal_compression/",
+          "publisher": "Reddit r/pdf",
+          "kind": "independent"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "제출할 사본에서 가장 작은 숫자 찾기"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "원본을 그대로 두고, 같은 원본에서 압축 강도가 다른 사본을 따로 만드세요.",
+            "파일의 속성이나 정보에서 사본 크기를 보고 제출 화면에 적힌 한도와 비교하세요.",
+            "원본과 압축본을 같은 배율로 열고 가장 작은 숫자와 소수점이 원본과 같은지 읽어 보세요."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "한도는 통과했는데 정작 접수 담당자가 금액을 읽지 못하면 파일을 다시 보내야 해요. 문서 가운데 큰 제목보다 페이지 맨 아래 작은 금액이나 날짜부터 보세요. 여러 장이면 가장 흐린 페이지도 확인하세요."
+        },
+        {
+          "t": "p",
+          "text": "사본 파일명에 압축 단계를 붙이면 어떤 파일이 원본이고 어느 쪽을 비교했는지 헷갈리지 않아요. 같은 파일을 덮어쓰면 어떤 부분이 달라졌는지 확인하기 어려워요."
+        },
+        {
+          "t": "h",
+          "text": "같은 A4 한 장을 세 해상도로 저장했어요"
+        },
+        {
+          "t": "p",
+          "text": "5포인트의 옅은 숫자와 6포인트의 진한 숫자가 들어간 A4 한 장을 합성했어요."
+        },
+        {
+          "t": "p",
+          "text": "종이 크기와 압축 품질을 같게 두고, 1인치에 담는 픽셀 수만 바꿨어요. 아래 표의 ppi는 종이 길이 1인치에 들어가는 점의 개수예요. 점이 많으면 같은 크기의 종이에 더 작은 획을 담을 수 있어요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요. 숫자 8의 위쪽 빈칸이 어떻게 막히는지 보세요."
+        },
+        {
+          "t": "p",
+          "text": "압축 설정에서 품질과 해상도를 한꺼번에 바꾸면 어느 쪽이 숫자를 흐리게 했는지 분명하지 않아요. 이 비교에서는 원본의 옅은 글씨를 그대로 두고 점 수의 영향만 봤어요."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "확대해도 숫자가 돌아오지 않는 이유"
+        },
+        {
+          "t": "p",
+          "text": "압축 도구가 한 줄을 더 적은 점으로 다시 그리면 숫자 사이의 좁은 흰 틈까지 합쳐져요. 나중에 확대해도 뭉친 점이 커질 뿐, 저장할 때 없어진 획은 돌아오지 않아요. Adobe의 PDF 최적화 설정에서도 이미지의 픽셀 수를 줄이는 옵션과 압축 방식을 따로 고를 수 있어요."
+        },
+        {
+          "t": "p",
+          "text": "글자가 선택되고 검색되는 전자 문서라면 먼저 원본 프로그램에서 PDF로 내보내거나 이미지 부분만 줄이는 설정을 확인하세요. 글자까지 한 장짜리 사진으로 다시 만들면 검색이나 복사가 달라질 수 있어요."
+        },
+        {
+          "t": "p",
+          "text": "150ppi 사본은 132,316바이트였고 옅은 5포인트 줄의 5010.06을 읽을 수 있었어요. 72ppi 사본은 43,661바이트였지만 같은 줄에서 소수점과 숫자 모양이 뭉개졌어요."
+        },
+        {
+          "t": "h",
+          "text": "내 제출 한도를 숫자 옆에 놓아 보세요"
+        },
+        {
+          "t": "table",
+          "caption": "합성한 한 페이지의 실측 크기와 확대 판독",
+          "headers": [
+            "해상도와 파일 크기",
+            "옅은 5포인트 줄"
+          ],
+          "rows": [
+            [
+              "300ppi · 394,134바이트",
+              "숫자와 소수점이 또렷함"
+            ],
+            [
+              "150ppi · 132,316바이트",
+              "숫자와 소수점을 읽을 수 있음"
+            ],
+            [
+              "72ppi · 43,661바이트",
+              "숫자와 소수점이 뭉개짐"
+            ]
+          ],
+          "reusable": true,
+          "reuse_label": "압축본 판별표 복사"
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요. 위에서부터 300·150·72ppi예요. 각 그림의 옅은 아랫줄을 보세요."
+        },
+        {
+          "t": "p",
+          "text": "제출 한도가 150,000바이트라고 가정하면 이 샘플에서는 150ppi 사본이 크기와 판독 조건을 모두 만족해요. 100,000바이트라면 72ppi만 들어가지만 중요한 숫자를 읽기 어려워 이 둘 중에는 제출할 파일이 없어요. 이때는 원본에서 중간 강도를 다시 시험해 보세요."
+        },
+        {
+          "t": "h",
+          "text": "한도 안에 들지만 읽기 어려울 때"
+        },
+        {
+          "t": "p",
+          "text": "macOS에서 Pillow로 픽셀 수를 바꾸고 같은 JPEG 품질 설정 80으로 PDF를 만들었어요. 파일 바이트를 재고 Poppler로 세 PDF를 모두 300ppi로 다시 펼쳐 같은 자리를 잘라 비교했어요."
+        },
+        {
+          "t": "p",
+          "text": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요."
+        },
+        {
+          "t": "p",
+          "text": "압축만으로 한도를 맞추기 어렵다면 제출처의 안내에서 여러 파일이나 다른 형식을 허용하는지 확인하세요. 여러 장을 한 파일로 묶어야 한다면 페이지마다 가장 작은 글자를 보면서 조정하는 편이 안전해요."
+        },
+        {
+          "t": "p",
+          "text": "도장 색, 가느다란 서명, 옅은 연필 메모가 중요한 문서는 글자와 별도로 그 부분도 비교하세요. 제출처가 여러 파일을 허용하면 중요한 페이지까지 무리하게 줄이기 전에 페이지를 나누는 방법도 있어요."
+        }
+      ]
+    }
+  ],
+  "visual": {
+    "subject": "스캔 PDF 압축과 작은 글씨",
+    "subject_terms": [
+      "PDF",
+      "작은 글씨",
+      "촘촘한 점"
+    ],
+    "hook": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
+    "motif": "압축 롤러와 점으로 이루어진 종이 위 숫자",
+    "weekday_profile": "myth_evidence",
+    "cover": {
+      "label": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "scene_label": [
+        "스캔 서류",
+        "압축 롤러"
+      ],
+      "steps": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
+      "curiosity_hook": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "content_role": "hook",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "myth_evidence",
+      "weekday_role": "belief_result_conflict",
+      "visual_claim": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
+      "art_direction": "single_object_conflict",
+      "composition_type": "delivery-slip-squeezed-through-roller",
+      "palette_family": "pine_mint_navy_ivory",
+      "render_family": "editorial_collage",
+      "editorial_treatment": "playful_surrealism",
+      "focal_subject": "압축 롤러 사이를 통과하는 인쇄된 배송 서류",
+      "texture_cue": "아이보리 종이와 롤러에 드러나는 색연필 결",
+      "authenticity_cue": "접힘과 눌린 자국이 드러나는 종이 끝",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Wide landscape 1.9:1 illustration about small print in an overcompressed scanned PDF. A single ivory delivery slip shaped like a paper ribbon is squeezed through one dark pine-green cast-metal roller. Where the form enters, its lines are crisp. The tiny tip that emerges breaks into a few bold square pixels. Oversized centered silhouette confined to center half, usable as a small square crop. A mint ink roller edge and directional green shadow on ivory. Pure illustration, no legible letters, numbers, labels, watermark or UI. Use attached reference for print texture and color only, never copy any subject or grid. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients."
+    },
+    "assets": [
+      {
+        "label": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+        "scene_label": [
+          "촘촘한 점",
+          "성긴 점"
+        ],
+        "steps": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+        "curiosity_hook": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+        "origin": "imagegen",
+        "logic_type": "comparison",
+        "evidence_type": "diagram",
+        "content_role": "explanation",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        },
+        "teaching_role": "myth_fact_boundary",
+        "teaching_claim": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+        "korean_labels": [
+          "촘촘한 점",
+          "성긴 점"
+        ],
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. Asset intent: Korean editorial teaching diagram. Wide 3:2 warm ivory paper. One single horizontal strip of an ivory form carrying two square magnified views of the identical simple black shape, numeral 8. Left, draw an 8 made of many small hard-edged navy squares, with its two white holes clear. Right, use far fewer larger navy squares, merging one of the holes. Leave a wide margin so two exact large Korean labels can be cleanly typeset beneath: left '촘촘한 점', right '성긴 점'. Crisp geometric edges on black diagnostic shapes and clean label strokes. Ivory, pine, navy and mint only. No other text or symbols. This is a conceptual illustration, not a measurement. Reference texture only, never copy a topic or quadrant. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients."
+      },
+      {
+        "label": "스캔 PDF의 작은 글씨 실측 확대",
+        "scene_label": [
+          "300ppi",
+          "150ppi",
+          "72ppi"
+        ],
+        "steps": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+        "curiosity_hook": "스캔 PDF의 작은 글씨 실측 확대",
+        "origin": "annotated_capture",
+        "logic_type": "evidence",
+        "evidence_type": "screenshot",
+        "content_role": "explanation",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        },
+        "teaching_role": "history_or_direct_check",
+        "teaching_claim": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+        "capture_tool": "terminal",
+        "capture_target": "스캔 PDF 세 파일의 작은 글씨가 있는 같은 영역의 렌더링",
+        "capture_note": "같은 A4 샘플의 PDF를 Poppler로 같은 해상도에서 렌더링하고 동일 영역을 잘라 해상도 라벨을 붙였어요.",
+        "captured_at": "2026-12-17T09:09:10.878222+09:00"
+      }
+    ]
+  },
+  "images": {
+    "cover": {
+      "label": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "scene_label": [
+        "스캔 서류",
+        "압축 롤러"
+      ],
+      "steps": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
+      "curiosity_hook": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "content_role": "hook",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "myth_evidence",
+      "weekday_role": "belief_result_conflict",
+      "visual_claim": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
+      "art_direction": "single_object_conflict",
+      "composition_type": "delivery-slip-squeezed-through-roller",
+      "palette_family": "pine_mint_navy_ivory",
+      "render_family": "editorial_collage",
+      "editorial_treatment": "playful_surrealism",
+      "focal_subject": "압축 롤러 사이를 통과하는 인쇄된 배송 서류",
+      "texture_cue": "아이보리 종이와 롤러에 드러나는 색연필 결",
+      "authenticity_cue": "접힘과 눌린 자국이 드러나는 종이 끝",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Wide landscape 1.9:1 illustration about small print in an overcompressed scanned PDF. A single ivory delivery slip shaped like a paper ribbon is squeezed through one dark pine-green cast-metal roller. Where the form enters, its lines are crisp. The tiny tip that emerges breaks into a few bold square pixels. Oversized centered silhouette confined to center half, usable as a small square crop. A mint ink roller edge and directional green shadow on ivory. Pure illustration, no legible letters, numbers, labels, watermark or UI. Use attached reference for print texture and color only, never copy any subject or grid. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 압축 롤러 사이를 지나는 서류 삽화",
+      "path": "docs/tistory/assets/2026-12-17/스캔-PDF-압축-대표.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EC%95%95%EC%B6%95-%EB%8C%80%ED%91%9C.webp",
+      "width": 1200,
+      "height": 630,
+      "format": "webp",
+      "bytes": 98380,
+      "quality": 82,
+      "sha256": "f441857308c846f132c8707f0ad1296d0342d713a30c2b8691103a9db50177da"
+    },
+    "visual_1": {
+      "label": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+      "scene_label": [
+        "촘촘한 점",
+        "성긴 점"
+      ],
+      "steps": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+      "curiosity_hook": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "content_role": "explanation",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "teaching_role": "myth_fact_boundary",
+      "teaching_claim": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+      "korean_labels": [
+        "촘촘한 점",
+        "성긴 점"
+      ],
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. Asset intent: Korean editorial teaching diagram. Wide 3:2 warm ivory paper. One single horizontal strip of an ivory form carrying two square magnified views of the identical simple black shape, numeral 8. Left, draw an 8 made of many small hard-edged navy squares, with its two white holes clear. Right, use far fewer larger navy squares, merging one of the holes. Leave a wide margin so two exact large Korean labels can be cleanly typeset beneath: left '촘촘한 점', right '성긴 점'. Crisp geometric edges on black diagnostic shapes and clean label strokes. Ivory, pine, navy and mint only. No other text or symbols. This is a conceptual illustration, not a measurement. Reference texture only, never copy a topic or quadrant. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "alt": "스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해",
+      "path": "docs/tistory/assets/2026-12-17/작은-글씨와-점-수.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 145070,
+      "quality": 82,
+      "sha256": "29f85acbb99f73d4b29dd85b55f4a4e1a9a71c70297ec76e469c6a56589702fc"
+    },
+    "visual_2": {
+      "label": "스캔 PDF의 작은 글씨 실측 확대",
+      "scene_label": [
+        "300ppi",
+        "150ppi",
+        "72ppi"
+      ],
+      "steps": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+      "curiosity_hook": "스캔 PDF의 작은 글씨 실측 확대",
+      "origin": "annotated_capture",
+      "logic_type": "evidence",
+      "evidence_type": "screenshot",
+      "content_role": "explanation",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "teaching_role": "history_or_direct_check",
+      "teaching_claim": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+      "capture_tool": "terminal",
+      "capture_target": "스캔 PDF 세 파일의 작은 글씨가 있는 같은 영역의 렌더링",
+      "capture_note": "같은 A4 샘플의 PDF를 Poppler로 같은 해상도에서 렌더링하고 동일 영역을 잘라 해상도 라벨을 붙였어요.",
+      "captured_at": "2026-12-17T09:09:10.878222+09:00",
+      "alt": "스캔 PDF의 작은 글씨를 300, 150, 72ppi로 비교한 동일 위치 확대",
+      "path": "docs/tistory/assets/2026-12-17/해상도별-작은-글씨-실측.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%ED%95%B4%EC%83%81%EB%8F%84%EB%B3%84-%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8-%EC%8B%A4%EC%B8%A1.webp",
+      "width": 1200,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 37924,
+      "quality": 82,
+      "sha256": "d03e5512b6a92f89e4934d87007368fc5b91e562230f4d12125504fa92bcdca9",
+      "capture_sha256": "d03e5512b6a92f89e4934d87007368fc5b91e562230f4d12125504fa92bcdca9"
+    }
+  }
+}

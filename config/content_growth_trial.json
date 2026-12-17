@@ -167,18 +167,18 @@
     },
     {
       "priority": 8,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/214",
       "title": "애플 로그인 이메일 오류: 새 도메인 확인 4곳",
       "draft_id": "2026-08-26",
       "source": "data/days/2026-08-26.json",
       "improvement_goal": "가린 주소 확인 뒤 Apple 구매 내역과 청구 계정을 대조하고 조회와 해지 완료를 구분한다.",
       "refreshed_on": "2026-12-16",
-      "public_verified_on": "2026-12-16",
+      "public_verified_on": "2026-12-17",
       "published_verification": {
-        "observed_at": "2026-12-15T23:57:36.412504+00:00",
-        "source_sha256": "26e9c746a18c9daa7348876386f7299f25e28f7f4443df5d3ae290790646d1dd",
-        "publisher_text_sha256": "ad9e93c967a47bb119f7b6a3656f7ab3c00bd519e38928defe99ff5941603ecf",
+        "observed_at": "2026-12-17T00:03:41.173348+00:00",
+        "source_sha256": "d40137e01efea2e361e8cc8fae2ce51b765a0fb51b6e54bc52b2166c095f6440",
+        "publisher_text_sha256": "ae48503f327388f0d60018b880e92965c701d8b1f3ead01e1b1b417e731d9674",
         "checks": {
           "full_text": true,
           "body_links": true,
