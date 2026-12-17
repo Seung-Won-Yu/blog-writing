@@ -22,7 +22,7 @@
     "압축 풀기",
     "JPEG 재압축"
   ],
-  "meta_description": "여러 문서를 ZIP으로 묶었더니 용량이 줄었다. 그런데 압축을 풀면 글자 하나까지 다시 돌아온다. 원본을 잠깐 버렸다가 추측하는 것이 아니라, 반복된 바이트를 짧은 참조와 코드로 바꿔 적어 둔 덕분이… ZIP에서 널리 쓰이는 DEFLATE는 반복된 바이트를 거리와 길이 참조로 바꾸고…",
+  "meta_description": "메일에 사진을 첨부하려고 ZIP으로 압축했는데 오히려 파일이 커졌어요. 압축을 잘못한 걸까요? 사진이 JPEG라면 한 번 더 압축해도 거의 줄지 않을 수 있어요. 암호도 안 걸고 파일도 하나만 넣었는데 118바이트가 늘었어요. 두 번째 ZIP은 똑같은 파일을 넣었는데 15…",
   "key_summary": [
     "1. ZIP이 반복을 짧게 적고 같은 바이트를 되살리는 원리",
     "직접 얻는 결과: 반복 구간을 참조로 바꾸고 자주 나오는 값을 짧게 기록하는 무손실 압축 원리, 역복원 과정, JPEG 재압축의 한계를 이해한다."
@@ -37,7 +37,7 @@
     "추천 제목: 압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-29-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-29-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-29-adfit.html",
-  "source_sha256": "61570e6fb29af85b8ac8b6ffceb8cdad7e509b6dd2f31f10a7747d0b4cdeecdb",
-  "html_sha256": "b6e91bf89e6b3ad44ac00625e6dfefff1de909f295880024c9c0cd96b5ba195a",
-  "adfit_sha256": "981e83c8ab29d74b5e19ef9eb94d7344c1c3ba82dbcc051cce792f8c8aea874b",
+  "source_sha256": "10a4b72c871113be364a4cb9c634e740c7793f17e1f50cf673befe31618c9b5b",
+  "html_sha256": "60f4183ddbd016afae967d8fb41eb8ee102ca51b4eceb2a179667ba33d86fbe0",
+  "adfit_sha256": "090f19e47640cc85665ad2b6c614c2d0f6b35ba2041df398c0d27a7aca3338b4",
   "image_assets": [
     {
       "kind": "cover",

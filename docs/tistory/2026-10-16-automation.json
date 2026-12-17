@@ -21,7 +21,7 @@
     "AI 문서 처리",
     "공식 문서"
   ],
-  "meta_description": "PDF를 넣었는데 AI가 본문을 놓치면 OCR부터 돌려야 할까? 먼저 그 페이지에 올바른 텍스트가 있는지 확인한다. 이미 글자가 있으면 추출을, 이미지만 있으면 OCR을 검토한다. 선택이 끝난 뒤에도… 페이지별 텍스트 상태와 OCR 보조 파일의 누락 경계를 나눠 AI 입력을 준비한다.",
+  "meta_description": "PDF 설명서를 넣고 AI에게 충전 시간을 물었더니 “문서에 없습니다”라는 답이 돌아와요. 두 번째 쪽 표에 분명히 있는데요. 이럴 땐 AI에 건넨 텍스트에서 ‘충전’을 찾아보세요. 첫 쪽은 컴퓨터로 작성한 사용 안내, 둘째 쪽은 종이 사양표를 스캔한 부록이라고 해 볼게요. 표에는 ‘…",
   "key_summary": [
     "1. PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준",
     "직접 얻는 결과: PDF 페이지별로 추출·OCR·수동 검토 경로와 다음 단계에 넘길 완료 조건을 정한다."
@@ -36,7 +36,7 @@
     "추천 제목: PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 13,
+  "estimated_read_minutes": 10,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-10-16-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-16-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-16-automation-adfit.html",
-  "source_sha256": "81d0e17e91db302b074fbd8e2ceb3f6b220d118e464a8e51226e250e6f788bef",
-  "html_sha256": "515afb905b6ff353e40ec6bc1df623229c0ddb3de915eecf571d05812b9b5a11",
-  "adfit_sha256": "ebe80bde2811e534ac50f8c4e35085865278789b8aad49d20780b7fc4df93515",
+  "source_sha256": "2951a454704824028c38433fd84a9e83a14b256e321bf9ceff7074678a4c8258",
+  "html_sha256": "96bdfdf1b548c0d231edd3d9f733b803f203bcd988f13bd670b877f39e967366",
+  "adfit_sha256": "7fa2cf29cdba17cb5651129d4a586e007cfc505390b3885c71a927f58c256d63",
   "image_assets": [
     {
       "kind": "cover",

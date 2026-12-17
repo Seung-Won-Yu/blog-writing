@@ -1002,6 +1002,12 @@ def render_post(draft_id, day):
         scene = story_heading(day)
         greeting = bridge = ""
         if scene:
+            if content_type == "automation_case":
+                # The skin dates the post. Keep the sources together after the story.
+                kicker_html = ""
+                if lead_story.get("references"):
+                    analysis_label = ""
+                    lead_options.update(show_source_meta=False)
             # Keep the author's voice out of search descriptions and the decision paragraph.
             if plain(editorial.get("greeting")):
                 # The skin styles a direct first <p> as a category label.

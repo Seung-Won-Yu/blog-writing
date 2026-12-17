@@ -388,6 +388,17 @@ class SaturdayAutomationExportTests(unittest.TestCase):
             rendered.index("큐가 멈췄는데 러너는 온라인으로 보이는 이유"),
         )
 
+    def test_automation_story_opens_with_author_and_keeps_sources_after_copy(self):
+        path = Path(__file__).resolve().parents[1] / "data/automation_cases/2026-10-16.json"
+        source = json.loads(path.read_text(encoding="utf-8"))
+        rendered = render_post(source["draft_id"], source)
+        self.assertNotIn("digest-kicker", rendered)
+        self.assertNotIn('class="digest-source"', rendered)
+        self.assertLess(rendered.index("digest-greeting"), rendered.index("digest-lead"))
+        self.assertLess(rendered.index("digest-closing-copy"), rendered.index("digest-references"))
+        for ref in source["news"][0]["references"]:
+            self.assertIn(ref["url"], rendered)
+
     def test_story_opens_with_evidence_before_recap_and_links(self):
         from blog_pipeline.publishing.editorial_quality import editorial_length_rules
         source = json.loads((Path(__file__).resolve().parents[1] / "data/days/2026-09-01.json").read_text())
