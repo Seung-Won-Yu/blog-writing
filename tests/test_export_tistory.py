@@ -636,6 +636,15 @@ class EditorialReadingFlowTests(unittest.TestCase):
         self.assertIn("최신 기준", body)
         self.assertNotIn("오늘의 핵심뉴스", body)
 
+    def test_editor_summaries_preserve_the_answer_without_repeating_the_hook(self):
+        editorial = dict(LEAD_DAY["editorial"], alternate_headline="제출 전 작은 글씨 확인법",
+                         meta_description="원본과 사본의 금액을 같은 배율로 확인하세요.")
+        day = dict(LEAD_DAY, editorial=editorial)
+        titles = build_title_candidates(day)
+        self.assertEqual(titles[0], build_title_candidates(LEAD_DAY)[0])
+        self.assertIn(editorial["alternate_headline"], titles)
+        self.assertEqual(build_meta_description(day), editorial["meta_description"])
+
     def test_deep_story_title_candidates_do_not_repeat_the_date(self):
         candidates = build_title_candidates(LEAD_DAY)
 

@@ -114,7 +114,12 @@ def run(lane, now, *, root=ROOT, fetch=request):
         manual.append("공개 평가 원문과 테스트 자료를 직접 찾는다.")
     if life and not counts["candidates"]:
         manual.append("생활 분야별 공식 안내와 독자 질문을 직접 대조한다.")
-    summary = dict(day=str(day), lane=lane, status=status, counts=counts,
+    try:
+        seeds = google_discovery.discovery_seeds(root, day, lane)
+    except (OSError, KeyError, ValueError, IndexError, TypeError):
+        seeds = []
+    queue = google_discovery.research_queue(google, result[fields[0]], lane, seeds)
+    summary = dict(research_queue=queue, day=str(day), lane=lane, status=status, counts=counts,
                    failures=failures, retained_today=retained, manual=manual)
     result.update(status=status, deferred=sorted(deferred), google_count=counts["google"], google_status=google["status"],
                   collection=summary)

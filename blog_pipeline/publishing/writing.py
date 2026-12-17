@@ -35,6 +35,9 @@ def writing_brief(item):
                  official_url=evidence["official_url"])
     brief["competition"] = [{"url": row["url"], "finding": row["finding"]}
                             for row in market["google_serp"]["results"] if row.get("finding")]
+    if "reader_case" in market and "counter_search" in market:
+        brief.update(reader_case=market["reader_case"], counter_search=market["counter_search"],
+                     handoff="독자가 수행할 두 단계, 성공 판정, 실패 시 대안과 약속한 결과물을 본문에 넣으세요.")
     brief["click_reason"] = market["google_serp"]["click_reason"]
     if market["track"] == "it":
         brief.update({key: market[key] for key in (
@@ -104,6 +107,9 @@ class ReaderCopy(HTMLParser):
         self.lead = []
         self.has_lead = False
         self.links = set()
+        self.actions = {}
+        self.formats = {"table": set(), "steps": set(), "code": set()}
+        self.body = {}
         self.feed(html)
         self.close()
         self.blocks = [compact(block) for block in self.blocks if block.strip()]
@@ -118,7 +124,9 @@ class ReaderCopy(HTMLParser):
                 or "digest-related-posts" in classes):
             role = "ignore"
         elif role == "body":
-            if "digest-references" in classes:
+            if "digest-project-aid" in classes:
+                role = "summary"
+            elif "digest-references" in classes:
                 role = "references"
             elif tag == "p" and "digest-lead" in classes and not self.has_lead:
                 role = "lead"
@@ -144,6 +152,17 @@ class ReaderCopy(HTMLParser):
             self.links.update(href for _, _, href in self.stack if href)
         if role == "references":
             return
+        if role == "body" and data.strip():
+            tags = {tag for tag, _, _ in self.stack}
+            self.body.setdefault(len(self.blocks), []).append(data)
+            if tags & {"li", "p", "td", "pre"}:
+                self.actions.setdefault(len(self.blocks), []).append(data)
+            if {"table", "td"} <= tags:
+                self.formats["table"].add(len(self.blocks))
+            if "li" in tags:
+                self.formats["steps"].add(len(self.blocks))
+            if {"pre", "code"} <= tags:
+                self.formats["code"].add(len(self.blocks))
         if role == "lead":
             self.lead.append(data)
         if not self.blocks:
@@ -151,7 +170,29 @@ class ReaderCopy(HTMLParser):
         self.blocks[-1] += data
 
 
-def check_copy(html, proof, official_url=None):
+def check_reader_path(copy, proof, case):
+    steps = proof.get("steps")
+    if not isinstance(steps, list) or len(steps) != 2:
+        raise ValueError("steps에 독자가 따라 할 두 단계를 순서대로 인용하세요.")
+    quotes = [*steps, proof.get("success"), proof.get("fallback"), proof.get("deliverable")]
+    if (any(not isinstance(q, str) or len(compact(q)) < 6 for q in quotes)
+            or len(set(map(compact, quotes))) != len(quotes)):
+        raise ValueError("steps, success, fallback, deliverable에 서로 다른 본문 구절을 인용하세요.")
+    actions = {i: compact("".join(parts)) for i, parts in copy.actions.items()}
+    matches = [{i for i, text in actions.items() if excerpt_pattern(compact(q)).search(text)}
+               for q in quotes[:4]]
+    if not all(matches) or min(matches[0]) >= max(matches[1]):
+        raise ValueError("본문에서 steps 두 단계를 순서대로 나누고 success와 fallback을 확인하세요.")
+    title = compact(quotes[-1])
+    labels = [i for i, parts in copy.body.items() if excerpt_pattern(title).search(compact("".join(parts)))]
+    artifacts = copy.formats[case["format"]]
+    minimum = 2 if case["format"] == "steps" else 1
+    if (title != compact(case["deliverable"]) or not labels
+            or sum(i >= min(labels) for i in artifacts) < minimum):
+        raise ValueError("선정한 deliverable의 문구와 형식을 본문에 포함하세요.")
+
+
+def check_copy(html, proof, official_url=None, *, reader_case=None):
     copy = ReaderCopy(html)
     if official_url and official_url not in copy.links:
         raise ValueError("공식 근거를 실제 링크로 추가하세요.")
@@ -179,3 +220,5 @@ def check_copy(html, proof, official_url=None):
             raise ValueError("before와 after가 겹칩니다. 각 조건과 결과가 드러나는 서로 다른 구절을 인용하세요.")
     if errors:
         raise ValueError("본문의 서로 다른 구절을 각 6자 이상 인용하세요. 확인할 항목 " + ", ".join(errors))
+    if reader_case is not None:
+        check_reader_path(copy, proof, reader_case)

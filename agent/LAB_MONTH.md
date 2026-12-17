@@ -58,8 +58,12 @@
 ## 원고 인계 전 확인
 
 선정 파일의 market에서 track과 keyword를 그대로 가져온다. 생활은 `.local-drafts/life-proof/DRAFT_ID.json`,
-금요일은 `.local-drafts/it-proof/DRAFT_ID.json`에 아래 키를 기록한다. 값은 모두 실제 문자열이다.
+금요일은 `.local-drafts/it-proof/DRAFT_ID.json`에 아래 키를 기록한다. steps만 문자열 두 개의 배열이고 나머지 값은 문자열이다.
 
+- 공통으로 steps에 실제로 수행할 두 동작을 서로 다른 문단 또는 목록 항목에서 순서대로 인용한다. 전체 절차는 필요한 만큼 쓴다. success에 멈춰도 되는 조건, fallback에 실패하면 바꿀 조건이나 되돌릴 방법을 인용한다. deliverable은 reader_case에서 예고한 제목을 그대로 싣고 그 제목 아래에 해당 표·두 항목 이상의 목록·코드를 제공한다. 네 필드의 다섯 구절은 각각 공백 제외 6자 이상으로 서로 달라야 한다. 도입·요약·이미지·출처로 대체할 수 없다.
+- 발행 도우미용 editorial.alternate_headline은 같은 검색어를 앞에 반복하지 말고 다른 독자 질문 한 개로 쓴다(68자 이내). editorial.meta_description에는 대상, 비교 조건과 확인한 결론을 온전한 한두 문장으로 적는다(160자 이내).
+- 집필 전부터 대상과 제약을 정한다. 생활은 실제 한도에 걸리는 입력으로 시작해 통과와 탈락을 비교하고, 금요일은 같은 개발 과제에서 지표가 좋아져도 선택하면 안 되는 실패 예를 확인한다. 연구 해설은 원문 결과와 독자에게 제안하는 재검증 절차를 구분한다.
+- 최종 검토에서는 경쟁 글도 이미 제공하는 내용을 빼고 남는 결론을 한 문장으로 답해 본다. 첫 방문자가 도구·메뉴·입력·판정법을 따라갈 수 있는지, 실제로 시험한 경로와 안내 경로가 다르면 구분했는지 확인한다. 자동 검사는 인용과 형식만 대조하므로 근거와 유용성은 원문과 직접 대조한다.
 - 공통으로 draft_id, track, keyword, input(입력·가정), variable(바꾼 조건), before, after, decision, limits를 적는다.
 - before와 after는 조건을 포함한 전후 결과, decision은 첫 문단(digest-lead)의 판단, limits는 적용 한계다.
 - 생활은 reader_check에 독자가 직접 해 볼 동작을 적는다. 금요일은 metric, scope, artifact를 쓴다.

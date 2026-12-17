@@ -77,6 +77,67 @@ def review_groups(rows, brief, day=None):
                                         order.index(r["family"]) if r["family"] in order else len(order)))
 
 
+def research_queue(google, leads, lane, seeds=()):
+    """Pair a broad competitor check with a real-world constraint. No new demand signals."""
+    terms = {r["keyword"]: r.get("seed") for r in google.get("candidates", []) if r.get("keyword")}
+    queue = []
+    seen = set()
+
+    def add(family, keyword, seed, origin):
+        key = normalize_term(seed)
+        if not key or key in seen or NOISE.search(keyword) or LIST_ONLY.search(keyword):
+            return
+        seen.add(key)
+        if lane == "it":
+            case = f'site:github.com "issues" {seed} failure reproduction'
+            comparison = f"{seed} evaluation baseline failure cases benchmark"
+        elif re.search("pdf|스캔", seed, re.I) and re.search("압축|용량", keyword):
+            case = "PDF 제출 파일 용량 제한 MB 식별 가능 site:ac.kr"
+            comparison = "PDF 용량 줄이기 압축 화질 비교 글씨 깨짐"
+        elif family in ("생활 실험", "저장 공간", "시간 절약", "휴대폰 사용", "계정 관리"):
+            case = f"{seed} 문제 해결 고객센터 한국"
+            comparison = f"{seed} 원본 설정 차이 직접 테스트"
+        elif family in ("생활요금", "통신비", "교통", "취소·환불"):
+            case = f"{seed} 적용 기준 예외 소비자 상담"
+            comparison = f"{seed} 계산 실제 사례 비교"
+        else:
+            case = f"{seed} 조건 제한 안내 site:go.kr"
+            comparison = f"{seed} 실제 신청 실패 해결 후기"
+        # Keep feed headlines as pointers only. A single shared generic word is too weak.
+        terms = set(re.findall(r"[가-힣a-z0-9]{2,}", seed.casefold()))
+        nearby = []
+        for row in leads:
+            title = row.get("title")
+            if not isinstance(title, str) or not row.get("url"):
+                continue
+            matches = sum(term in title.casefold() for term in terms)
+            if (matches >= 2 or (matches and len(terms) == 1 and len(seed) >= 4)
+                    or (origin == "feed" and title == keyword)):
+                nearby.append(dict(title=title, url=row["url"]))
+            if len(nearby) == 2:
+                break
+        queue.append(dict(family=family, lead=keyword, origin=origin, related_leads=nearby,
+                          case_query=case, competitor_query=comparison, needs_review=True))
+
+    for group in google.get("review_groups", []):
+        keyword = group["keyword"]
+        add(group["family"], keyword, terms.get(keyword) or keyword, "suggestion")
+    # Keep public feed leads and catalog fallbacks distinct from observed autocomplete.
+    for row in leads:
+        if len(queue) >= 6:
+            break
+        title = row.get("title")
+        if isinstance(title, str) and title.strip() and row.get("url"):
+            words = re.findall(r"[가-힣a-zA-Z0-9]{2,}", title)
+            if words:
+                add(row.get("topic") or lane, title, " ".join(words[:5]), "feed")
+    for topic, seed in seeds:
+        if len(queue) >= 3:
+            break
+        add(topic, seed, seed, "catalog")
+    return queue
+
+
 def collect(seeds, day, lane, fetch=fetch_url):
     health, groups, seen = {}, [], set()
     for topic, seed in seeds:

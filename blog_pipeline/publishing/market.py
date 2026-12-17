@@ -200,6 +200,48 @@ def explanation(value):
     return isinstance(value, str) and len(value.strip()) >= 20
 
 
+def reader_evidence_issues(item, report):
+    """Hold this question without discarding better researched alternatives."""
+    market = item["market"]
+    case = market.get("reader_case")
+    counter = market.get("counter_search")
+    day = report["selection_day"]
+    competitors = {source_key(market[k]) for k in ("competitor_url", "second_competitor_url")}
+    issues = []
+    developer = market["group"] == IT_GROUP
+    case = case if isinstance(case, dict) else {}
+    host = evidence_host(case.get("url"))
+    deliverable = case.get("deliverable")
+    if (case.get("checked_on") != day or not host or source_key(case.get("url")) in competitors
+            or case.get("context") != ("developer" if developer else "KR")
+            or not explanation(case.get("constraint"))
+            or not isinstance(deliverable, str) or len(normalize_term(deliverable)) < 6
+            or case.get("format") not in ("table", "steps", "code")):
+        issues.append("reader_case")
+    elif not developer and not host.endswith(".kr"):
+        excerpt = case.get("local_excerpt")
+        if not isinstance(excerpt, str) or len(re.findall("[가-힣]", excerpt)) < 8:
+            issues.append("korean_case_excerpt")
+
+    counter = counter if isinstance(counter, dict) else {}
+    query = counter.get("query")
+    reserved = competitors | {source_key(case.get("url")), source_key(market.get("study_url")),
+                              source_key(market.get("support_url")),
+                              source_key(item["external_demand"]["question_url"]),
+                              source_key(item["external_demand"]["official_url"])}
+    if (counter.get("checked_on") != day or not source_key(counter.get("url"))
+            or source_key(counter["url"]) in reserved or not isinstance(query, str)
+            or not set(re.findall(r"\w{2,}", query.casefold())).difference(
+                re.findall(r"\w{2,}", market["keyword"].casefold()))
+            or normalize_term(query) == normalize_term(market["keyword"])
+            or not explanation(counter.get("finding")) or not explanation(counter.get("missing"))
+            or normalize_term(counter["finding"]) == normalize_term(counter["missing"])):
+        issues.append("counter_search")
+    if counter.get("covered") is not False:
+        issues.append("counter_answer_unresolved")
+    return issues
+
+
 def opportunity_cap(market, report):
     """Require a reason to click beyond the visible answers, even for popular topics."""
     search = market.get("google_serp")

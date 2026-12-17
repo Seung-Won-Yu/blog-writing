@@ -18,6 +18,24 @@ class ScheduledCollection(unittest.TestCase):
         self.root = Path(folder.name)
         self.now = datetime(2026, 12, 18, 9, tzinfo=google.KST)
 
+    def test_queue_separates_unverified_queries_from_observations(self):
+        keyword = "pdf 압축 용량 줄이기"
+        observed = dict(candidates=[dict(keyword=keyword, seed="pdf 압축")],
+                        review_groups=[dict(keyword=keyword, family="시간 절약")])
+        leads = [dict(title="PDF 압축 제출 가이드", url="https://example.org/a"),
+                 dict(title="동영상 압축 규격", url="https://example.org/b")]
+        queue = google.research_queue(observed, leads, "life", [("시간 절약", "pdf 압축"), ("교통", "K패스")])
+        self.assertEqual(queue[0]["origin"], "suggestion")
+        self.assertEqual(queue[0]["related_leads"], leads[:1])
+        fallback = google.research_queue({}, [], "life", [("교통", "K패스")])
+        self.assertEqual(fallback[0]["origin"], "catalog")
+        self.assertIn("화질", queue[0]["competitor_query"])
+        self.assertIn("제출", queue[0]["case_query"])
+        self.assertEqual(len(observed["candidates"]), 1)
+        issue = google.research_queue({}, [dict(title="Agent skills failing", url="https://x.org/1")], "it")[0]
+        self.assertIn("benchmark", issue["competitor_query"])
+        self.assertIn("github.com", issue["case_query"])
+
     def test_timed_out_process_and_unusable_output(self):
         with patch.object(subprocess, "run", side_effect=[
             subprocess.TimeoutExpired("test", 2), subprocess.CompletedProcess([], 2),

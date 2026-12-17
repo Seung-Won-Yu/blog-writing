@@ -79,7 +79,7 @@ def check_proof(root, draft, market, *, html=None, official_url=None):
 
     if html is None:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    check_copy(html, proof, official_url)
+    check_copy(html, proof, official_url, reader_case=market["reader_case"])
 
 
 def check_selected(root, day, draft, group, review, *, source_only=False):

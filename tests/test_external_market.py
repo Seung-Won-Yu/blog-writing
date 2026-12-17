@@ -122,6 +122,12 @@ class MarketTest(unittest.TestCase):
                       developer_task=gap, controls=gap, metric="실제 호출 중 올바른 호출의 비율인 정밀도를 측정한다.",
                       evidence_mode="run", checked_on=str(DAY), study_url="https://arxiv.org/abs/2603.15401",
                       question_date="2026-11-05", support_url="https://forum.example.org/skills")
+        market.update(reader_case=dict(context="developer", checked_on=str(DAY), url=evidence["question_url"],
+                           constraint="같은 스킬이 언제 불필요하게 실행되는지 구별해야 한다.",
+                           format="steps", deliverable="호출 결과 확인 순서"),
+                      counter_search=dict(checked_on=str(DAY), query="agent skill invocation evaluation",
+                           url="https://another.org/benchmark", covered=False, finding="도구별 속도만 비교하고 실제 호출 여부는 기록하지 않았다.",
+                           missing=gap))
         return dict(market=market, external_demand=evidence, queries=[], action="new_article",
                     decision="gap_confirmed", reason=gap, distinct_outcome=gap, existing_page_urls=[],
                     official_evidence=[evidence["official_url"]], public_evidence="catalog.json",
@@ -163,6 +169,9 @@ class MarketTest(unittest.TestCase):
                      metric="정밀도는 전체 호출 중 올바른 호출의 비율", scope="합성 요청 두 건만 사용했다",
                      artifact="각 요청에 기대한 호출과 실제 호출을 적는다", environment="fixture",
                      input="두 개의 리뷰 요청", command="test", output="same", failure="same", recovery="다시 실행",
+                     steps=["기대 호출을 먼저 적으세요", "실제 호출 로그와 비교하세요"],
+                     deliverable="호출 결과 확인 순서", success="두 요청 모두 기대와 일치해야 합니다",
+                     fallback="오호출이면 설명을 수정하고 재실행하세요",
                      decision="호출 로그와 검출 결과를 따로 보세요", track="it", keyword="skills",
                      variable="리뷰 스킬 사용 여부", before="기본 설정에서 결함 한 건을 찾았다",
                      after="스킬을 켜도 한 건만 찾았다", limits="요청 유형이 달라지면 결과도 달라진다")
@@ -173,7 +182,8 @@ class MarketTest(unittest.TestCase):
                                      market_group="심화 IT"),
                       verification=dict(mode="executed", source_urls=[proof["study_url"]]),
                       news=[dict(content=[dict(t="p", text=proof[k]) for k in
-                                ("input", "variable", "before", "after", "metric", "scope", "artifact", "limits")],
+                                ("input", "variable", "before", "after", "metric", "scope", "artifact", "limits", "deliverable", "success", "fallback")]
+                                + [dict(t="ul", items=proof["steps"])],
                                  references=[dict(title="공식", url=item["external_demand"]["official_url"]),
                                              dict(title="논문", url=proof["study_url"])])])
         self.save(item["source"], source)

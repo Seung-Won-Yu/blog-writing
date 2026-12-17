@@ -70,9 +70,14 @@ class AgentEditionTest(unittest.TestCase):
             proof = dict(**market, draft_id="d", input="코드 리뷰용 요청", variable="스킬 활성화 여부", metric="총 호출 중 올바른 호출의 비율",
                          scope="두 작업의 공개 평가", artifact="요청별로 호출 여부를 기록한다", before="스킬 없이 실행한 결과", after="스킬이 있을 때의 결과",
                          decision="독립 테스트로 한 번 더 확인", limits="과제별로 결과가 달랐다")
+            market["reader_case"] = dict(format="steps", deliverable="과제별 호출 점검")
+            proof.update(steps=["전체 호출을 기록한다", "올바른 호출을 센다"], success="기대와 같으면 유지한다",
+                         fallback="다르면 과제를 분리한다", deliverable="과제별 호출 점검")
             (folder / "d.json").write_text(json.dumps(proof))
             body = ('<p class="digest-lead">' + proof["decision"] + '</p>'
                     + "".join("<p>" + proof[k] + "</p>" for k in ("input", "variable", "before", "after", "limits", "scope", "artifact")))
+            body += ("<h3>과제별 호출 점검</h3><ul><li>전체 호출을 기록한다</li><li>올바른 호출을 센다</li></ul>"
+                     "<p>기대와 같으면 유지한다</p><p>다르면 과제를 분리한다</p>")
             citation = f'<a href="{market["study_url"]}">출처</a>'
             for suffix in [citation, proof["metric"]]:
                 html.write_text(body + "<p>" + suffix + "</p>")

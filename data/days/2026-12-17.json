@@ -27,12 +27,14 @@
     "image_policy": "webp-v2"
   },
   "editorial": {
-    "headline": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
-    "opening": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요. 같은 A4 샘플에서 150ppi 사본은 옅은 숫자까지 읽혔지만 72ppi 사본은 뭉개졌어요. 이때 읽어야 하는 건 맨 아래의 작은 소수점이에요.",
-    "closing": "사본이 용량 한도 안에 들어오고 상대가 확인해야 할 숫자와 기호를 원본과 똑같이 읽을 수 있으면 그 파일을 제출하세요. 원본에서부터 글자가 흐리다면 압축을 반복하기보다 종이 원본을 다시 스캔하는 편이 낫습니다.",
-    "action": "원본과 사본을 같은 배율로 열어 가장 작은 숫자를 비교하세요.",
+    "headline": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
+    "alternate_headline": "PDF 용량 줄이기, 5MB 제출 전에 소수점까지 확인하는 법",
+    "meta_description": "26쪽짜리 스캔 PDF가 10.29MB에서 4.78MB로 줄었습니다. LibreOffice Draw 설정과 맥 기본 필터를 비교하고, 5MB와 2MB 한도에서 작은 금액이 읽히는지 확인했습니다.",
+    "opening": "스캔 PDF를 5MB 이하로 줄여야 한다면 해상도를 유지한 채 JPEG 품질부터 조절해 보세요. 무료 프로그램 LibreOffice Draw에서 26쪽짜리 시험 문서를 열었어요. 300dpi, 품질 80으로 저장하니 10.29MB가 4.78MB로 줄었어요. 마지막 쪽의 옅은 숫자 5010.06도 읽혔어요.",
+    "closing": "용량이 한도 안에 들고, 쪽수가 맞고, 금액과 접수번호가 원본대로 읽히면 거기서 멈추세요. 금액이 흐릿한 0.76MB 파일보다 숫자가 선명한 4.78MB 파일이 이번 5MB 제출 조건에는 더 잘 맞았어요.",
+    "action": "제출 버튼을 누르기 전에 첨부한 파일명이 방금 확인한 사본과 같은지 한 번 더 보세요.",
     "audience_problem": "제출 PDF의 용량을 줄이면서 금액과 날짜를 읽을 수 있어야 하는 독자가 결정 기준을 찾습니다.",
-    "reader_takeaway": "제출용 스캔의 용량을 조금 줄인 뒤 가장 작은 숫자가 원본과 같은지 비교하고, 두 기준을 모두 통과한 사본을 고르세요.",
+    "reader_takeaway": "원본에서 해상도를 유지한 사본을 먼저 만들고 5MB를 넘을 때만 해상도를 내린 뒤 작은 글자를 확인하세요.",
     "why_now": "스캔 PDF의 제출 크기 제한과 가독성은 도구가 바뀌어도 남는 문제예요.",
     "topic_key": "scan-pdf-downsample-small-print-byte-limit",
     "reader_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
@@ -58,20 +60,21 @@
     },
     "reader_path": {
       "reader_level": "general",
-      "entry_heading": "제출할 사본에서 가장 작은 숫자 찾기",
-      "immediate_answer": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요.",
+      "entry_heading": "무료 LibreOffice Draw로 5MB에 맞추는 순서",
+      "immediate_answer": "스캔 PDF를 5MB 이하로 줄여야 한다면 해상도를 유지한 채 JPEG 품질부터 조절해 보세요.",
       "action_steps": [
-        "원본을 그대로 두고, 같은 원본에서 압축 강도가 다른 사본을 따로 만드세요.",
-        "파일의 속성이나 정보에서 사본 크기를 보고 제출 화면에 적힌 한도와 비교하세요.",
-        "원본과 압축본을 같은 배율로 열고 가장 작은 숫자와 소수점이 원본과 같은지 읽어 보세요."
+        "원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.",
+        "파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.",
+        "JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.",
+        "사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요."
       ],
-      "completion_check": "사본이 용량 한도 안에 들어오고 상대가 확인해야 할 숫자와 기호를 원본과 똑같이 읽을 수 있으면 그 파일을 제출하세요.",
-      "advanced_heading": "확대해도 숫자가 돌아오지 않는 이유"
+      "completion_check": "용량이 한도 안에 들고, 쪽수가 맞고, 금액과 접수번호가 원본대로 읽히면 거기서 멈추세요.",
+      "advanced_heading": "해상도가 같은데 왜 용량이 절반이 됐을까?"
     },
     "revisit": {
-      "quick_answer": "스캔 PDF가 제출 한도를 넘었다면, 약하게 압축한 사본부터 열어 가장 작은 숫자까지 읽히는지 확인하세요. 같은 A4 샘플에서 150ppi 사본은 옅은 숫자까지 읽혔지만 72ppi 사본은 뭉개졌어요.",
+      "quick_answer": "스캔 PDF를 5MB 이하로 줄여야 한다면 해상도를 유지한 채 JPEG 품질부터 조절해 보세요. 무료 프로그램 LibreOffice Draw에서 26쪽짜리 시험 문서를 열었어요. 300dpi, 품질 80으로 저장하니 10.29MB가 4.78MB로 줄었어요. 마지막 쪽의 옅은 숫자 5010.06도 읽혔어요.",
       "reuse_case": "제출 한도에 맞는 스캔 사본을 여러 선택지에서 고를 때.",
-      "failure_case": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요.",
+      "failure_case": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요.",
       "artifact_type": "decision_matrix",
       "update_triggers": [
         "PDF 도구의 해상도 옵션 변경",
@@ -81,28 +84,28 @@
     "search_intent": {
       "query": "스캔 PDF 압축",
       "reader_need": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
-      "answer_format": "세 해상도의 실측 크기와 동일 위치 확대 및 선택표"
+      "answer_format": "5MB 제출을 위한 무료 도구별 설정, 크기와 같은 위치의 숫자 확대 비교"
     },
     "original_value": {
       "durable_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
-      "source_gap": "검색 개요와 경쟁 문서는 일반 지침이나 색 공간 비교를 주고 동일 문서에서 해상도별 작은 숫자와 바이트 결과를 함께 보여주지 않는다.",
-      "contribution": "같은 A4 샘플의 해상도만 바꿔 실측 바이트와 옅은 숫자의 동일 위치 확대를 함께 제시한다.",
+      "source_gap": "기존 비교에도 글자 확대가 있지만 300dpi를 유지한 채 JPEG 품질만 바꿔 5MB를 맞출 수 있는지, 그때 옅은 금액이 읽히는지는 확인하기 어렵다.",
+      "contribution": "26쪽짜리 스캔 문서에서 해상도를 유지한 재압축과 해상도 축소를 비교하고 제출 한도별로 선택할 수 있는 숫자 판독표를 제공한다.",
       "proof_method": "executed_test",
       "reader_outcome": "정확한 바이트와 같은 배율의 작은 숫자를 보고 제출 사본을 고를 수 있다.",
-      "limits": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요."
+      "limits": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요."
     },
     "value_review": {
       "primary_reader": "용량 제한 화면에서 스캔 PDF를 다시 저장해야 하는 비개발자",
       "reader_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
-      "source_gap": "검색 개요와 경쟁 문서는 일반 지침이나 색 공간 비교를 주고 동일 문서에서 해상도별 작은 숫자와 바이트 결과를 함께 보여주지 않는다.",
-      "selection_reason": "해상도만 바꾼 실제 파일에서 옅은 작은 숫자가 사라지는 지점과 바이트 한도를 함께 판단할 수 있다.",
+      "source_gap": "기존 비교에도 글자 확대가 있지만 300dpi를 유지한 채 JPEG 품질만 바꿔 5MB를 맞출 수 있는지, 그때 옅은 금액이 읽히는지는 확인하기 어렵다.",
+      "selection_reason": "해상도를 낮추기 전에 품질 조절만으로 한도를 충족하는지와 실패할 때의 다음 설정을 실제 출력으로 보여 준다.",
       "contributions": [
         {
           "basis": "documented",
-          "excerpt": "Adobe의 PDF 최적화 설정에서도 이미지의 픽셀 수를 줄이는 옵션과 압축 방식을 따로 고를 수 있어요.",
-          "limit_excerpt": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요.",
+          "excerpt": "Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요.",
+          "limit_excerpt": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요.",
           "source_urls": [
-            "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html"
+            "https://support.apple.com/ko-kr/guide/preview/prvw1509/mac"
           ]
         }
       ]
@@ -134,26 +137,26 @@
       "checked_on": "2026-12-17",
       "question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
       "question_url": "https://www.reddit.com/r/pdf/comments/1s9u7no/very_minimal_compression/",
-      "official_url": "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html",
+      "official_url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_general.html",
       "existing_page_urls": [],
-      "intent_gap": "제출 한도와 스캔 속 가장 작은 숫자의 읽기 여부를 동시에 검증할 해상도별 같은 부분 확대가 필요하다."
+      "intent_gap": "기존 비교에도 글자 확대가 있지만 300dpi를 유지한 채 JPEG 품질만 바꿔 5MB를 맞출 수 있는지, 그때 옅은 금액이 읽히는지는 확인하기 어렵다."
     },
     "sources_checked_on": "2026-12-17"
   },
   "reader_access": {
     "quick_summary": [
-      "원본을 남겨 두고 압축 강도가 다른 사본을 만드세요.",
-      "같은 샘플에서도 150ppi와 72ppi의 읽힘은 달랐어요.",
-      "제출 한도와 가장 작은 숫자의 가독성을 함께 확인하세요."
+      "5MB 제한이라면 이 문서에서는 300dpi 사본으로 충분했어요.",
+      "2MB 제한이라면 150dpi 사본이 1.98MB로 들어왔어요.",
+      "75dpi 사본은 1MB도 안 됐지만 작은 금액을 자신 있게 읽기 어려웠어요."
     ],
     "glossary": [
       {
-        "term": "ppi",
-        "meaning": "종이 길이 1인치에 대응하는 이미지의 점 개수예요."
+        "term": "dpi",
+        "meaning": "여기서는 PDF로 내보낼 때 그림의 해상도를 정하는 설정이에요. 숫자를 낮추면 같은 종이 한 장을 더 적은 픽셀로 표현해요."
       },
       {
-        "term": "바이트",
-        "meaning": "파일의 실제 크기를 셀 때 쓰는 단위예요."
+        "term": "JPEG 품질",
+        "meaning": "그림을 압축할 때 세부 묘사를 얼마나 남길지 정하는 값이에요. 품질 80이 파일 크기를 80%로 만든다는 뜻은 아니에요."
       }
     ]
   },
@@ -173,18 +176,30 @@
   ],
   "news": [
     {
-      "title_kr": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
-      "blurb_kr": "같은 A4 문서의 해상도만 바꿔 파일 크기와 작은 숫자를 비교했어요. 제출 한도와 가독성을 함께 확인하는 표를 남겼습니다.",
+      "title_kr": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
+      "blurb_kr": "서류를 올리려는데 ‘파일당 5MB 이하’라는 문구가 뜹니다. 한 파일로 내야 해서 쪼갤 수도 없다면, 먼저 두 가지 설정을 따로 살펴보세요.",
       "url": "https://lookscanned.io/ko/blog/black-and-white-scanned-pdf",
       "source": "Look Scanned",
       "published_at": "2026-09-20T00:00:00+00:00",
       "date_precision": "day",
       "references": [
         {
-          "title": "Acrobat Pro PDF 최적화 설정",
-          "url": "https://helpx.adobe.com/kr/acrobat/desktop/create-documents/optimize-pdfs/pdf-optimizer-settings.html",
-          "publisher": "Adobe",
-          "kind": "official"
+          "title": "LibreOffice PDF 내보내기의 이미지 설정",
+          "publisher": "LibreOffice",
+          "kind": "official",
+          "url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_general.html"
+        },
+        {
+          "title": "Mac 미리보기로 PDF 크기 줄이기",
+          "publisher": "Apple",
+          "kind": "official",
+          "url": "https://support.apple.com/ko-kr/guide/preview/prvw1509/mac"
+        },
+        {
+          "title": "경희대 서류별 용량과 식별 안내 (PDF)",
+          "publisher": "경희대학교",
+          "kind": "official",
+          "url": "https://iphak.khu.ac.kr/resources/iphak/2026_iphak_khu_fv1.pdf"
         },
         {
           "title": "스캔 PDF에서 색 공간을 바꾼 대조 실험",
@@ -202,35 +217,40 @@
       "content": [
         {
           "t": "h",
-          "text": "제출할 사본에서 가장 작은 숫자 찾기"
+          "text": "무료 LibreOffice Draw로 5MB에 맞추는 순서"
         },
         {
           "t": "ul",
           "items": [
-            "원본을 그대로 두고, 같은 원본에서 압축 강도가 다른 사본을 따로 만드세요.",
-            "파일의 속성이나 정보에서 사본 크기를 보고 제출 화면에 적힌 한도와 비교하세요.",
-            "원본과 압축본을 같은 배율로 열고 가장 작은 숫자와 소수점이 원본과 같은지 읽어 보세요."
+            "원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.",
+            "파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.",
+            "JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.",
+            "사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요."
           ]
         },
         {
           "t": "p",
-          "text": "한도는 통과했는데 정작 접수 담당자가 금액을 읽지 못하면 파일을 다시 보내야 해요. 문서 가운데 큰 제목보다 페이지 맨 아래 작은 금액이나 날짜부터 보세요. 여러 장이면 가장 흐린 페이지도 확인하세요."
-        },
-        {
-          "t": "p",
-          "text": "사본 파일명에 압축 단계를 붙이면 어떤 파일이 원본이고 어느 쪽을 비교했는지 헷갈리지 않아요. 같은 파일을 덮어쓰면 어떤 부분이 달라졌는지 확인하기 어려워요."
+          "text": "설정 창이 영어라면 File → Export As → Export as PDF → General → Images 순서예요. 제출처가 해상도나 파일 형식을 따로 정했다면 그 기준을 먼저 지키세요."
         },
         {
           "t": "h",
-          "text": "같은 A4 한 장을 세 해상도로 저장했어요"
+          "text": "맥이라면 미리보기에서 한 번 더 선택할 수 있어요"
         },
         {
           "t": "p",
-          "text": "5포인트의 옅은 숫자와 6포인트의 진한 숫자가 들어간 A4 한 장을 합성했어요."
+          "text": "미리보기에서 파일 → 내보내기를 열고 Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요. 원본과 이름을 다르게 저장하면 두 파일을 나란히 열어 볼 수 있어요."
         },
         {
           "t": "p",
-          "text": "종이 크기와 압축 품질을 같게 두고, 1인치에 담는 픽셀 수만 바꿨어요. 아래 표의 ppi는 종이 길이 1인치에 들어가는 점의 개수예요. 점이 많으면 같은 크기의 종이에 더 작은 획을 담을 수 있어요."
+          "text": "같은 문서에 macOS 기본 필터를 적용한 결과는 4.33MB였어요. 숫자는 읽혔지만 Draw의 300dpi 사본보다 조금 흐렸어요. 5MB까지 받는 곳이라면 글씨가 더 선명한 4.78MB 쪽을 고르겠어요."
+        },
+        {
+          "t": "h",
+          "text": "해상도가 같은데 왜 용량이 절반이 됐을까?"
+        },
+        {
+          "t": "p",
+          "text": "원본과 Draw 300dpi 사본의 첫 쪽 이미지는 모두 2,480 × 3,508픽셀이었어요. 그런데 PDF 안에서 그 그림이 차지한 크기는 약 384KiB에서 179KiB로 줄었어요. 같은 수의 픽셀을 다시 압축해 저장한 결과예요."
         },
         {
           "t": "visual",
@@ -239,83 +259,92 @@
         },
         {
           "t": "p",
-          "text": "압축 설정에서 품질과 해상도를 한꺼번에 바꾸면 어느 쪽이 숫자를 흐리게 했는지 분명하지 않아요. 이 비교에서는 원본의 옅은 글씨를 그대로 두고 점 수의 영향만 봤어요."
+          "text": "반면 해상도를 150dpi로 낮추면 가로와 세로에 들어가는 픽셀이 각각 절반 정도로 줄어요. 75dpi에서는 소수점처럼 작은 표시가 주변의 밝은 종이색과 섞여요. 나중에 화면을 키워도 사라진 획이 다시 생기지는 않아요."
         },
         {
           "t": "ad_break"
         },
         {
           "t": "h",
-          "text": "확대해도 숫자가 돌아오지 않는 이유"
+          "text": "같은 금액을 300dpi와 75dpi로 읽어 보면"
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "스캔 PDF의 작은 글씨를 300dpi로 저장한 결과예요. 윗줄은 진한 6포인트, 아랫줄은 옅은 5포인트예요. 아랫줄의 5010.06에서 점을 찾아보세요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_3",
+          "caption": "75dpi로 줄인 스캔 PDF의 같은 위치예요. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요."
         },
         {
           "t": "p",
-          "text": "압축 도구가 한 줄을 더 적은 점으로 다시 그리면 숫자 사이의 좁은 흰 틈까지 합쳐져요. 나중에 확대해도 뭉친 점이 커질 뿐, 저장할 때 없어진 획은 돌아오지 않아요. Adobe의 PDF 최적화 설정에서도 이미지의 픽셀 수를 줄이는 옵션과 압축 방식을 따로 고를 수 있어요."
-        },
-        {
-          "t": "p",
-          "text": "글자가 선택되고 검색되는 전자 문서라면 먼저 원본 프로그램에서 PDF로 내보내거나 이미지 부분만 줄이는 설정을 확인하세요. 글자까지 한 장짜리 사진으로 다시 만들면 검색이나 복사가 달라질 수 있어요."
-        },
-        {
-          "t": "p",
-          "text": "150ppi 사본은 132,316바이트였고 옅은 5포인트 줄의 5010.06을 읽을 수 있었어요. 72ppi 사본은 43,661바이트였지만 같은 줄에서 소수점과 숫자 모양이 뭉개졌어요."
+          "text": "사본만 보고 금액을 옮겨 적은 뒤 원본과 소수점 위치까지 대조하세요. 원본을 먼저 읽으면 흐린 숫자도 기억에 기대어 맞히기 쉬워요. 여러 쪽이라면 가장 흐린 장의 도장과 서명도 따로 확인하세요."
         },
         {
           "t": "h",
-          "text": "내 제출 한도를 숫자 옆에 놓아 보세요"
+          "text": "5MB와 2MB, 어디서 멈추면 될까?"
+        },
+        {
+          "t": "p",
+          "text": "페이지 번호만 다른 A4 서식 26장을 이미지로 묶어 10,293,647바이트짜리 PDF를 만들었어요. Draw에서는 JPEG 품질을 80%로 고정하고 내보내기 해상도만 300, 150, 75dpi로 바꿨어요."
         },
         {
           "t": "table",
-          "caption": "합성한 한 페이지의 실측 크기와 확대 판독",
+          "caption": "같은 26쪽을 저장한 결과와 마지막 쪽의 5포인트 숫자",
           "headers": [
-            "해상도와 파일 크기",
-            "옅은 5포인트 줄"
+            "저장 설정과 크기",
+            "옅은 숫자 판독"
           ],
           "rows": [
             [
-              "300ppi · 394,134바이트",
-              "숫자와 소수점이 또렷함"
+              "원본 · 10,293,647바이트",
+              "5010.06이 또렷함"
             ],
             [
-              "150ppi · 132,316바이트",
-              "숫자와 소수점을 읽을 수 있음"
+              "Draw 300dpi · 4,779,507바이트",
+              "소수점까지 선명함"
             ],
             [
-              "72ppi · 43,661바이트",
-              "숫자와 소수점이 뭉개짐"
+              "Draw 150dpi · 1,979,504바이트",
+              "획은 거칠지만 읽힘"
+            ],
+            [
+              "Draw 75dpi · 764,794바이트",
+              "숫자 구분이 어려움"
+            ],
+            [
+              "Mac 기본 필터 · 4,327,635바이트",
+              "조금 흐려도 읽힘"
             ]
           ],
           "reusable": true,
           "reuse_label": "압축본 판별표 복사"
         },
         {
-          "t": "visual",
-          "image": "visual_2",
-          "caption": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요. 위에서부터 300·150·72ppi예요. 각 그림의 옅은 아랫줄을 보세요."
+          "t": "p",
+          "text": "이 표에서는 1MB를 1,000,000바이트로 계산했어요. 2MB 제한에서 150dpi 사본은 20,496바이트가 남아요. 화면에 2.0MB라고 반올림돼 보이면 파일 정보에서 실제 바이트 수를 확인하세요."
         },
         {
           "t": "p",
-          "text": "제출 한도가 150,000바이트라고 가정하면 이 샘플에서는 150ppi 사본이 크기와 판독 조건을 모두 만족해요. 100,000바이트라면 72ppi만 들어가지만 중요한 숫자를 읽기 어려워 이 둘 중에는 제출할 파일이 없어요. 이때는 원본에서 중간 강도를 다시 시험해 보세요."
+          "text": "1MB라면 75dpi 사본만 크기 조건을 통과해요. 하지만 금액을 읽어야 하는 서류라면 이 사본은 보내지 않겠어요. 원본에서 중간 설정을 시험하거나 제출처에 분할 제출이 가능한지 확인하세요."
         },
         {
           "t": "h",
-          "text": "한도 안에 들지만 읽기 어려울 때"
+          "text": "내 문서에 적용하기 전 확인할 점"
         },
         {
           "t": "p",
-          "text": "macOS에서 Pillow로 픽셀 수를 바꾸고 같은 JPEG 품질 설정 80으로 PDF를 만들었어요. 파일 바이트를 재고 Poppler로 세 PDF를 모두 300ppi로 다시 펼쳐 같은 자리를 잘라 비교했어요."
+          "text": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요. 글자를 선택할 수 있는 전자 문서나 입력 양식이라면 원래 프로그램에서 다시 내보내고 검색이나 입력 기능도 확인하세요."
         },
         {
           "t": "p",
-          "text": "합성 A4 한 장에 대한 실험이라 같은 해상도라도 글꼴, 명암, 종이의 얼룩, 압축 도구가 다르면 크기와 읽힘이 달라져요."
+          "text": "경희대의 2026학년도 재외국민특별전형 안내에도 졸업증명서에 5MB 한도를 두고 압축 후 서류가 식별되는지 확인하라는 내용이 있어요. 위의 2MB와 1MB는 비교를 위한 가정이에요."
         },
         {
           "t": "p",
-          "text": "압축만으로 한도를 맞추기 어렵다면 제출처의 안내에서 여러 파일이나 다른 형식을 허용하는지 확인하세요. 여러 장을 한 파일로 묶어야 한다면 페이지마다 가장 작은 글자를 보면서 조정하는 편이 안전해요."
-        },
-        {
-          "t": "p",
-          "text": "도장 색, 가느다란 서명, 옅은 연필 메모가 중요한 문서는 글자와 별도로 그 부분도 비교하세요. 제출처가 여러 파일을 허용하면 중요한 페이지까지 무리하게 줄이기 전에 페이지를 나누는 방법도 있어요."
+          "text": "실험에서는 Draw의 PDF 내보내기 기능을 명령줄로 실행하고, 맥은 PDFKit으로 기본 Quartz 필터를 적용했어요. 결과물마다 26쪽이 남았는지 확인하고 Poppler로 마지막 쪽의 같은 두 줄을 같은 배율로 펼쳐 눈으로 비교했어요."
         }
       ]
     }
@@ -327,7 +356,7 @@
       "작은 글씨",
       "촘촘한 점"
     ],
-    "hook": "스캔 PDF 압축, 작은 글씨는 어디까지 줄여도 읽힐까?",
+    "hook": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
     "motif": "압축 롤러와 점으로 이루어진 종이 위 숫자",
     "weekday_profile": "myth_evidence",
     "cover": {
@@ -394,15 +423,14 @@
         "generation_prompt": "Use case: scientific-educational. Asset intent: Korean editorial teaching diagram. Wide 3:2 warm ivory paper. One single horizontal strip of an ivory form carrying two square magnified views of the identical simple black shape, numeral 8. Left, draw an 8 made of many small hard-edged navy squares, with its two white holes clear. Right, use far fewer larger navy squares, merging one of the holes. Leave a wide margin so two exact large Korean labels can be cleanly typeset beneath: left '촘촘한 점', right '성긴 점'. Crisp geometric edges on black diagnostic shapes and clean label strokes. Ivory, pine, navy and mint only. No other text or symbols. This is a conceptual illustration, not a measurement. Reference texture only, never copy a topic or quadrant. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients."
       },
       {
-        "label": "스캔 PDF의 작은 글씨 실측 확대",
+        "label": "스캔 PDF 300dpi로 유지한 금액의 소수점",
         "scene_label": [
-          "300ppi",
-          "150ppi",
-          "72ppi"
+          "6 pt",
+          "5 pt"
         ],
-        "steps": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
-        "curiosity_hook": "스캔 PDF의 작은 글씨 실측 확대",
-        "origin": "annotated_capture",
+        "steps": "스캔 PDF의 작은 글씨를 300dpi로 저장한 결과예요.",
+        "curiosity_hook": "스캔 PDF에서 300dpi로 저장한 작은 숫자는 어떻게 보일까?",
+        "origin": "capture",
         "logic_type": "evidence",
         "evidence_type": "screenshot",
         "content_role": "explanation",
@@ -414,11 +442,37 @@
           "not_generic": true
         },
         "teaching_role": "history_or_direct_check",
-        "teaching_claim": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+        "teaching_claim": "스캔 PDF의 작은 글씨를 300dpi로 저장한 결과예요.",
         "capture_tool": "terminal",
-        "capture_target": "스캔 PDF 세 파일의 작은 글씨가 있는 같은 영역의 렌더링",
-        "capture_note": "같은 A4 샘플의 PDF를 Poppler로 같은 해상도에서 렌더링하고 동일 영역을 잘라 해상도 라벨을 붙였어요.",
-        "captured_at": "2026-12-17T09:09:10.878222+09:00"
+        "capture_target": "스캔 PDF를 Draw에서 300dpi로 내보낸 파일 26쪽의 숫자 두 줄",
+        "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
+        "captured_at": "2026-12-17T09:31:59.289438+09:00"
+      },
+      {
+        "label": "해상도를 75dpi로 낮춘 PDF에서 흐려진 숫자",
+        "scene_label": [
+          "6 pt",
+          "5 pt"
+        ],
+        "steps": "75dpi로 줄인 스캔 PDF의 같은 위치예요.",
+        "curiosity_hook": "스캔 PDF에서 75dpi로 저장한 작은 숫자는 어떻게 보일까?",
+        "origin": "capture",
+        "logic_type": "evidence",
+        "evidence_type": "screenshot",
+        "content_role": "explanation",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        },
+        "teaching_role": "history_or_direct_check",
+        "teaching_claim": "75dpi로 줄인 스캔 PDF의 같은 위치예요.",
+        "capture_tool": "terminal",
+        "capture_target": "스캔 PDF를 Draw에서 75dpi로 내보낸 파일 26쪽의 숫자 두 줄",
+        "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
+        "captured_at": "2026-12-17T09:31:58.620503+09:00"
       }
     ]
   },
@@ -504,15 +558,14 @@
       "sha256": "29f85acbb99f73d4b29dd85b55f4a4e1a9a71c70297ec76e469c6a56589702fc"
     },
     "visual_2": {
-      "label": "스캔 PDF의 작은 글씨 실측 확대",
+      "label": "스캔 PDF 300dpi로 유지한 금액의 소수점",
       "scene_label": [
-        "300ppi",
-        "150ppi",
-        "72ppi"
+        "6 pt",
+        "5 pt"
       ],
-      "steps": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
-      "curiosity_hook": "스캔 PDF의 작은 글씨 실측 확대",
-      "origin": "annotated_capture",
+      "steps": "스캔 PDF의 작은 글씨를 300dpi로 저장한 결과예요.",
+      "curiosity_hook": "스캔 PDF에서 300dpi로 저장한 작은 숫자는 어떻게 보일까?",
+      "origin": "capture",
       "logic_type": "evidence",
       "evidence_type": "screenshot",
       "content_role": "explanation",
@@ -524,21 +577,57 @@
         "not_generic": true
       },
       "teaching_role": "history_or_direct_check",
-      "teaching_claim": "스캔 PDF에서 같은 작은 글씨의 획과 점을 해상도별로 비교했어요.",
+      "teaching_claim": "스캔 PDF의 작은 글씨를 300dpi로 저장한 결과예요.",
       "capture_tool": "terminal",
-      "capture_target": "스캔 PDF 세 파일의 작은 글씨가 있는 같은 영역의 렌더링",
-      "capture_note": "같은 A4 샘플의 PDF를 Poppler로 같은 해상도에서 렌더링하고 동일 영역을 잘라 해상도 라벨을 붙였어요.",
-      "captured_at": "2026-12-17T09:09:10.878222+09:00",
-      "alt": "스캔 PDF의 작은 글씨를 300, 150, 72ppi로 비교한 동일 위치 확대",
-      "path": "docs/tistory/assets/2026-12-17/해상도별-작은-글씨-실측.webp",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%ED%95%B4%EC%83%81%EB%8F%84%EB%B3%84-%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8-%EC%8B%A4%EC%B8%A1.webp",
+      "capture_target": "스캔 PDF를 Draw에서 300dpi로 내보낸 파일 26쪽의 숫자 두 줄",
+      "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
+      "captured_at": "2026-12-17T09:31:59.289438+09:00",
+      "alt": "스캔 PDF의 300dpi 출력에서 작은 글씨를 확대한 결과. 윗줄은 진한 6포인트, 아랫줄은 옅은 5포인트예요. 아랫줄의 5010.06에서 점을 찾아보세요.",
+      "path": "docs/tistory/assets/2026-12-17/숫자-판독-300.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-300.webp",
       "width": 1200,
-      "height": 1200,
+      "height": 480,
       "format": "webp",
-      "bytes": 37924,
-      "quality": 82,
-      "sha256": "d03e5512b6a92f89e4934d87007368fc5b91e562230f4d12125504fa92bcdca9",
-      "capture_sha256": "d03e5512b6a92f89e4934d87007368fc5b91e562230f4d12125504fa92bcdca9"
+      "quality": 100,
+      "bytes": 67600,
+      "sha256": "ec6ee2f5c27056812fea5282591c4853830b53124d3d36d7017705821e292aa0",
+      "capture_sha256": "ec6ee2f5c27056812fea5282591c4853830b53124d3d36d7017705821e292aa0"
+    },
+    "visual_3": {
+      "label": "해상도를 75dpi로 낮춘 PDF에서 흐려진 숫자",
+      "scene_label": [
+        "6 pt",
+        "5 pt"
+      ],
+      "steps": "75dpi로 줄인 스캔 PDF의 같은 위치예요.",
+      "curiosity_hook": "스캔 PDF에서 75dpi로 저장한 작은 숫자는 어떻게 보일까?",
+      "origin": "capture",
+      "logic_type": "evidence",
+      "evidence_type": "screenshot",
+      "content_role": "explanation",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "teaching_role": "history_or_direct_check",
+      "teaching_claim": "75dpi로 줄인 스캔 PDF의 같은 위치예요.",
+      "capture_tool": "terminal",
+      "capture_target": "스캔 PDF를 Draw에서 75dpi로 내보낸 파일 26쪽의 숫자 두 줄",
+      "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
+      "captured_at": "2026-12-17T09:31:58.620503+09:00",
+      "alt": "스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요.",
+      "path": "docs/tistory/assets/2026-12-17/숫자-판독-75.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp",
+      "width": 1200,
+      "height": 480,
+      "format": "webp",
+      "quality": 100,
+      "bytes": 4032,
+      "sha256": "1043a103480e929e84cd7b65ad3c5d4f787c7d9154eaff237a4b3a285e89baa1",
+      "capture_sha256": "1043a103480e929e84cd7b65ad3c5d4f787c7d9154eaff237a4b3a285e89baa1"
     }
   }
 }

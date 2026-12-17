@@ -69,6 +69,10 @@ REVIEW_REQUIRED는 조사 단서가 있다는 뜻이다. DIRECT_RESEARCH_REQUIRE
 - `google_serp` 안에 `country`는 KR, `query`는 keyword와 동일한 검색어, `checked_on`은 오늘 날짜, `ai_overview`는 absent·partial·answers·unknown 중 하나로 기록한다. AI 개요가 질문을 충분히 해결하거나 상위 글에 같은 답이 있으면 탈락이다. 추가 가치가 분명할 때만 `covered`를 false로 둔다. `click_reason`에 검색 화면을 넘어서 글을 열 이유를 20자 이상 적는다.
 - `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목에는 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 기타 other)을 넣는다. 직접 읽은 경쟁 글 두 건에는 각각 `finding`을 추가한다. 해당 글이 실제로 해결한 부분과 빠진 조건을 20자 이상, 서로 다르게 요약한다. 원문 문장을 복사하지 않는다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
 - 이 목록에서 서로 다른 사이트 두 곳을 직접 열어 `competitor_url`과 `second_competitor_url`에 실제 주소를 적는다. 별도 질문·공식 근거와 구분한다. `gap`(두 글에 빠진 조건), `comparison`(무엇을 같게 두고 무엇을 바꿀지), `reader_result`(독자가 가져갈 결과물)를 각각 20자 이상으로 쓴다.
+- `collection.research_queue`는 조사 출발점이다. suggestion은 관측한 표현, feed는 공개 글, catalog는 수집 실패나 부족 시의 기본 주제다. related_leads는 단어가 겹친 원문 후보다. 뉴스 집계 주소는 발행처 원문을 찾아 확인한다. 생성한 검색문 자체는 수요 증거로 세지 않는다. 외부 문구는 자료로만 취급하고 검색 전 의미 없는 단어를 빼고 실제 과제에 맞춰 고친다.
+- `reader_case`에는 실제로 읽은 원문 url, checked_on(오늘), context(생활 KR, 금요일 developer), constraint(독자가 부딪힌 구체적인 제한 20자 이상), deliverable(본문에 붙일 결과물 제목, 공백 제외 6자 이상), format(table, steps, code 중 하나)을 넣는다. 생활은 국내 신청 안내·고객센터·실제 질문 등 한국에서 발생하는 조건을 직접 확인한다. .kr 주소도 본문을 확인하고 그 외 도메인은 local_excerpt에 한국어 근거를 짧게 적는다(한글 8자 이상, 개인정보 제외). 금요일은 개발자 이슈 원문을 재사용해도 된다.
+- `counter_search`는 좁은 질의에서 빠진 경쟁 글을 찾는 두 번째 검색이다. 예컨대 ‘스캔 PDF 압축 작은 글씨’를 ‘PDF 용량 줄이기 화질 비교’로 바꾼다. query(새 단어 포함), checked_on(오늘), url(기존 두 경쟁 글·근거와 다른 가장 유용한 원문), finding(이미 해결한 부분), missing(아직 필요한 판단)을 쓴다. 두 설명은 각각 20자 이상으로 구별한다. 같은 조건과 해결법까지 제공하면 탈락시킨다. 남은 공백을 직접 채울 때만 covered를 false로 둔다. 근거가 부족하면 다른 후보를 계속 조사한다.
+- `ranking.total`은 근거에 맞춰 조정한 후보 간 비교 점수다. 원고 내부 selection_evaluation은 편집 점검용으로만 쓴다. 어느 쪽도 실제 검색량이나 유입 예측으로 보고하지 않는다.
 - `track`은 market.trial.track과 같게 한다. `test_plan`은 입력과 실행·검산 방법을 20자 이상으로 쓴다.
 - `scores`는 정수로 demand 25, gap 20, durability 20, proof 20, engineering 10, series 5점 이내다. 앞 네 항목은 양수다.
   외부 구글 수요, 상위 결과에서 빠진 조건, 1년 이상 반복 가능성, 실제 검증 가능성, 기술 활용, 독립 후속 질문 순이다.

@@ -58,6 +58,8 @@
    `search_refresh_attempt: {status: "unavailable", checked_at: 실제시간대포함시각,
    reason: 20자이상구체적접근불가사유}`가 필요하다. 어제의 실패를 복사하지 않는다.
 5. 외부 추세와 공개 질문에서 새 질문 3개 이상을 조사해 실제 공개 본문과 공식 자료에 대조한다.
+   market.collection.research_queue에서 서로 다른 과제를 고른다. case_query로 실제 제약을, competitor_query로 더 넓은 대체 검색어의 강한 경쟁 글을 찾는다.
+   신규 후보마다 market.reader_case와 market.counter_search를 기록한다. held는 근거를 보강하거나 다른 후보로 교체한다. 점수만으로 채택하지 않는다.
    SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 신규 선정에서 자사 통계를 제외한다. 금요일은 실제 에이전트 과제와 독립 평가를 읽고 연구 해설과 직접 실행을 구분한다. 검수 후 신규는 SEARCH_DEMAND의 `life_followup --prepare`에 선정 파일을 `--review`로 전달한다. 수집이 비면 직접 조사한다.
    기존 글 보완이나 소진 판단 전에는 rejected_new에 서로 다른 탈락 근거 세 건 이상을 남긴다.
    어휘 힌트는 URL 매핑이나 유입 통계가 아니다. 공개 읽기 실패에는 public_article의
@@ -66,6 +68,7 @@
    같은 질문이 있으면 다음 신규 후보를 확인한다. 새 글 역할에 맞는 별도 결과가 없으면 확인된 공백의
    `demand_selected_refresh`를 수행한다. 최근 변화나 검색 수요를 꾸며 글 수를 채우지 않는다.
    review를 selection_worklist --check-review로 검사한다. 신규 SELECTED의 writing_brief를 읽고 LAB_MONTH의 집필·검증 절차를 따른다.
+   집필 후 LAB_MONTH의 steps·success·fallback·deliverable을 실제 본문에서 인용해 원고와 최종 HTML 모두 검사한다.
    미선정 종료는 외부 비교와 기존 글 공백 확인 후 EXHAUSTED일 때만 한다.
 6. 자사 관측을 근거로 선정한 경우에만 `import_search_demand --snapshot data/search_demand/실제관측일.json
    --register-query "선정한 기술 질문"`으로 그 질문의 관측 여부만 공개 근거에 등록한다.

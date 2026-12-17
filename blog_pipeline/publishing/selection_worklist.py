@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .market import market_report, score, source_key
+from .market import market_report, reader_evidence_issues, score, source_key
 from .writing import writing_brief
 from .tistory_category import CATEGORIES
 from ..collection.search_demand import (
@@ -207,6 +207,7 @@ def review_result(report, review):
             _, gap, demand, proof = key
             weak = [k for k, value, minimum in (("gap", gap, 8), ("demand", demand, 8), ("proof", proof, 12))
                     if value < minimum]
+            weak.extend(reader_evidence_issues(item, report))
             if weak:
                 held.append(dict(question=item["external_demand"]["question"], weak=weak))
             else:
@@ -217,6 +218,7 @@ def review_result(report, review):
         return {"status": "SELECTED", "target": ranked[0][1], "held": held,
                 "writing_brief": writing_brief(ranked[0][1]),
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
+                "score_note": "근거에 따라 상한을 적용한 후보 비교 점수입니다. 검색량·유입 예측이나 원고 자체 평가와 구분하세요.",
                 "ranking": [dict(question=i["external_demand"]["question"], total=k[0], gap=k[1], proof=k[3],
                                  demand=k[2], lifetime=i["market"]["lifetime"])
                             for k, i in ranked]}

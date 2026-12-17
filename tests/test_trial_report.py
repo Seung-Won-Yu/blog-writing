@@ -106,7 +106,12 @@ class TrialTest(unittest.TestCase):
         proof = dict(**market, draft_id="d", input="합성 이미지 한 장", variable="사진 압축 옵션", before="기본 설정 100 KB",
                      after="변경 설정 200 KB", decision="용량이 작아야 할 때 기본값", limits="한 장씩만 측정함",
                      environment="local", command="compare", output="100/200", reader_check="저장한 파일 속성을 여세요")
+        market["reader_case"] = dict(format="table", deliverable="이미지 크기 비교표")
+        proof.update(steps=["다른 이름으로 사본을 저장한다", "원본과 크기를 대조한다"], success="용량이 작으면 유지한다",
+                     fallback="크면 다시 설정한다", deliverable="이미지 크기 비교표")
         html.write_text('<p class="digest-lead">' + proof["decision"] + '</p>'
+                        + '<p>다른 이름으로 사본을 저장한다</p><p>원본과 크기를 대조한다</p><p>용량이 작으면 유지한다</p><p>크면 다시 설정한다</p>'
+                        + '<h3>이미지 크기 비교표</h3><table><tr><td>100 KB</td><td>200 KB</td></tr></table>'
                         + "".join("<p>" + proof[k] + "</p>" for k in ("input", "variable", "before", "after", "limits", "reader_check")))
         (folder / "d.json").write_text(json.dumps(proof))
         check_proof(self.base, "d", market)

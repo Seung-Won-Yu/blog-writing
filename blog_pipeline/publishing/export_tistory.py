@@ -371,7 +371,10 @@ def build_title_candidates(day):
     if titles:
         count_suffix = f" 외 {len(titles) - 1}건" if len(titles) > 1 else ""
         candidates.append(trim_text(f"{titles[0]}{count_suffix}", 68))
-    if subject and hook:
+    alternative = plain((day.get("editorial") or {}).get("alternate_headline"))
+    if alternative and len(alternative) <= 68:
+        candidates.append(alternative)
+    elif subject and hook:
         candidates.append(trim_text(f"{subject}: {hook}", 68))
     elif hook:
         candidates.append(trim_text(hook, 68))
@@ -387,6 +390,9 @@ def build_title_candidates(day):
 
 def build_meta_description(day):
     editorial = day.get("editorial") or {}
+    description = plain(editorial.get("meta_description"))
+    if description and len(description) <= 160:
+        return description
     opening = plain(editorial.get("opening"))
     first_blurb = ""
     if day.get("news"):

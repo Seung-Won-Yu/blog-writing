@@ -97,6 +97,13 @@ class TestLife(unittest.TestCase):
                              finding={"shop":"배송비 조건은 있지만 부분 취소한 사례가 빠져 있다.",
                                       "shop2":"전체 환불 금액을 계산했지만 쿠폰 회수는 다루지 않았다."}.get(h))
                                                for h in ("shop","shop2","a","b","c")]))
+        self.new["market"].update(
+            reader_case=dict(checked_on=str(DAY), context="KR", url="https://shop.co.kr/help/return",
+                             constraint="반품을 신청하기 전에 쿠폰 회수와 배송비를 함께 확인해야 한다.",
+                             format="steps", deliverable="반품 비용 확인 순서"),
+            counter_search=dict(checked_on=str(DAY), query="부분 반품 배송료 계산", covered=False,
+                                url="https://shop3.org/help", finding="전체 반품 시 배송비와 예외 조건만 비교했다.",
+                                missing=self.new["market"]["gap"]))
         self.rejected = [dict(question=q, url=f"https://community.example.org/q/{i}", reason=self.new["reason"])
                          for i, q in enumerate(("통신비 할인 가능 여부", "사진 저장공간 부족"))]
         from blog_pipeline.publishing.market import market_report
@@ -126,12 +133,15 @@ class TestLife(unittest.TestCase):
                          variable="상품 취소 범위", before="모두 취소하면 3만 원", after="한 건만 취소하면 1만 원",
                          decision="부분 취소라면 배송비부터 확인하세요", limits="한 판매자의 예시입니다",
                          reader_check="주문 내역에서 배송비를 찾아보세요", environment="fixture",
-                         command="compare", output="30000/10000")
+                         steps=["주문 내역에서 상품을 고르세요", "회수할 쿠폰 금액을 빼세요"],
+                         success="예상액과 실제 환불액이 일치하면 됩니다", fallback="다르면 판매자에게 문의하세요",
+                         deliverable="반품 비용 확인 순서", command="compare", output="30000/10000")
             save(f".local-drafts/life-proof/{day}.json", proof)
             source = dict(draft_id=day, publish_date=day, content_type="daily_news", format="lead-story-v1",
                           editorial=dict(search_demand=self.evidence, market_group=group, opening=proof["decision"]),
                           news=[dict(content=[dict(t="p", text=proof[k]) for k in
-                                    ("input", "variable", "before", "after", "limits", "reader_check")],
+                                    ("input", "variable", "before", "after", "limits", "reader_check", "deliverable", "success", "fallback")]
+                                    + [dict(t="ul", items=proof["steps"])],
                                      references=[dict(title="공식", url=self.evidence["official_url"])])])
             save(self.new["source"], source)
             check_selected(root, DAY, day, group, review, source_only=True)
@@ -140,6 +150,13 @@ class TestLife(unittest.TestCase):
                                                  publish_ready=True, tistory_category="똑똑한 소비"))
             html = root / f"docs/tistory/{day}.html"
             rendered = render_post(day, source)
+            for bad in (rendered.replace(proof["steps"][0], "누락"),
+                        rendered.replace(proof["fallback"], '<b hidden>'+proof["fallback"]+'</b>'),
+                        rendered.replace(proof["success"], ""), rendered.replace(proof["deliverable"], ""),
+                        rendered.replace("<li>", "<p>").replace("</li>", "</p>")):
+                html.write_text(bad)
+                with self.assertRaisesRegex(ValueError, "steps|deliverable"):
+                    prepare(root, {}, day, group, review)
             quote = proof["reader_check"]
             for replacement in ['<span hidden>'+quote+'</span>', '<script>'+quote+'</script>',
                                 '<span style="display: none">'+quote+'</span>', '<!--'+quote+'-->',
@@ -260,6 +277,24 @@ class TestLife(unittest.TestCase):
         market = self.new["market"]
         market["google_serp"]["results"][0].pop("finding")
         self.assertEqual(review_result(self.report, review)["reason"], "record_two_competitor_findings")
+
+    def test_missing_reader_or_strong_competitor_holds_only_that_candidate(self):
+        market = self.new["market"]
+        counter = market["counter_search"]
+        case = market["reader_case"]
+        for change in (dict(reader_case=None), dict(reader_case=dict(case, url="https://forum.org/t/1")),
+                       dict(counter_search=dict(counter, checked_on="2026-12-16")),
+                       dict(counter_search=dict(counter, covered=True)),
+                       dict(counter_search=dict(counter, query="비용 반품")),
+                       dict(counter_search=dict(counter, url=market["competitor_url"]+"?utm_source=abc"))):
+            weak = dict(self.new, external_demand=dict(self.evidence, question_url="https://community.org/2",
+                        question="쿠폰으로 결제한 상품도 반품할 수 있나요?"), market=dict(market, **change))
+            review = dict(snapshot="ref", reviews=[weak, self.new], rejected_new=self.rejected[:1])
+            result = review_result(self.report, review)
+            self.assertEqual(result["target"], self.new)
+            self.assertEqual(len(result["held"]), 1)
+            self.assertEqual(review_result(self.report, dict(review, reviews=[weak],
+                             rejected_new=self.rejected))["reason"], "weak_reader_value")
 
     def test_weak_topic_cannot_buy_a_win_with_popularity(self):
         market = self.new["market"]
