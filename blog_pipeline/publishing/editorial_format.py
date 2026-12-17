@@ -14,6 +14,15 @@ def is_lead_story(day):
     return isinstance(day, dict) and day.get("format") == LEAD_STORY_FORMAT
 
 
+def story_heading(day):
+    """A custom scene opens a single article. Keep archived layouts unchanged."""
+    if not is_lead_story(day) or day.get("content_type") == "project_log":
+        return ""
+    editorial = day.get("editorial")
+    value = editorial.get("story_heading") if isinstance(editorial, dict) else None
+    return " ".join(value.split()) if isinstance(value, str) else ""
+
+
 def lead_visual_kinds(images):
     if not isinstance(images, dict):
         return []

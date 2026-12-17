@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-12-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-12-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-17-adfit.html",
-  "source_sha256": "2e451c0f700288abf9266d858afaeaa14b04c846f0795b6c0bd74673dbdbc0cb",
-  "html_sha256": "370aa6a2d25c434ba4cf1c01e21a22eb5a21073c462f5f8d9abfe11fde309fff",
-  "adfit_sha256": "f2f49419d50e716d6fb860b3b8e2b3504b433765494168c182ceab7104315395",
+  "source_sha256": "62795282f3c51b684a5bd6c2690630be370351d78bc1adc74aec50ef74f2e401",
+  "html_sha256": "646b8a811c85625f8e991f289cb399122b3323e7d537c20607b5615d97d586d4",
+  "adfit_sha256": "f370e5e0c5d89d96a431edaa9acb460e1c4cc2364b15645facb09107bcbe8ef1",
   "image_assets": [
     {
       "kind": "cover",
@@ -65,12 +65,12 @@
     {
       "kind": "visual_1",
       "title": "본문 이해 이미지 1",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp",
-      "path": "docs/tistory/assets/2026-12-17/작은-글씨와-점-수.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp",
+      "path": "docs/tistory/assets/2026-12-17/숫자-판독-75.webp",
       "original_url": "",
-      "alt": "스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해",
+      "alt": "스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요.",
       "width": 1200,
-      "height": 800
+      "height": 480
     },
     {
       "kind": "visual_2",
@@ -85,12 +85,12 @@
     {
       "kind": "visual_3",
       "title": "본문 이해 이미지 3",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp",
-      "path": "docs/tistory/assets/2026-12-17/숫자-판독-75.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp",
+      "path": "docs/tistory/assets/2026-12-17/작은-글씨와-점-수.webp",
       "original_url": "",
-      "alt": "스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요.",
+      "alt": "스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해",
       "width": 1200,
-      "height": 480
+      "height": 800
     }
   ]
 }

@@ -1,22 +1,16 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">스캔 PDF를 5MB 이하로 줄여야 한다면 해상도를 유지한 채 JPEG 품질부터 조절해 보세요. 무료 프로그램 LibreOffice Draw에서 26쪽짜리 시험 문서를 열었어요. 300dpi, 품질 80으로 저장하니 10.29MB가 4.78MB로 줄었어요. 마지막 쪽의 옅은 숫자 5010.06도 읽혔어요.</p>
+    <p class="digest-lead">기껏 1MB 아래로 줄인 PDF를 두고 저는 4.78MB짜리를 골랐어요. 마지막 장의 소수점 하나 때문이에요.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EC%95%95%EC%B6%95-%EB%8C%80%ED%91%9C.webp" alt="스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 압축 롤러 사이를 지나는 서류 삽화" width="1200" height="630" loading="eager"></figure>
 
-  <section class="digest-project-aid" aria-label="30초 요약">
-  <p class="digest-section-label">디지털 생활</p>
-  <h2>30초 요약</h2>
-  <ul class="digest-bullet-list"><li>5MB 제한이라면 이 문서에서는 300dpi 사본으로 충분했어요.</li><li>2MB 제한이라면 150dpi 사본이 1.98MB로 들어왔어요.</li><li>75dpi 사본은 1MB도 안 됐지만 작은 금액을 자신 있게 읽기 어려웠어요.</li></ul>
-  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>dpi</dt><dd>여기서는 PDF로 내보낼 때 그림의 해상도를 정하는 설정이에요. 숫자를 낮추면 같은 종이 한 장을 더 적은 픽셀로 표현해요.</dd></div><div><dt>JPEG 품질</dt><dd>그림을 압축할 때 세부 묘사를 얼마나 남길지 정하는 값이에요. 품질 80이 파일 크기를 80%로 만든다는 뜻은 아니에요.</dd></div></dl></div>
-</section>
+  <h2 class="digest-news-heading">아랫줄은 얼마일까요?</h2>
 
-  <h2 class="digest-news-heading">원리를 쉽게 풀어보면</h2>
-  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
   <div class="digest-news-copy">
-    <p class="digest-blurb">서류를 올리려는데 ‘파일당 5MB 이하’라는 문구가 뜹니다. 한 파일로 내야 해서 쪼갤 수도 없다면, 먼저 두 가지 설정을 따로 살펴보세요.</p>
-    <div class="digest-full-content"><h4 class="digest-subheading">무료 LibreOffice Draw로 5MB에 맞추는 순서</h4><ul class="digest-bullet-list"><li>원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.</li><li>파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.</li><li>JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.</li><li>사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요.</li></ul><p>설정 창이 영어라면 File → Export As → Export as PDF → General → Images 순서예요. 제출처가 해상도나 파일 형식을 따로 정했다면 그 기준을 먼저 지키세요.</p><h4 class="digest-subheading">맥이라면 미리보기에서 한 번 더 선택할 수 있어요</h4><p>미리보기에서 파일 → 내보내기를 열고 Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요. 원본과 이름을 다르게 저장하면 두 파일을 나란히 열어 볼 수 있어요.</p><p>같은 문서에 macOS 기본 필터를 적용한 결과는 4.33MB였어요. 숫자는 읽혔지만 Draw의 300dpi 사본보다 조금 흐렸어요. 5MB까지 받는 곳이라면 글씨가 더 선명한 4.78MB 쪽을 고르겠어요.</p><h4 class="digest-subheading">해상도가 같은데 왜 용량이 절반이 됐을까?</h4><p>원본과 Draw 300dpi 사본의 첫 쪽 이미지는 모두 2,480 × 3,508픽셀이었어요. 그런데 PDF 안에서 그 그림이 차지한 크기는 약 384KiB에서 179KiB로 줄었어요. 같은 수의 픽셀을 다시 압축해 저장한 결과예요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp" alt="스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해" width="1200" height="800" loading="lazy"><figcaption>스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요. 숫자 8의 위쪽 빈칸이 어떻게 막히는지 보세요.</figcaption></figure><p>반면 해상도를 150dpi로 낮추면 가로와 세로에 들어가는 픽셀이 각각 절반 정도로 줄어요. 75dpi에서는 소수점처럼 작은 표시가 주변의 밝은 종이색과 섞여요. 나중에 화면을 키워도 사라진 획이 다시 생기지는 않아요.</p></div>
+    <p class="digest-blurb">직접 만든 26쪽짜리 스캔 PDF의 마지막 장이에요. 작은 파일부터 열어 볼게요. 아랫줄에서 빗금 왼쪽의 숫자를 읽어 보세요.</p>
+    <div class="digest-full-content"><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp" alt="스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요." width="1200" height="480" loading="lazy"><figcaption>스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요. 윗줄은 6포인트, 아랫줄은 조금 더 옅은 5포인트 글씨예요.</figcaption></figure><p>소수점은 어디에 찍혀 있나요? 눈에 보이는 대로 적어 두고, 조금 더 큰 파일에서 같은 자리를 보세요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-300.webp" alt="스캔 PDF의 300dpi 출력에서 작은 글씨를 확대한 결과. 윗줄은 진한 6포인트, 아랫줄은 옅은 5포인트예요. 아랫줄의 5010.06에서 점을 찾아보세요." width="1200" height="480" loading="lazy"><figcaption>스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요. 아랫줄의 5010과 06 사이에 작은 점이 보여요.</figcaption></figure><p>원본에 적힌 금액은 5010.06이에요. 이제 위 사진에서 소수점을 다시 찾아보세요. 정답을 알고 나면 어디를 봐야 할지 알지만, 서류를 처음 받는 사람에겐 그 힌트가 없어요.</p><h4 class="digest-subheading">해상도를 그대로 두고 5MB 안에 맞추는 법</h4><p>원본은 10.29MB였어요. 절반 넘게 줄이면서 작은 글씨를 남길 수 있을까요? 무료 프로그램 LibreOffice Draw에서 해상도를 그대로 두고 JPEG 품질을 80%로 맞추니 4.78MB가 됐어요.</p><ul class="digest-bullet-list"><li>원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.</li><li>파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.</li><li>JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.</li><li>사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요.</li></ul><p>설정 창이 영어라면 File → Export As → Export as PDF → General → Images 순서예요. 제출처가 해상도나 파일 형식을 따로 정했다면 그 기준을 먼저 지키세요.</p><h4 class="digest-subheading">맥의 미리보기로 줄이면 어떨까?</h4><p>미리보기에서 파일 → 내보내기를 열고 Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요. 원본과 이름을 다르게 저장하면 두 파일을 나란히 열어 볼 수 있어요.</p><p>같은 문서에 macOS 기본 필터를 적용한 결과는 4.33MB였어요. 숫자는 읽혔지만 Draw의 300dpi 사본보다 조금 흐렸어요. 5MB까지 받는 곳이라면 글씨가 더 선명한 4.78MB 쪽을 고르겠어요.</p></div>
   </div>
 </section>
 </article>

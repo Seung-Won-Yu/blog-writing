@@ -68,6 +68,7 @@
    같은 질문이 있으면 다음 신규 후보를 확인한다. 새 글 역할에 맞는 별도 결과가 없으면 확인된 공백의
    `demand_selected_refresh`를 수행한다. 최근 변화나 검색 수요를 꾸며 글 수를 채우지 않는다.
    review를 selection_worklist --check-review로 검사한다. 신규 SELECTED의 writing_brief를 읽고 LAB_MONTH의 집필·검증 절차를 따른다.
+   신규 글은 writing_brief.story_prompt에 맞춰 editorial.story_heading(첫 장면의 소제목)과 opening(35~110자)을 작성한다. LAB_MONTH의 도입 규칙을 우선한다. 검색한 글에서 문제를 보여 주는 순서를 참고하고 사실과 표현은 직접 구성한다.
    집필 후 LAB_MONTH의 steps·success·fallback·deliverable을 실제 본문에서 인용해 원고와 최종 HTML 모두 검사한다.
    미선정 종료는 외부 비교와 기존 글 공백 확인 후 EXHAUSTED일 때만 한다.
 6. 자사 관측을 근거로 선정한 경우에만 `import_search_demand --snapshot data/search_demand/실제관측일.json

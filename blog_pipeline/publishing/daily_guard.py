@@ -23,7 +23,7 @@ from .draft_identity import (
 from .editorial_format import image_kinds_for_day, is_lead_story, lead_visual_kinds
 from .editorial_quality import (
     COVER_VARIETY_POLICY_START,
-    EDITORIAL_LENGTH_RULES,
+    editorial_length_rules,
     PUBLISH_GATE_START,
     REVISIT_VALUE_POLICY_START,
     depth_policy_for,
@@ -1208,7 +1208,7 @@ def _source_preflight_diagnostics(source, identity):
             "minimum": minimum,
             "maximum": maximum,
         }
-        for key, (minimum, maximum) in EDITORIAL_LENGTH_RULES.items()
+        for key, (minimum, maximum) in editorial_length_rules(source).items()
     }
     visual = source.get("visual") if isinstance(source.get("visual"), dict) else {}
     briefs = visual.get("assets") if isinstance(visual.get("assets"), list) else []

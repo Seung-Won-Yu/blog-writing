@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from .editorial_format import story_heading
 from .reader_value import reader_value_reasons
 from ..collection.search_demand import source_demand_reasons
 
@@ -1205,12 +1206,18 @@ def _identity_reasons(source, identity):
     return []
 
 
+def editorial_length_rules(source):
+    if story_heading(source):
+        return dict(EDITORIAL_LENGTH_RULES, opening=(35, 110), story_heading=(5, 60))
+    return EDITORIAL_LENGTH_RULES
+
+
 def _editorial_reasons(source, identity):
     reasons = []
     editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else {}
     if any(
         not minimum <= len(plain(editorial.get(key))) <= maximum
-        for key, (minimum, maximum) in EDITORIAL_LENGTH_RULES.items()
+        for key, (minimum, maximum) in editorial_length_rules(source).items()
     ):
         reasons.append("quality_editorial")
     entities = editorial.get("entities")
@@ -2194,7 +2201,7 @@ def _reader_path_issues(source, identity):
         plain(editorial.get("opening")),
         *(
             [plain(value) for value in quick_summary if plain(value)]
-            if isinstance(quick_summary, list)
+            if isinstance(quick_summary, list) and not story_heading(source)
             else []
         ),
         *[_block_reader_text(block) for block in early_blocks],
@@ -2397,7 +2404,8 @@ def reader_access_scores(source, identity):
         understanding -= 2.0
     if _reader_hook_reasons(source, identity):
         understanding -= 2.0
-    if not 100 <= len(opening) <= 320:
+    minimum, maximum = editorial_length_rules(source)["opening"] if story_heading(source) else (100, 320)
+    if not minimum <= len(opening) <= maximum:
         understanding -= 2.0
     if _reader_path_issues(source, identity):
         understanding -= 2.0

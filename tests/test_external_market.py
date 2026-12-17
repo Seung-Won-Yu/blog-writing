@@ -179,7 +179,7 @@ class MarketTest(unittest.TestCase):
         source = dict(draft_id=draft, publish_date=str(DAY), content_type="automation_case",
                       content_label="개발·AI 인사이트", format="lead-story-v1",
                       editorial=dict(search_demand=item["external_demand"], opening=proof["decision"],
-                                     market_group="심화 IT"),
+                                     market_group="심화 IT", story_heading="호출 기록에 빠진 요청"),
                       verification=dict(mode="executed", source_urls=[proof["study_url"]]),
                       news=[dict(content=[dict(t="p", text=proof[k]) for k in
                                 ("input", "variable", "before", "after", "metric", "scope", "artifact", "limits", "deliverable", "success", "fallback")]

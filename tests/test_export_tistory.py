@@ -388,6 +388,21 @@ class SaturdayAutomationExportTests(unittest.TestCase):
             rendered.index("큐가 멈췄는데 러너는 온라인으로 보이는 이유"),
         )
 
+    def test_story_opens_with_evidence_before_recap_and_links(self):
+        from blog_pipeline.publishing.editorial_quality import editorial_length_rules
+        source = json.loads((Path(__file__).resolve().parents[1] / "data/days/2026-09-01.json").read_text())
+        self.assertEqual(editorial_length_rules(source)["opening"][0], 120)
+        source["editorial"]["story_heading"] = "사본 <두 장>의 차이"
+        self.assertEqual(editorial_length_rules(source)["opening"], (35, 110))
+        rendered = render_post("2026-09-01", source)
+        self.assertNotIn("원리를 쉽게 풀어보면", rendered)
+        targets = ["digest-lead", "사본 &lt;두 장&gt;의 차이", "digest-full-content", "digest-closing",
+                   "30초 요약", "용어 풀이", "digest-references", "digest-related-posts"]
+        positions = [rendered.index(name) for name in targets]
+        self.assertEqual(positions, sorted(positions))
+        for name in ("digest-closing-copy", "digest-project-aid", "digest-references"):
+            self.assertEqual(rendered.count(name), 1)
+
     def test_curiosity_post_uses_an_explainer_entry_instead_of_news_labels(self):
         source = json.loads(
             (

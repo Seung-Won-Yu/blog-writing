@@ -11,6 +11,7 @@ from http.client import HTTPException
 
 from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
+from .editorial_format import story_heading
 from .writing import check_copy, editing_notes
 from .market import TARGETS, IT_GROUP, LIFETIMES
 from ..collection.search_demand import LIFE_START
@@ -101,6 +102,8 @@ def check_selected(root, day, draft, group, review, *, source_only=False):
             or source.get("editorial", {}).get("market_group") != group
             or source.get("editorial", {}).get("search_demand") != selected["external_demand"]):
         raise ValueError("선정한 질문·공식 근거와 원고의 editorial.search_demand, market_group 및 원고 ID·날짜를 대조하세요.")
+    if not story_heading(source):
+        raise ValueError("신규 원고의 editorial.story_heading에 첫 장면의 소제목을 넣으세요.")
     if group == IT_GROUP:
         verification = source.get("verification", {})
         expected_mode = "executed" if market["evidence_mode"] == "run" else "source_research"

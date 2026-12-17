@@ -3,6 +3,7 @@ from datetime import date
 from html.parser import HTMLParser
 import re
 
+from .editorial_format import story_heading
 from .public_article import VOID
 
 
@@ -25,13 +26,24 @@ LIFE_QUESTIONS = (
 )
 
 
+def story_prompt(market):
+    """Vary the route into the evidence. Do not supply sentences to paste."""
+    if market["track"] == "experiment":
+        return "같은 입력에서 선택이 갈리는 장면을 연다. 독자가 먼저 차이를 찾아본 뒤 원인과 설정을 확인하게 한다."
+    if market["track"] == "it":
+        if market["evidence_mode"] == "research":
+            return "연구의 지표와 개발자의 실제 판단이 갈리는 과제를 연다. 원문의 조건을 보여 주고 팀에서 확인할 반례로 끝낸다."
+        return "로그에는 성공으로 남았지만 결과가 달랐던 사례 등 실제 과제로 시작한다. 재현 과정과 다음 실행의 판정법을 연결한다."
+    return "독자가 멈춘 화면에서 바로 취할 행동을 먼저 짚고, 조건 하나가 바뀌면 선택이 달라지는 사례를 이어 간다."
+
+
 def writing_brief(item):
     market = item["market"]
     evidence = item["external_demand"]
     angle = market.get("agent_field") if market["track"] == "it" else market["track"]
     brief = dict(question=evidence["question"], missing_answer=market["gap"],
                  comparison=market["comparison"], verify=market["test_plan"],
-                 reader_tool=market["reader_result"], angle=ANGLES[angle],
+                 reader_tool=market["reader_result"], angle=ANGLES[angle], story_prompt=story_prompt(market),
                  official_url=evidence["official_url"])
     brief["competition"] = [{"url": row["url"], "finding": row["finding"]}
                             for row in market["google_serp"]["results"] if row.get("finding")]
@@ -81,6 +93,12 @@ def editing_notes(source, market=None):
             seen.add(key)
     if any(len(compact(s)) > 65 for s in re.split(r"(?<=[.!?。！？])\s+", opening)):
         notes.append("첫 문단에 긴 문장이 있습니다. 선택과 이유를 모바일에서 한 호흡씩 읽을 수 있게 나눠 보세요.")
+    scene = story_heading(source)
+    if scene:
+        if len(re.findall(r"\d+(?:[.,]\d+)*", opening)) >= 4:
+            notes.append("도입에 숫자가 몰렸습니다. 선택을 바꾸는 값만 남기고 나머지 설정과 측정값은 비교 장면으로 옮기세요.")
+        if compact(scene).rstrip("?!。") in {compact(headline).rstrip("?!。"), compact(opening).rstrip("?!。")}:
+            notes.append("첫 소제목이 제목이나 도입과 겹칩니다. 독자가 다음에 볼 구체적인 단서를 짚어 주세요.")
     if market:
         promise = compact(headline + market["reader_result"])
         blocks = [block for article in source.get("news", []) for block in article.get("content", [])]

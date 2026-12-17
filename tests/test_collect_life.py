@@ -144,6 +144,10 @@ class TestLife(unittest.TestCase):
                                     + [dict(t="ul", items=proof["steps"])],
                                      references=[dict(title="공식", url=self.evidence["official_url"])])])
             save(self.new["source"], source)
+            with self.assertRaisesRegex(ValueError, "story_heading"):
+                check_selected(root, DAY, day, group, review, source_only=True)
+            source["editorial"]["story_heading"] = "한 개만 돌려보내면 얼마가 남을까?"
+            save(self.new["source"], source)
             check_selected(root, DAY, day, group, review, source_only=True)
             self.assertFalse((root / "docs").exists())
             save(f"docs/tistory/{day}.json", dict(draft_id=day, title="반품 배송비", publish_date=day,

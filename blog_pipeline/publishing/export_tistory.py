@@ -32,7 +32,7 @@ from .draft_identity import (
     regular_schedule_for_identity,
     resolve_draft_identity,
 )
-from .editorial_format import image_kinds_for_day, is_lead_story
+from .editorial_format import image_kinds_for_day, is_lead_story, story_heading
 from .editorial_quality import (
     estimate_read_minutes as estimate_editorial_read_minutes,
     policy_active,
@@ -666,7 +666,7 @@ def build_related_posts(related_posts):
 
 
 def build_project_reader_aid(day):
-    """Render a plain-language on-ramp before a regular post gets technical."""
+    """Render the plain-language summary and glossary, placed by the article layout."""
     access = day.get("reader_access") if isinstance(day.get("reader_access"), dict) else {}
     quick_summary = access.get("quick_summary") if isinstance(access.get("quick_summary"), list) else []
     glossary = access.get("glossary") if isinstance(access.get("glossary"), list) else []
@@ -696,9 +696,10 @@ def build_project_reader_aid(day):
     )
     episode = day.get("episode")
     episode_label = f" · {episode}편" if isinstance(episode, int) and episode > 0 else ""
+    glossary_title = "용어 풀이" if story_heading(day) else "먼저 알아둘 말"
     glossary_html = (
         '<div class="digest-project-glossary">'
-        '<h3>먼저 알아둘 말</h3>'
+        f'<h3>{glossary_title}</h3>'
         f"<dl>{glossary_rows}</dl></div>"
         if glossary_rows
         else ""
@@ -998,13 +999,25 @@ def render_post(draft_id, day):
             or content_type == "project_log"
             else f'    <p class="digest-kicker">{esc(date_text)} · 약 {estimate_read_minutes(day)}분</p>\n'
         )
+        scene = story_heading(day)
+        if scene:
+            section_heading = scene
+            lead_options.update(show_item_title=False)
         section_heading_html = (
             f'  <h2 class="digest-news-heading">{esc(section_heading)}</h2>\n'
             if section_heading
             else ""
         )
         reader_aid_html = build_project_reader_aid(day)
-        if content_type == "project_log":
+        if scene:
+            # Keep the closing next to the story, before recap, citations and related links.
+            detail_html = "\n\n".join(part for part in (
+                section_heading_html.rstrip(),
+                build_lead_news_section(dict(lead_story, references=[]), images, analysis_label, **lead_options),
+                build_closing_section(editorial), reader_aid_html,
+                build_reference_section(lead_story.get("references")),
+            ) if part)
+        elif content_type == "project_log":
             detail_html = (
                 f"  {reader_aid_html}\n\n  "
                 f"{build_project_log_section(lead_story, images)}"
@@ -1019,7 +1032,7 @@ def render_post(draft_id, day):
                 if reader_aid_html
                 else lead_html
             )
-        closing_html = "" if content_type == "project_log" else build_closing_section(editorial)
+        closing_html = "" if scene or content_type == "project_log" else build_closing_section(editorial)
         rendered = f"""<article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
 {kicker_html}    <p class="digest-lead">{inline_markup(lead)}</p>
@@ -1034,7 +1047,7 @@ def render_post(draft_id, day):
   {closing_html}
 </article>
 """
-        if content_type == "project_log":
+        if scene or content_type == "project_log":
             return rendered.replace("\n  \n</article>\n", "\n\n</article>\n")
         return rendered
     return f"""<article class="daily-digest-post" data-digest-version="2">

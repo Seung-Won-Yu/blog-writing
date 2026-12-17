@@ -60,6 +60,14 @@ class ReaderDecisionTests(unittest.TestCase):
         self.assertEqual(len(editing_notes(dict(editorial=repeated))), 3)
         self.assertEqual(repeated["action"], sentence)
 
+    def test_story_flags_repeated_heading_and_crowded_settings(self):
+        editorial = dict(headline="작은 숫자가 보일까요?", story_heading="작은 숫자가 보일까요",
+                         opening="총 26쪽을 300dpi 품질 80으로 저장하니 10.29MB가 4.78MB가 됐어요.")
+        source = dict(format="lead-story-v1", editorial=editorial)
+        self.assertEqual(len(editing_notes(source)), 2)
+        editorial.update(story_heading="금액을 읽어 보세요", opening="0.76MB와 4.78MB 모두 5MB 안에 들어왔어요.")
+        self.assertEqual(editing_notes(source), [])
+
     def test_review_the_actual_reader_promise(self):
         market = dict(reader_result="결과표와 예제 코드를 함께 싣는다.", track="it", evidence_mode="research")
         blocks = []
