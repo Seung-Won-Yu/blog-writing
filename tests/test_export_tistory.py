@@ -401,11 +401,11 @@ class SaturdayAutomationExportTests(unittest.TestCase):
 
     def test_story_opens_with_evidence_before_recap_and_links(self):
         from blog_pipeline.publishing.editorial_quality import editorial_length_rules
-        source = json.loads((Path(__file__).resolve().parents[1] / "data/days/2026-09-01.json").read_text())
+        source = json.loads((Path(__file__).resolve().parents[1] / "data/days/2026-09-22.json").read_text())
         self.assertEqual(editorial_length_rules(source)["opening"][0], 120)
         source["editorial"]["story_heading"] = "사본 <두 장>의 차이"
         self.assertEqual(editorial_length_rules(source)["opening"], (35, 110))
-        rendered = render_post("2026-09-01", source)
+        rendered = render_post("2026-09-22", source)
         self.assertNotIn("원리를 쉽게 풀어보면", rendered)
         targets = ["digest-lead", "사본 &lt;두 장&gt;의 차이", "digest-full-content", "digest-closing",
                    "30초 요약", "용어 풀이", "digest-references", "digest-related-posts"]
@@ -418,11 +418,11 @@ class SaturdayAutomationExportTests(unittest.TestCase):
         source = json.loads(
             (
                 Path(__file__).resolve().parents[1]
-                / "data/days/2026-09-01.json"
+                / "data/days/2026-09-22.json"
             ).read_text(encoding="utf-8")
         )
 
-        rendered = render_post("2026-09-01", source)
+        rendered = render_post("2026-09-22", source)
 
         self.assertIn("원리를 쉽게 풀어보면", rendered)
         self.assertIn(

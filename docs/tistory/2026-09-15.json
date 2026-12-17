@@ -22,7 +22,7 @@
     "비행기 모드",
     "1분 확인"
   ],
-  "meta_description": "산길에서 휴대폰의 데이터 표시가 사라졌는데도 지도 위 파란 점이 따라올 때가 있다. 인터넷이 없으면 위치도 모를 것 같지만 GPS 수신기는 위성의 일방향 전파만으로 좌표를 계산한다. 이 글은 오프라인… GPS 수신기는 여러 위성의 위치와 송신 시각으로 거리와 시계 오차를 풀어 좌표를…",
+  "meta_description": "산길에서 휴대폰 데이터가 끊겼는데 지도 위 파란 점은 따라와요. GPS는 인터넷 없이도 위치를 계산할 수 있어요. 그럼 돌아오는 길도 알려 줄까요? 좌표를 종이에 적어 줄 수는 있어도, 빈 종이에 등산로가 저절로 그려지지는 않죠. 휴대폰에서도 내 위치는 잡혔…",
   "key_summary": [
     "1. GPS가 위성 시간으로 위치를 계산하고 오프라인 지도와 결합하는 원리",
     "직접 얻는 결과: GPS 좌표 계산이 위성의 시간 신호로 작동하는 원리, 네 번째 위성이 필요한 이유, 지도·경로·교통 정보가 인터넷 데이터인 경계를 이해한다."
@@ -37,7 +37,7 @@
     "추천 제목: GPS는 인터넷 없이 어떻게 위치를 찾을까? 위성 신호와 오프라인 지도의 원리"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 7,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-15-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-15-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-15-adfit.html",
-  "source_sha256": "9044711fe81782fecf617b5e75e8f0e4d600043f43f1bc5871e3a8f6dc0312fb",
-  "html_sha256": "2495632f434915f4f1d340443d10cd2a1f01a2877d6ef3351035706d921da893",
-  "adfit_sha256": "ca8e5d3ba5e492f1596c7e2faed007dcc62a4dd3ae7d46259d23ce89c4c2fc0a",
+  "source_sha256": "988c27295f9399f006d158e19c4aa503f7c506af0d541040453e78c2e18d3f43",
+  "html_sha256": "436d41290a18c7e148a2cfd3e2796b54ab93e2f6c49e9e47113f97e63cd9a891",
+  "adfit_sha256": "3b03e31f19ea64eeb1a37c73d943b3ebec89f8d2dad6158e561b6f064842f9f2",
   "image_assets": [
     {
       "kind": "cover",

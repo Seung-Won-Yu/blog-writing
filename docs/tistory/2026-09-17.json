@@ -21,7 +21,7 @@
     "외장 저장장치",
     "파일 보호"
   ],
-  "meta_description": "발표 자료를 USB에 복사했습니다. 창도 닫혔고 바쁘기도 해서 그냥 뽑으려는데, 예전에 들은 말이 떠오릅니다. “그러다 파일 다 날아간다.” 그런데 주변 사람들은 늘 그냥 뽑고도 멀쩡합니다. 둘 중… USB 제거 정책과 진행 중인 저장을 구분하면 위험한 실험 없이 분리 시점을 판단할…",
+  "meta_description": "발표 직전에 마지막 슬라이드의 날짜를 고쳤어요. USB에 다시 복사하고 이제 뽑으려는데 ‘사용 중’이래요. 복사 창은 벌써 사라졌는데요. 최근 문서에서 열면 컴퓨터에 있는 원본이 열릴 수 있어요. 파일 탐색기에서 USB 드라이브를 직접 찾아 들어가…",
   "key_summary": [
     "1. USB 제거 정책과 저장 진행 상태의 경계",
     "직접 얻는 결과: USB를 그냥 뽑았다고 항상 파일이 망가지는 것은 아니다. 하지만 쓰는 도중 분리하면 자료를 잃을 수 있으므로 복사와 저장을 끝내고 꺼내기 완료를 확인한다."
@@ -36,7 +36,7 @@
     "추천 제목: USB 그냥 뽑아도 될까? 안전하게 제거가 필요한 이유"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-17-adfit.html",
-  "source_sha256": "aac4a412664ba736d8f4d4f14b9c82147de7d8fd66bd85696fe89030af3d481d",
-  "html_sha256": "927576796896c651b7f04b0d09e274b34e225fdf433565b0451479a54da558df",
-  "adfit_sha256": "e19f9b1e468b3f4f8d3dd7a2384f7aacb231ee92481e2dd1f8a6a544a5140c8b",
+  "source_sha256": "89135e9d75eda43ac25c8e8dbeda1571735a4c8371de0fc783341be6276ca1d3",
+  "html_sha256": "ab1b62a9686c68221fc8af0018c8c0e5f036fb7d7a21e445b506be3fc4ed5ed5",
+  "adfit_sha256": "0bcfda5976cd6891a810f0e99dea9a4e446daaa5b548bf6fff18290c51d5434a",
   "image_assets": [
     {
       "kind": "cover",

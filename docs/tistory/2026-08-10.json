@@ -6,6 +6,7 @@
     "운영 환경으로 들어가기 직전, 출처가 다른 소프트웨어 부품 상자를 검사대에서 여는 장면: 몇 분 만에 완성된 앱 상자 안…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-10",
   "publish_date": "2026-08-10",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "GitHub Copilot",
     "개발 자동화 보안"
   ],
-  "meta_description": "‘간단한 내부 도구 하나 만들어 줘’라고 부탁했는데, 잠시 뒤에는 프레임워크와 패키지 수십 개, 컨테이너 이미지, 배포 설정까지 생겨 있다. 화면이 잘 뜬다는 사실만 보면 성공이다. 하지만 누가 어떤… ITWorld Korea는 AI 에이전트가 개발 속도를 높이는 동안 조직이 선택하지…",
+  "meta_description": "사내 대시보드에 CSV 다운로드 버튼 하나를 부탁했어요. AI 코딩 에이전트가 올린 변경을 보니 파일은 잘 내려받아져요. 그런데 배포 설정까지 바뀌어 있네요. 연습용 화면에는 상품명과 재고 수량이 세 줄 있어요. 화면의 목록을 그대로 파일로 저장하면 끝나는 요청이에요.…",
   "key_summary": [
     "1. AI 코딩 에이전트가 만든 앱, 의존성과 권한을 추적하지 못하면 프로덕션 위험으로 이어진다",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 에이전트가 만든 변경을 패키지 출처, 네트워크 허용 목록, 작업별 최소 권한, 사람의 배포 승인으로 나눠 확인하고 프로토타입이 운영 서비스가 되기 전에 통제 지점을 만들…"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 12,
+  "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-10.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-10-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-10-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-10-adfit.html",
-  "source_sha256": "343113cf8015bf72e6eedae7bad1e8ff7961d8ddf49d01151d4dc229d55a565d",
-  "html_sha256": "39b74de0673f795e184333eb79798be6e3f6646a4c1f92ee9cc16c80471aa317",
-  "adfit_sha256": "4910a1143267aea9acea48f91b5b3a9b92fb9795435c3cecec0a3f07b61165d4",
+  "source_sha256": "93e0b14ca49187c88ce093eb2ea3c8c3a9fc8123e82d7649db1b5ad0f345645c",
+  "html_sha256": "c015588bd40fa0b8054be9eba097546722f076f08239daaafac2bd16747e8e73",
+  "adfit_sha256": "b7d5ff465ed6c2d505d98d889c22e07319a14f68943df208c9b610b0c176d960",
   "image_assets": [
     {
       "kind": "cover",

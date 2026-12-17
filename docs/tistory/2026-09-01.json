@@ -22,7 +22,7 @@
     "웹사이트 오류",
     "정적 파일 버전"
   ],
-  "meta_description": "웹사이트가 업데이트됐다는 안내를 받았는데 내 화면만 글자와 버튼이 어긋나 보일 때가 있다. 서버가 아직 고장 났다고 생각하기 쉽지만, 브라우저가 어제 받은 화면 조각을 다시 쓰는 중일 수 있다. 캐시… 브라우저는 저장된 응답의 사용 기한과 검증표를 확인하며, 캐시 삭제는 오래된 로컬…",
+  "meta_description": "친구가 보내 준 예매 링크를 열었어요. 친구 화면엔 좌석 선택 버튼이 있는데 제 화면에선 날짜 밑에 반쯤 가려져요. 같은 URL인데 왜 다를까요? 예매 대기열에 들어가기 전, 공연 소개 페이지에서 겪는 상황으로 가정할게요. 대기 중이거나 결제를 진행하고 있…",
   "key_summary": [
     "1. 브라우저 캐시 삭제와 HTTP 재검증의 원리",
     "직접 얻는 결과: 브라우저가 같은 URL의 응답을 저장하고 다시 쓰는 원리, ETag 재검증, 캐시 삭제가 통하는 문제와 통하지 않는 문제를 구분할 수 있다."
@@ -37,7 +37,7 @@
     "추천 제목: 브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 7,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-01-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-01-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-01-adfit.html",
-  "source_sha256": "e84e5bc445fc6363e7baa5b2567abff0978c0e78f5fb6f80c94fc102aa65fc00",
-  "html_sha256": "873a9da215c97ab6706dee406ddcd693c590b0c95dac9da5bfa464d700ac83c6",
-  "adfit_sha256": "35be08b82ac9654e726cc11fc1f308b6bf8074023a6d7d4b63d6291a88f73307",
+  "source_sha256": "6f1f1a92ee3f9af8a67f22e3cef451ba8dc764c9c2ded22428d4ebdf932906b6",
+  "html_sha256": "63c257d4a87004e9b0ba786c2067f30f023b1d15b3cd9ce309a1672ce8e4734d",
+  "adfit_sha256": "72121bf6128d370e02aa67121d0123b73bd3a58b046802ddc80574cabf9ee84f",
   "image_assets": [
     {
       "kind": "cover",

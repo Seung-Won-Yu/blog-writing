@@ -22,7 +22,7 @@
     "스마트폰 카메라",
     "1분 실험"
   ],
-  "meta_description": "카페 테이블의 QR코드가 찢어지고 커피 얼룩까지 묻었는데도 메뉴가 열릴 때가 있다. 검은 칸 하나하나가 주소라면 일부가 사라진 순간 읽지 못해야 할 것 같다. QR코드는 원래 데이터와 함께 복구용 여… QR코드는 데이터 코드워드에 오류 정정 코드워드를 더하고 세 모서리의 위치 표시 무…",
+  "meta_description": "카페 메뉴판의 QR코드에 커피가 튀었는데도 주문 화면이 떠요. 그런데 새로 인쇄한 QR코드는 멀쩡해 보이는데 왜 안 읽힐까요? 검은 칸 몇 개가 가려져도 휴대폰은 빠진 내용을 계산해서 되찾을 수 있어요. 그런데 코드가 어디 있는지부터 못…",
   "key_summary": [
     "1. QR코드가 손상된 칸을 복원하고 위치를 찾는 원리",
     "직접 얻는 결과: QR코드가 데이터와 오류 정정용 여분 정보를 함께 저장하는 원리, 위치 표시 무늬의 역할, 복원률을 손상 면적으로 오해하면 안 되는 이유를 이해한다."
@@ -37,7 +37,7 @@
     "추천 제목: QR코드 오류 정정 원리: 일부가 찢어져도 왜 인식될까?"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 6,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-08-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-08-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-08-adfit.html",
-  "source_sha256": "c6df43a3f12c068a70f17abb5d9c6905e975a9d09add35ef2d7c3532561767ac",
-  "html_sha256": "07de32635ba6cfcb9685504ed3b586ba69b0dbc28e96dce6bf5c18be17a0ac93",
-  "adfit_sha256": "97bf5d3d6e11c594a6f54fc19d4834e3f998a0af9595d63fdab2e20038c806b4",
+  "source_sha256": "7e171bc3c66d1e9ab786acc7964bf909ee2e8459e59263367de6c03f15333d3b",
+  "html_sha256": "773c2bb0fcc4fa9b79935c8d4e2ed835d562bba9036979eb424740e5817273f1",
+  "adfit_sha256": "8a933dc77367e6eae1b5b21a7c1730dd65805c3d2de55f35d05e02cfc8070609",
   "image_assets": [
     {
       "kind": "cover",
