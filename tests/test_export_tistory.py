@@ -414,6 +414,17 @@ class SaturdayAutomationExportTests(unittest.TestCase):
         for name in ("digest-closing-copy", "digest-project-aid", "digest-references"):
             self.assertEqual(rendered.count(name), 1)
 
+    def test_story_preserves_attribution_on_current_guides_and_groups_legacy_sources(self):
+        days = Path(__file__).resolve().parents[1] / "data/days"
+        for day, inline in [("2026-08-10", False), ("2026-12-16", True)]:
+            with self.subTest(day=day):
+                source = json.loads((days / f"{day}.json").read_text(encoding="utf-8"))
+                rendered = render_post(day, source)
+                self.assertNotIn('class="digest-kicker"', rendered)
+                self.assertEqual('class="digest-source"' in rendered, inline)
+                self.assertIn('class="digest-references"', rendered)
+                self.assertIn(source["news"][0]["url"], rendered)
+
     def test_curiosity_post_uses_an_explainer_entry_instead_of_news_labels(self):
         source = json.loads(
             (
