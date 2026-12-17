@@ -46,6 +46,14 @@ def writing_brief(item):
                  comparison=market["comparison"], verify=market["test_plan"],
                  reader_tool=market["reader_result"], angle=ANGLES[angle], story_prompt=story_prompt(market),
                  official_url=evidence["official_url"])
+    brief["author_voice"] = (
+        "editorial.greeting에 하루의 생활연구소 필자의 짧은 인사, opening에 독자가 막힌 상황과 첫 판단, "
+        "bridge에 왜 이 근거를 골랐는지 쓴다. 본문에서는 독자가 직접 볼 단서를 짚고 마지막에 그 단서로 처음의 고민을 풀어 준다. "
+        "직전 글과 같은 인사·질문·맺음말을 복제하지 않는다. "
+        + ("연구진의 관찰과 개발자로서 권할 검증을 구별한다. 직접 사용한 경험을 꾸미지 않는다."
+           if market.get("evidence_mode") == "research" else
+           "직접 해 본 일은 기록이 있는 범위에서만 1인칭으로 설명한다. 가정한 상황은 예시로 밝힌다.")
+    )
     brief["competition"] = [{"url": row["url"], "finding": row["finding"]}
                             for row in market["google_serp"]["results"] if row.get("finding")]
     brief["story_plan"] = {
@@ -90,7 +98,8 @@ def editing_notes(source, market=None):
     notes = []
     if headline and compact(opening).startswith(compact(headline)):
         notes.append("첫 문장이 제목을 반복합니다. 답이나 선택 조건부터 시작해 보세요.")
-    parts = [opening, editorial.get("closing", ""), editorial.get("action", "")]
+    parts = [editorial.get("greeting", ""), opening, editorial.get("bridge", ""),
+             editorial.get("closing", ""), editorial.get("action", "")]
     seen = set()
     for part in parts:
         for sentence in re.split(r"(?<=[.!?。！？])\s+", part or ""):
@@ -102,8 +111,10 @@ def editing_notes(source, market=None):
         notes.append("첫 문단에 긴 문장이 있습니다. 선택과 이유를 모바일에서 한 호흡씩 읽을 수 있게 나눠 보세요.")
     scene = story_heading(source)
     if scene:
+        if editorial.get("greeting") and re.match(r"안녕|반갑습니다", opening):
+            notes.append("인사가 겹칩니다. opening은 바로 독자의 상황으로 이어 주세요.")
         if re.search(r"(?:기껏|애써|굳이).{1,65}(?:골랐|택했|선택했|버렸)", opening):
-            notes.append("작성자의 선택만으로 시작합니다. 독자가 무슨 일을 하다 어떤 조건에 막혔는지 첫 문장만 읽고 알 수 있는지 확인하세요.")
+            notes.append("작성자의 선택만으로 시작합니다. 독자가 무슨 일을 하다 어떤 조건에 막혔는지 인사 다음 문장만 읽고 알 수 있는지 확인하세요.")
         if len(re.findall(r"\d+(?:[.,]\d+)*", opening)) >= 4:
             notes.append("도입에 숫자가 몰렸습니다. 선택을 바꾸는 값만 남기고 나머지 설정과 측정값은 비교 장면으로 옮기세요.")
         if compact(scene).rstrip("?!。") in {compact(headline).rstrip("?!。"), compact(opening).rstrip("?!。")}:
@@ -119,7 +130,7 @@ def editing_notes(source, market=None):
                 notes.append("실행 예제를 약속했습니다. 복사할 코드와 예상 출력을 확인하세요.")
         if market.get("track") == "it" and market.get("evidence_mode") == "research":
             prose = " ".join(filter(None, parts + [b.get("text") for b in blocks if b.get("t") == "p"]))
-            if re.search(r"직접\s*(?:돌려|실행|실험|측정|테스트)|제가\s*(?:돌린|실행한|측정한)", prose):
+            if re.search(r"직접\s*(?:돌려|실행|실험|측정|테스트)|(?:제가|저는)\s*(?:돌린|실행한|측정한|돌려|실험해|측정해|써\s*봤)", prose):
                 notes.append("연구 해설입니다. 누가 측정했는지 밝히고 연구 결과와 독자에게 제안하는 실험을 구분하세요.")
     return notes
 
@@ -131,6 +142,7 @@ class ReaderCopy(HTMLParser):
         super().__init__()
         self.stack = []
         self.blocks = []
+        self.intro = []
         self.lead = []
         self.has_lead = False
         self.links = set()
@@ -155,7 +167,11 @@ class ReaderCopy(HTMLParser):
                 role = "summary"
             elif "digest-references" in classes:
                 role = "references"
+            elif tag == "p" and ("digest-greeting" in classes or "digest-bridge" in classes):
+                role = "greeting" if "digest-greeting" in classes else "bridge"
+                self.intro.append((role, []))
             elif tag == "p" and "digest-lead" in classes and not self.has_lead:
+                self.intro.append(("lead", self.lead))
                 role = "lead"
                 self.has_lead = True
         if tag not in VOID:
@@ -190,6 +206,9 @@ class ReaderCopy(HTMLParser):
                 self.formats["steps"].add(len(self.blocks))
             if {"pre", "code"} <= tags:
                 self.formats["code"].add(len(self.blocks))
+        if role in {"greeting", "bridge"}:
+            self.intro[-1][1].append(data)
+            return
         if role == "lead":
             self.lead.append(data)
         if not self.blocks:
@@ -243,8 +262,25 @@ def check_reader_path(copy, proof, case):
         raise ValueError("선정한 deliverable의 문구와 형식을 본문에 포함하세요.")
 
 
-def check_copy(html, proof, official_url=None, *, reader_case=None, require_plan=False):
+def check_intro(copy, editorial):
+    """Check presence and order without prescribing a stock greeting or judging tone."""
+    expected = []
+    for key, limit in (("greeting", 60), ("bridge", 130)):
+        value = editorial.get(key)
+        if not isinstance(value, str) or not value.strip() or len(" ".join(value.split())) > limit:
+            raise ValueError(f"editorial.{key}에 {limit}자 이내의 짧은 문단을 작성하세요.")
+        expected.append(compact(value))
+    if [role for role, _ in copy.intro] != ["greeting", "lead", "bridge"]:
+        raise ValueError("인사, 독자의 상황과 첫 판단, 근거로 이어지는 문단 순서를 확인하세요.")
+    greeting, lead, bridge = [compact("".join(text)) for _, text in copy.intro]
+    if [greeting, bridge] != expected or len({greeting, lead, bridge}) != 3:
+        raise ValueError("인사와 비교 이유가 원고와 일치하고 서로 다른 문단인지 확인하세요.")
+
+
+def check_copy(html, proof, official_url=None, *, reader_case=None, require_plan=False, intro=None):
     copy = ReaderCopy(html)
+    if intro is not None:
+        check_intro(copy, intro)
     if official_url and official_url not in copy.links:
         raise ValueError("공식 근거를 실제 링크로 추가하세요.")
     if proof["track"] == "it" and proof["study_url"] not in copy.links:

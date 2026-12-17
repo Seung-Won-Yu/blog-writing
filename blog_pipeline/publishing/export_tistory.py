@@ -1000,7 +1000,14 @@ def render_post(draft_id, day):
             else f'    <p class="digest-kicker">{esc(date_text)} · 약 {estimate_read_minutes(day)}분</p>\n'
         )
         scene = story_heading(day)
+        greeting = bridge = ""
         if scene:
+            # Keep the author's voice out of search descriptions and the decision paragraph.
+            if plain(editorial.get("greeting")):
+                # The skin styles a direct first <p> as a category label.
+                greeting = f'    <div class="digest-author"><p class="digest-greeting">{esc(plain(editorial["greeting"]))}</p></div>\n'
+            if plain(editorial.get("bridge")):
+                bridge = f'\n    <p class="digest-bridge">{esc(plain(editorial["bridge"]))}</p>'
             section_heading = scene
             lead_options.update(show_item_title=False)
         section_heading_html = (
@@ -1035,7 +1042,7 @@ def render_post(draft_id, day):
         closing_html = "" if scene or content_type == "project_log" else build_closing_section(editorial)
         rendered = f"""<article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-{kicker_html}    <p class="digest-lead">{inline_markup(lead)}</p>
+{kicker_html}{greeting}    <p class="digest-lead">{inline_markup(lead)}</p>{bridge}
   </section>
 
   {build_editorial_image(images.get("cover"), "cover")}

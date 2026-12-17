@@ -13,6 +13,26 @@ class ReaderDecisionTests(unittest.TestCase):
                      '<p><b>100</b> KB인 원본과 50&nbsp;KB인 사본을 비교했습니다.</p>'
                      '<p>이 자료에만 해당합니다. 가장 작은 숫자를 읽어 보세요.</p>')
 
+    def test_warm_intro_is_separate_from_the_decision_and_evidence(self):
+        intro = dict(greeting="안녕하세요. 하루의 생활연구소입니다.", bridge="같은 쪽의 작은 숫자를 살펴볼까요?")
+        greeting = '<p class="digest-greeting">' + intro["greeting"] + '</p>'
+        bridge = '<p class="digest-bridge">' + intro["bridge"] + '</p>'
+        html = greeting + self.html.replace("</p>", "</p>" + bridge, 1)
+        check_copy(html, self.proof, intro=intro)
+        for bad in (html.replace(greeting, ""), html.replace(bridge, ""),
+                    html.replace(greeting, greeting.replace("<p ", "<p hidden ")),
+                    html.replace(bridge, "").replace(greeting, greeting + bridge), greeting + html):
+            with self.assertRaisesRegex(ValueError, "인사"):
+                check_copy(bad, self.proof, intro=intro)
+        with self.assertRaisesRegex(ValueError, "before"):
+            check_copy(html, dict(self.proof, before=intro["bridge"]), intro=intro)
+        with self.assertRaisesRegex(ValueError, "bridge"):
+            check_copy(html, self.proof, intro=dict(intro, bridge="가" * 131))
+
+    def test_research_voice_catches_an_unverified_first_person_transition(self):
+        source = dict(editorial=dict(bridge="제가 써 봤어요."))
+        self.assertTrue(editing_notes(source, dict(reader_result="실험", track="it", evidence_mode="research")))
+
     def test_a_partial_number_is_not_a_result(self):
         check_copy(self.html, self.proof)
         for n in ("1100", "1,100", "0.100", "−100", "-100"):

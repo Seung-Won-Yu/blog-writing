@@ -162,6 +162,7 @@ class MarketTest(unittest.TestCase):
         result = review_result(worklist(self.plan, DAY, root=self.root), review)
         self.assertEqual(result["status"], "SELECTED")
         self.assertIn("오호출", result["writing_brief"]["angle"])
+        self.assertIn("greeting", result["writing_brief"]["author_voice"])
         self.assertEqual(result["writing_brief"]["metric"], item["market"]["metric"])
         self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
@@ -192,6 +193,11 @@ class MarketTest(unittest.TestCase):
             check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
         proof["failure"] = "오호출"
         path.write_text(json.dumps(proof))
+        with self.assertRaisesRegex(ValueError, "greeting"):
+            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+        source["editorial"].update(greeting="안녕하세요. 하루의 생활연구소입니다.",
+                                   bridge="스킬이 호출됐는데도 놓친 결함이 있는지 로그를 같이 볼까요?")
+        self.save(item["source"], source)
         with self.assertRaisesRegex(ValueError, "story_plan"):
             check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
         proof["story_plan"] = dict(
@@ -203,6 +209,9 @@ class MarketTest(unittest.TestCase):
         from blog_pipeline.publishing.export_tistory import render_post
         html = self.root / f"docs/tistory/{draft}.html"
         rendered = render_post(draft, source)
+        html.write_text(rendered.replace(source["editorial"]["bridge"], "잘못된 버전"))
+        with self.assertRaisesRegex(ValueError, "비교 이유"):
+            prepare(self.root, records, draft, "심화 IT", review)
         html.write_text(rendered.replace(proof["after"], ""))
         with self.assertRaisesRegex(ValueError, "after"):
             prepare(self.root, records, draft, "심화 IT", review)

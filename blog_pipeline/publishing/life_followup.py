@@ -51,7 +51,7 @@ def schedule(records, today):
     return sorted(checks, key=lambda check: check["date"])
 
 
-def check_proof(root, draft, market, *, html=None, official_url=None, require_plan=False):
+def check_proof(root, draft, market, *, html=None, official_url=None, require_plan=False, intro=None):
     """Validate the private reproduction notes against the actual reader-facing HTML."""
     track = market["track"]
     folder = "it-proof" if track == "it" else "life-proof"
@@ -80,7 +80,7 @@ def check_proof(root, draft, market, *, html=None, official_url=None, require_pl
 
     if html is None:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    check_copy(html, proof, official_url, reader_case=market["reader_case"], require_plan=require_plan)
+    check_copy(html, proof, official_url, reader_case=market["reader_case"], require_plan=require_plan, intro=intro)
 
 
 def check_selected(root, day, draft, group, review, *, source_only=False):
@@ -114,8 +114,10 @@ def check_selected(root, day, draft, group, review, *, source_only=False):
         html = render_post(draft, source)
     else:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
+    require_plan = day >= dt.date(2026, 12, 18)
+    editorial = source["editorial"]
     check_proof(root, draft, market, html=html, official_url=selected["external_demand"]["official_url"],
-                require_plan=day >= dt.date(2026, 12, 18))
+                require_plan=require_plan, intro=editorial if require_plan or "greeting" in editorial else None)
     return market
 
 
