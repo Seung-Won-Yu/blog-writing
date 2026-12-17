@@ -20,7 +20,7 @@
     "문서 제출",
     "파일 크기"
   ],
-  "meta_description": "26쪽짜리 스캔 PDF가 10.29MB에서 4.78MB로 줄었습니다. LibreOffice Draw 설정과 맥 기본 필터를 비교하고, 5MB와 2MB 한도에서 작은 금액이 읽히는지 확인했습니다.",
+  "meta_description": "스캔 PDF 26쪽을 10.29MB에서 4.78MB로 줄인 설정과 실제 확대본을 비교했습니다. 2MB와 1MB 한도에서 접수번호가 얼마나 읽히는지도 확인하세요.",
   "key_summary": [
     "1. 스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
     "직접 얻는 결과: 원본에서 해상도를 유지한 사본을 먼저 만들고 5MB를 넘을 때만 해상도를 내린 뒤 작은 글자를 확인하세요."
@@ -48,47 +48,47 @@
   "before_ad_html": "docs/tistory/2026-12-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-12-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-17-adfit.html",
-  "source_sha256": "62795282f3c51b684a5bd6c2690630be370351d78bc1adc74aec50ef74f2e401",
-  "html_sha256": "646b8a811c85625f8e991f289cb399122b3323e7d537c20607b5615d97d586d4",
-  "adfit_sha256": "f370e5e0c5d89d96a431edaa9acb460e1c4cc2364b15645facb09107bcbe8ef1",
+  "source_sha256": "bd1082f566399314cddb5a7c04ad79c1c6875a0085bf8fad9715cb498c6cd060",
+  "html_sha256": "5bcbaafc68be5cd63c27e72280fdafbaa01a7973ea362635b402762b998c4918",
+  "adfit_sha256": "e7a67683ea32e63b301e0960d9437178513e621ae1418e11b1c9090b4760416c",
   "image_assets": [
     {
       "kind": "cover",
       "title": "대표 이미지",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EC%95%95%EC%B6%95-%EB%8C%80%ED%91%9C.webp",
-      "path": "docs/tistory/assets/2026-12-17/스캔-PDF-압축-대표.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EB%8F%8B%EB%B3%B4%EA%B8%B0.webp",
+      "path": "docs/tistory/assets/2026-12-17/스캔-PDF-돋보기.webp",
       "original_url": "",
-      "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 압축 롤러 사이를 지나는 서류 삽화",
+      "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 빨간 돋보기 아래 잉크가 번진 숫자 8을 그린 삽화.",
       "width": 1200,
       "height": 630
     },
     {
       "kind": "visual_1",
       "title": "본문 이해 이미지 1",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp",
-      "path": "docs/tistory/assets/2026-12-17/숫자-판독-75.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-%ED%95%B4%EC%83%81%EB%8F%84-%EB%B9%84%EA%B5%90.webp",
+      "path": "docs/tistory/assets/2026-12-17/접수번호-해상도-비교.webp",
       "original_url": "",
-      "alt": "스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요.",
+      "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교. 위쪽 4.78MB에서는 5010.06과 S08B-8015가 읽히지만 아래쪽 0.76MB에서는 획이 뭉개진다.",
       "width": 1200,
-      "height": 480
+      "height": 800
     },
     {
       "kind": "visual_2",
       "title": "본문 이해 이미지 2",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-300.webp",
-      "path": "docs/tistory/assets/2026-12-17/숫자-판독-300.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-JPEG-%ED%92%88%EC%A7%88-%EB%B9%84%EA%B5%90.webp",
+      "path": "docs/tistory/assets/2026-12-17/접수번호-JPEG-품질-비교.webp",
       "original_url": "",
-      "alt": "스캔 PDF의 300dpi 출력에서 작은 글씨를 확대한 결과. 윗줄은 진한 6포인트, 아랫줄은 옅은 5포인트예요. 아랫줄의 5010.06에서 점을 찾아보세요.",
+      "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교. 위쪽 1.98MB에서는 획이 거칠지만 금액을 읽을 수 있다. 아래쪽 0.87MB에서는 숫자 주변에 얼룩이 번진다.",
       "width": 1200,
-      "height": 480
+      "height": 800
     },
     {
       "kind": "visual_3",
       "title": "본문 이해 이미지 3",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp",
-      "path": "docs/tistory/assets/2026-12-17/작은-글씨와-점-수.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-%ED%94%BD%EC%85%80-%EB%B9%84%EA%B5%90.webp",
+      "path": "docs/tistory/assets/2026-12-17/스캔-픽셀-비교.webp",
       "original_url": "",
-      "alt": "스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해",
+      "alt": "같은 산과 해 그림을 원본 300dpi와 축소 150dpi로 그린 개념도. 종이 크기가 아니라 이미지의 픽셀 수를 비교한다.",
       "width": 1200,
       "height": 800
     }

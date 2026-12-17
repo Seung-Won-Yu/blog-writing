@@ -22,25 +22,26 @@
   "generation": {
     "provider": "codex-agent",
     "model": "gpt-6.2-sol",
-    "revision": 7,
+    "revision": 8,
     "image_provider": "mixed",
     "image_policy": "webp-v2"
   },
   "editorial": {
     "headline": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
     "alternate_headline": "PDF 용량 줄이기, 5MB 제출 전에 소수점까지 확인하는 법",
-    "meta_description": "26쪽짜리 스캔 PDF가 10.29MB에서 4.78MB로 줄었습니다. LibreOffice Draw 설정과 맥 기본 필터를 비교하고, 5MB와 2MB 한도에서 작은 금액이 읽히는지 확인했습니다.",
-    "opening": "기껏 1MB 아래로 줄인 PDF를 두고 저는 4.78MB짜리를 골랐어요. 마지막 장의 소수점 하나 때문이에요.",
-    "closing": "처음 본 0.76MB 사본처럼 원본을 다시 열어야 소수점 위치를 알 수 있다면 조금 덜 압축한 사본으로 바꿔 보세요. 용량이 한도 안에 들고, 쪽수가 맞고, 금액과 접수번호가 원본대로 읽히면 거기서 멈추세요.",
-    "action": "파일 이름이 자유라면 고른 사본에만 ‘제출용’을 붙여 두면 덜 헷갈려요.",
+    "meta_description": "스캔 PDF 26쪽을 10.29MB에서 4.78MB로 줄인 설정과 실제 확대본을 비교했습니다. 2MB와 1MB 한도에서 접수번호가 얼마나 읽히는지도 확인하세요.",
+    "opening": "스캔한 서류는 10MB인데 접수 사이트는 5MB까지만 받습니다. 26장을 한 장씩 다시 스캔해야 할까요? 원본 PDF는 남겨 두고, 사본을 저장할 때 사진 품질부터 낮춰 보세요.",
+    "closing": "첫 글자가 S라는 걸 알고 나면 흐릿한 줄에서도 S가 보입니다. 받는 사람에게는 그 힌트가 없죠. 원본을 잠깐 닫아 보세요. 사본만 보고 금액을 옮겨 적은 뒤 원본과 소수점 위치까지 대조하세요.",
+    "action": "마지막으로 방금 확인한 사본이 맞는지 첨부한 파일명을 살펴보세요.",
     "audience_problem": "제출 PDF의 용량을 줄이면서 금액과 날짜를 읽을 수 있어야 하는 독자가 결정 기준을 찾습니다.",
     "reader_takeaway": "원본에서 해상도를 유지한 사본을 먼저 만들고 5MB를 넘을 때만 해상도를 내린 뒤 작은 글자를 확인하세요.",
     "why_now": "스캔 PDF의 제출 크기 제한과 가독성은 도구가 바뀌어도 남는 문제예요.",
     "topic_key": "scan-pdf-downsample-small-print-byte-limit",
     "reader_question": "스캔 PDF를 제출 한도 바로 아래로 줄이면서 작은 글씨를 남길 수 있을까?",
     "entities": [
-      "스캔 PDF",
-      "촘촘한 점"
+      "PDF",
+      "작은 글씨",
+      "300dpi"
     ],
     "coverage": [
       "question",
@@ -53,23 +54,23 @@
     "article_shape": "decision_guide",
     "weekly_lane": "curiosity_myth_history",
     "reader_hook": {
-      "scene": "0.76MB와 4.78MB 모두 5MB 한도에 들어와요.",
-      "stakes": "작은 쪽은 금액에서 소수점 하나를 놓칠 수 있어요.",
-      "payoff": "파일이 더 커도 제출용으로 알맞은 사본을 고를 수 있어요.",
-      "open_question": "마지막 장의 소수점 하나가 왜 선택을 바꿨을까요?"
+      "scene": "서류 26장을 다 스캔했더니 10MB인데 첨부는 5MB까지입니다.",
+      "stakes": "작은 글씨가 뭉개지면 접수번호의 S와 5를 구별하기 어렵습니다.",
+      "payoff": "원본 PDF는 남겨 두고 사본을 저장할 때 무엇부터 바꿀지 알 수 있습니다.",
+      "open_question": "두 사본에서 접수번호의 첫 글자가 똑같이 읽히나요?"
     },
     "reader_path": {
       "reader_level": "general",
-      "entry_heading": "해상도를 그대로 두고 5MB 안에 맞추는 법",
-      "immediate_answer": "기껏 1MB 아래로 줄인 PDF를 두고 저는 4.78MB짜리를 골랐어요. 마지막 장의 소수점 하나 때문이에요.",
+      "entry_heading": "5MB에 맞추는 첫 번째 설정",
+      "immediate_answer": "원본 PDF는 남겨 두고, 사본을 저장할 때 사진 품질부터 낮춰 보세요.",
       "action_steps": [
-        "원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.",
-        "파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.",
-        "JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.",
-        "사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요."
+        "원본 PDF를 무료 프로그램 LibreOffice Draw로 열고, 쪽수와 첫 장의 배치가 그대로인지 확인하세요.",
+        "파일 → 다음으로 내보내기 → PDF로 내보내기를 선택하세요. 일반 탭에서 이미지 항목을 찾습니다.",
+        "JPEG 압축을 선택하고 품질을 80%로 맞춥니다. 이 문서는 원본과 같은 300dpi로 설정하고 다른 이름으로 저장했습니다.",
+        "그래도 5MB를 넘으면 원본을 다시 열어 품질은 80%로 두고 해상도만 150dpi로 낮춰 보세요."
       ],
       "completion_check": "용량이 한도 안에 들고, 쪽수가 맞고, 금액과 접수번호가 원본대로 읽히면 거기서 멈추세요.",
-      "advanced_heading": "해상도가 같은데 왜 용량이 절반이 됐을까?"
+      "advanced_heading": "해상도가 그대로인데 어떻게 절반이 줄었을까?"
     },
     "revisit": {
       "quick_answer": "먼저 해상도를 유지한 채 JPEG 품질을 조절하세요. 용량이 맞으면 사본만 보고 가장 작은 금액을 읽어 보세요.",
@@ -142,13 +143,13 @@
       "intent_gap": "기존 비교에도 글자 확대가 있지만 300dpi를 유지한 채 JPEG 품질만 바꿔 5MB를 맞출 수 있는지, 그때 옅은 금액이 읽히는지는 확인하기 어렵다."
     },
     "sources_checked_on": "2026-12-17",
-    "story_heading": "아랫줄은 얼마일까요?"
+    "story_heading": "첫 글자는 S일까, 5일까?"
   },
   "reader_access": {
     "quick_summary": [
-      "5MB 제한에는 스캔 PDF를 300dpi로 저장한 4.78MB 사본이 적당했어요.",
-      "2MB 제한에는 150dpi 사본이 1.98MB로 들어왔고 작은 글씨도 읽혔어요.",
-      "1MB 제한에는 75dpi 사본만 들어갔지만 작은 글씨가 뭉개졌어요."
+      "스캔 PDF를 5MB로 줄일 때 원래 해상도를 유지해 보세요. 시험 문서는 JPEG 품질 80에서 4.78MB였습니다.",
+      "2MB까지라면 원본에서 150dpi도 시험해 보세요. 작은 글씨가 읽히는 1.98MB 사본을 얻었습니다.",
+      "1MB 아래로 줄이자 작은 글씨가 흐려졌습니다. 나눠 낼 수 있는지 먼저 확인하세요."
     ],
     "glossary": [
       {
@@ -178,7 +179,7 @@
   "news": [
     {
       "title_kr": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
-      "blurb_kr": "직접 만든 26쪽짜리 스캔 PDF의 마지막 장이에요. 작은 파일부터 열어 볼게요. 아랫줄에서 빗금 왼쪽의 숫자를 읽어 보세요.",
+      "blurb_kr": "서류를 받은 담당자는 빗금 오른쪽의 접수번호를 입력해야 합니다. 아래 두 줄을 한 줄씩 따로 읽어 보세요.",
       "url": "https://lookscanned.io/ko/blog/black-and-white-scanned-pdf",
       "source": "Look Scanned",
       "published_at": "2026-09-20T00:00:00+00:00",
@@ -219,73 +220,89 @@
         {
           "t": "visual",
           "image": "visual_1",
-          "caption": "스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요. 윗줄은 6포인트, 아랫줄은 조금 더 옅은 5포인트 글씨예요."
+          "caption": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다."
         },
         {
           "t": "p",
-          "text": "소수점은 어디에 찍혀 있나요? 눈에 보이는 대로 적어 두고, 조금 더 큰 파일에서 같은 자리를 보세요."
-        },
-        {
-          "t": "visual",
-          "image": "visual_2",
-          "caption": "스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요. 아랫줄의 5010과 06 사이에 작은 점이 보여요."
+          "text": "첫 글자는 알파벳 S입니다. 위쪽은 그 뒤에 오는 0과 8도 구별할 수 있습니다. 아래쪽은 첫 글자부터 망설이게 됩니다. 금액 5010.06에서 소수점도 희미하고요."
         },
         {
           "t": "p",
-          "text": "원본에 적힌 금액은 5010.06이에요. 이제 위 사진에서 소수점을 다시 찾아보세요. 정답을 알고 나면 어디를 봐야 할지 알지만, 서류를 처음 받는 사람에겐 그 힌트가 없어요."
+          "text": "시험용 서류의 같은 자리를 같은 배율로 확대했습니다. 두 파일 모두 5MB보다 작습니다. 여기서 눈여겨볼 건 위쪽의 4.78MB입니다. 원래 해상도를 그대로 두고도 용량이 절반 넘게 줄었습니다."
         },
         {
           "t": "h",
-          "text": "해상도를 그대로 두고 5MB 안에 맞추는 법"
+          "text": "5MB에 맞추는 첫 번째 설정"
         },
         {
           "t": "p",
-          "text": "원본은 10.29MB였어요. 절반 넘게 줄이면서 작은 글씨를 남길 수 있을까요? 무료 프로그램 LibreOffice Draw에서 해상도를 그대로 두고 JPEG 품질을 80%로 맞추니 4.78MB가 됐어요."
+          "text": "이 PDF에는 스캔한 서류 한 장이 사진 한 장으로 들어 있습니다. 사진을 저장할 때 고를 수 있는 옵션이 두 가지입니다. 하나는 얼마나 촘촘하게 담을지 정하는 해상도, 다른 하나는 색과 명암의 미세한 차이를 얼마나 남길지 정하는 사진 품질입니다."
         },
         {
           "t": "ul",
           "items": [
-            "원본은 남겨 두고 LibreOffice Draw에서 PDF를 여세요. 쪽수와 첫 장의 배치가 원본과 같은지 확인하세요.",
-            "파일 → 다음으로 내보내기 → PDF로 내보내기에서 일반 탭의 이미지 항목을 찾으세요. 바로 PDF로 저장하는 단추를 누르면 설정 창을 건너뛸 수 있어요.",
-            "JPEG 압축을 선택하고 품질을 80%로 맞추세요. 원본이 300dpi라면 해상도도 300dpi로 두고 다른 이름으로 내보내세요.",
-            "사본이 5MB를 넘으면 원본을 다시 열고 품질은 그대로 둔 채 해상도만 150dpi로 바꿔 저장하세요."
+            "원본 PDF를 무료 프로그램 LibreOffice Draw로 열고, 쪽수와 첫 장의 배치가 그대로인지 확인하세요.",
+            "파일 → 다음으로 내보내기 → PDF로 내보내기를 선택하세요. 일반 탭에서 이미지 항목을 찾습니다.",
+            "JPEG 압축을 선택하고 품질을 80%로 맞춥니다. 이 문서는 원본과 같은 300dpi로 설정하고 다른 이름으로 저장했습니다.",
+            "그래도 5MB를 넘으면 원본을 다시 열어 품질은 80%로 두고 해상도만 150dpi로 낮춰 보세요."
           ]
         },
         {
           "t": "p",
-          "text": "설정 창이 영어라면 File → Export As → Export as PDF → General → Images 순서예요. 제출처가 해상도나 파일 형식을 따로 정했다면 그 기준을 먼저 지키세요."
+          "text": "설정 창이 뜨지 않고 바로 저장된다면 도구 모음의 PDF 단추 대신 파일 메뉴로 들어가세요. 영문판의 경로는 File → Export As → Export as PDF → General → Images입니다."
         },
         {
           "t": "h",
-          "text": "맥의 미리보기로 줄이면 어떨까?"
+          "text": "맥이라면 미리보기로도 됩니다"
         },
         {
           "t": "p",
-          "text": "미리보기에서 파일 → 내보내기를 열고 Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요. 원본과 이름을 다르게 저장하면 두 파일을 나란히 열어 볼 수 있어요."
+          "text": "미리보기에서 원본을 열고 파일 → 내보내기를 누릅니다. Quartz 필터에서 ‘파일 크기 줄이기’를 선택하세요. 이름을 바꿔 저장한 뒤 원본과 나란히 열어 봅니다."
         },
         {
           "t": "p",
-          "text": "같은 문서에 macOS 기본 필터를 적용한 결과는 4.33MB였어요. 숫자는 읽혔지만 Draw의 300dpi 사본보다 조금 흐렸어요. 5MB까지 받는 곳이라면 글씨가 더 선명한 4.78MB 쪽을 고르겠어요."
+          "text": "같은 문서는 4.33MB가 됐습니다. 작은 숫자는 읽혔지만 위의 4.78MB 사본보다 약간 흐렸습니다. 내 서류에서 글씨가 잘 보이고 용량도 맞으면 프로그램을 새로 설치할 필요가 없습니다."
         },
         {
           "t": "ad_break"
         },
         {
           "t": "h",
-          "text": "해상도가 같은데 왜 용량이 절반이 됐을까?"
+          "text": "해상도가 그대로인데 어떻게 절반이 줄었을까?"
         },
         {
           "t": "p",
-          "text": "원본과 Draw 300dpi 사본의 첫 쪽 이미지는 모두 2,480 × 3,508픽셀이었어요. 그런데 PDF 안에서 그 그림이 차지한 크기는 약 384KiB에서 179KiB로 줄었어요. 같은 수의 픽셀을 다시 압축해 저장한 결과예요."
+          "text": "첫 장을 꺼내 보니 원본도, 4.78MB짜리 사본도 가로 2,480픽셀에 세로 3,508픽셀이었습니다. 그런데 한 장을 저장하는 데 쓴 공간은 약 384KiB에서 179KiB로 줄었습니다. JPEG가 비슷한 색의 미세한 차이를 덜 남기면서 같은 크기의 그림을 더 적은 용량에 담은 겁니다."
         },
         {
           "t": "visual",
           "image": "visual_3",
-          "caption": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요. 숫자 8의 위쪽 빈칸이 어떻게 막히는지 보세요."
+          "caption": "300dpi에서 150dpi로 낮추면 가로와 세로의 픽셀 수가 각각 절반가량 됩니다."
         },
         {
           "t": "p",
-          "text": "반면 해상도를 150dpi로 낮추면 가로와 세로에 들어가는 픽셀이 각각 절반 정도로 줄어요. 75dpi에서는 소수점처럼 작은 표시가 주변의 밝은 종이색과 섞여요. 나중에 화면을 키워도 사라진 획이 다시 생기지는 않아요."
+          "text": "종이는 여전히 A4입니다. 하지만 그 안에 글씨를 그릴 점은 약 4분의 1만 남습니다. 처음에 보신 흐릿한 번호처럼 획이 붙고 나면 화면을 확대해도 붙은 자리가 커질 뿐입니다."
+        },
+        {
+          "t": "h",
+          "text": "1MB도 맞출 수 있을까?"
+        },
+        {
+          "t": "p",
+          "text": "우선 150dpi에 품질 80으로 저장하니 1,979,504바이트였습니다. 2MB에서 겨우 20,496바이트가 남습니다. 파일 정보에 2.0MB라고 보이더라도 반올림하기 전의 바이트 수를 확인할 만한 이유입니다."
+        },
+        {
+          "t": "p",
+          "text": "여기서 한 번 더 줄여야 한다면요? 처음에 본 75dpi 사본은 접수번호가 뭉개졌습니다. 그래서 이번에는 150dpi를 유지한 채 JPEG 품질을 낮춰 봤습니다. 품질 20에서도 1,128,094바이트라 조금 넘었고, 10까지 내리자 870,204바이트가 됐습니다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다."
+        },
+        {
+          "t": "p",
+          "text": "아래쪽 금액 주변에 얼룩이 보이죠. 1MB 안에 넣는 데는 성공했지만, 이 상태로는 접수번호를 정확히 옮겨 적기 어렵습니다. 이런 경우에는 서류별로 나눠 올려도 되는지, 한도가 파일 하나에 적용되는지 첨부 전체에 적용되는지부터 확인하세요."
         },
         {
           "t": "h",
@@ -293,35 +310,31 @@
         },
         {
           "t": "p",
-          "text": "페이지 번호만 다른 A4 서식 26장을 이미지로 묶어 10,293,647바이트짜리 PDF를 만들었어요. Draw에서는 JPEG 품질을 80%로 고정하고 내보내기 해상도만 300, 150, 75dpi로 바꿨어요."
+          "text": "아래 표에서 마지막 줄만 JPEG 품질이 10이고 나머지는 모두 80입니다. 2MB와 1MB는 비교를 위해 가정한 한도입니다."
         },
         {
           "t": "table",
-          "caption": "같은 26쪽을 저장한 결과와 마지막 쪽의 5포인트 숫자",
+          "caption": "시험 문서 26쪽 · 1MB = 1,000,000바이트",
           "headers": [
-            "저장 설정과 크기",
-            "옅은 숫자 판독"
+            "한도와 선택",
+            "설정과 실제 파일 크기"
           ],
           "rows": [
             [
-              "원본 · 10,293,647바이트",
-              "5010.06이 또렷함"
+              "5MB · 선명함",
+              "300dpi · 4,779,507바이트"
             ],
             [
-              "Draw 300dpi · 4,779,507바이트",
-              "소수점까지 선명함"
+              "2MB · 판독 가능",
+              "150dpi · 1,979,504바이트"
             ],
             [
-              "Draw 150dpi · 1,979,504바이트",
-              "획은 거칠지만 읽힘"
+              "1MB · 번호 뭉개짐",
+              "75dpi · 764,794바이트"
             ],
             [
-              "Draw 75dpi · 764,794바이트",
-              "숫자 구분이 어려움"
-            ],
-            [
-              "Mac 기본 필터 · 4,327,635바이트",
-              "조금 흐려도 읽힘"
+              "1MB · 획 주변이 번짐",
+              "150dpi, 품질 10 · 870,204바이트"
             ]
           ],
           "reusable": true,
@@ -329,35 +342,27 @@
         },
         {
           "t": "p",
-          "text": "제출 한도가 2MB로 바뀌면 선택도 바뀌어요. 4.78MB 사본은 쓸 수 없고, 1.98MB 사본은 작은 금액을 읽을 수 있으면서 한도에 들어와요."
+          "text": "제출처에서 파일 형식이나 해상도를 지정했다면 그 기준이 우선입니다. 경희대의 2026학년도 재외국민특별전형 안내에도 졸업증명서의 5MB 제한과 함께 압축 뒤 서류를 식별할 수 있는지 확인하라는 내용이 있습니다."
         },
         {
           "t": "p",
-          "text": "다만 파일 정보에 2.0MB라고 뜨면 반올림된 값일 수 있어요. 1MB를 1,000,000바이트로 계산하면 150dpi 사본은 한도까지 20,496바이트밖에 남지 않아요."
+          "text": "페이지 번호만 다른 A4 서식 26장을 이미지로 묶어 10,293,647바이트짜리 PDF를 만들었어요. JPEG 품질을 80으로 두고 해상도만 바꾼 뒤, 이번에는 150dpi에서 품질만 바꿨습니다."
         },
         {
           "t": "p",
-          "text": "1MB라면 75dpi 사본만 크기 조건을 통과해요. 하지만 금액을 읽어야 하는 서류라면 이 사본은 보내지 않겠어요. 원본에서 중간 설정을 시험하거나 제출처에 분할 제출이 가능한지 확인하세요."
+          "text": "LibreOffice Draw의 PDF 내보내기는 명령줄로 실행했고 맥 기본 필터는 PDFKit으로 적용했습니다. 사본마다 26쪽이 남았는지 세고, 마지막 쪽의 같은 위치를 Poppler로 같은 배율로 펼쳐 5포인트 글씨를 눈으로 비교했습니다."
         },
         {
           "t": "p",
-          "text": "실험에서는 Draw의 PDF 내보내기 기능을 명령줄로 실행하고, 맥은 PDFKit으로 기본 Quartz 필터를 적용했어요. 결과물마다 26쪽이 남았는지 확인하고 Poppler로 마지막 쪽의 같은 두 줄을 같은 배율로 펼쳐 눈으로 비교했어요."
+          "text": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요. 입력란이나 전자서명이 있는 문서는 사본에서 해당 기능이 유지되는지도 확인하세요."
         },
         {
           "t": "h",
-          "text": "제출 전에 원본을 잠깐 닫아 보세요"
+          "text": "제출 버튼을 누르기 전에"
         },
         {
           "t": "p",
-          "text": "사본만 보고 금액을 옮겨 적은 뒤 원본과 소수점 위치까지 대조하세요. 여러 쪽이라면 가장 흐린 장의 도장과 서명도 따로 확인하세요."
-        },
-        {
-          "t": "p",
-          "text": "경희대의 2026학년도 재외국민특별전형 안내에도 졸업증명서에 5MB 한도를 두고 압축 후 서류가 식별되는지 확인하라는 내용이 있어요. 위의 2MB와 1MB는 비교를 위한 가정이에요."
-        },
-        {
-          "t": "p",
-          "text": "같은 서식을 반복한 합성 문서라서 사진이 많거나 이미 강하게 압축된 PDF에서는 같은 설정으로도 5MB를 넘을 수 있어요. 글자를 선택할 수 있는 전자 문서나 입력 양식이라면 원래 프로그램에서 다시 내보내고 검색이나 입력 기능도 확인하세요."
+          "text": "압축한 파일을 다시 열어 첫 장과 마지막 장을 넘겨 보세요. 페이지 순서가 맞는지, 가장 흐린 장의 도장과 서명은 보이는지 살핍니다. 용량이 한도 안에 들고, 쪽수가 맞고, 금액과 접수번호가 원본대로 읽히면 거기서 멈추세요."
         }
       ]
     }
@@ -367,19 +372,19 @@
     "subject_terms": [
       "PDF",
       "작은 글씨",
-      "촘촘한 점"
+      "300dpi"
     ],
     "hook": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
-    "motif": "압축 롤러와 점으로 이루어진 종이 위 숫자",
+    "motif": "돋보기 아래 번진 숫자 8과 작은 글씨가 인쇄된 서류",
     "weekday_profile": "myth_evidence",
     "cover": {
-      "label": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "label": "스캔 PDF의 작은 글씨를 살피는 돋보기",
       "scene_label": [
         "스캔 서류",
-        "압축 롤러"
+        "돋보기"
       ],
       "steps": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
-      "curiosity_hook": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "curiosity_hook": "PDF를 줄이면 숫자 8의 구멍도 사라질까?",
       "origin": "imagegen",
       "logic_type": "comparison",
       "evidence_type": "diagram",
@@ -396,26 +401,26 @@
       "weekday_role": "belief_result_conflict",
       "visual_claim": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
       "art_direction": "single_object_conflict",
-      "composition_type": "delivery-slip-squeezed-through-roller",
+      "composition_type": "halftone-eight-under-loupe",
       "palette_family": "pine_mint_navy_ivory",
       "render_family": "editorial_collage",
       "editorial_treatment": "playful_surrealism",
-      "focal_subject": "압축 롤러 사이를 통과하는 인쇄된 배송 서류",
-      "texture_cue": "아이보리 종이와 롤러에 드러나는 색연필 결",
-      "authenticity_cue": "접힘과 눌린 자국이 드러나는 종이 끝",
+      "focal_subject": "빨간 돋보기로 확대한 숫자 8",
+      "texture_cue": "색연필 결이 보이는 돋보기와 망점 인쇄",
+      "authenticity_cue": "종이 모서리를 집은 노란 클립과 렌즈 아래 번진 잉크",
       "generation_model": "gpt-image-2",
-      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Wide landscape 1.9:1 illustration about small print in an overcompressed scanned PDF. A single ivory delivery slip shaped like a paper ribbon is squeezed through one dark pine-green cast-metal roller. Where the form enters, its lines are crisp. The tiny tip that emerges breaks into a few bold square pixels. Oversized centered silhouette confined to center half, usable as a small square crop. A mint ink roller edge and directional green shadow on ivory. Pure illustration, no legible letters, numbers, labels, watermark or UI. Use attached reference for print texture and color only, never copy any subject or grid. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients."
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. 스캔 PDF 압축과 작은 글씨 판독용 표지. Original cover illustration for the Korean everyday problem-solving magazine 하루의 생활연구소. Landscape wide 1.91:1 full bleed horizontal print composition. A single big vermilion red magnifying glass with a short handle diagonally down right lies on a small stack of cream scanned forms, against a solid rich teal green desk. A tiny warm yellow binder clip holds the paper. Through the large round lens we see ONE large dark blue ink numeral 8 made of coarse halftone dots, one of its counters has almost filled in with ink. Elsewhere on the paper only a few light grey abstract horizontal form rules. Bold, quietly witty physical still life viewed slightly overhead. Confident tactile gouache blocks and rough colored pencil scumbles on textured grainy paper, screenprinted shadows in petrol blue, cream paper with sunlit edges, flat and graphic Korean indie picture-book editorial illustration. Strong thumbnail silhouette. Keep lens and key subject in central 52% width and middle 65% height for square and 1.91:1 crops, breathing room at edges. No title or words, no small text, no other legible numbers, no badge, no logo or watermark, no people, no devices, no charts, no cartoon faces, no gradients or 3D."
     },
     "assets": [
       {
-        "label": "해상도를 75dpi로 낮춘 PDF에서 흐려진 숫자",
+        "label": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
         "scene_label": [
-          "6 pt",
-          "5 pt"
+          "300 dpi",
+          "75 dpi"
         ],
-        "steps": "스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요.",
-        "curiosity_hook": "스캔 PDF에서 75dpi로 저장한 작은 숫자는 어떻게 보일까?",
-        "origin": "capture",
+        "steps": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
+        "curiosity_hook": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교",
+        "origin": "annotated_capture",
         "logic_type": "evidence",
         "evidence_type": "screenshot",
         "content_role": "explanation",
@@ -427,21 +432,21 @@
           "not_generic": true
         },
         "teaching_role": "history_or_direct_check",
-        "teaching_claim": "스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요.",
+        "teaching_claim": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
         "capture_tool": "terminal",
-        "capture_target": "스캔 PDF를 Draw에서 75dpi로 내보낸 파일 26쪽의 숫자 두 줄",
-        "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
-        "captured_at": "2026-12-17T09:31:58.620503+09:00"
+        "capture_target": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교",
+        "capture_note": "Poppler로 같은 쪽의 동일 영역을 900ppi로 렌더링하고, 원본 픽셀 위아래에 조건과 실제 파일 크기를 붙여 무손실 WebP로 저장했습니다.",
+        "captured_at": "2026-12-17T10:18:24.223929+09:00"
       },
       {
-        "label": "스캔 PDF 300dpi로 유지한 금액의 소수점",
+        "label": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
         "scene_label": [
-          "6 pt",
-          "5 pt"
+          "JPEG 품질 80",
+          "JPEG 품질 10"
         ],
-        "steps": "스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요.",
-        "curiosity_hook": "스캔 PDF에서 300dpi로 저장한 작은 숫자는 어떻게 보일까?",
-        "origin": "capture",
+        "steps": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
+        "curiosity_hook": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교",
+        "origin": "annotated_capture",
         "logic_type": "evidence",
         "evidence_type": "screenshot",
         "content_role": "explanation",
@@ -453,20 +458,20 @@
           "not_generic": true
         },
         "teaching_role": "history_or_direct_check",
-        "teaching_claim": "스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요.",
+        "teaching_claim": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
         "capture_tool": "terminal",
-        "capture_target": "스캔 PDF를 Draw에서 300dpi로 내보낸 파일 26쪽의 숫자 두 줄",
-        "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
-        "captured_at": "2026-12-17T09:31:59.289438+09:00"
+        "capture_target": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교",
+        "capture_note": "Poppler로 같은 쪽의 동일 영역을 900ppi로 렌더링하고, 원본 픽셀 위아래에 조건과 실제 파일 크기를 붙여 무손실 WebP로 저장했습니다.",
+        "captured_at": "2026-12-17T10:18:24.245790+09:00"
       },
       {
-        "label": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+        "label": "스캔 PDF의 해상도와 픽셀 수",
         "scene_label": [
-          "촘촘한 점",
-          "성긴 점"
+          "원본 300dpi",
+          "축소 150dpi"
         ],
-        "steps": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
-        "curiosity_hook": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+        "steps": "300dpi에서 150dpi로 낮추면 가로와 세로의 픽셀 수가 각각 절반가량 됩니다.",
+        "curiosity_hook": "PDF 페이지 크기는 같은데 왜 숫자가 흐려질까?",
         "origin": "imagegen",
         "logic_type": "comparison",
         "evidence_type": "diagram",
@@ -479,25 +484,25 @@
           "not_generic": true
         },
         "teaching_role": "myth_fact_boundary",
-        "teaching_claim": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+        "teaching_claim": "300dpi에서 150dpi로 낮추면 가로와 세로의 픽셀 수가 각각 절반가량 됩니다.",
         "korean_labels": [
-          "촘촘한 점",
-          "성긴 점"
+          "원본 300dpi",
+          "축소 150dpi"
         ],
         "generation_model": "gpt-image-2",
-        "generation_prompt": "Use case: scientific-educational. Asset intent: Korean editorial teaching diagram. Wide 3:2 warm ivory paper. One single horizontal strip of an ivory form carrying two square magnified views of the identical simple black shape, numeral 8. Left, draw an 8 made of many small hard-edged navy squares, with its two white holes clear. Right, use far fewer larger navy squares, merging one of the holes. Leave a wide margin so two exact large Korean labels can be cleanly typeset beneath: left '촘촘한 점', right '성긴 점'. Crisp geometric edges on black diagnostic shapes and clean label strokes. Ivory, pine, navy and mint only. No other text or symbols. This is a conceptual illustration, not a measurement. Reference texture only, never copy a topic or quadrant. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients."
+        "generation_prompt": "New original wide 3:2 educational illustration for a Korean practical magazine. Purpose: show how lowering a scan's resolution halves pixel width AND height. Overhead flat lay on solid pale buttercream paper. Draw two simple upright A4-shaped scan images aligned at bottom on a common imaginary baseline, in muted dark petrol ink. Left sheet full size, right sheet precisely HALF the width AND HALF the height of left. They have identical content scaled proportionally: a simple dark teal frame and a vermilion sun rising behind one dark green hill, printed with a subtle visible square dot-screen texture on ivory. Small precise red width arrows above each sheet extending from left to right edge of each. Below each sheet is one large straight legible label centred below it; LEFT label exactly \"원본 300dpi\", RIGHT exactly \"축소 150dpi\". Render Korean words faithfully in clean bold Hangul type, large, even and legible. No other text, numbers or letters. Strong contrast, very clean alignment. Playful, elegant editorial gouache with grainy colored pencil strokes, flat screen printed shadow. No card panels, no interface elements, no borders around illustration, no watermark. Both illustrations must be centered in 85% safe area."
       }
     ]
   },
   "images": {
     "cover": {
-      "label": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "label": "스캔 PDF의 작은 글씨를 살피는 돋보기",
       "scene_label": [
         "스캔 서류",
-        "압축 롤러"
+        "돋보기"
       ],
       "steps": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
-      "curiosity_hook": "스캔 PDF 압축에 작은 글씨가 걸리는 장면",
+      "curiosity_hook": "PDF를 줄이면 숫자 8의 구멍도 사라질까?",
       "origin": "imagegen",
       "logic_type": "comparison",
       "evidence_type": "diagram",
@@ -514,34 +519,34 @@
       "weekday_role": "belief_result_conflict",
       "visual_claim": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요.",
       "art_direction": "single_object_conflict",
-      "composition_type": "delivery-slip-squeezed-through-roller",
+      "composition_type": "halftone-eight-under-loupe",
       "palette_family": "pine_mint_navy_ivory",
       "render_family": "editorial_collage",
       "editorial_treatment": "playful_surrealism",
-      "focal_subject": "압축 롤러 사이를 통과하는 인쇄된 배송 서류",
-      "texture_cue": "아이보리 종이와 롤러에 드러나는 색연필 결",
-      "authenticity_cue": "접힘과 눌린 자국이 드러나는 종이 끝",
+      "focal_subject": "빨간 돋보기로 확대한 숫자 8",
+      "texture_cue": "색연필 결이 보이는 돋보기와 망점 인쇄",
+      "authenticity_cue": "종이 모서리를 집은 노란 클립과 렌즈 아래 번진 잉크",
       "generation_model": "gpt-image-2",
-      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Wide landscape 1.9:1 illustration about small print in an overcompressed scanned PDF. A single ivory delivery slip shaped like a paper ribbon is squeezed through one dark pine-green cast-metal roller. Where the form enters, its lines are crisp. The tiny tip that emerges breaks into a few bold square pixels. Oversized centered silhouette confined to center half, usable as a small square crop. A mint ink roller edge and directional green shadow on ivory. Pure illustration, no legible letters, numbers, labels, watermark or UI. Use attached reference for print texture and color only, never copy any subject or grid. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
-      "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 압축 롤러 사이를 지나는 서류 삽화",
-      "path": "docs/tistory/assets/2026-12-17/스캔-PDF-압축-대표.webp",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EC%95%95%EC%B6%95-%EB%8C%80%ED%91%9C.webp",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. 스캔 PDF 압축과 작은 글씨 판독용 표지. Original cover illustration for the Korean everyday problem-solving magazine 하루의 생활연구소. Landscape wide 1.91:1 full bleed horizontal print composition. A single big vermilion red magnifying glass with a short handle diagonally down right lies on a small stack of cream scanned forms, against a solid rich teal green desk. A tiny warm yellow binder clip holds the paper. Through the large round lens we see ONE large dark blue ink numeral 8 made of coarse halftone dots, one of its counters has almost filled in with ink. Elsewhere on the paper only a few light grey abstract horizontal form rules. Bold, quietly witty physical still life viewed slightly overhead. Confident tactile gouache blocks and rough colored pencil scumbles on textured grainy paper, screenprinted shadows in petrol blue, cream paper with sunlit edges, flat and graphic Korean indie picture-book editorial illustration. Strong thumbnail silhouette. Keep lens and key subject in central 52% width and middle 65% height for square and 1.91:1 crops, breathing room at edges. No title or words, no small text, no other legible numbers, no badge, no logo or watermark, no people, no devices, no charts, no cartoon faces, no gradients or 3D.",
+      "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 빨간 돋보기 아래 잉크가 번진 숫자 8을 그린 삽화.",
+      "path": "docs/tistory/assets/2026-12-17/스캔-PDF-돋보기.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EB%8F%8B%EB%B3%B4%EA%B8%B0.webp",
       "width": 1200,
       "height": 630,
       "format": "webp",
-      "bytes": 98380,
       "quality": 82,
-      "sha256": "f441857308c846f132c8707f0ad1296d0342d713a30c2b8691103a9db50177da"
+      "bytes": 136766,
+      "sha256": "9e470ce32c0223fd40dd189db1dff9f668c9665247b4d2022f69f28700409bee"
     },
     "visual_1": {
-      "label": "해상도를 75dpi로 낮춘 PDF에서 흐려진 숫자",
+      "label": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
       "scene_label": [
-        "6 pt",
-        "5 pt"
+        "300 dpi",
+        "75 dpi"
       ],
-      "steps": "스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요.",
-      "curiosity_hook": "스캔 PDF에서 75dpi로 저장한 작은 숫자는 어떻게 보일까?",
-      "origin": "capture",
+      "steps": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
+      "curiosity_hook": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교",
+      "origin": "annotated_capture",
       "logic_type": "evidence",
       "evidence_type": "screenshot",
       "content_role": "explanation",
@@ -553,31 +558,31 @@
         "not_generic": true
       },
       "teaching_role": "history_or_direct_check",
-      "teaching_claim": "스캔 PDF를 75dpi로 줄인 0.76MB 사본이에요.",
+      "teaching_claim": "같은 스캔 PDF의 마지막 줄을 해상도만 바꿔 확대했습니다.",
       "capture_tool": "terminal",
-      "capture_target": "스캔 PDF를 Draw에서 75dpi로 내보낸 파일 26쪽의 숫자 두 줄",
-      "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
-      "captured_at": "2026-12-17T09:31:58.620503+09:00",
-      "alt": "스캔 PDF의 75dpi 출력에서 작은 글씨를 확대한 결과. 윗줄에 비해 아랫줄은 숫자의 빈 곳이 메워지고 소수점도 흐려졌어요.",
-      "path": "docs/tistory/assets/2026-12-17/숫자-판독-75.webp",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-75.webp",
+      "capture_target": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교",
+      "capture_note": "Poppler로 같은 쪽의 동일 영역을 900ppi로 렌더링하고, 원본 픽셀 위아래에 조건과 실제 파일 크기를 붙여 무손실 WebP로 저장했습니다.",
+      "captured_at": "2026-12-17T10:18:24.223929+09:00",
+      "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교. 위쪽 4.78MB에서는 5010.06과 S08B-8015가 읽히지만 아래쪽 0.76MB에서는 획이 뭉개진다.",
+      "path": "docs/tistory/assets/2026-12-17/접수번호-해상도-비교.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-%ED%95%B4%EC%83%81%EB%8F%84-%EB%B9%84%EA%B5%90.webp",
       "width": 1200,
-      "height": 480,
+      "height": 800,
       "format": "webp",
       "quality": 100,
-      "bytes": 4032,
-      "sha256": "1043a103480e929e84cd7b65ad3c5d4f787c7d9154eaff237a4b3a285e89baa1",
-      "capture_sha256": "1043a103480e929e84cd7b65ad3c5d4f787c7d9154eaff237a4b3a285e89baa1"
+      "bytes": 34270,
+      "sha256": "1f7227e7c509a71bf786c69e13f5e59e6761fd6ce724d32933d11b2d60ff8d58",
+      "capture_sha256": "1f7227e7c509a71bf786c69e13f5e59e6761fd6ce724d32933d11b2d60ff8d58"
     },
     "visual_2": {
-      "label": "스캔 PDF 300dpi로 유지한 금액의 소수점",
+      "label": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
       "scene_label": [
-        "6 pt",
-        "5 pt"
+        "JPEG 품질 80",
+        "JPEG 품질 10"
       ],
-      "steps": "스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요.",
-      "curiosity_hook": "스캔 PDF에서 300dpi로 저장한 작은 숫자는 어떻게 보일까?",
-      "origin": "capture",
+      "steps": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
+      "curiosity_hook": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교",
+      "origin": "annotated_capture",
       "logic_type": "evidence",
       "evidence_type": "screenshot",
       "content_role": "explanation",
@@ -589,30 +594,30 @@
         "not_generic": true
       },
       "teaching_role": "history_or_direct_check",
-      "teaching_claim": "스캔 PDF를 300dpi로 저장한 4.78MB 사본이에요.",
+      "teaching_claim": "이번엔 스캔 PDF의 해상도를 150dpi로 고정하고 JPEG 품질만 바꿨습니다.",
       "capture_tool": "terminal",
-      "capture_target": "스캔 PDF를 Draw에서 300dpi로 내보낸 파일 26쪽의 숫자 두 줄",
-      "capture_note": "같은 스캔 PDF의 마지막 쪽에서 Poppler로 같은 좌표를 900ppi로 렌더링해 무손실 WebP로 저장했어요.",
-      "captured_at": "2026-12-17T09:31:59.289438+09:00",
-      "alt": "스캔 PDF의 300dpi 출력에서 작은 글씨를 확대한 결과. 윗줄은 진한 6포인트, 아랫줄은 옅은 5포인트예요. 아랫줄의 5010.06에서 점을 찾아보세요.",
-      "path": "docs/tistory/assets/2026-12-17/숫자-판독-300.webp",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%88%AB%EC%9E%90-%ED%8C%90%EB%8F%85-300.webp",
+      "capture_target": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교",
+      "capture_note": "Poppler로 같은 쪽의 동일 영역을 900ppi로 렌더링하고, 원본 픽셀 위아래에 조건과 실제 파일 크기를 붙여 무손실 WebP로 저장했습니다.",
+      "captured_at": "2026-12-17T10:18:24.245790+09:00",
+      "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교. 위쪽 1.98MB에서는 획이 거칠지만 금액을 읽을 수 있다. 아래쪽 0.87MB에서는 숫자 주변에 얼룩이 번진다.",
+      "path": "docs/tistory/assets/2026-12-17/접수번호-JPEG-품질-비교.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-JPEG-%ED%92%88%EC%A7%88-%EB%B9%84%EA%B5%90.webp",
       "width": 1200,
-      "height": 480,
+      "height": 800,
       "format": "webp",
       "quality": 100,
-      "bytes": 67600,
-      "sha256": "ec6ee2f5c27056812fea5282591c4853830b53124d3d36d7017705821e292aa0",
-      "capture_sha256": "ec6ee2f5c27056812fea5282591c4853830b53124d3d36d7017705821e292aa0"
+      "bytes": 12494,
+      "sha256": "7dc87eaafcc9d2fbe5311cbbdd5117dc2c8e32cfced6d4f1c8e1e384bd624e25",
+      "capture_sha256": "7dc87eaafcc9d2fbe5311cbbdd5117dc2c8e32cfced6d4f1c8e1e384bd624e25"
     },
     "visual_3": {
-      "label": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+      "label": "스캔 PDF의 해상도와 픽셀 수",
       "scene_label": [
-        "촘촘한 점",
-        "성긴 점"
+        "원본 300dpi",
+        "축소 150dpi"
       ],
-      "steps": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
-      "curiosity_hook": "스캔 PDF의 작은 글씨를 만드는 점 비교",
+      "steps": "300dpi에서 150dpi로 낮추면 가로와 세로의 픽셀 수가 각각 절반가량 됩니다.",
+      "curiosity_hook": "PDF 페이지 크기는 같은데 왜 숫자가 흐려질까?",
       "origin": "imagegen",
       "logic_type": "comparison",
       "evidence_type": "diagram",
@@ -625,22 +630,22 @@
         "not_generic": true
       },
       "teaching_role": "myth_fact_boundary",
-      "teaching_claim": "스캔 PDF의 작은 글씨는 점 수가 줄면 획이 서로 붙어 보일 수 있어요.",
+      "teaching_claim": "300dpi에서 150dpi로 낮추면 가로와 세로의 픽셀 수가 각각 절반가량 됩니다.",
       "korean_labels": [
-        "촘촘한 점",
-        "성긴 점"
+        "원본 300dpi",
+        "축소 150dpi"
       ],
       "generation_model": "gpt-image-2",
-      "generation_prompt": "Use case: scientific-educational. Asset intent: Korean editorial teaching diagram. Wide 3:2 warm ivory paper. One single horizontal strip of an ivory form carrying two square magnified views of the identical simple black shape, numeral 8. Left, draw an 8 made of many small hard-edged navy squares, with its two white holes clear. Right, use far fewer larger navy squares, merging one of the holes. Leave a wide margin so two exact large Korean labels can be cleanly typeset beneath: left '촘촘한 점', right '성긴 점'. Crisp geometric edges on black diagnostic shapes and clean label strokes. Ivory, pine, navy and mint only. No other text or symbols. This is a conceptual illustration, not a measurement. Reference texture only, never copy a topic or quadrant. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
-      "alt": "스캔 PDF의 작은 글씨에서 촘촘한 점과 성긴 점으로 그린 숫자 획을 비교한 도해",
-      "path": "docs/tistory/assets/2026-12-17/작은-글씨와-점-수.webp",
-      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%9E%91%EC%9D%80-%EA%B8%80%EC%94%A8%EC%99%80-%EC%A0%90-%EC%88%98.webp",
+      "generation_prompt": "New original wide 3:2 educational illustration for a Korean practical magazine. Purpose: show how lowering a scan's resolution halves pixel width AND height. Overhead flat lay on solid pale buttercream paper. Draw two simple upright A4-shaped scan images aligned at bottom on a common imaginary baseline, in muted dark petrol ink. Left sheet full size, right sheet precisely HALF the width AND HALF the height of left. They have identical content scaled proportionally: a simple dark teal frame and a vermilion sun rising behind one dark green hill, printed with a subtle visible square dot-screen texture on ivory. Small precise red width arrows above each sheet extending from left to right edge of each. Below each sheet is one large straight legible label centred below it; LEFT label exactly \"원본 300dpi\", RIGHT exactly \"축소 150dpi\". Render Korean words faithfully in clean bold Hangul type, large, even and legible. No other text, numbers or letters. Strong contrast, very clean alignment. Playful, elegant editorial gouache with grainy colored pencil strokes, flat screen printed shadow. No card panels, no interface elements, no borders around illustration, no watermark. Both illustrations must be centered in 85% safe area.",
+      "alt": "같은 산과 해 그림을 원본 300dpi와 축소 150dpi로 그린 개념도. 종이 크기가 아니라 이미지의 픽셀 수를 비교한다.",
+      "path": "docs/tistory/assets/2026-12-17/스캔-픽셀-비교.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-%ED%94%BD%EC%85%80-%EB%B9%84%EA%B5%90.webp",
       "width": 1200,
       "height": 800,
       "format": "webp",
-      "bytes": 145070,
       "quality": 82,
-      "sha256": "29f85acbb99f73d4b29dd85b55f4a4e1a9a71c70297ec76e469c6a56589702fc"
+      "bytes": 99632,
+      "sha256": "25da84dfc17f1e2c9e25f04b9360822afa5cc0738ad1a6b01d0c8059aa8fd650"
     }
   }
 }

@@ -2,6 +2,7 @@
 from datetime import date
 from html.parser import HTMLParser
 import re
+from urllib.parse import urlsplit
 
 from .editorial_format import story_heading
 from .public_article import VOID
@@ -29,7 +30,7 @@ LIFE_QUESTIONS = (
 def story_prompt(market):
     """Vary the route into the evidence. Do not supply sentences to paste."""
     if market["track"] == "experiment":
-        return "같은 입력에서 선택이 갈리는 장면을 연다. 독자가 먼저 차이를 찾아본 뒤 원인과 설정을 확인하게 한다."
+        return "독자가 하던 일과 막힌 조건을 먼저 쓴다. 첫 행동을 알려 주고 같은 조건의 결과를 한 화면에서 비교한다. 한계를 만났을 때 바꿀 변수를 직접 시험한다."
     if market["track"] == "it":
         if market["evidence_mode"] == "research":
             return "연구의 지표와 개발자의 실제 판단이 갈리는 과제를 연다. 원문의 조건을 보여 주고 팀에서 확인할 반례로 끝낸다."
@@ -47,6 +48,12 @@ def writing_brief(item):
                  official_url=evidence["official_url"])
     brief["competition"] = [{"url": row["url"], "finding": row["finding"]}
                             for row in market["google_serp"]["results"] if row.get("finding")]
+    brief["story_plan"] = {
+        "references": "읽은 글 두 편마다 url, purpose(독자가 해결할 일), flow(장면·근거·행동 순서), adapt(우리 자료에 적용할 구조)를 기록한다.",
+        "outline": "첫 장면 → 독자가 시도할 일 → 판단을 바꿀 근거 → 예외 → 마지막 행동을 우리 사례로 먼저 설계한다. 순서는 독자의 과제에 맞게 조절한다.",
+        "evidence": "완성 후 첫 비교나 증거의 본문 문구를 인용한다. 이미지 설명이나 표도 가능하다.",
+        "layout": "모바일에서 증거와 설명을 같이 읽을 수 있는지, 비교할 대상의 순서·배율·단위가 맞는지 확인한다.",
+    }
     if "reader_case" in market and "counter_search" in market:
         brief.update(reader_case=market["reader_case"], counter_search=market["counter_search"],
                      handoff="독자가 수행할 두 단계, 성공 판정, 실패 시 대안과 약속한 결과물을 본문에 넣으세요.")
@@ -95,6 +102,8 @@ def editing_notes(source, market=None):
         notes.append("첫 문단에 긴 문장이 있습니다. 선택과 이유를 모바일에서 한 호흡씩 읽을 수 있게 나눠 보세요.")
     scene = story_heading(source)
     if scene:
+        if re.search(r"(?:기껏|애써|굳이).{1,65}(?:골랐|택했|선택했|버렸)", opening):
+            notes.append("작성자의 선택만으로 시작합니다. 독자가 무슨 일을 하다 어떤 조건에 막혔는지 첫 문장만 읽고 알 수 있는지 확인하세요.")
         if len(re.findall(r"\d+(?:[.,]\d+)*", opening)) >= 4:
             notes.append("도입에 숫자가 몰렸습니다. 선택을 바꾸는 값만 남기고 나머지 설정과 측정값은 비교 장면으로 옮기세요.")
         if compact(scene).rstrip("?!。") in {compact(headline).rstrip("?!。"), compact(opening).rstrip("?!。")}:
@@ -188,6 +197,30 @@ class ReaderCopy(HTMLParser):
         self.blocks[-1] += data
 
 
+def check_story_plan(copy, plan):
+    """Keep private reading notes separate from the evidence shown to readers."""
+    if not isinstance(plan, dict) or not isinstance(plan.get("references"), list):
+        raise ValueError("LAB_MONTH의 story_plan에 실제로 읽은 두 글과 구성안을 기록하세요.")
+    urls, takeaways = set(), set()
+    for row in plan["references"]:
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip()
+                                               for k in ("url", "purpose", "flow", "adapt")):
+            raise ValueError("story_plan.references 각 항목에 url, purpose, flow, adapt가 필요합니다.")
+        url = urlsplit(row["url"].strip())
+        if url.scheme not in {"http", "https"} or not url.hostname:
+            raise ValueError("story_plan의 참고 글 주소를 확인하세요.")
+        urls.add((url.hostname, url.path.rstrip("/"), url.query))
+        takeaways.add(compact(row["adapt"]))
+    if len(urls) < 2 or len(takeaways) < 2:
+        raise ValueError("story_plan에는 서로 다른 두 글과 각각에서 가져올 구체적인 장점이 필요합니다.")
+    if not isinstance(plan.get("outline"), str) or not plan["outline"].strip():
+        raise ValueError("story_plan.outline에 이번 글에서 독자의 판단이 달라지는 흐름을 적으세요.")
+    quote = plan.get("evidence")
+    if not isinstance(quote, str) or len(compact(quote)) < 6 or not any(
+            excerpt_pattern(compact(quote)).search(compact("".join(parts))) for parts in copy.body.values()):
+        raise ValueError("story_plan.evidence에는 본문에 보이는 비교·증거 구절을 그대로 인용하세요.")
+
+
 def check_reader_path(copy, proof, case):
     steps = proof.get("steps")
     if not isinstance(steps, list) or len(steps) != 2:
@@ -210,7 +243,7 @@ def check_reader_path(copy, proof, case):
         raise ValueError("선정한 deliverable의 문구와 형식을 본문에 포함하세요.")
 
 
-def check_copy(html, proof, official_url=None, *, reader_case=None):
+def check_copy(html, proof, official_url=None, *, reader_case=None, require_plan=False):
     copy = ReaderCopy(html)
     if official_url and official_url not in copy.links:
         raise ValueError("공식 근거를 실제 링크로 추가하세요.")
@@ -240,3 +273,5 @@ def check_copy(html, proof, official_url=None, *, reader_case=None):
         raise ValueError("본문의 서로 다른 구절을 각 6자 이상 인용하세요. 확인할 항목 " + ", ".join(errors))
     if reader_case is not None:
         check_reader_path(copy, proof, reader_case)
+    if require_plan or "story_plan" in proof:
+        check_story_plan(copy, proof.get("story_plan"))

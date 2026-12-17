@@ -190,7 +190,15 @@ class MarketTest(unittest.TestCase):
         records = {}
         with self.assertRaisesRegex(ValueError, "technical results"):
             check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
-        path.write_text(json.dumps(dict(proof, failure="오호출")))
+        proof["failure"] = "오호출"
+        path.write_text(json.dumps(proof))
+        with self.assertRaisesRegex(ValueError, "story_plan"):
+            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+        proof["story_plan"] = dict(
+            references=[dict(url="https://example.org/guide", purpose="호출 진단", flow="문제 뒤에 기록", adapt="첫 요청을 로그와 대조"),
+                        dict(url="https://example.org/test", purpose="누락 발견", flow="예제 뒤에 실패", adapt="최종 검출 수를 비교")],
+            outline="같은 요청에서 호출과 검출을 나눠 팀의 사용 기준을 정한다", evidence=proof["before"])
+        path.write_text(json.dumps(proof))
         check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
         from blog_pipeline.publishing.export_tistory import render_post
         html = self.root / f"docs/tistory/{draft}.html"

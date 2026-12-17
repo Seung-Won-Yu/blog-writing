@@ -67,6 +67,21 @@ class ReaderDecisionTests(unittest.TestCase):
         self.assertEqual(len(editing_notes(source)), 2)
         editorial.update(story_heading="금액을 읽어 보세요", opening="0.76MB와 4.78MB 모두 5MB 안에 들어왔어요.")
         self.assertEqual(editing_notes(source), [])
+        editorial["opening"] = "기껏 줄인 PDF를 두고 저는 더 큰 파일을 골랐어요."
+        self.assertIn("작성자의 선택", editing_notes(source)[0])
+
+    def test_story_plan_requires_distinct_readings_and_visible_evidence(self):
+        a = dict(url="https://site.org/guide", purpose="비교", flow="첫 결과 뒤에 조건", adapt="사본을 나란히 배치")
+        b = dict(url="https://site.org/guide#section", purpose="설정", flow="동작 뒤에 예외", adapt="다음 설정을 안내")
+        plan = dict(references=[a, b], outline="한도를 넘어서 사본 두 개를 비교", evidence=self.proof["before"])
+        proof = dict(self.proof, story_plan=plan)
+        with self.assertRaisesRegex(ValueError, "서로 다른"):
+            check_copy(self.html, proof)
+        b["url"] = "https://site.org/save"
+        check_copy(self.html, proof)
+        plan["evidence"] = "설정을 바꾼 결과"
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            check_copy(self.html + "<p hidden>설정을 바꾼 결과</p>", proof)
 
     def test_review_the_actual_reader_promise(self):
         market = dict(reader_result="결과표와 예제 코드를 함께 싣는다.", track="it", evidence_mode="research")

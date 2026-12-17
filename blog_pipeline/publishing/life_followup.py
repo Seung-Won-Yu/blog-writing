@@ -51,7 +51,7 @@ def schedule(records, today):
     return sorted(checks, key=lambda check: check["date"])
 
 
-def check_proof(root, draft, market, *, html=None, official_url=None):
+def check_proof(root, draft, market, *, html=None, official_url=None, require_plan=False):
     """Validate the private reproduction notes against the actual reader-facing HTML."""
     track = market["track"]
     folder = "it-proof" if track == "it" else "life-proof"
@@ -80,7 +80,7 @@ def check_proof(root, draft, market, *, html=None, official_url=None):
 
     if html is None:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    check_copy(html, proof, official_url, reader_case=market["reader_case"])
+    check_copy(html, proof, official_url, reader_case=market["reader_case"], require_plan=require_plan)
 
 
 def check_selected(root, day, draft, group, review, *, source_only=False):
@@ -114,7 +114,8 @@ def check_selected(root, day, draft, group, review, *, source_only=False):
         html = render_post(draft, source)
     else:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    check_proof(root, draft, market, html=html, official_url=selected["external_demand"]["official_url"])
+    check_proof(root, draft, market, html=html, official_url=selected["external_demand"]["official_url"],
+                require_plan=day >= dt.date(2026, 12, 18))
     return market
 
 
