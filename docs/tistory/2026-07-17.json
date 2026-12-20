@@ -6,6 +6,7 @@
     "퍼블릭 클라우드 anycast 원본과 Smart Tiered Cache 리전 힌트: 같은 원본 IP인데 왜 상위 캐시가…"
   ],
   "category": "데일리IT뉴스",
+  "tistory_category": "데일리IT뉴스",
   "draft_id": "2026-07-17",
   "publish_date": "2026-07-17",
   "content_type": "daily_news",
@@ -19,22 +20,22 @@
     "AWS",
     "성능 최적화"
   ],
-  "meta_description": "서울의 사용자가 사이트를 열었는데, 캐시를 거친 요청이 시카고를 들렀다가 싱가포르 원본으로 가는 상황을 떠올려 보자. 원본 IP는 가까워 보이지만 실제 서버 위치를 말해 주지 않는 anycast 주소… AWS·GCP·Azure·Oracle Cloud의 anycast 또는 리전 unic…",
+  "meta_description": "서울에서 쇼핑몰을 열면 상품 사진이 한 장씩 늦게 떠요. 그런데 같은 사진을 새 창에서 다시 열면 금방 보여요. 서버가 싱가포르에 있어서 그렇다면 두 번째도 느려야 하지 않을까요? 여기서는 같은 주소에서 누구에게나 같은 사진을 보내는 가상의 쇼핑몰을 예로 들었어요.",
   "key_summary": [
-    "1. Cloudflare, 퍼블릭 클라우드 원본용 Smart Tiered Cache 리전 힌트 지원",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "1. Cloudflare, 퍼블릭 클라우드 원본용 Smart Tiered Cache 리전 힌트 지원"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 7,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-17.json",
@@ -43,9 +44,9 @@
   "before_ad_html": "docs/tistory/2026-07-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-17-adfit.html",
-  "source_sha256": "533a52d9035bb22e851e7ad1f0430aa2b99c5676f1f1d1f2c857c8d2b24161ed",
-  "html_sha256": "706f71b5dae32a83b2d1311c097c82e0637d32434167eaa496041a5d3bb9f41b",
-  "adfit_sha256": "6e81769afff6822bade0700ede642fc8f89e52d762bf46448b05a54a35b55b8d",
+  "source_sha256": "89e513e593a070bffdef6210574c19ad392d4b9a6661876769805231403ec300",
+  "html_sha256": "2c29c4b582d4d626218fddfb6c12e83dd20b560606db2dddef2fb707cd70d3a8",
+  "adfit_sha256": "9fb077538a8fc9e390eef83d7629d3b0b654f17c1c212c8e26b91e69b8b04372",
   "image_assets": [
     {
       "kind": "cover",

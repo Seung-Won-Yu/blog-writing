@@ -1,18 +1,18 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-kicker">2026. 7. 17 (금) · 약 9분</p>
-    <p class="digest-lead">서울의 사용자가 사이트를 열었는데, 캐시를 거친 요청이 시카고를 들렀다가 싱가포르 원본으로 가는 상황을 떠올려 보자. 원본 IP는 가까워 보이지만 실제 서버 위치를 말해 주지 않는 anycast 주소라면 이런 우회가 가능하다. Cloudflare가 AWS·GCP·Azure·Oracle Cloud 원본에 리전 힌트를 받기 시작한 이유와, 켜기 전에 확인할 조건을 경로·설정·한계 순서로 살펴본다.</p>
+    <div class="digest-author"><p class="digest-greeting">안녕하세요. 하루의 생활연구소예요.</p></div>
+    <p class="digest-lead">서울에서 쇼핑몰을 열면 상품 사진이 한 장씩 늦게 떠요. 그런데 같은 사진을 새 창에서 다시 열면 금방 보여요. 서버가 싱가포르에 있어서 그렇다면 두 번째도 느려야 하지 않을까요?</p>
+    <p class="digest-bridge">첫 요청과 두 번째 요청이 사진을 받아 온 곳이 다를 수 있어요. 브라우저, 가까운 캐시, 원본 서버까지 한 장의 사진을 따라가 볼게요. 그래야 Cloudflare에 어느 지역을 알려 줄지도 분명해져요.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-17/리전-힌트-상위캐시-대표.webp" alt="anycast 원본에 리전 힌트를 적용해 상위 캐시를 실제 클라우드 리전 가까이 선택하는 흐름" width="1200" height="630" loading="eager"></figure>
 
-  <h2 class="digest-news-heading">오늘의 핵심뉴스</h2>
-  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <h2 class="digest-news-heading">사진이 이미 가까이에 있을 때와 없을 때</h2>
+
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
   <div class="digest-news-copy">
-    <p class="digest-source">심층 분석 · Cloudflare Blog · 2026. 7. 10</p>
-    <h3>Cloudflare, 퍼블릭 클라우드 원본용 Smart Tiered Cache 리전 힌트 지원</h3>
-    <p class="digest-blurb">AWS·GCP·Azure·Oracle Cloud의 anycast 또는 리전 unicast 원본에 클라우드 리전을 알려 주면, Cloudflare가 원본에 더 가까운 주 상위 캐시와 대체 경로를 고를 수 있다.</p>
-    <div class="digest-full-content"><h4 class="digest-subheading">같은 IP인데 원본 위치를 모를 때</h4><p>계층형 캐시는 모든 엣지 센터가 원본으로 직접 요청하지 않게 한다. 하위 캐시에 없을 때 먼저 상위 캐시 한 곳을 확인하고, 거기에도 없을 때만 원본으로 간다. 상위 계층을 한 곳에 모으면 같은 객체의 캐시가 흩어지지 않아 적중률이 높아지고 원본 연결도 줄어든다. Smart Tiered Cache는 평소 원본까지의 지연 시간을 보고 이 상위 지점을 자동으로 고른다.</p><p>문제는 퍼블릭 클라우드의 로드 밸런서나 전면 서비스가 anycast IP 또는 리전 unicast를 쓰는 경우다. 하나의 IP가 여러 Cloudflare 센터에서 비슷하게 가깝게 보이면, 측정값만으로 실제 백엔드가 있는 리전을 특정하기 어렵다. 이때 Cloudflare는 잘못된 단일 지점을 고르기보다 여러 상위 캐시로 분산하는 안전한 경로를 쓴다. 기능은 계속 작동하지만 캐시가 나뉘어 원본으로 가는 요청이 늘 수 있다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-17/anycast-원본-리전힌트-경로.webp" alt="리전 힌트 전후의 anycast 원본 상위 캐시 경로 비교" width="1200" height="630" loading="lazy"><figcaption>anycast IP만으로는 실제 원본 리전을 알기 어렵다. 리전 힌트는 상위 캐시가 원본 가까운 경로를 고를 수 있게 하는 추가 정보다.</figcaption></figure><h4 class="digest-subheading">리전 힌트가 바꾸는 것은 경로 선택</h4><p>이번 지원 대상은 AWS, GCP, Azure, Oracle Cloud다. 대시보드의 Caching &gt; Tiered Cache &gt; Origin Configuration에서 anycast로 감지된 원본 IP를 찾아 실제 리전을 지정한다. 예를 들어 `aws:us-east-1`이나 `gcp:europe-west1`처럼 제공자와 리전을 함께 준다. Cloudflare는 이 정보를 바탕으로 해당 클라우드 리전에 가까운 주 상위 캐시를 고르고, 장애에 대비한 다른 위치의 대체 경로도 둔다.</p><div class="digest-table-wrap" role="region" aria-label="원본 IP를 해석하는 방식의 차이" tabindex="0"><table class="digest-data-table"><caption>원본 IP를 해석하는 방식의 차이</caption><thead><tr><th scope="col">상황</th><th scope="col">리전 힌트 없음</th><th scope="col">리전 힌트 있음</th></tr></thead><tbody><tr><td>고정 unicast 원본</td><td>지연 측정으로 가까운 상위 캐시 선택</td><td>대체로 별도 조치 불필요</td></tr><tr><td>anycast·리전 unicast 원본</td><td>여러 상위 캐시로 안전하게 분산될 수 있음</td><td>실제 클라우드 리전 근처의 주 상위 캐시와 대체 경로 선택</td></tr><tr><td>기대 효과</td><td>원본 보호는 유지하지만 캐시 효율이 낮아질 수 있음</td><td>상위 캐시 집중으로 원본 요청과 우회 가능성을 줄이는 방향</td></tr></tbody></table></div></div>
+    <p class="digest-blurb">여기서는 같은 주소에서 누구에게나 같은 사진을 보내는 가상의 쇼핑몰을 예로 들었어요.</p>
+    <div class="digest-full-content"><p>휴대폰에 사진 사본이 남아 있으면 브라우저가 다시 내려받지 않아도 돼요. 이때는 Cloudflare에 요청이 가지 않을 수도 있어요. 개발자 도구의 네트워크 목록에 메모리나 디스크 캐시에서 읽었다고 표시되면 우선 이 경우를 의심하세요.</p><p>이번엔 브라우저가 사진을 요청했어요. 가까운 Cloudflare 서버에 사본이 있으면 거기서 바로 응답할 수 있어요. 없으면 어떻게 될까요? Tiered Cache를 쓰면 여러 지역의 서버가 원본에 각자 사진을 달라고 하기 전에 한 단계 위의 캐시에 물어볼 수 있어요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-17/anycast-원본-리전힌트-경로.webp" alt="리전 힌트 전후의 anycast 원본 상위 캐시 경로 비교" width="1200" height="630" loading="lazy"><figcaption>서울에서 처음 받은 사진이라도 상위 캐시에 남아 있다면 싱가포르의 원본 서버까지 가지 않을 수 있어요.</figcaption></figure><h4 class="digest-subheading">왜 서울에서 출발한 요청이 먼 대륙을 들를까요?</h4><p>서울과 도쿄에서 똑같은 IP 주소로 접속했는데 각자 가까운 지역의 네트워크 입구에 도착할 수 있어요. 이런 방식을 애니캐스트(anycast)라고 해요. 입구까지 걸린 시간만으로는 사진을 보관하는 창고가 어디인지 알아내기 어려워요.</p><p>Cloudflare의 Smart Tiered Cache는 원본과 통신하는 데 걸리는 시간 등을 참고해 상위 캐시를 고릅니다. 클라우드 앞단의 응답이 빠른 곳과 실제로 파일을 가져오기 좋은 곳이 다르면 상위 캐시를 거치느라 길이 오히려 멀어질 수 있어요.</p><div class="digest-table-wrap" role="region" aria-label="같은 상품 사진을 다시 요청했을 때 살펴볼 기록" tabindex="0"><table class="digest-compact-table"><caption>같은 상품 사진을 다시 요청했을 때 살펴볼 기록</caption><thead><tr><th scope="col">보이는 현상</th><th scope="col">먼저 확인할 곳</th></tr></thead><tbody><tr><td>브라우저에서 바로 읽음</td><td>로컬 사본의 유효 기간</td></tr><tr><td>응답에 HIT가 찍힘</td><td>캐시에서 받았을 때도 느린지</td></tr><tr><td>원본에 간 요청만 느림</td><td>원본 처리 시간과 캐시 경로</td></tr><tr><td>계속 BYPASS가 찍힘</td><td>응답 헤더와 캐시 허용 규칙</td></tr></tbody></table></div><p>한 번의 속도 차이로 실제 경유 도시까지 알 수는 없어요. 서버가 큰 사진을 그때마다 변환하거나, 느린 데이터베이스를 조회할 때도 첫 응답은 늦어져요. 원본 기록에 변환 시간만 2초가 찍힌다면 이미지 처리부터 손보는 편이 낫습니다.</p></div>
   </div>
 </section>
 </article>

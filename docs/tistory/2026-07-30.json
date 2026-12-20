@@ -6,6 +6,7 @@
     "일반 의존성 업데이트는 검토 가능한 주간 묶음으로, 취약점 패치는 별도 빠른 경로로 운영하는 Dependabot 설정:…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-07-30",
   "publish_date": "2026-07-30",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "보안 업데이트",
     "dependabot.yml"
   ],
-  "meta_description": "월요일 아침, 저장소마다 Dependabot PR이 몇 개씩 쌓여 있으면 가장 먼저 하는 일은 알림을 끄는 일이 되기 쉽다. 그런데 일반 버전 업데이트와 이미 알려진 취약점의 패치를 같은 속도로 묶어… GitHub는 Dependabot의 그룹화와 주기 조절로 일반 업데이트 PR의 소음…",
+  "meta_description": "월요일 아침에 업데이트 PR 여덟 개가 왔어요. 테스트 도구 여섯 건, 결제 라이브러리 한 건, 보안 패치 한 건이에요. 회의까지 30분이라면 뭘 먼저 열어 볼까요? 개발용 패키지의 작은 업데이트만 묶고, 보안 패치가 별도로 검토될 수 있는지 확인합니다.",
   "key_summary": [
     "1. Dependabot PR을 묶고 일반 업데이트의 속도를 늦추되 보안 업데이트는 빠르게 유지하는 방법",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 일반 버전 업데이트와 보안 업데이트의 목적·선행 조건·그룹 규칙을 구분하고, PR 소음을 줄이면서도 보안 패치 흐름을 유지하는 dependabot.yml 시작점을 얻는다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-30.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-30-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-30-adfit.html",
-  "source_sha256": "e512f7fd1f87e9c6ee4ba6719b0ef19c0b110f9273d984b578f8cc3e3f3a250a",
-  "html_sha256": "f0d535a6e3c01e93b598fa63c686b428ae5d63ccc2300f8fa3b1a6a3c138f364",
-  "adfit_sha256": "c2666bfcb2c402b2f83ba37e88815e08b8bd1ea0b51b6fd0d420123464788f43",
+  "source_sha256": "88ac8f9c891d2691fa9d7b51479fb39d120fa5563c79e69c855694c2d7bcedbe",
+  "html_sha256": "e5b2c5ad55e0e4f0f74ac1bf9a223688dd6d6bfc79c1c4063d7b78381612f40e",
+  "adfit_sha256": "090af059c8247a7244368185957afb9d822e8504f77367247fb6affecf666927",
   "image_assets": [
     {
       "kind": "cover",

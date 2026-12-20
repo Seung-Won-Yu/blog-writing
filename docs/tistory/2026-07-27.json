@@ -6,6 +6,7 @@
     "Cloudflare가 원본 응답을 받은 뒤 캐시에 쓰기 전에 헤더와 캐시 지시문을 조정하는 Cache Response R…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-07-27",
   "publish_date": "2026-07-27",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "Set-Cookie",
     "웹 성능"
   ],
-  "meta_description": "정적 자바스크립트 파일인데도 응답에 Set-Cookie가 붙어 캐시가 비어 버리는 경우가 있다. 원본 애플리케이션을 당장 고칠 수 없다면, 요청이 들어오는 순간의 캐시 규칙만으로는 해결할 수 없다.… Cloudflare는 원본 서버의 응답을 받은 뒤 캐시에 저장하기 전 Cache-Co…",
+  "meta_description": "쇼핑몰 로고를 열었을 뿐인데 서버가 새 세션 쿠키를 보내요. 같은 주소를 두 번 열어도 응답에 BYPASS가 찍혀요. 로고 파일에서 쿠키 한 줄만 없애면 해결될까요? 가상의 쇼핑몰에서 공용 로고와 회원용 이미지를 나란히 검사해 볼게요. 테스트에는 개인 정보가 없는 연습 계정을…",
   "key_summary": [
     "1. Cloudflare, 원본 응답 뒤 캐시 설정을 바꾸는 Cache Response Rules 공개",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 요청 단계 Cache Rules와 응답 단계 Cache Response Rules의 역할 차이, 우선순위, 안전한 검증 범위를 이해하고 작은 경로부터 적용할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-27.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-27-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-27-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-27-adfit.html",
-  "source_sha256": "d58747854268f44a9b93d120ced88f8ab5d7d7329f054aa56fe9c33c52dc6702",
-  "html_sha256": "58172b38ec1691145a909fc14e356ec6d1389f81405c1c692249ab514abc90f6",
-  "adfit_sha256": "1bd6b753769708718664052890e757effd45492b31c10313090852e5f9836132",
+  "source_sha256": "d1f63a909b996478c5d2e97ad3ef511574958aee0d70bac3e6e7b459690e4b5b",
+  "html_sha256": "f5ed9880741cf9d738b13b1ba063da6496aa85fd45d593e23194fc1151e24ad5",
+  "adfit_sha256": "90bb01b1cfc51c8a875a15940d81cc88ab5826ea44b302973fbf8f6fd408ffb9",
   "image_assets": [
     {
       "kind": "cover",

@@ -1,18 +1,18 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-kicker">2026. 7. 16 (목) · 약 9분</p>
-    <p class="digest-lead">새 패키지가 공개됐다는 알림은 빠를수록 좋아 보인다. 그러나 릴리스 직후에는 깨진 배포나 악성 패키지 신호가 아직 드러나지 않았을 수 있다. GitHub이 Dependabot의 일반 버전 업데이트에 기본 3일의 관찰 창을 넣은 이유와, 보안 업데이트는 왜 기다리지 않는지 실제 설정 흐름으로 살펴본다.</p>
+    <div class="digest-author"><p class="digest-greeting">안녕하세요. 하루의 생활연구소예요.</p></div>
+    <p class="digest-lead">금요일 오후에 기다리던 버그 수정판이 나왔어요. 월요일 아침에 노트북을 켰는데 Dependabot이 올려 줄 거라던 PR이 없네요. 금·토·일, 이미 사흘이 지났는데 말이죠.</p>
+    <p class="digest-bridge">금요일 오후 네 시에 나온 패치라면 월요일 오전 아홉 시까지 겨우 65시간이 흘렀어요. 그런데 이 저장소가 매주 월요일 아침에만 새 버전을 확인한다면, 오후 네 시가 돼도 조용할 수 있어요.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-16/dependabot-3일-쿨다운-대표.webp" alt="새 패키지 공개부터 3일 관찰 창과 업데이트 PR 검토까지 보여주는 Dependabot 쿨다운 도식" width="1200" height="630" loading="eager"></figure>
 
-  <h2 class="digest-news-heading">오늘의 핵심뉴스</h2>
-  <section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <h2 class="digest-news-heading">월요일 점검이 일곱 시간 빨랐어요</h2>
+
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
   <div class="digest-news-copy">
-    <p class="digest-source">심층 분석 · GitHub Changelog · 2026. 7. 14</p>
-    <h3>Dependabot 기본 3일 쿨다운, 무엇이 바뀌었나</h3>
-    <p class="digest-blurb">Dependabot의 일반 버전 업데이트 PR은 새 릴리스가 레지스트리에 공개된 뒤 기본적으로 최소 3일을 기다린다. 취약점 해결을 위한 보안 업데이트는 지연되지 않으며, 저장소 특성에 맞춰 버전 단계별 대기 기간을 조정할 수 있다.</p>
-    <div class="digest-full-content"><h4 class="digest-subheading">정확히 무엇이 바뀌었나</h4><p>GitHub은 2026년 7월 14일부터 Dependabot의 일반 버전 업데이트에 기본 패키지 쿨다운을 적용했다. 새 버전이 패키지 레지스트리에 등록되면 곧바로 업데이트 PR 후보가 되는 대신 최소 3일을 기다린다. 별도 설정이 없는 github.com 저장소의 지원 생태계에 적용되며, GitHub Enterprise Server에서는 3.23부터 제공된다.</p><p>여기서 3일은 Dependabot이 저장소를 확인하는 주기를 뜻하지 않는다. schedule은 업데이트를 찾는 시점을 정하고, cooldown은 패키지가 공개된 뒤 PR 대상으로 삼기까지의 최소 나이를 정한다. 매일 확인하도록 설정해도 공개된 지 하루 된 일반 버전은 쿨다운이 끝날 때까지 건너뛸 수 있다.</p><div class="digest-table-wrap" role="region" aria-label="Dependabot 업데이트 흐름의 변화" tabindex="0"><table class="digest-data-table"><caption>Dependabot 업데이트 흐름의 변화</caption><thead><tr><th scope="col">구분</th><th scope="col">이전 흐름</th><th scope="col">현재 기본값</th></tr></thead><tbody><tr><td>일반 버전 업데이트</td><td>새 버전 확인 후 일정에 따라 PR</td><td>레지스트리 공개 후 최소 3일을 기다린 뒤 PR 후보</td></tr><tr><td>보안 업데이트</td><td>취약점 알림에 따라 즉시 PR</td><td>변함없이 즉시 PR</td></tr></tbody></table></div><h4 class="digest-subheading">왜 하필 3일을 기다리나</h4><p>릴리스 직후의 패키지는 실제 사용자에게 설치되면서 비로소 문제 신호가 모이기 시작한다. 잘못 배포된 파일, 호환성 오류, 탈취된 유지관리자 계정, 악성 코드 신고가 뒤늦게 확인될 수 있다. 짧은 관찰 창은 이런 신호가 이슈·보안 데이터베이스·새 수정 버전에 나타날 시간을 벌어준다.</p><p>OpenSSF가 OSV API를 다룬 글도 많은 악성 패키지가 공개 후 첫 3일 안에 분류된다는 관찰을 바탕으로 최소 릴리스 연령을 두는 방식을 권한다. 다만 3일은 통계적 관찰 창일 뿐 안전 인증이 아니다. 잠복한 악성 동작이나 특정 환경에서만 생기는 오류는 더 늦게 발견될 수 있다.</p><h4 class="digest-subheading">일반 버전 업데이트와 보안 업데이트는 다르게 움직인다</h4><div class="digest-table-wrap" role="region" aria-label="일반 버전 업데이트와 보안 업데이트 비교" tabindex="0"><table class="digest-data-table"><caption>일반 버전 업데이트와 보안 업데이트 비교</caption><thead><tr><th scope="col">확인 항목</th><th scope="col">일반 버전 업데이트</th><th scope="col">보안 업데이트</th></tr></thead><tbody><tr><td>목적</td><td>최신 기능·버그 수정·유지보수</td><td>알려진 취약점 해결</td></tr><tr><td>PR이 열리는 계기</td><td>설정한 schedule에 따른 버전 확인</td><td>기본 브랜치의 취약한 의존성 감지</td></tr><tr><td>기본 쿨다운</td><td>새 릴리스 공개 후 최소 3일</td><td>적용하지 않음</td></tr><tr><td>우선 확인</td><td>릴리스 노트·호환성·잠금 파일</td><td>취약점 범위·패치 버전·회귀 테스트</td></tr></tbody></table></div><p>보안 PR이 즉시 열린다는 말은 즉시 병합하라는 뜻이 아니다. 공격 가능성이 있는 시간을 줄이기 위해 검토를 먼저 시작하되, CI와 회귀 테스트를 거쳐야 한다. 일반 버전 PR도 3일을 기다렸다는 이유만으로 자동 병합하기보다 변경 범위와 저장소의 위험도를 확인해야 한다.</p></div>
+    <p class="digest-blurb">패키지가 공개된 시각과 저장소가 업데이트를 확인하는 시각을 같은 달력에 놓고 다음 후보일을 찾아봅니다.</p>
+    <div class="digest-full-content"><p>npm 패키지 하나를 쓰는 팀을 예로 들어 볼게요. 현재 버전은 2.4.0이에요. 새로 나온 2.4.1은 표의 마지막 줄이 잘리던 문제를 고쳐요. 보안 경보는 없고, 그 뒤로 다른 버전도 나오지 않았다고 가정할게요.</p><p>GitHub의 일반 버전 업데이트에는 기본 3일의 대기 기간이 있어요. 이때 출발점은 패키지 저장소에 그 버전이 공개된 시각이에요. GitHub에 릴리스 노트를 미리 올린 날이나 내가 알림을 읽은 날을 세면 계산이 어긋납니다.</p><div class="digest-table-wrap" role="region" aria-label="매주 월요일 오전 9시에 점검한다고 가정한 예시 · 한국 시간" tabindex="0"><table class="digest-compact-table"><caption>매주 월요일 오전 9시에 점검한다고 가정한 예시 · 한국 시간</caption><thead><tr><th scope="col">시각</th><th scope="col">2.4.1의 상태</th></tr></thead><tbody><tr><td>금요일 오후 4시</td><td>npm에 공개</td></tr><tr><td>월요일 오전 9시</td><td>65시간 경과, 이번 점검에서 제외</td></tr><tr><td>월요일 오후 4시</td><td>72시간 경과, 대기 기간 종료</td></tr><tr><td>다음 월요일 오전 9시</td><td>주간 점검에서 검토 가능</td></tr></tbody></table></div><p>일주일 더 걸리는 게 곤란하다면 바꿀 수 있는 조건은 두 가지예요. 새 버전을 묵혀 두는 기간을 줄이거나, 새 버전을 찾는 횟수를 늘리는 거예요. 이 팀은 사흘 동안 다른 사용자들의 오류 보고를 지켜보고 싶어요. 그럼 두 번째 방법이 잘 맞겠죠.</p><p>달력에서 금요일 오후 네 시부터 토요일 같은 시각까지가 하루예요. 일요일이 이틀, 월요일 오후 네 시가 돼야 사흘이 채워져요. 업무일 기준으로 패키지 나이를 세면 이번에는 반대로 너무 오래 기다리게 됩니다.</p><h4 class="digest-subheading">마지막 숫자가 바뀌면 다 보안 패치일까요?</h4><p>버전 번호만 보면 2.4.1은 패치 버전이에요. 화면 오류를 고친 패치도, 알려진 취약점을 고친 패치도 마지막 숫자가 오를 수 있습니다. 어떤 이유로 Dependabot이 변경을 제안하는지 살펴봐야 해요.</p><p>경보가 있다면 해당 경보에서 수정된 버전과 우리 저장소의 잠금 파일에 기록된 버전을 먼저 대조해요. 이 경우에는 화요일까지 무작정 기다리면 안 되겠죠.</p></div>
   </div>
 </section>
 </article>
