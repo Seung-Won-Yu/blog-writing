@@ -358,13 +358,13 @@
   "related_posts": [
     {
       "title": "Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위",
-      "url": "https://won0322.tistory.com/145",
+      "url": "https://won0322.tistory.com/144",
       "reason": "Google Workspace 자동 생성 결과도 저장 위치와 공유 범위를 사람이 확인해야 한다는 점을 이어서 볼 수 있다."
     },
     {
       "title": "Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서",
-      "url": "https://won0322.tistory.com/141",
-      "reason": "새 Workspace 기능을 쓰기 전 관리자 설정과 적용 범위를 점검하는 방법을 함께 확인할 수 있다."
+      "url": "https://won0322.tistory.com/138",
+      "reason": "학교나 회사에서 Workspace를 쓴다면 Windows 로그인에 보안 키를 쓰기 위한 관리자 설정도 살펴보세요."
     }
   ]
 }

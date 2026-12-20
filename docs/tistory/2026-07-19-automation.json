@@ -6,6 +6,7 @@
     "마감된 신청 페이지가 신청 가능으로 바뀌었을 때만 알려주는 변경 감지 실험: 계속 새로고침하지 않고 중요한 문구가 달라진…"
   ],
   "category": "업무자동화",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-07-19-automation",
   "publish_date": "2026-07-19",
   "content_type": "automation_case",
@@ -20,22 +21,23 @@
     "공지 모니터링",
     "반복 업무"
   ],
-  "meta_description": "모집 공고, 품절 상품, 지원사업 신청 페이지는 궁금할 때마다 새로고침하게 만든다. 문제는 열 번 확인해도 아홉 번은 그대로라는 점이다. 이번 실험에서는 별도 유료 서비스나 계정 없이 Python 표… 특정 영역의 텍스트만 저장해 이전 값과 비교하고, 달라진 실행에만 알림 신호를 만드…",
+  "meta_description": "토요일 사진 수업이 매진됐어요. 취소 자리가 나기를 기다리는데, 페이지는 새로고침할 때마다 달라져요. 정작 신청 버튼은 계속 ‘마감’이에요. 먼저 아주 작은 신청 페이지를 만들어 볼게요. 카드 안에는 ‘마감’과 ‘0명’이 있고, 카드 밖에는 마지막 확…",
   "key_summary": [
     "1. Python으로 웹페이지 변경 감지기를 직접 만들고 네 가지 상태를 검증한 기록",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: Python 표준 라이브러리로 특정 영역의 텍스트를 가져와 정규화하고 해시로 비교해 바뀐 경우만 후속 알림으로 넘기는 구조를 직접 만들 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 업무자동화로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 15,
+  "estimated_read_minutes": 17,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-07-19.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-19-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-19-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-19-automation-adfit.html",
-  "source_sha256": "82c6918101ccb67beb4ce6eb9f9a6701a97fbc38c2e6e3e5d9f221b4cba5038b",
-  "html_sha256": "3e7bcb82283c5e65667f3f86a5560252a2343e49875f576a0f7eb1616b304af6",
-  "adfit_sha256": "63a929122b2407ea3ad6b9e41b3bf75e7941d6743982a1c1a50491ebe2b660f9",
+  "source_sha256": "5baac608eb46d405d9d62e501a821276b148d88e8821756bc04f26c1cfe71a59",
+  "html_sha256": "5f2a0a6f56ee23a014b8e72bdd6255e8aafa5127511a7f673ddcc62a68e48f9b",
+  "adfit_sha256": "b9aee9d6886ca868164dec0a01871e222773f062a7e4d6d34eeedecd10af653e",
   "image_assets": [
     {
       "kind": "cover",

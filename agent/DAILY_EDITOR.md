@@ -260,6 +260,7 @@
 - `editorial` 확장 필드: `audience_problem`, `reader_takeaway`, `why_now`, `topic_key`, `reader_question`, `entities`, `coverage`, `article_shape`, `weekly_lane`, `reader_hook`, `reader_path`, `revisit`, `search_intent`, `original_value`. `reader_hook`에는 `scene`, `stakes`, `payoff`, `open_question`을 기록합니다. `reader_path`에는 `reader_level: practitioner`, 실제 첫 소제목과 같은 `entry_heading`, 초반 답인 `immediate_answer`, 본문 앞 절반의 목록과 연결되는 `action_steps` 2~5개, 마지막 확인 문장과 연결되는 `completion_check`를 기록합니다. `search_intent`에는 `query`, `reader_need`, `answer_format`을 기록합니다. `original_value`에는 `durable_question`, `source_gap`, `contribution`, `proof_method`, `reader_outcome`, `limits`를 기록합니다. `freshness_exception`은 2026-08-25 이전 산출물을 위한 호환 필드일 뿐 새 아티클에 추가하지 않습니다.
 - `news` 정확히 1건: `title_kr`, `source`, `url`, `published_at`, `blurb_kr`, `references`, `content`
 - `content` 블록: `h`, `p`, `table`, `visual`, `code`, `ul`, `quote`, `ad_break`
+- ‘함께 읽기’는 공개 목록의 제목과 URL을 한 쌍으로 가져오고, 추천 이유가 도착한 글의 실제 내용과 맞는지 확인합니다. 제목이 없거나 갱신 대기 중이면 공개 글에서 직접 확인합니다. `related_title_mismatch`가 발생하면 연결할 글과 설명을 함께 검토합니다.
 - `related_posts` 2건 이상: `config/tistory_public_posts.json`에 있는 실제 공개 URL만 사용하고 각 항목의 `title`, `url`, 현재 글과 연결되는 이유 `reason`, 연결 역할 `role`을 기록합니다. 역할은 `foundation`과 `next_step`을 각각 1개 이상 포함합니다.
 - `generation`, `images.cover`, `images.visual_1`부터 실제 사용 이미지까지
 

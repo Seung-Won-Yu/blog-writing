@@ -1,11 +1,12 @@
 {
-  "title": "AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식",
+  "title": "AI 에이전트 스킬 비교: 읽기 전용 첫 응답에서 확인한 차이",
   "title_candidates": [
-    "AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식",
+    "AI 에이전트 스킬 비교: 읽기 전용 첫 응답에서 확인한 차이",
     "AI 에이전트 스킬 저장소, 같은 코딩 과제로 비교해 보니",
     "코드 작성 도장이 내려오기 전에 세 종류의 규칙이 각각 다른 방식으로 멈추게 하는 실험: 좋은 스킬은 코드를 더 많이 쓰…"
   ],
   "category": "자동화·실험",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-08-15-automation",
   "publish_date": "2026-08-15",
   "content_type": "automation_case",
@@ -21,22 +22,23 @@
     "코딩 자동화",
     "프롬프트 엔지니어링"
   ],
-  "meta_description": "AI 코딩 에이전트가 빨리 실패하는 장면은 대개 비슷하다. 취소 주문을 빼 달라는 한 줄을 보자마자 코드를 고치지만, 취소 상태가 어떤 문자열인지와 환불 주문을 어떻게 볼지는 확인하지 않는다. 인기… 인기 에이전트 스킬 저장소의 설계 철학을 소개한 글을 바탕으로 세 저장소를 같은 읽기…",
+  "meta_description": "“취소한 주문은 합계에서 빼 주세요.” 이 한 줄을 코딩 에이전트에게 맡기면 제일 먼저 무엇을 물어볼까요? 환불한 주문을 집계에 남기면 4만 원, 제외하면 1만 원이에요. 설명을 위해 만든 금액이에요. 실제 실험에서는…",
   "key_summary": [
     "1. AI 에이전트 스킬 저장소, 같은 코딩 과제로 비교해 보니",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 세 공개 스킬을 동일한 작은 과제에 적용한 실제 첫 응답을 비교하고 승인 게이트·질문 묶음·최소 변경 방식 중 맞는 통제를 고를 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 자동화·실험로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
-    "추천 제목: AI 에이전트 스킬 비교 실험: 코드부터 치지 않게 만드는 3가지 방식"
+    "추천 제목: AI 에이전트 스킬 비교: 읽기 전용 첫 응답에서 확인한 차이"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 10,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-08-15.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-15-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-15-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-15-automation-adfit.html",
-  "source_sha256": "1fd7c294a3158037358bba9a9f7b96188e667b94b5bd924bc2b9e766e0834ff3",
-  "html_sha256": "9e1ec6d3d42f3db90ad6a3926354d1047cf6121c27f6dde1d47112ae8e808cc1",
-  "adfit_sha256": "53f733108889e07598c7ddc3a2b6f09b717081d99776592562ccb8999fae0aff",
+  "source_sha256": "b26c47402dba43e7d8cb7f2f6fe2a7a2627112c8948b180f020c38eb1b101897",
+  "html_sha256": "405aae6ab0103315b5d6269ed3a01147b2eddf08a20d92e494f51ed1c788d932",
+  "adfit_sha256": "aeec400dd70c8faaa3a6accce74131bac7c3df8b5838bf8e5dbfa85bc80ed27a",
   "image_assets": [
     {
       "kind": "cover",

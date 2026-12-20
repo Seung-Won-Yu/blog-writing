@@ -546,9 +546,9 @@
       "role": "foundation"
     },
     {
-      "title": "GitHub Actions 권한 최소화: GITHUB_TOKEN과 pull_request_target을 분리해야 하는 이유",
-      "url": "https://won0322.tistory.com/139",
-      "reason": "복구용 재처리 작업이 과도한 쓰기 권한으로 피해를 넓히지 않도록 자동화 권한 경계를 점검하는 다음 단계로 이어진다.",
+      "title": "배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법",
+      "url": "https://won0322.tistory.com/235",
+      "reason": "복구 과정에서 발견한 문제를 다음 배포 때 다시 확인할 수 있는 항목으로 바꿔 보세요.",
       "role": "next_step"
     }
   ]

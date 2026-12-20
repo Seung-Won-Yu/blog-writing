@@ -34,6 +34,37 @@ class TistoryPostSyncTests(unittest.TestCase):
 
         self.assertEqual(second["synced_at"], first["synced_at"])
 
+    def test_title_cache_retries_failed_changes_without_refetching_unchanged_posts(self):
+        calls = []
+
+        def offline(url):
+            calls.append(url)
+            raise TimeoutError()
+
+        first = build_catalog(SITEMAP, fetch_title=lambda url: "처음 제목")
+        updated = SITEMAP.replace("2026-07-20", "2026-07-21")
+        second = build_catalog(updated, previous=first, fetch_title=offline)
+        self.assertEqual(calls, [first["posts"][1]["url"]])
+        self.assertTrue(second["posts"][1]["title_pending"])
+        self.assertEqual(second["posts"][1]["title"], "처음 제목")
+        third = build_catalog(updated, previous=second, fetch_title=lambda url: "수정 제목")
+        self.assertEqual([p["title"] for p in third["posts"]], ["처음 제목", "수정 제목"])
+        self.assertNotIn("title_pending", third["posts"][1])
+
+    def test_related_link_with_wrong_destination_title_is_reported(self):
+        from blog_pipeline.publishing.daily_guard import _lead_source_reasons
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = build_catalog(SITEMAP, fetch_title=lambda url: "‘테스트’ 통과")
+            write_catalog(catalog, root / "config/tistory_public_posts.json")
+            source = {"related_posts": [
+                {"url": post["url"], "title": "테스트 통과"} for post in catalog["posts"]
+            ]}
+            self.assertNotIn("related_title_mismatch", _lead_source_reasons(source, root=root))
+            source["related_posts"][0]["title"] = "캐시 설정"
+            self.assertIn("related_title_mismatch", _lead_source_reasons(source, root=root))
+
     def test_rejects_suspiciously_truncated_sitemap(self):
         previous = {"posts": [{"id": index} for index in range(20)]}
 

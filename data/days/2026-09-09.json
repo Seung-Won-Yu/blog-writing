@@ -272,7 +272,7 @@
         },
         {
           "t": "p",
-        "text": "새 경로는 Dependabot이 지원하는 GitHub Packages 생태계에 적용되며, 컨테이너 이미지를 보관하는 GHCR도 포함한다. npm, Maven, NuGet처럼 패키지 형식이 무엇인지보다 실제 보관소(registry) 주소가 GitHub인지가 첫 기준이다. 회사의 Artifactory, Cloudsmith, 사설 npm registry에는 같은 자동 토큰이 전달되지 않는다."
+          "text": "새 경로는 Dependabot이 지원하는 GitHub Packages 생태계에 적용되며, 컨테이너 이미지를 보관하는 GHCR도 포함한다. npm, Maven, NuGet처럼 패키지 형식이 무엇인지보다 실제 보관소(registry) 주소가 GitHub인지가 첫 기준이다. 회사의 Artifactory, Cloudsmith, 사설 npm registry에는 같은 자동 토큰이 전달되지 않는다."
         },
         {
           "t": "table",
@@ -337,11 +337,11 @@
         },
         {
           "t": "p",
-        "text": "먼저 패키지에 소비 저장소 Read를 주고 Dependabot 업데이트를 실행해 기존 동작을 확인한다. 단, PAT를 남긴 상태의 성공은 자동 토큰이 작동했다는 증거가 아니다. 명시한 인증 설정이 우선하므로 기존 PAT로 성공했을 수 있다. 변경할 설정을 복원할 수 있게 준비한 뒤, 해당 GitHub Packages용 PAT 기반 registry 설정을 한 항목씩 제거한다."
+          "text": "먼저 패키지에 소비 저장소 Read를 주고 Dependabot 업데이트를 실행해 기존 동작을 확인한다. 단, PAT를 남긴 상태의 성공은 자동 토큰이 작동했다는 증거가 아니다. 명시한 인증 설정이 우선하므로 기존 PAT로 성공했을 수 있다. 변경할 설정을 복원할 수 있게 준비한 뒤, 해당 GitHub Packages용 PAT 기반 registry 설정을 한 항목씩 제거한다."
         },
         {
           "t": "p",
-        "text": "설정 제거 뒤 같은 업데이트를 다시 실행해 PAT 없이 패키지 다운로드와 버전 해석이 성공하는지 확인한다. 이 두 번째 성공이 전환 완료 기준이다. 실패하면 변경한 설정을 복원하고 접근 목록을 점검한다. secret 자체는 다른 업데이트나 작업이 참조하지 않는지 확인한 뒤 정리한다. 여러 생태계를 관리한다면 외부 registry용 인증은 그대로 남긴다."
+          "text": "설정 제거 뒤 같은 업데이트를 다시 실행해 PAT 없이 패키지 다운로드와 버전 해석이 성공하는지 확인한다. 이 두 번째 성공이 전환 완료 기준이다. 실패하면 변경한 설정을 복원하고 접근 목록을 점검한다. secret 자체는 다른 업데이트나 작업이 참조하지 않는지 확인한 뒤 정리한다. 여러 생태계를 관리한다면 외부 registry용 인증은 그대로 남긴다."
         },
         {
           "t": "h",
@@ -499,7 +499,7 @@
   "related_posts": [
     {
       "title": "Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법",
-      "url": "https://won0322.tistory.com/132",
+      "url": "https://won0322.tistory.com/174",
       "reason": "비공개 패키지 인증을 정리한 뒤 일반 업데이트와 보안 업데이트의 검토 속도를 나누는 기본 운영으로 이어진다.",
       "role": "foundation"
     },

@@ -501,13 +501,13 @@
   "related_posts": [
     {
       "title": "2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서",
-      "url": "https://won0322.tistory.com/135",
+      "url": "https://won0322.tistory.com/140",
       "reason": "OAuth callback이 백엔드 요청과 세션 처리로 이어지는 기본 흐름을 함께 복습할 수 있다.",
       "role": "foundation"
     },
     {
-      "title": "Redis 토큰 버킷으로 API 레이트 리밋 설계하기",
-      "url": "https://won0322.tistory.com/140",
+      "title": "Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지",
+      "url": "https://won0322.tistory.com/173",
       "reason": "토큰 기반 API를 운영할 때 권한 관리와 요청 제한을 함께 적용하는 다음 단계다.",
       "role": "next_step"
     }

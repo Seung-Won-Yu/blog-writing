@@ -499,14 +499,14 @@
   ],
   "related_posts": [
     {
-      "title": "Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지",
-      "url": "https://won0322.tistory.com/132",
-      "reason": "의존성 자동화에서도 재시도·보안 경계를 문서화하는 방법을 함께 볼 수 있다."
+      "title": "SQLD 1과목 데이터 모델링 완전정리: 엔터티·관계·식별자·정규화",
+      "url": "https://won0322.tistory.com/156",
+      "reason": "중복된 주문을 구분하려면 데이터베이스의 키와 관계를 어떻게 정하는지부터 확인해 보세요."
     },
     {
       "title": "Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법",
-      "url": "https://won0322.tistory.com/126",
-      "reason": "프록시와 네트워크 계층이 요청 응답의 불확실성을 만드는 운영 맥락을 이해하는 데 도움이 된다."
+      "url": "https://won0322.tistory.com/133",
+      "reason": "요청이 여러 서버를 거치는 구조라면 원본 서버까지 어떤 경로로 전달되는지도 함께 살펴보세요."
     }
   ]
 }

@@ -527,7 +527,7 @@
     },
     {
       "title": "Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법",
-      "url": "https://won0322.tistory.com/126",
+      "url": "https://won0322.tistory.com/133",
       "reason": "요청을 엣지와 원본 서버 사이에서 제어하는 운영 흐름을 추가로 살펴볼 수 있다."
     }
   ]

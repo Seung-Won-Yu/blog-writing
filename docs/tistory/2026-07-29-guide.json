@@ -44,9 +44,9 @@
   "before_ad_html": "docs/tistory/2026-07-29-guide-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-29-guide-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-29-guide-adfit.html",
-  "source_sha256": "aa99d6282fc3f19fec5388777420b32c3dfc44a407e268d8363f629dfed2a5c4",
-  "html_sha256": "4348fe06bfeebe8f80a5c7118610904b3935543f9e542e80f7205d186bb45467",
-  "adfit_sha256": "69d46a5835d25396ab8127e14823e9742072d6b279ec7caa5e434802563ffcee",
+  "source_sha256": "424122c28b1532bcc862075c29cc9d566715f19f595afdcf4030741f340944e7",
+  "html_sha256": "d5a2842c66777fc97af7deb9092722c3e6ed83c155a92f9b977eaec3bfe0316a",
+  "adfit_sha256": "f72e30e0947b108c7401348d0ac41b5051d0666d747dac9c2e2dfff63f73ae3b",
   "image_assets": [
     {
       "kind": "cover",

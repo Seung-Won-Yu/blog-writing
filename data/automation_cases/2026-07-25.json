@@ -157,9 +157,21 @@
       "source": "Git 공식 문서",
       "url": "https://git-scm.com/docs/git-restore",
       "references": [
-        {"title": "Git restore", "url": "https://git-scm.com/docs/git-restore", "kind": "documentation"},
-        {"title": "MDN ReferenceError: not defined", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined", "kind": "reference"},
-        {"title": "Playwright screenshots", "url": "https://playwright.dev/docs/screenshots", "kind": "official"}
+        {
+          "title": "Git restore",
+          "url": "https://git-scm.com/docs/git-restore",
+          "kind": "documentation"
+        },
+        {
+          "title": "MDN ReferenceError: not defined",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined",
+          "kind": "reference"
+        },
+        {
+          "title": "Playwright screenshots",
+          "url": "https://playwright.dev/docs/screenshots",
+          "kind": "official"
+        }
       ],
       "content": [
         {
@@ -307,9 +319,9 @@
       "reason": "변경을 바로 적용하기 전 범위와 실행 조건을 나누어 확인하는 방법을 이어서 볼 수 있다."
     },
     {
-      "title": "Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법",
-      "url": "https://won0322.tistory.com/126",
-      "reason": "로컬 결과와 실제 배포 환경이 다를 수 있다는 점을 점검하는 데 연결된다."
+      "title": "AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준",
+      "url": "https://won0322.tistory.com/228",
+      "reason": "버튼이 눌리는 데서 한 걸음 더 가서 작업 결과가 실제로 남는지 확인해 보세요."
     }
   ],
   "references": [

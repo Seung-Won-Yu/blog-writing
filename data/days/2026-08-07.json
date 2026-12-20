@@ -381,9 +381,9 @@
       "reason": "AI가 문서를 읽고 답변 재료로 사용할 때 출처와 입력 문맥을 사람이 어떻게 검증할지 이어서 볼 수 있다."
     },
     {
-      "title": "250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법",
-      "url": "https://won0322.tistory.com/125",
-      "reason": "AI가 만든 결과와 숫자를 그대로 믿지 않고 원문·조건·실행 기록으로 되짚는 기준이 AEO 지표 해석과 연결된다."
+      "title": "PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것",
+      "url": "https://won0322.tistory.com/258",
+      "reason": "AI가 답에 붙인 근거가 원래 문서와 맞는지 PDF 표와 차트로 점검해 보세요."
     }
   ],
   "generation": {

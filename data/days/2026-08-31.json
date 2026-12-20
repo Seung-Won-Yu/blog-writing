@@ -292,9 +292,9 @@
   },
   "related_posts": [
     {
-      "title": "GitHub Actions 권한 최소화: GITHUB_TOKEN과 pull_request_target을 분리해야 하는 이유",
-      "url": "https://won0322.tistory.com/139",
-      "reason": "러너를 최신으로 유지한 뒤에도 워크플로와 토큰 권한을 분리해야 셀프 호스티드 실행 환경의 위험 범위를 줄일 수 있다.",
+      "title": "GitHub Actions 대기 중: queued·pending·승인 대기 구분하기",
+      "url": "https://won0322.tistory.com/128",
+      "reason": "업데이트를 마쳤는데도 작업이 대기 중이라면 승인 대기와 러너 대기를 구별해 보세요.",
       "role": "foundation"
     },
     {

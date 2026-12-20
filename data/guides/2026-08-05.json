@@ -522,12 +522,12 @@
   "related_posts": [
     {
       "title": "2026 백엔드 개발자 로드맵: Java·Spring·DB·Docker 공부 순서",
-      "url": "https://won0322.tistory.com/135",
+      "url": "https://won0322.tistory.com/140",
       "reason": "Spring 요청이 PostgreSQL까지 이동하는 기본 흐름을 복습한 뒤 실행 계획 분석을 적용할 수 있다."
     },
     {
-      "title": "Redis 토큰 버킷으로 API 레이트 리밋 설계하기",
-      "url": "https://won0322.tistory.com/140",
+      "title": "Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지",
+      "url": "https://won0322.tistory.com/173",
       "reason": "느린 경로를 보호하는 API 운영 관점과 데이터베이스 병목 분석을 함께 연결할 수 있다."
     }
   ]

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import unicodedata
 from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -230,17 +231,25 @@ def _is_internal_tistory_post_url(value):
     )
 
 
-def _public_tistory_post_urls(root=ROOT):
+def _title_key(value):
+    normalized = unicodedata.normalize("NFKC", value)
+    return re.sub(r"""[\s‘’“”'"]+""", "", normalized)
+
+
+def _public_tistory_posts(root=ROOT):
     root = Path(root)
     catalog_path = root / "config" / "tistory_public_posts.json"
-    if not catalog_path.exists() and root != ROOT:
+    use_fallback = not catalog_path.exists() and root != ROOT
+    if use_fallback:
         catalog_path = ROOT / "config" / "tistory_public_posts.json"
     catalog = _read_json(catalog_path)
     posts = catalog.get("posts") if isinstance(catalog, dict) else None
     if not isinstance(posts, list):
-        return set()
+        return {}
     return {
-        str(post.get("url") or "").rstrip("/")
+        str(post.get("url") or "").rstrip("/"): (
+            "" if use_fallback or post.get("title_pending") else str(post.get("title") or "")
+        )
         for post in posts
         if isinstance(post, dict) and _is_internal_tistory_post_url(post.get("url"))
     }
@@ -505,15 +514,20 @@ def _lead_source_reasons(
             reasons.append("lead_ad_break_position")
 
     related = source.get("related_posts") if isinstance(source.get("related_posts"), list) else []
-    public_post_urls = _public_tistory_post_urls(root)
+    public_posts = _public_tistory_posts(root)
     valid_related = [
         post
         for post in related
         if isinstance(post, dict)
         and str(post.get("title") or "").strip()
         and _is_internal_tistory_post_url(post.get("url"))
-        and str(post.get("url") or "").rstrip("/") in public_post_urls
+        and str(post.get("url") or "").rstrip("/") in public_posts
     ]
+    for post in valid_related:
+        live_title = public_posts[post["url"].rstrip("/")]
+        if live_title and _title_key(live_title) != _title_key(str(post["title"])):
+            reasons.append("related_title_mismatch")
+            break
     if len(valid_related) < 2:
         reasons.append("related_posts")
     if require_visual_evidence:

@@ -4,6 +4,8 @@ import argparse
 import datetime as dt
 import json
 import re
+import time
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
@@ -41,7 +43,29 @@ def parse_public_posts(xml_text, *, blog_url=BLOG_URL):
     return sorted(posts, key=lambda post: post["id"])
 
 
-def build_catalog(xml_text, *, previous=None, now=None, allow_shrink=False):
+def _sync_titles(posts, previous_posts, fetch_title):
+    """Reuse confirmed titles. Retry missing or stale entries on the next run."""
+    previous = {item.get("url"): item for item in previous_posts}
+    deadline = time.monotonic() + 45
+    for post in posts:
+        old = previous.get(post["url"], {})
+        if old.get("title"):
+            post["title"] = old["title"]
+        if post.get("title") and old.get("lastmod") == post["lastmod"] and not old.get("title_pending"):
+            continue
+        if fetch_title and time.monotonic() < deadline:
+            try:
+                title = fetch_title(post["url"]).strip()
+            except (OSError, ValueError, HTTPException):
+                title = ""
+            if title:
+                post["title"] = title
+                continue
+        if post.get("title"):
+            post["title_pending"] = True
+
+
+def build_catalog(xml_text, *, previous=None, now=None, allow_shrink=False, fetch_title=None):
     posts = parse_public_posts(xml_text)
     previous_posts = previous.get("posts", []) if isinstance(previous, dict) else []
     minimum = max(1, int(len(previous_posts) * 0.9))
@@ -49,6 +73,7 @@ def build_catalog(xml_text, *, previous=None, now=None, allow_shrink=False):
         raise ValueError(
             f"tistory_sitemap_shrank:{len(posts)}<{minimum}"
         )
+    _sync_titles(posts, previous_posts, fetch_title)
     stable = {
         "schema_version": 1,
         "blog_url": BLOG_URL,
@@ -96,10 +121,13 @@ def main(argv=None):
             previous = json.loads(output.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             previous = None
+    from ..publishing.public_article import fetch_article
+
     catalog = build_catalog(
         fetch_url(args.sitemap_url),
         previous=previous,
         allow_shrink=args.allow_shrink,
+        fetch_title=lambda url: fetch_article(url)["title"],
     )
     changed = write_catalog(catalog, output)
     print(

@@ -550,9 +550,9 @@
   ],
   "related_posts": [
     {
-      "title": "250억 원 청구서부터 AI 보안 경고까지, 자동화 결과를 다시 보는 법",
-      "url": "https://won0322.tistory.com/125",
-      "reason": "교체한 자동화가 보여 주는 결과를 원본·실행 조건·로그와 함께 검증하는 기준을 이어서 볼 수 있다.",
+      "title": "Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
+      "url": "https://won0322.tistory.com/259",
+      "reason": "조회한 결과를 엑셀로 넘길 때 한글과 열이 제대로 보이는지 확인하는 순서예요.",
       "role": "foundation"
     },
     {

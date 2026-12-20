@@ -6,6 +6,7 @@
     "두 개의 업무 CSV에서 같은 행을 제외하고 팀별 주간 보고서를 저장한 실제 실험: 파일을 합치기 전에 같은 업무 한 행…"
   ],
   "category": "자동화·실험",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-08-01-automation",
   "publish_date": "2026-08-01",
   "content_type": "automation_case",
@@ -19,22 +20,23 @@
     "주간 보고서",
     "중복 제거"
   ],
-  "meta_description": "월요일과 화요일에 받은 업무 CSV를 합치면 같은 일이 두 번 들어갈 수 있다. 이번에는 개인정보 없는 네 행의 테스트 CSV를 실제로 합쳤다. 중복 기준을 날짜·팀·업무로 정하고, 한 행을 제외한… 개인정보 없는 테스트 CSV 네 행에서 한 중복을 제외하고 팀별 시간을 새 보고서로…",
+  "meta_description": "월요일에 문의 답변을 30분 했어요. 화요일에 받은 파일에도 월요일 기록이 남아 있네요. 두 파일을 합치면 제가 일한 시간이 30분 늘어나요. 월요일 파일에는 문의 답변 30분과 원고 교정 45분이 있어요. 화요일 파일에는 문의 답변 30분과 재고 확인…",
   "key_summary": [
     "1. 두 CSV를 중복 없이 합친 Python csv 실험",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: Python 표준 csv 모듈로 두 파일을 읽고, 중복 행을 제외한 뒤 팀별 시간을 새 CSV로 저장하는 최소 흐름을 재현할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 자동화·실험로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 10,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-08-01.json",
@@ -43,9 +45,9 @@
   "before_ad_html": "docs/tistory/2026-08-01-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-01-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-01-automation-adfit.html",
-  "source_sha256": "de3ae29ae8c87b8eec5bcd064ebc8d33ad996c6a1c3cce312e260e66cad3027b",
-  "html_sha256": "0ad5f0a4af1f8ea6f17edcd4b5bb473a4ca54040901fd67b3ea300eaa5024c29",
-  "adfit_sha256": "a927957a5b0d591e5770621c219d750155b32f9d44f07df21691210361450bc3",
+  "source_sha256": "3b189cd6b55f1d0aefc22f919c25021fc3872b27543cfa3833f37094ffdc5c54",
+  "html_sha256": "5b0de1001a027d7826de219882af9ecfb22c6025ebcca473c21354b1ad415f2c",
+  "adfit_sha256": "15f818d24e283b7ce03200f8296f746d214fd4a94fe4f719b289c7f073a823da",
   "image_assets": [
     {
       "kind": "cover",

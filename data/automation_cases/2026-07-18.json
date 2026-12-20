@@ -277,14 +277,14 @@
   ],
   "related_posts": [
     {
-      "title": "Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법",
-      "url": "https://won0322.tistory.com/126",
-      "reason": "설정 변경 전에 적용 조건과 관찰 지표를 기록하는 방법을 이어서 볼 수 있다."
+      "title": "웹페이지가 바뀌었을 때만 알려주는 변경 감지기 만들기: Python 직접 실험",
+      "url": "https://won0322.tistory.com/137",
+      "reason": "페이지에 표시된 접수 상태가 바뀌는 순간만 따로 골라내는 실험이에요."
     },
     {
-      "title": "무료 사용자에게 찍힌 250억 원 청구, AI 서비스 요금 화면은 어떻게 확인해야 할까",
-      "url": "https://won0322.tistory.com/125",
-      "reason": "화면 알림을 추측하지 않고 실제 로그와 함께 확인하는 관점을 보완한다."
+      "title": "AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준",
+      "url": "https://won0322.tistory.com/228",
+      "reason": "클릭에 성공한 뒤 실제로 데이터가 바뀌었는지 확인하는 기준을 살펴보세요."
     }
   ],
   "generation": {

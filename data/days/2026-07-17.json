@@ -215,14 +215,14 @@
   ],
   "related_posts": [
     {
-      "title": "TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것",
-      "url": "https://won0322.tistory.com/162",
-      "reason": "성능 발표를 실제 운영 환경의 측정과 조건으로 확인하는 방법을 함께 볼 수 있다."
+      "title": "Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법",
+      "url": "https://won0322.tistory.com/147",
+      "reason": "어느 리전을 거치는지 확인했다면 원본의 응답을 받은 뒤 어떤 캐시 규칙이 적용되는지도 확인해 보세요."
     },
     {
-      "title": "무료 사용자에게 찍힌 250억 원 청구, AI 서비스 요금 화면은 어떻게 확인해야 할까",
-      "url": "https://won0322.tistory.com/125",
-      "reason": "인프라 변경의 비용과 사용량을 관찰 지표로 검증하는 관점을 이어서 읽기 좋다."
+      "title": "브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?",
+      "url": "https://won0322.tistory.com/219",
+      "reason": "응답이 오래된 것 같다면 내 브라우저가 파일을 다시 받았는지도 함께 확인해 보세요."
     }
   ],
   "images": {

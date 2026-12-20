@@ -203,13 +203,13 @@
   "related_posts": [
     {
       "title": "Cloudflare 캐시가 대륙을 우회하는 이유: Smart Tiered Cache 리전 힌트 설정법",
-      "url": "https://won0322.tistory.com/126",
+      "url": "https://won0322.tistory.com/133",
       "reason": "Cloudflare 설정을 바꾸기 전에 적용 조건과 관찰 지표를 확인하는 방법을 이어서 볼 수 있다."
     },
     {
-      "title": "무료 사용자에게 찍힌 250억 원 청구, AI 서비스 요금 화면은 어떻게 확인해야 할까",
-      "url": "https://won0322.tistory.com/125",
-      "reason": "운영 화면의 알림과 로그를 근거로 실제 상황을 확인하는 관점을 함께 읽기 좋다."
+      "title": "Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법",
+      "url": "https://won0322.tistory.com/147",
+      "reason": "업데이트 뒤에도 이전 화면이 보인다면 원본 서버가 보낸 응답과 캐시 규칙을 대조해 보세요."
     }
   ],
   "generation": {

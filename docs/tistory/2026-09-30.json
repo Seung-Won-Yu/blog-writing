@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-30-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-30-adfit.html",
-  "source_sha256": "b7cdc3b1ca4adb201e6c5a8761f981c275e9ce738514b9d119f7be5449b23773",
-  "html_sha256": "bb48d8b5deb3c3422a497dbe5ef17122db1a4edccf0991fa9c9778210fbd578e",
-  "adfit_sha256": "9887045e732495081721bc1c24b0157451d33c15e9464709a9595a733ca482d4",
+  "source_sha256": "e0e6ea59eb2202e42a1b924f7019925a87c60c94948298eb38b9f5955a0820e6",
+  "html_sha256": "07a52e0b320d4eb1429b76761a9f8ea9d4f0b4d27aaeff13c6be92e32d4c6b64",
+  "adfit_sha256": "36d0d5c8bf1065b89f2380a3a0b56575bef31a8254aba216dada34f0c60d9ced",
   "image_assets": [
     {
       "kind": "cover",
