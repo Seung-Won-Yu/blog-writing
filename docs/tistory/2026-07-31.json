@@ -6,6 +6,7 @@
     "Google Forms에서 Gemini가 퀴즈 초안을 만들고 사람이 정답·배점·게시 범위를 검토하는 흐름: 퀴즈를 몇 초…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-07-31",
   "publish_date": "2026-07-31",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "교육 도구",
     "평가 설계"
   ],
-  "meta_description": "짧은 교육 세션이 끝나고 이해도를 확인할 퀴즈가 필요할 때, 빈 Google Forms에 문항을 하나씩 넣는 일부터 시작하면 정작 검토할 시간이 줄어든다. Google은 Forms 안에서 Gemini… Google은 Google Forms의 Gemini가 프롬프트와 자료를 바탕으로 퀴…",
+  "meta_description": "“우산은 며칠까지 빌릴 수 있나요?” 정답은 하루예요. 그런데 금요일에 빌린 사람은 월요일까지 써도 돼요. 이 문제를 틀린 사람에게 점수를 깎아도 될까요? 우리 도서관은 평일에만 문을 열고 빌린 우산은 다음 개관일까지 돌려받는다고 해 볼게요. 이제 연휴가 없는 주의…",
   "key_summary": [
     "1. Google Forms에서 Gemini로 새 퀴즈를 빠르게 만드는 기능",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: Gemini로 Google Forms 퀴즈 초안을 만드는 정확한 접근 조건과 생성 뒤 검토 순서, 사람이 반드시 결정해야 하는 범위를 구분할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Google Forms의 Gemini 퀴즈 생성, 질문보다 먼저 확인할 4가지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-31.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-31-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-31-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-31-adfit.html",
-  "source_sha256": "fe05ef4204be87ef9530ffe2fb0aef31d684240b80e9740dac9c640ea4309fe4",
-  "html_sha256": "b05b098cd5fcacdfe0b9ddba1708de2a60d06dfac93ef66b90b2b437dd3bcdd9",
-  "adfit_sha256": "32451cdba39c4224742d031d9d764ae94d9188b28c31730632d63d5f1a1e903f",
+  "source_sha256": "4b65496332d56a21d350e71fd721bc238707f993a8444cc2be0881d433913692",
+  "html_sha256": "99a6594fb75ea713c906f5ea7d9d2d379030df50a4937713a5787ebfc7c2af31",
+  "adfit_sha256": "2fd96b5c594b8cf29a2d5ae11288662f5c659a514b76800f68df38b92b187527",
   "image_assets": [
     {
       "kind": "cover",

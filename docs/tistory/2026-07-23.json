@@ -6,6 +6,7 @@
     "Firefox 153에서 업무와 개인 브라우징의 쿠키를 컨테이너별로 분리하는 구조: 한 브라우저 창에서 계정을 나눠 쓰면…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-07-23",
   "publish_date": "2026-07-23",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "다중 로그인",
     "브라우저 설정"
   ],
-  "meta_description": "회사 Google 계정으로 문서를 열어 둔 창에서 개인 계정의 메일을 확인해야 할 때가 있다. 지금까지는 프로필을 바꾸거나 확장 기능을 설치하는 방식이 익숙했다. Mozilla는 7월 21일 Fire… Mozilla는 Firefox 153에서 컨테이너를 기본 기능으로 미리보기 제공한다…",
+  "meta_description": "회사에서 보낸 문서 링크를 눌렀더니 ‘액세스 요청’이 떠요. 어제까지 잘 열리던 문서인데요. 요청을 보내기 전에 지금 화면 오른쪽 위의 프로필부터 한번 눌러 보세요. 브라우저 창을 하나 더 열면 책상이 하나 더 생긴 기분이 들죠. 그런데 같은 프로필에서 연 일반 창끼리는 사이…",
   "key_summary": [
     "1. Firefox 153, 컨테이너 기능을 브라우저 기본 미리보기로 도입",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 컨테이너가 분리하는 데이터와 분리하지 않는 범위를 이해하고, 우클릭과 새 탭 메뉴로 최소한의 업무·개인 경계를 만드는 순서를 익힌다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Firefox 153 컨테이너 탭, 계정은 나누고 쿠키는 어떻게 분리할까"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-23.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-23-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-23-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-23-adfit.html",
-  "source_sha256": "443d1075858adf0859e9af78fdfaf5aff823d850a11997f19ef76beecdfdd463",
-  "html_sha256": "442c3b34b720148e7d20b29d0c74bc33815796f5b2b710e48db5302a3a632737",
-  "adfit_sha256": "bc818e812167f58ea4594ecbc8b79280a086d8466ca4efded6bc9e75b1c91eec",
+  "source_sha256": "4dffe0788477f173639b7e60225be592390731d06646d586bab2443ea0a16a8c",
+  "html_sha256": "f23d065859a953c29936be31f16da3caae1c430e57174e55f20408ca3b34f2e0",
+  "adfit_sha256": "237c6b830663c3487fcb8407f3371139bd15cf6c88bba3de9a4d62086d31166d",
   "image_assets": [
     {
       "kind": "cover",

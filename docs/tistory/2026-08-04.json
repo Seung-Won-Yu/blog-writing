@@ -6,6 +6,7 @@
     "Word 문서에 숨은 명령이 Copilot의 입력이 되기 전 사람이 확인하고 승인하는 문서 검토 경계: 눈에는 보이지 않…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-08-04",
   "publish_date": "2026-08-04",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "AI 보안",
     "DLP"
   ],
-  "meta_description": "공유받은 Word 문서를 Copilot에게 요약·편집시키는 순간, 사람에게는 보이지 않는 문장이 모델에는 지시처럼 들어갈 수 있다. 최근 공개된 연구 사례는 숨은 텍스트가 Copilot의 문서 작업에… 연구자는 숨은 텍스트가 포함된 Word 문서를 Copilot이 자료로 읽을 때 그…",
+  "meta_description": "거래처가 보낸 견적서를 Word Copilot으로 요약했더니 “추가 비용 없음”이라고 나와요. 원문 맨 아래에는 ‘설치비 별도’라고 적혀 있고요. 어디까지 믿고 팀에 전달해도 될까요? 가상의 견적서예요. 본문에는 ‘장비 100만 원’, 아래쪽에는 ‘설치비는 현장 확인 후 별도 산정’이…",
   "key_summary": [
     "1. 숨은 Word 텍스트가 Copilot 문서 작업을 바꾸고 다음 문서로 이어질 수 있다는 연구 사례 공개",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 간접 프롬프트 인젝션이 문서 작업에서 생기는 경로와 한계를 구분하고, 자동 검색 제한·외부 문서 분리·변경 승인·출처 추적을 실제 문서 흐름에 적용할 우선순위를 잡을 수…"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Word Copilot의 숨은 명령 위험을 막는 4가지 문서 검토 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-04.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-04-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-04-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-04-adfit.html",
-  "source_sha256": "f0fe96d1a9315774f71111fad960ae6da9b57445a30bbf17f16effc765d5534a",
-  "html_sha256": "58bc1cc85f44bdf59038351b93043651730fccc8b37c7919c35e099df9871e14",
-  "adfit_sha256": "b508fc20e743914697b3e6263e7ccc00bb1b0021a84cf8bbb497c5c75bb7b3c5",
+  "source_sha256": "696519f9a3a83f2a06a86809688ec48ff3e3a9f993545925724ef30bd99c25ab",
+  "html_sha256": "f0f1998882f16890936359a811fa7841c8493b09b144788a17c1f57fd3a1a9f9",
+  "adfit_sha256": "5aad80b15aa92c47f6c207e49e554cd61b429c561b8f76f5af47df26f9e5da5d",
   "image_assets": [
     {
       "kind": "cover",

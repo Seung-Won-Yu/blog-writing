@@ -5,6 +5,7 @@
     "한국어 AI 초안을 고치기 전에 수정 강도와 변경률을 실제 스크립트로 확인하는 실험: 자연스럽게 고친 문장이 원래 뜻에서…"
   ],
   "category": "자동화·실험",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-08-08-automation",
   "publish_date": "2026-08-08",
   "content_type": "automation_case",
@@ -20,7 +21,7 @@
     "Codex 스킬",
     "오픈소스 실험"
   ],
-  "meta_description": "im-not-ai 사용법에서 먼저 구분할 것은 진단과 윤문이다. Python 스크립트는 수정 강도와 변경률을 확인하고, 실제 문장 수정은 연결된 AI 스킬이 맡는다. 이 글에서는 전역 설치 없이 v2… im-not-ai v2.3.0의 라우팅과 변경률 검사 스크립트를 합성 한국어 문장에…",
+  "meta_description": "“다만 결과에는 문제는 남을 수 있다.” 한 번 소리 내 읽어 보세요. ‘는’이 두 번 걸리죠? 그런데 이 문장을 넣은 수정본은 변경률 22.5%로 검사를 통과했어요. im-not-ai로 글을 다듬을 때 두 가지를 따로 확인할 수 있어요. 쓰기 전에는 어디를 얼마나 손보면 좋을…",
   "key_summary": [
     "1. im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험",
     "직접 얻는 결과: 원문 파일을 준비해 im-not-ai의 진단과 변경률 게이트를 재현하고, 생성 파일·실패 메시지로 완료 여부를 확인할 수 있다."
@@ -30,12 +31,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 자동화·실험로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: im-not-ai 사용법: AI 글투 진단과 변경률 가드 직접 실험"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 17,
+  "estimated_read_minutes": 12,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -45,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-08-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-08-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-08-automation-adfit.html",
-  "source_sha256": "4fa0d5dd7bc7f67536c706314f23505eb492c8cf7bad3b1f3558bde2179a4b3f",
-  "html_sha256": "2321cc41ad03519f1db629e6f2355ccfcba776f2c108857802542a65090aa179",
-  "adfit_sha256": "9f5296f8c8a6306dbe3d36ed41a9cab755f4de14a3e1a499d2d3ef6bbcf164d5",
+  "source_sha256": "5c4a16ed5ffdc72d18326702947e53dc51ad22d110e0829a61cc48c58b9e6f41",
+  "html_sha256": "9aa612c993e2ecfaf337b4f2e91075757e3bcef6a6c8330320ab263f191aa762",
+  "adfit_sha256": "0e5d5f6471334571a761209901c59f72125c2e0270b9ed7c23fa3ad6e53a7401",
   "image_assets": [
     {
       "kind": "cover",

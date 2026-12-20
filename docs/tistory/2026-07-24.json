@@ -6,6 +6,7 @@
     "Google Meet 회의가 끝난 뒤 회의록·스크립트·녹화 파일이 Drive의 회의별 폴더로 모이는 구조: 메일과 캘린더…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-07-24",
   "publish_date": "2026-07-24",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "업무 자동화",
     "Google Workspace"
   ],
-  "meta_description": "회의가 끝난 뒤 자료가 안 보이면, 먼저 회의를 예약한 계정의 Drive에서 Google Meet 폴더와 해당 회의 폴더를 찾는다. 참석자는 권한이 있는 원본으로 연결되는 바로가기를 확인한다. 다만… Google Meet 회의가 끝나면 호스트의 내 드라이브에 Google Meet 폴더…",
+  "meta_description": "“회의 끝날 때 금요일까지 보내기로 한 거 맞죠?” 확인하려고 지난주 Google Meet 회의록을 열었는데, 이번 주 내용만 보여요. 지난 파일은 어디로 갔을까요? 캘린더에서 지난주 날짜를 먼저 눌러 보세요. 매주 쓰는 회의 이름은 같아도 지금 찾는 건 그날의 발언이에요.…",
   "key_summary": [
     "1. Google Meet, 회의록·스크립트·녹화를 Drive의 회의별 폴더로 자동 정리",
     "직접 얻는 결과: 새 Google Meet 폴더 구조, 호스트 원본과 참석자 바로가기의 차이, 반복 회의 처리 방식과 기존 자동화의 점검 지점을 한 번에 이해한다."
@@ -30,12 +31,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Google Meet 회의록이 Drive에 자동 정리된다: 저장 위치와 공유 범위"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 16,
+  "estimated_read_minutes": 8,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -45,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-24-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-24-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-24-adfit.html",
-  "source_sha256": "15c6a914bd6329b2e290c5b0055b99a682d09359af3d7d42c75655068aea39ec",
-  "html_sha256": "b98d7bf05d7e2b40097f3e7cae93dfa68edd0a34621a9733847c086e14daa2cc",
-  "adfit_sha256": "9c1a6e2085f5e005f8a01e644a80ac041be8deed37a26942a1a024a3fa5ea231",
+  "source_sha256": "2839187efef86cfc94eef0866e036382806bc181cee2e0cdbe484e738b269bdd",
+  "html_sha256": "9cd44dae40254b4c63552fdfae52500a785b3af03d719b5d977182756d2a4a27",
+  "adfit_sha256": "5b1eec9fad40810d1aba63c2bad451a5d17efc700a6a9040aea4a200cedcbcdb",
   "image_assets": [
     {
       "kind": "cover",

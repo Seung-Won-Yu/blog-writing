@@ -6,6 +6,7 @@
     "뒤섞인 다운로드 파일이 미리보기와 이동 기록을 거쳐 안전하게 서랍으로 정리되는 과정: 정리는 자동으로 하되, 덮어쓰기와…"
   ],
   "category": "자동화·실험",
+  "tistory_category": "업무 효율",
   "draft_id": "2026-08-22-automation",
   "publish_date": "2026-08-22",
   "content_type": "automation_case",
@@ -22,22 +23,23 @@
     "자동화 복구",
     "Python"
   ],
-  "meta_description": "다운로드 폴더는 잠깐 방심하면 PDF, 이미지, 압축 파일이 한 화면에 뒤섞인다. 확장자별로 옮기는 스크립트는 금방 만들 수 있지만, 같은 이름의 파일을 덮어쓰거나 잘못 분류한 뒤 되돌릴 수 없다면… pathlib로 확장자와 경로를 다루고 shutil.move로 파일을 옮기되, 미리보…",
+  "meta_description": "다운로드 폴더에 있는 ‘교육자료.pdf’를 옮기려는데 목적지에도 같은 이름의 파일이 있어요. 어느 쪽이 최신인지 모르겠고, 둘 다 필요할 수도 있죠. 이럴 때 자동 정리를 맡겨도 될까요? 두 강의에서 선생님이 올린 파일 이름이 우연히 같을 수 있어요. 반대로 이름은 달라도 같은 자료를…",
   "key_summary": [
     "1. 다운로드 폴더를 안전하게 자동 정리하는 Python 실험",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 확장자와 수정 월로 파일을 나누고, 실행 전 미리보기·동일 이름 번호 붙이기·manifest 기반 원상복구를 갖춘 작은 Python 자동화를 직접 재현할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 자동화·실험로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 업무 효율",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 다운로드 폴더 자동 정리: 미리보기·중복 방지·원상복구까지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 12,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-08-22.json",
@@ -46,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-08-22-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-22-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-22-automation-adfit.html",
-  "source_sha256": "04c2ca3f52666958775f6dffefd912e650807d1ad13c628e87b44ebf4e58016f",
-  "html_sha256": "18b7d5f0c5217ac4938b92a42d40fbf19b66c9e3628502884bf7567ba9d3d1b4",
-  "adfit_sha256": "6050b8cdc8bf6af2fc8d62b14ebf584478898f4cb1779edb6c28c233224d634c",
+  "source_sha256": "971d1c0a0ccfe620eabc9f90b6db83c42c96c676f863a03c98324a07723d1cc1",
+  "html_sha256": "1fd0691fa89e096daf9a2ade7f5f14727d049691ab8ac83ab3b57693b59693f3",
+  "adfit_sha256": "d40eecb25f63bb9ae6d0bb2f9ce770234e0ba8165a95a91d9a823d7ae7254f97",
   "image_assets": [
     {
       "kind": "cover",
