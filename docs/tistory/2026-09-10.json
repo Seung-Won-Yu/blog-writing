@@ -22,7 +22,7 @@
     "NIST 비밀번호 지침",
     "계정 보안"
   ],
-  "meta_description": "회원가입 화면이 ‘특수문자 1개’를 요구하면 느낌표 하나를 끝에 붙이곤 한다. 규칙을 통과했으니 갑자기 강한 비밀번호가 됐다고 생각하기 쉽다. 하지만 공격자는 이런 습관까지 예상해 먼저 시험한다. 최… 특수문자는 무작위 비밀번호의 선택지를 늘릴 수 있지만, 예측 가능한 치환·재사용·유…",
+  "meta_description": "특수문자로 느낌표를 넣자 가입 화면의 경고가 사라졌어요. 그런데 비밀번호 관리자는 바꾸래요. 어느 쪽을 믿어야 할까요? 가령 쇼핑몰에 가입하려다 늘 쓰던 메일 비밀번호를 그대로 넣었다고 해 볼게요. 쇼핑몰은 가입을 허용했지만 관리…",
   "key_summary": [
     "1. 특수문자 하나와 실제 비밀번호 강도의 경계",
     "직접 얻는 결과: 문자 종류 강제와 실제 비밀번호 강도를 구분하고, 길이·고유성·유출 차단·다중 인증을 1분 점검으로 확인할 수 있다."
@@ -37,7 +37,7 @@
     "추천 제목: 비밀번호 특수문자, 왜 넣어도 무조건 안전하지 않을까?"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-10-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-10-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-10-adfit.html",
-  "source_sha256": "c5386ce4059c9b6fa9b88b008cc7d2460aea9053781ac728bf3bc7a149d3fa90",
-  "html_sha256": "2b0c2fa5bde1757ae57a288a3cc5c143895bd2472b14514de1412172faccb01b",
-  "adfit_sha256": "edf18ed25228fe6efcfdedc52ed3e0287f39637e19ebe5ea2eb9c00419ff942c",
+  "source_sha256": "ffb887a9ddb786bd326ff1b0d7638e771d296d26ce51b294deed5ee60121240f",
+  "html_sha256": "9a3964ec603fd43d6d89b750d1156e8f19a6ea008e733082b6b5a6517ad21097",
+  "adfit_sha256": "c5c6c6c88a72b379bd4410f5597d4331a94382395e2e91b1de769125c24ec969",
   "image_assets": [
     {
       "kind": "cover",

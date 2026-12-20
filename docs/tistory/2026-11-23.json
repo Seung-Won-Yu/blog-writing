@@ -5,6 +5,7 @@
     "CIM CSV 전달에서 보존할 값: 화면에서 읽은 이름이 파일에서도 그대로일까?"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-11-23",
   "publish_date": "2026-11-23",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "PowerShell CSV",
     "CSV 한글 깨짐"
   ],
-  "meta_description": "Get-CimInstance로 CPU 이름은 잘 읽었는데 CSV를 Excel에 열자 한글이 깨지거나 값이 한 열에 몰린다. 조회 뒤 파일을 만드는 과정과 파일을 읽는 과정에서 조건이 달라졌을 수 있다… Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시…",
+  "meta_description": "CSV 파일을 엑셀에서 열었더니 세 열이 A열 한 칸에 다 들어가요. 파일을 다시 보내 달라고 해야 할까요? 한 번은 PowerShell에서, 한 번은 Excel의 가져오기 화면에서 열어요. 어디에서 처음 달라졌는지 알…",
   "key_summary": [
     "1. Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서",
     "직접 얻는 결과: Get-CimInstance 결과에서 필요한 열을 고른 뒤 CSV로 저장한다. 다시 읽은 행·열·한글과 Excel 가져오기 결과를 대조하면 전달할 파일을 확인할 수 있다."
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Get-CimInstance CSV 저장: 한글 깨짐과 열 이름 확인 순서"
   ],
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-11-23-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-23-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-23-adfit.html",
-  "source_sha256": "bf3bcf00e44a4519b9848c58c8a9e631c297df5d34427897bb8b37b193b144df",
-  "html_sha256": "9f9e10fa2ad37155e3b0a1e9f830e3abed143ff574f0aafcb44346895443bd7c",
-  "adfit_sha256": "dca054acf21b80e7b3927cbd69307be4f7a37ca59c03f06c75ebf2a791cc9d33",
+  "source_sha256": "453f0d2ed5060e26e2bf1280fceb7131ab9cebc406983675f54d57a104a27de3",
+  "html_sha256": "a5f55b0f4a5bd7854384723cf052e87a5e7111e27c8f0cf895421e830423c1e2",
+  "adfit_sha256": "4ab8777e2acebf4d0b707c32859a5cd6258077d4ec4e849a8bdb5c3ad5c0e516",
   "image_assets": [
     {
       "kind": "cover",

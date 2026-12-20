@@ -6,6 +6,7 @@
     "Codex Security Standard 검사의 중단 후 재개: 저장된 검사 기록으로 연결을 잇는 지점을 보여 준다."
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-11-18",
   "publish_date": "2026-11-18",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "체크포인트",
     "CI"
   ],
-  "meta_description": "SDK로 저장소 검사를 돌리던 중 연결이 끊겨 결과가 오지 않았다. 같은 작업을 바로 다시 넣으면 이전 출력과 새 검사 기록이 섞일 수 있다. Codex Security 0.10.0부터 저장된 상태가… 2026년 11월 12일 공개된 0.10.0은 저장된 Standard 검사를 원래…",
+  "meta_description": "검사 화면이 멈췄어요. 새로고침을 해도 결과가 없어요. 이때 ‘다시 실행’을 누르면 방금 하던 일은 어떻게 될까요? 예를 들어 10시에 시작한 검사를 기다리던 앱이 10시 5분에 응답을 포기했어요. 하나는 10시 7분에 정상…",
   "key_summary": [
     "1. Codex Security 0.10.0, 중단된 Standard 검사 재개 지원",
     "직접 얻는 결과: 검사 ID와 저장된 상태로 중복 실행을 피하고, 재개 가능한 Standard 검사와 새로 시작해야 하는 검사를 구분한다."
@@ -30,12 +31,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Codex Security SDK 검사 중단, 재개와 재실행을 가르는 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 7,
+  "estimated_read_minutes": 6,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-11-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-18-adfit.html",
-  "source_sha256": "70f40de59b4be7d5063fdd8343ad89b42408b8a5d36deb15efc5ce76740a4098",
-  "html_sha256": "7aa8553d2c04f96b457da0a24bb1f573c9c81a437668ef6e0e6b0cb80481156c",
-  "adfit_sha256": "c3a2df93d936454103684d2c58c74e866cec8969b3f45cb6e63d1eaadc42f553",
+  "source_sha256": "163774420fdb5776df9b05866408ae451170f4387d14a684c045e2bf993949c6",
+  "html_sha256": "609b1b265819ac98b04eb3ac9c1f06f85bde94e91276d19e57936d22732ef884",
+  "adfit_sha256": "62c0d26c272fe510818d1269dbac10a4364ba8f44c816822bb60802757673789",
   "image_assets": [
     {
       "kind": "cover",

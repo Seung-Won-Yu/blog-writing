@@ -20,7 +20,7 @@
     "문서 이해",
     "API 선택"
   ],
-  "meta_description": "PDF 설명서를 AI에 넣었는데 표의 열 관계나 차트의 조건이 답에서 빠진다면, OCR을 바꾸는 것만으로 해결될까? 글자를 꺼내는 일과 화면의 관계를 해석하는 일은 다르다. PDF 화면을 받는 API… PDF 문서 읽는 AI의 입력 경로를 원문 문자열·화면 관계·근거 페이지 기준으로…",
+  "meta_description": "견적서 PDF를 읽은 AI가 합계는 1만 원이라고 답했어요. 계산도 맞아요. 그런데 이대로 1만 원을 결제해도 될까요? 직접 계산할 수 있는 가상의 견적서로 확인해 볼게요. A는 두 개에 7천 원, B는 한 개에 3천 원이에요.…",
   "key_summary": [
     "1. PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것",
     "직접 얻는 결과: PDF 질문의 결과물과 근거 페이지를 정하고 API 입력 경로를 선택한다."
@@ -35,7 +35,7 @@
     "추천 제목: PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-20-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-20-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-20-automation-adfit.html",
-  "source_sha256": "430d325ecd465fa3cf740142e32615a3ac71b608fd650b7f87443ecd63ed73b2",
-  "html_sha256": "a5118f136aa8043ea1ccde0c52c0d8cb6e660e67c667de6288ffa8deda41f8d7",
-  "adfit_sha256": "c7514e19888208c413f4fd4e960bb1303d05bba49caab952dd84b90fbf71ed49",
+  "source_sha256": "6c86bcceeaefe911facec8c00c8aa9e138b6389a3c844c552606afdd5ca79101",
+  "html_sha256": "4aca197d6607ee88ef32e539220621631951ffba1d319788fbc2414d2c17c9fa",
+  "adfit_sha256": "3359876a3787a1bbb21bd226eecee95210178e9569cf27aee9ffc17cc8621e41",
   "image_assets": [
     {
       "kind": "cover",
