@@ -6,6 +6,7 @@
     "ChatGPT 사용자가 기존 직무 안의 일뿐 아니라 다른 직무에 속하던 계산, 기술 문제 해결, 마케팅 자료 작성까지 시…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-07-28",
   "publish_date": "2026-07-28",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "AI 활용",
     "업무 분담"
   ],
-  "meta_description": "마케팅 담당자가 간단한 웹 오류를 고치고, 영업 담당자가 고객 데이터를 직접 살펴보며, 작은 회사 대표가 계약서 초안을 검토한다. 예전에는 다른 부서나 외부 전문가에게 넘겼을 법한 일이다. OpenA… OpenAI는 미국 ChatGPT 사용자의 업무 관련 메시지 80만 건 이상을 O*…",
+  "meta_description": "월요일 아침, 영업팀에서 “이번 달 재구매율 좀 뽑아 주세요” 대신 SQL 한 장을 보냈어요. “AI랑 여기까지 해 봤는데, 이 숫자를 회의에서 써도 될까요?” “재구매한 사람을 어떻게 셌어요?” 질문은 하나인데 답은 두 개가 나올 수 있어요. 예시를 풀기 전에, 이런…",
   "key_summary": [
     "1. OpenAI 연구: 업무 메시지의 직무 간 이동이 역할 분담을 바꾸고 있다",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 직무 간 업무 이동이라는 연구 결과를 과장 없이 해석하고, 현업 담당자·AI·전문가 사이의 초안과 검토 경계를 설계하는 기준을 얻을 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-28.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-28-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-28-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-28-adfit.html",
-  "source_sha256": "84243069e0addc1cac7dc0658c4855a228034d637e72813023c455f6f90d9ec2",
-  "html_sha256": "74edfb29af399698abd695614bf7c1825aafa2b6a417e83d7dd42d48f7cf99c3",
-  "adfit_sha256": "1fed1ad0ff6365f3987c1485df22e6011dd65dd8cf5c3b14184bd578a3773ee0",
+  "source_sha256": "d5b6b059b729bf665417742d9a4d7e115acbe57badd246c5238b676753f0c975",
+  "html_sha256": "69c06f7a95f628710d3ecd24de1249f779cb6ce39a056331b01876cdd6939e8e",
+  "adfit_sha256": "c8ac86dc96e320b95aba48c4e417d1360f89097e0893f42ed6beccad75c96736",
   "image_assets": [
     {
       "kind": "cover",

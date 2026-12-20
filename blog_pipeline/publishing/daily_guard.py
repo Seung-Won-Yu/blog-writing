@@ -592,21 +592,21 @@ def find_recent_draft_duplicates(
     nearest_logic_checked = False
     recent_all_imagegen = []
 
-    for offset in range(1, window_days + 1):
-        previous_day = (current_date - timedelta(days=offset)).isoformat()
-        previous_draft_id = (
-            f"{previous_day}-automation"
-            if identity.content_type == "automation_case"
-            else (
-                f"{previous_day}-guide"
-                if identity.content_type == "evergreen_guide"
-                else (
-                    f"{previous_day}-project"
-                    if identity.content_type == "project_log"
-                    else previous_day
-                )
-            )
-        )
+    def previous_ids():
+        suffix = {
+            "automation_case": "-automation",
+            "evergreen_guide": "-guide",
+            "project_log": "-project",
+        }.get(identity.content_type, "")
+        extra_dir = Path(root) / "data" / "days" / "extra"
+        extras = {p.stem for p in extra_dir.glob("*.json")} if not suffix else set()
+        for offset in range(1, window_days + 1):
+            day = (current_date - timedelta(days=offset)).isoformat()
+            yield offset, day, day + suffix
+            if day in extras:
+                yield offset, day, f"{day}-extra"
+
+    for offset, previous_day, previous_draft_id in previous_ids():
         previous_identity = resolve_draft_identity(previous_draft_id)
         previous = _read_json(Path(root) / previous_identity.source)
         if not isinstance(previous, dict):
@@ -630,7 +630,11 @@ def find_recent_draft_duplicates(
         previous_news = previous.get("news")
         if not isinstance(previous_news, list):
             continue
-        previous_sources_seen += 1
+        # Restored second posts count for topic duplication, but do not
+        # displace a scheduled edition in the three-cover rotation.
+        scheduled_cover = not previous_draft_id.endswith("-extra")
+        if scheduled_cover:
+            previous_sources_seen += 1
         previous_editorial = (
             previous.get("editorial")
             if isinstance(previous.get("editorial"), dict)
@@ -668,7 +672,8 @@ def find_recent_draft_duplicates(
 
             previous_render_family = _cover_render_family(previous)
             if (
-                previous_sources_seen <= 3
+                scheduled_cover
+                and previous_sources_seen <= 3
                 and current_render_family
                 and current_render_family == previous_render_family
             ):
@@ -1344,9 +1349,12 @@ def inspect_publish_ready_drafts(*, root=ROOT):
     root = Path(root)
     failures = []
     draft_ids = set()
-    for source_path in sorted((root / "data" / "days").glob("*.json")):
+    days = root / "data" / "days"
+    daily_ids = {p.stem for p in days.glob("*.json")}
+    daily_ids.update(f"{p.stem}-extra" for p in (days / "extra").glob("*.json"))
+    for daily_id in sorted(daily_ids):
         try:
-            identity = resolve_draft_identity(source_path.stem)
+            identity = resolve_draft_identity(daily_id)
             publish_date = date.fromisoformat(identity.publish_date)
         except (TypeError, ValueError):
             continue

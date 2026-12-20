@@ -69,6 +69,34 @@ class DailyGuardTests(unittest.TestCase):
 
         self.assertEqual(duplicates[0]["reason"], "recent_article_shape")
 
+    def test_restored_extra_checks_topics_without_displacing_scheduled_covers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            days = root / "data/days"
+            current = self.rotation_source(
+                "현재 글", "https://example.net/b", "decision_guide",
+                "editorial_collage", ["flow", "conditional"],
+            )
+            for day in (1, 2, 3):
+                previous = self.rotation_source(
+                    f"이전 글 {day}", f"https://example.org/{day}", "change_impact",
+                    "editorial_collage" if day == 1 else "ink_drawing",
+                    ["comparison"], ["screenshot"],
+                )
+                self.write_json(days / f"2026-08-0{day}.json", previous)
+            extra = self.rotation_source(
+                "복구한 글", "https://example.org/extra", "decision_guide",
+                "editorial_collage", ["evidence"],
+            )
+            extra["editorial"]["topic_key"] = current["editorial"]["topic_key"]
+            self.write_json(days / "extra/2026-08-03.json", extra)
+            duplicates = find_recent_draft_duplicates("2026-08-04", current, root=root)
+            self.assertEqual(
+                [(item["previous_draft_id"], item["reason"]) for item in duplicates],
+                [("2026-08-03-extra", "same_topic_key"),
+                 ("2026-08-01", "recent_render_family")],
+            )
+
     def test_future_drafts_rotate_cover_render_family(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

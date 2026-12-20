@@ -60,12 +60,12 @@ def is_allowed_source(source):
     }:
         return False
     regular_source = len(path.parts) == 3
-    published_project = (
+    nested_source = (
         len(path.parts) == 4
-        and path.parts[:3] == ("data", "project_logs", "published")
+        and path.parts[:3] in {("data", "project_logs", "published"), ("data", "days", "extra")}
     )
     return (
-        (regular_source or published_project)
+        (regular_source or nested_source)
         and path.suffix == ".json"
         and (ROOT / path).is_file()
     )

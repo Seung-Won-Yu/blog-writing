@@ -6,6 +6,7 @@
     "GitHub Copilot의 AI Credits 사용량을 예산 유무에 따라 읽는 방법: 예산이 없으면 0%처럼 보이던 사…"
   ],
   "category": "데일리IT뉴스",
+  "tistory_category": "생활비 절약",
   "draft_id": "2026-07-21",
   "publish_date": "2026-07-21",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "예산 관리",
     "AI 코딩"
   ],
-  "meta_description": "팀에서 GitHub Copilot을 쓰는데 개인 예산이 없으면 ‘내가 이번 결제 주기에 얼마나 사용했는지’ 확인하기가 애매했다. 예산 대비 퍼센트는 기준이 없고, 조직 전체 비용만으로는 내 작업량을… GitHub는 개인 예산이 없는 Copilot Business·Enterprise 사…",
+  "meta_description": "옆자리 동료 화면에는 ‘450 / 1,000’이 뜨는데 제 화면에는 ‘450’만 보여요. 둘 다 같은 회사에서 GitHub Copilot을 쓰는데, 저는 얼마나 더 쓸 수 있을까요? 회사에서 Copilot Business나 Enterprise를 받아 쓰는 분을 위한 글이에요. 화면에서…",
   "key_summary": [
     "1. GitHub Copilot, 결제 주기별 AI Credits 사용량 표시 지원",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 표시 방식과 결제 주기, 예산의 역할을 구분해 사용량 숫자를 실무 판단에 연결하는 방법"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 데일리IT뉴스로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 생활비 절약",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: GitHub Copilot AI Credits 사용량 확인법: 예산 없이 결제 주기별로 보는 법"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-21.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-21-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-21-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-21-adfit.html",
-  "source_sha256": "3b21fc1d884c1ef0dae325d115ffa604c86906f419fc1b9ce06fef1586f8f02d",
-  "html_sha256": "592ac5e78f20454eb968670d845fb5cbc6d5a41b8065911d11d042f9c7e75c63",
-  "adfit_sha256": "083882f7c7aa35b61d12b07a874c36542c6224d955c4a08f5f2d23c9a2d7edf8",
+  "source_sha256": "563329388c72bafbee78e61d8b34cdc199204b5b90a00313116636e10922a01e",
+  "html_sha256": "8ace92cfd676f2f07f8c538dc3225966988392f6eaf0b95643188c086b5af2bb",
+  "adfit_sha256": "dc9cbc4df8bff9a5b58d8a631a863c51bf5aa1514c9391941b7279b421663818",
   "image_assets": [
     {
       "kind": "cover",

@@ -28,6 +28,7 @@ class TistoryCategoryTests(unittest.TestCase):
         drafts = {item["draft_id"]: item for item in load_drafts()}
         for key, category in [("2026-12-16", "디지털 생활"), ("2026-10-01", "똑똑한 소비"),
                               ("2026-11-20-automation", "업무 효율"), ("2026-08-11", "생활 정보"),
+                              ("2026-08-11-extra", "실전 IT/AI·개발 도구"),
                               ("2026-08-06", "생활비 절약"), ("2026-08-25-project-revision", "실전 IT/프로젝트·회고"),
                               ("2026-11-23", "실전 IT/개발 가이드")]:
             self.assertEqual(drafts[key]["category"], category)

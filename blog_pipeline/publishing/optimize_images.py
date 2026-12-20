@@ -512,6 +512,7 @@ def _check_all(root):
     checked = 0
     roots = (
         (Path(root) / "data" / "days", ""),
+        (Path(root) / "data" / "days" / "extra", "-extra"),
         (Path(root) / "data" / "automation_cases", "-automation"),
         (Path(root) / "data" / "guides", "-guide"),
         (Path(root) / "data" / "project_logs", "-project"),

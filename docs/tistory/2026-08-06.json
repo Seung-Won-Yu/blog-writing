@@ -6,6 +6,7 @@
     "사라진 Copilot Billing Preview 앱 대신, 팀이 사용자·조직·비용 센터별 예산 경계를 다시 세우는 장면…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "생활비 절약",
   "draft_id": "2026-08-06",
   "publish_date": "2026-08-06",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "개발팀 FinOps",
     "GitHub Billing"
   ],
-  "meta_description": "월말에 Copilot 청구서를 확인하는 팀이라면, 이제 ‘지난달에 얼마나 썼나’를 보는 화면 하나만으로는 부족하다. GitHub가 Copilot Billing Preview 앱을 종료하면서 사용량·예… GitHub는 Copilot Billing Preview 앱을 종료하고 AI usa…",
+  "meta_description": "지난주에도 이번 주에도 Copilot을 1,000크레딧씩 썼어요. 그런데 지난주 추가 비용은 0달러, 이번 주는 6달러예요. 누구한테 어떤 작업을 줄여 달라고 해야 할까요? GitHub Copilot Billing Preview 앱을 열어 보려다가 이 글을 찾으셨다면 GitHub의…",
   "key_summary": [
     "1. GitHub, Copilot Billing Preview 앱 종료 후 Billing 설정으로 비용 관리 통합",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: Copilot 비용을 단순 조회와 제어로 나누고, AI credits 예산의 범위·알림·사용 중지 조건·첫 청구 주기 한계를 확인하는 순서를 잡을 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 생활비 절약",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-06.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-06-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-06-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-06-adfit.html",
-  "source_sha256": "9a988a63f6f941d4290397d5cab5f0eb65e5616a0c6d63c0aada4927b7d306d4",
-  "html_sha256": "6ea30d44720a5dd624a77cf53e291331cb3c7db78fe3b2e88e1f75f5a40da82a",
-  "adfit_sha256": "dd74dfb1648d5f6a741967dd4110db4b3c5915ab051795d2347d945a41fd6f9b",
+  "source_sha256": "d192ee76f6f773c08cfae407c0770953d15a9529ccaa7c6b751f24198a7c384f",
+  "html_sha256": "7eaeb984ffc097da1a48b34338ba81021e3ca7559e2176b6a0ddc76d5788853c",
+  "adfit_sha256": "73db71551b4af53720752c71bcf047629295c02f15e998e491c89a4b8d1585c8",
   "image_assets": [
     {
       "kind": "cover",

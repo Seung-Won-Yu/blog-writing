@@ -12,6 +12,17 @@ from blog_pipeline.publishing.draft_identity import (
 
 
 class DraftIdentityTests(unittest.TestCase):
+    def test_second_daily_has_its_own_source_and_requires_explicit_identity(self):
+        original = resolve_draft_identity("2026-08-11")
+        extra = resolve_draft_identity("2026-08-11-extra")
+        self.assertEqual(extra.source, "data/days/extra/2026-08-11.json")
+        self.assertEqual(extra.publish_date, original.publish_date)
+        self.assertEqual(extra.content_type, original.content_type)
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            resolve_draft_identity(extra.draft_id, vars(original))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            resolve_draft_identity(extra.draft_id, {})
+
     def test_resolves_daily_and_saturday_namespaces_independently(self):
         daily = resolve_draft_identity("2026-07-18")
         automation = resolve_draft_identity("2026-07-18-automation")

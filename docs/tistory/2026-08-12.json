@@ -6,6 +6,7 @@
     "반복 규칙이 꽂힌 프로젝트 바인더와 케이블로 연결된 소형 로컬 모델 장치: 프로젝트를 기억하는 기능과 로컬 모델을 고르는…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-12",
   "publish_date": "2026-08-12",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "BYOK",
     "AI 코딩 도구"
   ],
-  "meta_description": "새 채팅을 열 때마다 빌드 명령과 코드 규칙을 다시 설명하는 일, 그리고 코딩 도구에서 내가 고른 로컬 모델을 써 보고 싶은 일은 닮아 보이지만 서로 다른 문제다. GitHub Copilot for… GitHub가 JetBrains용 Copilot에 저장소 규칙과 사용자 선호를 이어…",
+  "meta_description": "새 채팅을 열 때마다 “이 프로젝트는 npm 대신 pnpm을 써요”라고 정정하고 있나요? 어제 연결한 Ollama 모델이 오늘도 npm을 권한다면 어디를 봐야 할까요? JetBrains에서 GitHub Copilot을 쓸 때 헷갈리기 쉬운 두 가지를 다룹니다. 회사 코드를 열지…",
   "key_summary": [
     "1. GitHub Copilot for JetBrains에 메모리와 Ollama 지원 추가",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 메모리와 Ollama의 역할·범위·주의점을 구분하고, 개인과 팀이 작은 저장소에서 안전하게 시험할 순서를 정할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: GitHub Copilot JetBrains 메모리·Ollama 차이와 설정 순서"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-12.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-12-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-12-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-12-adfit.html",
-  "source_sha256": "f40d4ff60251cc9bb1419d8b439fbf835d04a7edf19e1f34e0e5fdadb39ac198",
-  "html_sha256": "0bdf2c98db9ce4a5fa8120ec6186439dd36dc645f7c8d336dc47fe140e50b618",
-  "adfit_sha256": "d331d0e7f604318b49a29d76f289aaa9db6ca5b2d1854cefd382b7d9f8e9399f",
+  "source_sha256": "24cfceebb2a1741689266a6862b62277dc5948c3ca38dae4023a5a221d863d64",
+  "html_sha256": "7879349a5745ae60e88b88d5a93fc60ceb7f7d48c030b13cf91a6a623f5b9351",
+  "adfit_sha256": "14e51e431f54a05ed20e05c7b52b471d75933cb23736d1815704b8f235f1ed9b",
   "image_assets": [
     {
       "kind": "cover",

@@ -161,6 +161,10 @@ def draft_files(
         for path in daily_root.glob("*.json")
     ]
     discovered.extend(
+        (resolve_draft_identity(f"{path.stem}-extra"), path)
+        for path in (daily_root / "extra").glob("*.json")
+    )
+    discovered.extend(
         (resolve_draft_identity(f"{path.stem}-automation"), path)
         for path in automation_root.glob("*.json")
     )

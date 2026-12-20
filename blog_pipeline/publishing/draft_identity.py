@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 
 
-_DAILY_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})$")
+_DAILY_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})(-extra)?$")
 _AUTOMATION_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})-automation$")
 _GUIDE_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})-guide$")
 _PROJECT_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})-project$")
@@ -210,7 +210,11 @@ def resolve_draft_identity(draft_id, payload=None):
             publish_date=publish_date,
             content_type="daily_news",
             content_label=content_label_for_daily(publish_date),
-            source=f"data/days/{publish_date}.json",
+            source=(
+                f"data/days/extra/{publish_date}.json"
+                if match.group(2)
+                else f"data/days/{publish_date}.json"
+            ),
         )
     else:
         match = _AUTOMATION_ID.fullmatch(value)
@@ -262,7 +266,7 @@ def resolve_draft_identity(draft_id, payload=None):
         "content_type": identity.content_type,
         "content_label": identity.content_label,
     }
-    if identity.content_type in {
+    if value.endswith("-extra") or identity.content_type in {
         "automation_case",
         "evergreen_guide",
         "project_log",
