@@ -5,6 +5,7 @@
     "반복 업무의 매뉴얼을 하나의 스킬 폴더로 묶어 여러 개발 결과에 연결하는 구조: 매번 길어지는 프롬프트를 언제 재사용 가…"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-08-28-automation",
   "publish_date": "2026-08-28",
   "content_type": "automation_case",
@@ -20,7 +21,7 @@
     "GitHub Copilot",
     "Claude Code"
   ],
-  "meta_description": "AI 에이전트에게 코드 리뷰 기준, 문서 형식, 배포 확인 순서를 매번 다시 설명하다 보면 프롬프트가 업무 매뉴얼처럼 길어진다. Agent Skills는 이 반복을 줄이기 위해 작업 지침과 참고자료,… 반복되는 전문 절차는 스킬로, 한 번성 요청은 프롬프트로, 외부 도구 연결은 MCP…",
+  "meta_description": "코드 리뷰를 맡길 때마다 같은 문장을 복사하시나요? “오류가 나도 입력한 내용이 남는지 확인해 줘.” 이 한 줄 때문에 리뷰 기준을 통째로 다시 붙인다면, 어디까지 스킬로 옮기면 좋을까요? 리뷰할 파일은 매번 달라져요. 하지만 저장을 시도하고, 실패한 뒤 입력값을 확인하고, 다시 저장…",
   "key_summary": [
     "1. Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이",
     "직접 얻는 결과: 독자는 네 방식의 차이와 Agent Skills의 실제 구조를 이해하고, 코드 리뷰·문서·배포 같은 반복 업무에 스킬을 쓸지 판단하는 선택표와 설치 전 점검표를 얻는다."
@@ -30,12 +31,13 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/automation_cases/2026-08-28.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-28-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-28-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-28-automation-adfit.html",
-  "source_sha256": "1a70d5e216b9526e86c1afde30abaa6eb301b996a8cc1cc2c040e96e52ab4489",
-  "html_sha256": "5f9bcc004708664acc27018ac7a1c5e0f3ad8a8d64fd97d29f3f75315d923d7f",
-  "adfit_sha256": "420129b51546f0501f9f7c8a7b69aa7db52169ae9829563415b04515ccee4f87",
+  "source_sha256": "accfa802d3b8fa24f61b2db70d3ca9025be72ff0c34cd9cb1946885f3ab9f066",
+  "html_sha256": "2043ba87cbb684eeb9d518af7d194d9b896b98cf06ea59925ffe1d9d379c75df",
+  "adfit_sha256": "be48b9640ad58f57c74dd1e4ce5fed38a53bdf4e4518e16b6fa56b3dc40c012e",
   "image_assets": [
     {
       "kind": "cover",

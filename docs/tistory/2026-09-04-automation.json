@@ -5,6 +5,7 @@
     "코딩 에이전트의 입력에서 오래된 자료를 덜어 내고 필요한 근거만 남기는 작업: 더 긴 프롬프트가 아니라 정보의 자리를 바…"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-09-04-automation",
   "publish_date": "2026-09-04",
   "content_type": "automation_case",
@@ -18,7 +19,7 @@
     "에이전트",
     "프롬프트"
   ],
-  "meta_description": "같은 저장소에서 오래 대화한 AI 코딩 에이전트가 방금 바꾼 요구보다 예전 지시를 따르거나, 이미 끝난 조사 결과를 계속 끌고 오는 순간이 있다. 이때 지시를 더 붙이면 입력은 길어지지만 우선순위는… 코딩 에이전트의 입력을 고정·찾기·기록·분리로 나눠, 오래된 지시와 큰 도구 결과가…",
+  "meta_description": "“원인만 찾아 줘”라고 했는데 AI 코딩 에이전트가 또 파일을 고쳤어요. 새 대화를 열면 괜찮다가 작업이 길어지면 같은 일이 반복됩니다. 어디서부터 꼬였을까요? 대화 중에 “잠깐, 수정은 보류해 줘”라고 말했어요. 그런데 작업 메모 첫 줄은 여전히 “로그인 오류 수정 후…",
   "key_summary": [
     "1. AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래",
     "직접 얻는 결과: 독자는 정보를 고정·찾기·기록·분리하는 네 갈래 선택표와 바로 적용할 축소 실험을 얻는다."
@@ -28,12 +29,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -46,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-09-04-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-04-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-04-automation-adfit.html",
-  "source_sha256": "6e02839c627291c14c0ee430639562abe5e92bd3a5626b976cf6c9abf7e2fd12",
-  "html_sha256": "d921817d9d85efec547cf714ecc9c1d20baf6e283db73b458a60a7bebb51f3f3",
-  "adfit_sha256": "52b33b66595ec63e82dcfef4a950228896267a599badef31098e84e25fd02d92",
+  "source_sha256": "d842e9f88d6992ddc6580dd8a454165423ef64701cd31d07810f84014ff2b6e3",
+  "html_sha256": "dd4d481c741771822b9459683435887bbc7851189edd350a5aac2ee9c78b48dc",
+  "adfit_sha256": "6b3fc36bb8346b4a621f5c9066e2e7988a1d9ba791a15b6dcbb403b106097404",
   "image_assets": [
     {
       "kind": "cover",

@@ -6,6 +6,7 @@
     "쌓이는 AI 토큰 영수증과 검증된 소프트웨어 배포 결과를 서로 다른 저울에 올리는 장면: 많이 쓴 숫자와 실제로 끝낸 일…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-15",
   "publish_date": "2026-08-15",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "개발팀 성과",
     "배포 지표"
   ],
-  "meta_description": "AI 코딩 도구를 팀에 붙이면 가장 먼저 늘어나는 숫자는 토큰 사용량과 제안 수다. 숫자가 빠르게 커지니 생산성도 함께 오른 것처럼 보이지만, 토큰은 일을 끝내기 위해 소비한 입력 비용에 가깝다. 같… AI 토큰 소비량을 개발자 성과로 해석할 때 생기는 왜곡과 결과 중심 지표의 필요성…",
+  "meta_description": "AI가 코드를 짜 주니 두 시간 걸리던 일이 30분 만에 끝났어요. 그런데 사용자가 고쳐진 화면을 보는 건 여전히 금요일 저녁이에요. 우리 팀은 얼마나 빨라진 걸까요? 오전 9시에 시작해 오전 11시에 리뷰를 요청하던 일을 이제 9시 30분에 넘겨요. 두 경우 모두 팀원이 오후…",
   "key_summary": [
     "1. AI 코딩 토큰을 많이 쓰는 개발자가 더 생산적인가",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 토큰 사용량을 비용·도입 신호로 분리하고 DORA 전달 지표와 PR 흐름을 결합해 AI 코딩 효과를 과장 없이 판단할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-15.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-15-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-15-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-15-adfit.html",
-  "source_sha256": "bbd41a94e9e2efd1bd74fb6d31faec81d06fc45d3d754c7d71bb140b80215ae8",
-  "html_sha256": "215a67a3786b74f0a135ec5e09d3da96c0261d15ce00760578dd6b60a3efb89b",
-  "adfit_sha256": "08743068056dd34d89752712c3a4b1bc1dc578a30132cdb550cc4d330ef886f4",
+  "source_sha256": "a1b3c81231245bf0c6ea6b2b8f74e16f55e1505f850c07c2cfcef9b85c2960fe",
+  "html_sha256": "95144fabe7e610d2f36350dc56dd75d9fb677dab419b418020e4cb330083343a",
+  "adfit_sha256": "2caba8cfa5676b159fb39e710fd611d9a0944895a335b42c04b614c8340100d5",
   "image_assets": [
     {
       "kind": "cover",

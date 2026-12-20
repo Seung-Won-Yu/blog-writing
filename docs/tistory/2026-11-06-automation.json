@@ -5,6 +5,7 @@
     "Ollama·LiteLLM 연결 경로 선택: Ollama를 이미 쓰는데 LiteLLM 서버가 꼭 필요할까?"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-11-06-automation",
   "publish_date": "2026-11-06",
   "content_type": "automation_case",
@@ -20,7 +21,7 @@
     "OpenAI 호환 API",
     "AI 개발 도구"
   ],
-  "meta_description": "Ollama로 모델은 이미 돌아가는데, 연결 예제를 찾다 보니 LiteLLM 서버까지 띄우라고 한다. 앱 하나라면 서버 추가부터 할 필요는 없다. 직접 호출, 앱 안의 SDK, 별도 Proxy는 맡는… 같은 Ollama 모델 앞에 직접 호환 API·앱 내부 SDK·별도 Proxy 중…",
+  "meta_description": "내 노트북에서는 Ollama가 잘 대답해요. 그런데 앱에 붙이려고 검색하면 어떤 글은 주소 하나만 바꾸고, 어떤 글은 LiteLLM 서버까지 띄워요. 어느 쪽을 따라야 할까요? 앱에서 한 문장을 보냈을 때 Ollama가 바로 받는다면 연결할 주소는 하나예요. 별도 Proxy를 세우면…",
   "key_summary": [
     "1. Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준",
     "직접 얻는 결과: 직접 호환 API·앱 내부 SDK·별도 Proxy의 접속 대상을 나누고 추가 서버가 필요한 조건과 실패 확인 경로를 고른다."
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Ollama LiteLLM 연결: 직접 호출·SDK·Proxy 선택 기준"
   ],
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-11-06-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-06-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-06-automation-adfit.html",
-  "source_sha256": "d33029b66625a4c4422a0c8030a67245b36f9905a1491b858c47a7b975aeb025",
-  "html_sha256": "e5544a63814a131717424f667dcf1fffeecb2ab22b2927b7ad24ba59183f3113",
-  "adfit_sha256": "de7ad080c870182e688f3f8081f67c9aa0b1a10176d2db2278b606d697cab40a",
+  "source_sha256": "ec1f55681b798e2f068d03b8fb78a1d5ffc3768f7bb19574573393fd79172f2c",
+  "html_sha256": "97cdb42a4731b59dce7c0094557aaa0aa1a8f5d8487d82a6bd395492792b2180",
+  "adfit_sha256": "903940b6d55df7c7de1cdb9e415515a5ff2fd91d7f27ec086fd383f0bb649672",
   "image_assets": [
     {
       "kind": "cover",
