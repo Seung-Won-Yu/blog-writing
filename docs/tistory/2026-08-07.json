@@ -6,6 +6,7 @@
     "수많은 문서 중 근거와 출처가 분명한 한 장이 AI 답변의 인용 문서로 선택되는 장면: 비슷한 글 사이에서 왜 이 문서…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-07",
   "publish_date": "2026-08-07",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "검색엔진최적화",
     "콘텐츠 최적화"
   ],
-  "meta_description": "검색 결과 1페이지에 올라가는 일과 AI 답변 안에서 출처로 선택되는 일은 얼핏 같은 목표처럼 보인다. 그런데 방문 경로는 다르다. 전자는 제목을 보고 클릭하게 만들고, 후자는 답변을 뒷받침할 근거로… Cloudflare는 AI 에이전트가 사이트를 읽고 행동할 수 있는 준비도와 주요…",
+  "meta_description": "검색창에 ‘스캔한 PDF를 5MB 아래로 줄이려면?’이라고 쳤는데 답이 바로 뜹니다. 그 아래에 내 블로그 링크가 있어요. 여러분이라면 눌러 보실 건가요? AI 답변에 출처로 등장하는 일과 사람이 실제로 글을 열어 보는 일을 나눠서 살펴봅니다.",
   "key_summary": [
     "1. Cloudflare, AI 답변 인용과 에이전트 준비도를 측정하는 AEO 도구 공개",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: AEO가 기존 SEO를 대체하지 않는 이유와 AI 답변의 인용을 관찰하는 지표를 이해하고, 한 페이지의 질문·근거·출처·중복을 손보는 우선순위를 정할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AEO란? AI 검색에 인용되는 글과 기존 SEO의 실제 차이"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 12,
+  "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-07.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-07-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-07-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-07-adfit.html",
-  "source_sha256": "08adf64192ebefb71b6d8967857ba6893e4cf0ebddd699fd7559ebca6f7d2bdb",
-  "html_sha256": "08790187e0e926ef2b28ab4e77c2efc90ccfd5884e8f61a87b213c295484ac8b",
-  "adfit_sha256": "d8206c8554621d05e6644b2034b99c726e1ba2d6f30a279df19af922181deb71",
+  "source_sha256": "bd6d70ce0e1f2a4d68b6bec7e840357b66e6cd1411b78d0c2b0f51937cb80cb5",
+  "html_sha256": "9cd2ebe80bd4005de6d44f315da96177e85cc05d343dae16e4a25383833df043",
+  "adfit_sha256": "90a8eda22638c27fefcacaf8b8967dbae8eb32bad6cbca04adfd82f8c21b2487",
   "image_assets": [
     {
       "kind": "cover",

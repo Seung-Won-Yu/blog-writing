@@ -5,6 +5,7 @@
     "TypeScript 7 마이그레이션의 타입 기반 ESLint 검증: TypeScript 7로 타입 검사기를 바꾼 뒤에도…"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-11-13-automation",
   "publish_date": "2026-11-13",
   "content_type": "automation_case",
@@ -19,7 +20,7 @@
     "Promise",
     "마이그레이션"
   ],
-  "meta_description": "TypeScript 7의 타입 검사 작업은 초록불인데, 비동기 호출을 방치해도 CI가 통과한다면 어디부터 봐야 할까? 컴파일러와 ESLint는 서로 다른 결함을 찾는다. Promise를 처리한 예와… TypeScript 7을 CI에 추가할 때 기존 타입 기반 ESLint가 방치된 Pr…",
+  "meta_description": "결제 완료 메일을 보내는 함수 앞에서 await를 지웠어요. 그런데 TypeScript 검사 결과는 여전히 초록색입니다. 이 상태로 병합해도 될까요? TypeScript 7과 타입 정보를 사용하는 ESLint가 하나의 Promise를 어떻게 다르게 보는지 확인…",
   "key_summary": [
     "1. TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법",
     "직접 얻는 결과: 같은 커밋에서 TypeScript 7 검사와 ESLint 규칙의 합격 여부를 기록하고 전환할 작업을 고른다."
@@ -29,12 +30,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 10,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -47,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-13-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-13-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-13-automation-adfit.html",
-  "source_sha256": "c8a1cc57028f5df862d45408a096d6948125e50f2389ed496104e5b986137118",
-  "html_sha256": "3b731c481634c6342b191a2d41862ac8978fb53a2017988584ad54bf8b74f1bc",
-  "adfit_sha256": "1848febec6557c2185f5be0b5a40e80f50af0d1d2cf001f052f65bf13d495337",
+  "source_sha256": "e7c67fe883915751e0e7606759462b4e7b9fe9eb43211b5e30628973167a703b",
+  "html_sha256": "7a1de4cb730f0edbd56c4adf4714f7c0c448f5e78a589273aefa56dc6a965e8f",
+  "adfit_sha256": "699fa0afecd5e0f558db503a16d170dc3b067bac5e4ee069eead3309747045d3",
   "image_assets": [
     {
       "kind": "cover",

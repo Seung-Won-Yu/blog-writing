@@ -6,6 +6,7 @@
     "작은 JSON 문서를 처리하기 위해 거대한 외부 도구 상자 대신 JDK 28 내장 열쇠를 고르는 작업대: 값 하나를 읽는…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-18",
   "publish_date": "2026-08-18",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "JsonValue",
     "Java API"
   ],
-  "meta_description": "API 응답에서 상태값 하나를 읽으려는데 JSON 라이브러리부터 골라야 하는 순간이 있다. 작은 진단 도구나 단일 파일 스크립트라면 Jackson의 데이터 바인딩까지 필요하지 않아도 의존성 설정은 피… OpenJDK가 외부 의존성 없이 JSON을 파싱하고 생성하는 JEP 540을 JD…",
+  "meta_description": "서버가 보낸 JSON 한 줄에서 이름과 회원 등급만 읽고 싶어요. 이 작은 도구에도 Jackson을 넣어야 할까요? 같은 응답을 읽더라도 한 번 쓰는 점검 도구와 매일 운영하는 서비스가 어떤 선택을 할지 비교해 봅니다.",
   "key_summary": [
     "1. JDK 28에 Simple JSON API가 들어간다",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: JDK 28 Simple JSON API의 사용 범위와 엄격한 파싱 규칙을 이해하고, Jackson 같은 외부 라이브러리가 필요한 시점을 구분할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Java JSON 파싱, JDK 28 내장 API가 생긴다: Jackson과 선택 기준"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 11,
+  "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-18.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-18-adfit.html",
-  "source_sha256": "4da4121ec9e8435fce5867c7e7d8f7797a13467f2b26063f6ec3c6a42f90548e",
-  "html_sha256": "5f553754fdb484506c8b54fcab2c9fa50215c2eaf3a0287beb85ddb3bde66f6b",
-  "adfit_sha256": "87655da1fc1c69dc34bf5c0beb77b7af05fbe3e3cf72fb9433def4c328da359f",
+  "source_sha256": "87647b5a3ecf6731bdd259e18f2c8edf1dc8793de5151fb0c23eb3befb91879f",
+  "html_sha256": "fd253bba462249c1408dca7cbbce803ec0a45085dd73516b341f25bd6e2b9172",
+  "adfit_sha256": "0de99eb8124afdea2c43fbb6c72da235a7a12b3840b006304e5695dffc502a63",
   "image_assets": [
     {
       "kind": "cover",

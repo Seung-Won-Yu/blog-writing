@@ -6,6 +6,7 @@
     "세션 고정 없이 여러 MCP 서버 인스턴스가 하나의 도구 호출을 처리하는 전환: 한 서버가 기억하던 연결을 없애면 요청은…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-08-13",
   "publish_date": "2026-08-13",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "API 게이트웨이",
     "AI 에이전트"
   ],
-  "meta_description": "원격 MCP 서버를 여러 대로 늘렸는데도 특정 인스턴스가 죽을 때마다 일부 에이전트가 멈춘다면, 서버 수보다 세션이 먼저 문제일 수 있다. 2026-07-28 MCP 명세는 이 연결 고리를 프로토콜… MCP 2026-07-28 명세의 stateless 전환이 세션 기반 원격 도구 서버…",
+  "meta_description": "에이전트에게 보고서를 만들어 달라고 했더니 작업 번호 42를 받았어요. 그런데 바로 이어서 진행률을 물으니 그런 작업이 없답니다. 어디서 사라진 걸까요? 한 서버에서만 잘 돌아가던 도구가 다른 서버에서도 같은 대답을 하려면 무엇이 필요한지 살펴봅니다.",
   "key_summary": [
     "1. MCP는 Stateless가 되고, 개발자는 이것이 다시 API가 되는지 묻는다",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 2026-07-28 요청이 스스로 가져야 하는 메타데이터와 애플리케이션 상태 핸들을 구분하고, 구버전과 병행하는 순서로 전환할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: MCP Stateless 전환: 세션 없는 서버로 바꾸기 전 확인할 4가지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 7,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-13.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-13-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-13-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-13-adfit.html",
-  "source_sha256": "8847461efd71a21aa9d137b268036d54b23d7585f594b882400f52aa547694d7",
-  "html_sha256": "82a1cac9c27b2f908fc6dab48c4ef3771a79676392c72bc246c6c9c5a9f4e1b5",
-  "adfit_sha256": "cfa271c5bfb29702c0e5e6140afe1ce8ff8d43045bc4e01de4b66e72a6f32aeb",
+  "source_sha256": "a0c111a0a0a9c2ad7780d4359d4c0b4ec9c59e7a26d5edd4cd1eab747a44136e",
+  "html_sha256": "c4f4132d31d235f439de9b6f08839ddfc783b7b004a3671528d2e938e8e2e4cb",
+  "adfit_sha256": "1c14709e802fcd418bc5f1813303d93e73582375c50de002236fb079d2ace4ca",
   "image_assets": [
     {
       "kind": "cover",
