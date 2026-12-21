@@ -6,7 +6,6 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from ..collection.search_demand import evidence_host
-from .schedule_audit import audit
 from ..trial import slot, LIFE_START, REVIEW
 from ..collection.google_discovery import read_inbox
 from ..collection.inbox_io import previous
@@ -102,8 +101,7 @@ def market_report(root, day):
             "recurring": [] if friday else recurring_leads(data), "observations": data,
             "technical_leads": technical_leads(root, day) if friday else [],
             "research_first": [] if friday else [
-                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups],
-            "previous_slots": audit(root, day)}
+                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups]}
 
 
 def source_key(url):
