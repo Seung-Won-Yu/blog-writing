@@ -67,15 +67,25 @@
     },
     {
       "priority": 3,
-      "status": "ready_for_review",
+      "status": "published",
       "page_url": "https://won0322.tistory.com/209",
       "title": "WMIC PowerShell 대체 방법: Get-CimInstance 명령 6가지",
       "draft_id": "2026-08-20",
       "source": "data/days/2026-08-20.json",
       "improvement_goal": "관측 검색어 get-ciminstance의 기존 답에서 빠진 WQL 필터·부분 일치 문법과 필터 없는 조회의 비교 절차를 보완한다.",
       "refreshed_on": "2026-11-03",
-      "public_verified_on": "2026-10-27",
-      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json"
+      "public_verified_on": "2026-12-21",
+      "public_verification_report": "reports/refresh-public-verification-2026-10-27.json",
+      "published_verification": {
+        "observed_at": "2026-12-21T00:00:27.113908+00:00",
+        "source_sha256": "78fee62b390c8318187849d799fad1fb722fa111d3eef6efb924d09fc70762b3",
+        "publisher_text_sha256": "37265a359aceca32cf7344b396986317e6e4914817ee0b600567fb2b4cb90b6d",
+        "checks": {
+          "full_text": true,
+          "body_links": true,
+          "body_images": true
+        }
+      }
     },
     {
       "priority": 4,
