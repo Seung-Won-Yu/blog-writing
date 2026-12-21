@@ -69,6 +69,7 @@ def trends(base, day):
 
 def market_report(root, day):
     base = Path(root) / ".local-drafts"
+    WEIGHTS = weights_for(day)  # Only this report uses the scheduled edition’s scale.
     try:
         records = json.loads((base / "followup.json").read_text())
         published = [r for r in records.values() if r.get("published_on")
@@ -96,12 +97,13 @@ def market_report(root, day):
                                               "manual": ["당일 수집 상태를 확인하고 공개 자료에서 질문을 직접 찾는다."]}
     data = observations(base, day)
     return {"collection": collection, "google": read_inbox(root, day, "it" if friday else "life"),
-            "technical_research": research, "trends": trends(base, day), "weights": weights_for(day).copy(), "previous_slots": audit(root, day), "trial": brief,
+            "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "trial": brief,
             "lane": "developer_insight" if friday else "life",
             "recurring": [] if friday else recurring_leads(data), "observations": data,
             "technical_leads": technical_leads(root, day) if friday else [],
             "research_first": [] if friday else [
-                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups]}
+                {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups],
+            "previous_slots": audit(root, day)}
 
 
 def source_key(url):
