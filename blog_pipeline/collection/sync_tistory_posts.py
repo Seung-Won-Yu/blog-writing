@@ -47,7 +47,12 @@ def _sync_titles(posts, previous_posts, fetch_title):
     """Reuse confirmed titles. Retry missing or stale entries on the next run."""
     previous = {item.get("url"): item for item in previous_posts}
     deadline = time.monotonic() + 45
-    for post in posts:
+    # A bulk edit can exhaust the lookup budget. Fill missing titles first,
+    # newest ID first within each group, without changing the catalog order.
+    def priority(post):
+        return bool(previous.get(post["url"], {}).get("title")), -post["id"]
+
+    for post in sorted(posts, key=priority):
         old = previous.get(post["url"], {})
         if old.get("title"):
             post["title"] = old["title"]

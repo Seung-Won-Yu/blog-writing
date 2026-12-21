@@ -1,6 +1,7 @@
 import datetime as dt
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from blog_pipeline.collection.sync_tistory_posts import (
@@ -50,6 +51,20 @@ class TistoryPostSyncTests(unittest.TestCase):
         third = build_catalog(updated, previous=second, fetch_title=lambda url: "수정 제목")
         self.assertEqual([p["title"] for p in third["posts"]], ["처음 제목", "수정 제목"])
         self.assertNotIn("title_pending", third["posts"][1])
+
+    def test_new_title_gets_priority_over_bulk_edits_without_reordering_catalog(self):
+        previous = build_catalog(SITEMAP, fetch_title=lambda url: "기존 제목")
+        previous["posts"].pop()
+        edited = SITEMAP.replace("2026-07-18", "2026-07-21")
+        with patch("blog_pipeline.collection.sync_tistory_posts.time.monotonic",
+                   side_effect=[0, 1, 46]):
+            catalog = build_catalog(edited, previous=previous, fetch_title=lambda url: "새 제목")
+        older, newer = catalog["posts"]
+        self.assertEqual([older["id"], newer["id"]], [126, 132])
+        self.assertEqual(older["title"], "기존 제목")
+        self.assertTrue(older["title_pending"])
+        self.assertEqual(newer["title"], "새 제목")
+        self.assertNotIn("title_pending", newer)
 
     def test_related_link_with_wrong_destination_title_is_reported(self):
         from blog_pipeline.publishing.daily_guard import _lead_source_reasons

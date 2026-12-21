@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
+      # Tests import examples from docs, which is uploaded as the Pages site.
+      PYTHONDONTWRITEBYTECODE: "1"
       # CI only validates already-rendered WebP assets; production image generation
       # happens locally with a Korean font. Avoid a slow apt mirror dependency here.
       BLOG_FONT_PATH: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
