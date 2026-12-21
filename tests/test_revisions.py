@@ -25,24 +25,26 @@ class ArticleRevisionTests(unittest.TestCase):
 const assert = require('node:assert/strict');
 const posts = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 for (const post of posts) {
+  const ad = '<figure data-ad-vendor="adfit"></figure>';
   const body = side => '<article class="' + post.article + '">' +
     '[##_Image|example_##]'.repeat(post.images) + '<table></table>'.repeat(post.tables) +
     '<pre><code>sample</code></pre>'.repeat(post.code) +
-    '<figure data-ad-vendor="adfit"></figure><p>유지할 문단</p>' +
+    '<img src="example.png">'.repeat(post.externalImages || 0) +
+    ad.repeat(post.ads ?? 1) + '<p>유지할 문단</p>' +
     post.changes.map(pair => '<p class="lead">' + pair[side] + '</p>').join('') +
     '</article>';
   const original = body(0);
   assert.equal(reviseArticle(original,post),body(1));
   const slot = '<div class="ad-slot">&nbsp;</div>';
   const empty = original.replace('<figure data-ad-vendor="adfit"></figure>', slot);
-  if ([150,158,160,162,171].includes(post.id)) {
+  if ([150,155,158,159,160,161,162,163,164,168,169,170,171].includes(post.id)) {
     const restored = reviseArticle(empty,post);
     assert.equal(restored,body(1).replace('<figure data-ad-vendor="adfit"></figure>',
       '<div class="ad-slot">' + post.slotMarkup + '</div>'));
     assert.equal(reviseArticle(restored,post),restored);
     assert.throws(() => reviseArticle(empty.replace(slot,slot + slot),post));
     assert.throws(() => reviseArticle(original.replace('</article>',slot + '</article>'),post));
-  } else {
+  } else if (post.ads !== 0) {
     assert.throws(() => reviseArticle(empty,post));
   }
   const reopened = original.replaceAll('<strong>','<b>').replaceAll('</strong>','</b>')
@@ -50,8 +52,10 @@ for (const post of posts) {
   assert.equal(reviseArticle(reopened,post),body(1));
   assert.equal(reviseArticle(body(1),post),body(1));
   assert.throws(() => reviseArticle(original.replace(post.changes[0][0],'new edit'),post));
-  assert.throws(() => reviseArticle(original.replace('[##_Image|example_##]',''),post));
-  assert.throws(() => reviseArticle(original.replace('adfit',''),post));
+  if (post.images) assert.throws(() => reviseArticle(original.replace('[##_Image|example_##]',''),post));
+  assert.throws(() => reviseArticle(original.replace('</article>','<img></article>'),post));
+  if (post.ads !== 0) assert.throws(() => reviseArticle(original.replace('adfit',''),post));
+  assert.throws(() => reviseArticle(original.replace('</article>',ad + '</article>'),post));
   assert.throws(() => reviseArticle(original.replace('</article>','<p>' + post.changes[0][0] + '</p></article>'),post));
 }
 """

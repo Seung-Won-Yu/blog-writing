@@ -82,11 +82,12 @@ def load_revisions(path=CONTENT_DIR / "revisions.json"):
     ids = set()
     for post in revisions:
         if (not isinstance(post["id"], int) or post["id"] in ids
-                or not re.fullmatch(r"[a-z0-9-]+", post["article"]) or not post["changes"]):
+                or not re.fullmatch(r"[a-z0-9-]+(?: [a-z0-9-]+)*", post["article"])
+                or post.get("ads", 1) not in (0, 1) or not post["changes"]):
             raise ValueError("기존 글 식별자 또는 교정 문단을 확인하세요.")
         ids.add(post["id"])
         # These posts have a verified inline AdFit slot that basic mode empties.
-        post["slotMarkup"] = TISTORY_ADFIT_MARKER if post["id"] in {150, 158, 160, 162, 171} else None
+        post["slotMarkup"] = TISTORY_ADFIT_MARKER if post["id"] in {150, 155, 158, 159, 160, 161, 162, 163, 164, 168, 169, 170, 171} else None
         seen = set()
         for pair in post["changes"]:
             if len(pair) != 2:

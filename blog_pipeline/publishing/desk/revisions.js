@@ -13,13 +13,14 @@ function reviseArticle(source, post) {
   if (!source.includes('<article class="' + post.article + '"') ||
       count(/<article\b/gi) !== 1 || count(/<\/article>/gi) !== 1 ||
       count(/\[##_Image\|[\s\S]*?_##\]/g) !== post.images ||
-      count(/data-ad-vendor="adfit"/g) !== 1 ||
+      count(/<img\b/gi) !== (post.externalImages ?? 0) ||
+      count(/data-ad-vendor="adfit"/g) !== (post.ads ?? 1) ||
       count(/<pre\b/gi) !== post.code || count(/<table\b/gi) !== post.tables) {
     throw new Error("선택한 글의 HTML 전체를 확인하세요. 이미지, 광고, 표, 코드가 모두 필요합니다.");
   }
 
   const entities = {lsquo:"‘", rsquo:"’", ldquo:"“", rdquo:"”", middot:"·",
-    ndash:"–", mdash:"—", hellip:"…", times:"×", plusmn:"±", minus:"−", divide:"÷", le:"≤", ge:"≥", rarr:"→", nbsp:" ", quot:'"', amp:"&"};
+    ndash:"–", mdash:"—", hellip:"…", times:"×", plusmn:"±", minus:"−", divide:"÷", le:"≤", ge:"≥", rarr:"→", nbsp:" ", asymp:"≈", lt:"<", gt:">", quot:'"', amp:"&"};
   function normalize(text) {
     // Tistory serializes strong/em as b/i when reopening an article.
     return text.replace(/<(\/?)b>/g, "<$1strong>").replace(/<(\/?)i>/g, "<$1em>")
