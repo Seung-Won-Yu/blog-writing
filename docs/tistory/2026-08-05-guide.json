@@ -5,6 +5,7 @@
     "PostgreSQL EXPLAIN ANALYZE로 느린 쿼리를 해결하는 법"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-08-05-guide",
   "publish_date": "2026-08-05",
   "content_type": "evergreen_guide",
@@ -20,7 +21,7 @@
     "ANALYZE 통계",
     "Spring 데이터베이스"
   ],
-  "meta_description": "운영에서 주문 목록 API가 느려졌는데, 개발 환경에서는 같은 SQL이 금방 끝나는 장면이 있다. 인덱스가 없다고 단정하고 추가했다가 쓰기 비용만 키우는 경우도 흔하다. 이 글은 PostgreSQL의… EXPLAIN ANALYZE는 계획의 예상 비용뿐 아니라 실제 시간·행 수·반복 횟…",
+  "meta_description": "주문 목록이 늦게 뜬다는 연락을 받고 SQL을 복사해 개발 DB에서 실행했어요. 눈을 한 번 깜빡이기도 전에 끝납니다. 왜 운영에서만 느릴까요? PostgreSQL의 EXPLAIN ANALYZE에서 먼저 볼 곳은 같은 줄에 두 번 나오는 rows예요. 처…",
   "key_summary": [
     "1. PostgreSQL EXPLAIN ANALYZE로 느린 쿼리를 해결하는 법",
     "직접 얻는 결과: EXPLAIN ANALYZE의 cost·actual time·rows·loops를 읽고, 순차 스캔·조인·정렬·통계 오차를 구분하며, 안전하게 인덱스와 통계를 검증하는 절…"
@@ -30,12 +31,13 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: PostgreSQL EXPLAIN ANALYZE로 느린 쿼리 해결하기: 인덱스와 통계 읽는 법"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 11,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/guides/2026-08-05.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-05-guide-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-05-guide-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-05-guide-adfit.html",
-  "source_sha256": "98c9300d9ebdff663134ed4bb8948b35325b18fe3e6b8eb783abea8989bf9b4b",
-  "html_sha256": "3c27931f1b4d14f6a6c593e49815f3ccf9fe68618e54a2e7a6f9b91798ffd478",
-  "adfit_sha256": "5241bf1717ef4e06b104bb192a31e8c0d29359154783b2849ff75a1cc315d65b",
+  "source_sha256": "da016fb339e1c4be0268225c16f62f1730ccdef10f1b050412d0fb62b2dcd24f",
+  "html_sha256": "a6cbff3d074b7103947292cd3baa2c7e08c723549c684c89d9f29c0c04658153",
+  "adfit_sha256": "8d1cf676f99a7ae50631f8a52c194106a5f705eb920cedd077f7256315a1d4b3",
   "image_assets": [
     {
       "kind": "cover",

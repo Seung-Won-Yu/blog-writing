@@ -20,7 +20,7 @@
     "검증 자동화",
     "개발 워크플로"
   ],
-  "meta_description": "“표 정렬 기능을 만들어 줘.” AI 코딩 에이전트가 테스트를 통과했고, 데모에서도 가격이 싼 순서대로 잘 나와요. 그런데 다른 화면에 표를 가져다 쓰면 정렬이 안 돼요. 오늘은 리뷰어가 다른 팀 개발자라고 가정해 볼게요. 데모 소스는 받을 수 없어요. 설치할 패키지와 사용 설명서…",
+  "meta_description": "데모에서 ‘가격’을 누르면 2원, 10원, 100원 순서로 정렬돼요. 그런데 그 표를 우리 화면에 가져왔더니 화살표만 돌아가고 첫 상품은 여전히 10원입니다. 다른 팀에 표를 건네는 상황을 가정해 볼게요. 상대 팀이 받는 건 설치할 패키지와 사용 설명서뿐이에요. 첫 테…",
   "key_summary": [
     "1. AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준",
     "직접 얻는 결과: 독자는 변경 위험에 맞춰 행동·상태·경계·사람 검토를 조합하는 검증 사다리와 재사용 체크리스트를 얻는다."
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-09-11-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-11-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-11-automation-adfit.html",
-  "source_sha256": "c26239a90b59cef658c062746ad4a3a0169d0ccc407855fdd8d78fb85c6ec8da",
-  "html_sha256": "d37497ba86fc30008349c7ce6500d02f5cf7cd9fbc2d91cc7f763f35030d58f5",
-  "adfit_sha256": "f427d5219d12efd1a3f244f7b1ea265d6c1f844e85cedc81bb0a603b705f4448",
+  "source_sha256": "eefb699081e50c4e8bc6eb0554645feb906ffb3b7b38bca7853100cc2770abb6",
+  "html_sha256": "836aa319274ba3dd6240b206d620a881e8e991f8f9852f2de214aa0816299eef",
+  "adfit_sha256": "cad5383dd1a2dc0e409756c4853a4684cac58f9868453807a87c45068063ac41",
   "image_assets": [
     {
       "kind": "cover",

@@ -5,6 +5,7 @@
     "부모 프로세스의 잠긴 톱니를 복제한 작업 캡슐이 시작 레일에서 멈춘 장면: 작업 코드가 끝났는데 부모가 돌아오지 않는다면…"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-09-07",
   "publish_date": "2026-09-07",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "프로세스 교착",
     "ProcessPoolExecutor"
   ],
-  "meta_description": "배치 작업의 함수는 끝난 것처럼 보이는데 부모 프로세스가 돌아오지 않거나, 시작 방식을 바꾼 뒤 갑자기 `pickle` 오류가 날 때가 있다. 같은 멀티프로세싱 문제처럼 보여도 전자는 부모의 잠금과… Airflow 3 도입 PoC에서 드러난 fork의 성능과 격리 한계를 출발점으로,…",
+  "meta_description": "자식 프로세스의 마지막 로그에는 ‘작업 완료’가 찍혔어요. 그런데 터미널은 한참이 지나도 프롬프트로 돌아오지 않습니다. 어디서 멈춘 걸까요? 반대로 자식의 첫 로그도 없이 pickle 오류가 났다면 결과를 돌려주는 코드까지 가지 못했을 수 있어요. 이…",
   "key_summary": [
     "1. Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서",
     "직접 얻는 결과: fork·spawn·forkserver가 무엇을 상속하고 다시 만드는지 구분한 뒤, 멈춤·직렬화 실패·메모리 증가를 서로 다른 증거와 되돌림 기준으로 진단할 수 있다."
@@ -30,12 +31,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 15,
+  "estimated_read_minutes": 14,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-07-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-07-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-07-adfit.html",
-  "source_sha256": "fb63ea2da551b413854ef84d5e6c0fb6601586e77c5acbc489e31ac376ace353",
-  "html_sha256": "bc9b34ea9ee855b50233e28ba43f44c5f25507a012f307fd4855ba924a264b7f",
-  "adfit_sha256": "afd7ec16d553a713107b8f9622cc40db88d33e2615b1c97eb535d519ab1f4161",
+  "source_sha256": "b326e31ef1997982377e6dab124a2943a3d6270e514bee6b087e15e26ebb7ee7",
+  "html_sha256": "57f63a1ae88acf75638775c7d5697cc2b66429e189e664dcc9ca598a56a32f94",
+  "adfit_sha256": "9dbdc94285fb38de69ecdde95c12b84752dfac1bfec50c163ab9c497fcb2206a",
   "image_assets": [
     {
       "kind": "cover",

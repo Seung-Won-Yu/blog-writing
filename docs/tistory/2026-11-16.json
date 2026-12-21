@@ -6,6 +6,7 @@
     "Get-CimInstance 원격 오류를 좁히는 경계: 내 PC에서 조회되던 명령은 원격에서 어디까지 도달했을까?"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-11-16",
   "publish_date": "2026-11-16",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "PowerShell",
     "WMI 권한"
   ],
-  "meta_description": "내 PC에서는 Get-CimInstance가 운영체제 정보를 보여 주는데, 관리 대상 PC 이름을 넣으면 오류가 난다. 같은 명령이라도 원격 요청은 네트워크를 지나 계정과 조회 권한을 확인한다. 연결… 승인된 WinRM 접속에서 포트·서비스 응답·세션·클래스 조회를 비교해 담당자에게…",
+  "meta_description": "같은 계정으로 같은 PC에 접속했는데 Test-WSMan은 통과하고 Get-CimInstance는 실패해요. 원격 연결이 된 걸까요, 안 된 걸까요? 내 PC에서 운영체제 이름이 잘 나온다면 명령 자체는 실행되는 셈이죠. 이제 대상 PC 이름과 계정을 고정하고…",
   "key_summary": [
     "1. Get-CimInstance 원격 오류의 첫 실패 단계 찾기",
     "직접 얻는 결과: 같은 PC 이름과 포트의 TCP 연결부터 WinRM 응답, 세션 인증, WMI 클래스 조회까지 순서대로 점검하고 첫 실패를 기록한다."
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Get-CimInstance 원격 오류: WinRM 응답부터 조회 권한까지"
   ],
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-11-16-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-16-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-16-adfit.html",
-  "source_sha256": "d48ca796e5cdf9f7543efd013e869bb493547d877cfd241e38e97319d1ddb795",
-  "html_sha256": "d6fa3a3cdae0e8abbfbc7f136904fc0b916df61aad16b08bfc727269819c93fa",
-  "adfit_sha256": "0bf4ca5813951f7abff87a37b1b0c53ef2a41a59868acc740cb6a8c37c6da537",
+  "source_sha256": "4af663b6d559718060f0605f8d3672b037953473361a9e1bbeda29e80c5b43a9",
+  "html_sha256": "b8011e518f8d685290681017d5136680ef526084bb2b2d8f6a42d8071e920823",
+  "adfit_sha256": "72e3fe92b972dada0d9894a4b78ea3c2ba861e417bc1b59dfa25e00f3b501ae1",
   "image_assets": [
     {
       "kind": "cover",

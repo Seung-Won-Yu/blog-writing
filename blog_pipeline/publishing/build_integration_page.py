@@ -76,7 +76,33 @@ def load_posts(content_dir=CONTENT_DIR):
     return posts
 
 
+def load_revisions(path=CONTENT_DIR / "revisions.json"):
+    revisions = json.loads(path.read_text(encoding="utf-8"))
+    ids = set()
+    for post in revisions:
+        if (not isinstance(post["id"], int) or post["id"] in ids
+                or not re.fullmatch(r"[a-z0-9-]+", post["article"]) or not post["changes"]):
+            raise ValueError("기존 글 식별자 또는 교정 문단을 확인하세요.")
+        ids.add(post["id"])
+        seen = set()
+        for pair in post["changes"]:
+            if len(pair) != 2:
+                raise ValueError("원문과 교정본이 모두 필요합니다.")
+            for text in pair:
+                clean = re.sub(r"</?(?:b|strong|code|em)>", "", text)
+                if (not clean.strip() or text in seen or "<" in clean
+                        or "credential=" in clean or "[##" in clean):
+                    raise ValueError("교정 자료에는 중복 없는 본문 문단만 넣으세요.")
+                seen.add(text)
+    return revisions
+
+
 def render(posts):
+    revisions = load_revisions()
+    options = "".join(
+        f'<option value="{post["id"]}">{post["id"]} · {esc(post["title"])}</option>'
+        for post in revisions
+    )
     payload = json_for_script(posts)
     first_slug = posts[0]["slug"] if posts else ""
     buttons = "\n".join(
@@ -405,6 +431,17 @@ def render(posts):
     .wrap {width:min(1320px,93%)}
     .btn,.post-button {border-radius:8px}
     .panel-title {background:#f1f7f3}
+    .revisions {margin-bottom:20px}
+    .revisions summary {cursor:pointer;font-weight:750;color:var(--accent-dark)}
+    .revisions > summary {padding:16px 20px}
+    .revisions summary span {margin-left:6px;font-size:14px}
+    .revisions select {display:block;width:100%;padding:10px;border:1px solid var(--line);background:white;font:inherit;border-radius:6px}
+    .revisions label {display:block;margin:12px 0 6px;font-weight:700}
+    .revisions ol {max-width:720px;line-height:1.85;padding-left:24px}
+    .revisions li {margin-bottom:14px;overflow-wrap:anywhere}
+    .revisions .action-row {justify-content:space-between;align-items:center}
+    .revisions a {color:var(--accent-dark)}
+    .revisions [hidden] {display:none}
   </style>
 </head>
 <body>
@@ -412,8 +449,9 @@ def render(posts):
   <div class="wrap">
     <header class="masthead">
       <h1>티스토리 보강글 발행 도우미</h1>
-      <p class="lead">이전 Java 보강글 3편의 조립 기록입니다. 새 예약글은 글 발행 도우미에서 확인하세요. 재조립할 때만 위에서부터 차례대로 진행하세요.</p>
+      <p class="lead">기존 글은 문단 교정에서 확인하세요. Java 실습 글을 다시 조립할 때만 아래 네 단계를 위에서부터 차례대로 진행하세요.</p>
     </header>
+    __REVISION_FORM__
     <div class="steps" aria-label="사용 순서">
       <span data-step="1">발행할 글 선택</span>
       <span data-step="2">안내된 PNG 업로드</span>
@@ -812,6 +850,7 @@ def render(posts):
       }
     });
 
+    __REVISION_SCRIPT__
     if (firstSlug) selectPost(firstSlug);
   </script>
 </body>
@@ -820,6 +859,12 @@ def render(posts):
     return (
         template.replace("__HEADER_STYLE__", desk_file("header.css"))
         .replace("__HEADER__", desk_header("integration.html"))
+        .replace("__REVISION_FORM__", desk_file("revisions.html") if revisions else "")
+        .replace("__REVISION_COUNT__", str(len(revisions)))
+        .replace("__REVISION_OPTIONS__", options)
+        .replace("__REVISION_SCRIPT__", (desk_file("revisions.js") + "\n" +
+                 desk_file("revision_form.js").replace("__REVISIONS__", json_for_script(revisions)))
+                 if revisions else "")
         .replace("__BUTTONS__", buttons or empty)
         .replace("__PAYLOAD__", payload)
         .replace("__FIRST_SLUG__", json_for_script(first_slug))

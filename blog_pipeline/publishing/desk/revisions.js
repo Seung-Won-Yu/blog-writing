@@ -1,0 +1,37 @@
+// Keep the original source, including Tistory image tokens and formatting, byte for byte
+// outside the matched paragraphs. Never render pasted HTML or store it on disk.
+function reviseArticle(source, post) {
+  const count = pattern => (source.match(pattern) || []).length;
+  if (!source.includes('<article class="' + post.article + '"') ||
+      count(/<article\b/gi) !== 1 || count(/<\/article>/gi) !== 1 ||
+      count(/\[##_Image\|[\s\S]*?_##\]/g) !== post.images ||
+      count(/data-ad-vendor="adfit"/g) !== 1 ||
+      count(/<pre\b/gi) !== post.code || count(/<table\b/gi) !== post.tables) {
+    throw new Error("선택한 글의 HTML 전체를 확인하세요. 이미지, 광고, 표, 코드가 모두 필요합니다.");
+  }
+
+  const entities = {lsquo:"‘", rsquo:"’", ldquo:"“", rdquo:"”", middot:"·",
+    ndash:"–", mdash:"—", hellip:"…", times:"×", nbsp:" ", quot:'"', amp:"&"};
+  function normalize(text) {
+    return text.replace(/&([a-z]+);/g, (entity, name) => entities[name] ?? entity)
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/\s+/g, " ").trim();
+  }
+  const revisions = new Map();
+  for (const [original, edited] of post.changes) {
+    revisions.set(normalize(original), edited);
+    revisions.set(normalize(edited), edited);
+  }
+  const seen = new Set();
+  const output = source.replace(/(<p\b[^>]*>)([\s\S]*?)(<\/p>)/gi, (paragraph, open, text, close) => {
+    const edited = revisions.get(normalize(text));
+    if (!edited) return paragraph;
+    if (seen.has(edited)) throw new Error("교정 대상 문단이 중복됩니다. 원문을 확인하세요.");
+    seen.add(edited);
+    return open + edited + close;
+  });
+  if (seen.size !== post.changes.length) {
+    throw new Error("원문과 다른 문단이 있습니다. 최근 수정 내용을 보호하기 위해 복사를 멈췄습니다.");
+  }
+  return output;
+}

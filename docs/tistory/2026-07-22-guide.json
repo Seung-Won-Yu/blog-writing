@@ -4,6 +4,7 @@
     "Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-07-22-guide",
   "publish_date": "2026-07-22",
   "content_type": "evergreen_guide",
@@ -20,7 +21,7 @@
     "재시도",
     "백엔드"
   ],
-  "meta_description": "주문 버튼을 한 번 눌렀는데 주문이 두 건 생기는 문제는 사용자의 실수만으로 설명할 수 없다. 서버가 주문을 저장한 뒤 응답이 끊기면, 앱과 프록시는 성공 여부를 모른 채 같은 POST 요청을 재시도… POST 재시도는 성공 여부가 불명확한 네트워크 실패에서 시작된다. 클라이언트가 논…",
+  "meta_description": "주문 내역에는 501번이 생겼는데 앱에는 ‘응답 시간이 초과됐습니다’라고 떠요. 여기서 다시 주문을 누르면 502번까지 생길까요? 손님은 같은 메뉴를 어제도 주문했고 오늘도 주문했어요. 장바구니가 똑같다고 오늘 주문을 거절할 수는 없죠. 그…",
   "key_summary": [
     "1. Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현",
     "직접 얻는 결과: Idempotency-Key의 책임 범위, PostgreSQL의 유니크 제약과 트랜잭션으로 경쟁 상태를 막는 순서, 재시도 응답과 만료 정책을 구현·검증할 수 있다."
@@ -30,12 +31,13 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Idempotency-Key로 중복 주문을 막는 API 설계와 PostgreSQL 구현"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 11,
+  "estimated_read_minutes": 15,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/guides/2026-07-22.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-22-guide-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-22-guide-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-22-guide-adfit.html",
-  "source_sha256": "b32a4666139f065fb8c4e44c4c8c2488e2afe6a31bba48ffa2e91b6cd153d054",
-  "html_sha256": "3d99cfb04bfb794a70237424c608fc62b764db26cf86204a5b52264b0db31209",
-  "adfit_sha256": "387b33ac49da0a06733ce51144dd206e76cd062f4aa643a6e745a1ff177668e3",
+  "source_sha256": "c0ab3b82ee366db738c58e2a25b9d1ea121435c0f5e945257c62b509d701edd7",
+  "html_sha256": "3b34ba562fdc8387ebc29205cf36060397c950c5d6f235df12e62bc3fa4763eb",
+  "adfit_sha256": "6eec634299f8246023a789f78b4086b17615bb9222e8e80f46e6928430859a81",
   "image_assets": [
     {
       "kind": "cover",

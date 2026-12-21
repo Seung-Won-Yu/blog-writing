@@ -137,9 +137,9 @@
   },
   "editorial": {
     "headline": "Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정",
-    "opening": "자동 업데이트가 멈췄는데, 코드가 아니라 만료된 접근 열쇠를 갈아줘야 한다면 번거롭다. GitHub에서 라이브러리 업데이트를 제안하는 Dependabot도 회사 내부 패키지를 가져올 때 이런 문제를 겪을 수 있었다. 9월 8일 변경으로, GitHub에 보관한 비공개 패키지는 저장소에 읽기 접근을 허용하면 사람이 발급한 토큰(PAT) 없이 가져올 수 있게 됐다. 이 글은 비공개 패키지를 관리하는 개발자를 위한 변경 해설이다. 어디까지 적용되고, 기존 토큰 없이도 작동하는지 어떻게 확인할지 살펴본다.",
-    "closing": "이 변화의 가치는 YAML 몇 줄을 줄이는 데 있지 않다. 사람이 만든 장기 PAT를 Dependabot secret에 보관하고 만료일을 추적하던 일을, 작업마다 발급되는 토큰과 패키지별 저장소 권한으로 바꾼 데 있다. 자동 인증은 GitHub-hosted registry에서만 fallback으로 동작하므로, 패키지의 Read 접근과 실제 업데이트 성공을 먼저 확인한 뒤 PAT를 제거해야 한다.",
-    "action": "다음 Dependabot 실행에서 비공개 패키지 다운로드가 성공하고 명시한 외부 registry가 그대로 선택되는지 확인한 뒤 GitHub Packages용 PAT 항목만 제거한다.",
+    "opening": "Dependabot이 회사 패키지를 받지 못한 날, 개인이 발급한 토큰의 만료일도 지났어요. 새 토큰을 만들어 다시 넣어야 할까요?",
+    "closing": "쇼핑몰 앱이 다시 업데이트됐어도 아직 질문이 하나 남아요. 그때 예전 PAT로 접속했을 수도 있거든요. 같은 패키지를 개인 토큰 없이 다시 받아 보고, 별도로 쓰던 외부 저장소도 그대로 작동하는 걸 확인해야 만료일 알림을 지울 수 있습니다.",
+    "action": "설정에서 빼려는 토큰을 다른 작업도 참조하는지 찾아보세요. 사용처가 남아 있다면 해당 작업을 따로 검토할 때까지 보관하세요.",
     "audience_problem": "비공개 GitHub Packages를 쓰는 저장소가 Dependabot 업데이트마다 장기 PAT를 보관·회전하고, 만료나 권한 누락 때 401 오류를 뒤늦게 발견한다.",
     "reader_takeaway": "새 자동 인증이 적용되는 범위와 우선순위를 구분하고, 패키지별 Read 접근을 준 뒤 실제 업데이트 성공을 확인해 GitHub Packages용 PAT만 안전하게 걷어낼 수 있다.",
     "why_now": "GitHub가 2026년 9월 8일 초기 롤백 원인이던 npm 라우팅 충돌을 보완해 GitHub Packages 자동 인증을 fallback 방식으로 다시 활성화했다.",
@@ -164,22 +164,22 @@
     "article_shape": "change_impact",
     "weekly_lane": "change_explainer",
     "reader_hook": {
-      "scene": "Dependabot이 사내 GitHub Packages를 내려받지 못해 401을 내고, 담당자는 만료된 PAT와 secret 이름을 다시 확인한다.",
+      "scene": "Dependabot이 회사 패키지를 받지 못한 날, 개인이 발급한 토큰의 만료일도 지났어요. 새 토큰을 만들어 다시 넣어야 할까요?",
       "stakes": "적용 범위를 모르고 PAT부터 지우면 외부 레지스트리 인증이나 잘못된 패키지 라우팅까지 깨뜨릴 수 있다.",
       "payoff": "자동 토큰이 작동하는 조건과 기존 설정의 우선순위를 확인하고 GitHub Packages용 장기 PAT만 안전하게 없앤다.",
-      "open_question": "패키지 설정의 Read 접근만으로 충분하다면 dependabot.yml과 외부 registry 자격 증명은 어디까지 남겨야 할까?"
+      "open_question": "개인이 발급한 토큰을 갱신하지 않고도 Dependabot이 회사 패키지를 다시 받을 수 있을까요?"
     },
     "reader_path": {
       "reader_level": "practitioner",
-      "entry_heading": "PAT 만료가 막던 구간을 패키지 권한이 대신한다",
-      "immediate_answer": "비공개 GitHub Packages가 소비 저장소에 Read 접근을 허용하면 Dependabot은 GITHUB_TOKEN에 packages: read를 받아 패키지를 내려받는다.",
+      "entry_heading": "이 패키지를 읽어야 하는 저장소는 어디인가요?",
+      "immediate_answer": "공통 버튼 패키지를 쇼핑몰 앱이 가져다 쓴다고 해 볼게요. 업데이트에 필요한 건 그 패키지를 쇼핑몰 앱 저장소의 Dependabot이 읽을 수 있는 권한이에요. 예전에는 이를 위해 개인용 액세스 토큰(PAT)을 따로 등록하곤 했습니다.",
       "action_steps": [
         "Dependabot이 읽는 주소가 `*.pkg.github.com` 또는 `ghcr.io`인지 확인한다.",
         "패키지 Settings의 Manage Actions access에서 소비 저장소에 Read를 부여한다.",
         "기존 PAT 항목을 남긴 채 Dependabot 업데이트를 한 번 재실행한다.",
         "GitHub Packages용 PAT 설정을 제거한 뒤 다시 실행해, PAT 없이도 같은 패키지를 읽는지 확인한다."
       ],
-      "completion_check": "장기 PAT 없이 Dependabot 업데이트가 같은 비공개 패키지를 내려받고 외부 registry 설정은 그대로 동작하면 전환이 끝났다."
+      "completion_check": "설정에서 빼려는 토큰을 다른 작업도 참조하는지 찾아보세요. 사용처가 남아 있다면 해당 작업을 따로 검토할 때까지 보관하세요."
     },
     "revisit": {
       "quick_answer": "GitHub-hosted private registry는 패키지가 저장소에 Read 접근을 주면 Dependabot의 자동 GITHUB_TOKEN으로 읽을 수 있지만 외부 registry는 기존 인증이 필요하다.",
@@ -205,7 +205,10 @@
       "proof_method": "document_comparison",
       "reader_outcome": "독자는 GitHub-hosted와 외부 registry를 나누고 패키지별 Read 접근과 업데이트 로그를 확인한 뒤 불필요한 장기 PAT만 제거할 수 있다.",
       "limits": "실제 비공개 조직 패키지에 접근해 설정을 바꾸지는 않았으며, 공개된 GitHub 문서가 설명하는 권한·라우팅 경계를 비교한 결과다."
-    }
+    },
+    "greeting": "안녕하세요. 하루의 생활연구소입니다.",
+    "bridge": "먼저 실패한 패키지를 어디서 받는지 보세요. 같은 프로젝트에서도 사내 패키지는 GitHub Packages에서, 다른 의존성은 별도 저장소에서 받아 올 수 있습니다.",
+    "story_heading": "토큰을 바꾸기 전에 살펴볼 두 곳"
   },
   "reader_access": {
     "quick_summary": [
@@ -238,19 +241,19 @@
       "source": "GitHub Changelog",
       "url": "https://github.blog/changelog/2026-09-08-automatic-dependabot-access-to-github-hosted-registries/",
       "published_at": "2026-09-08T00:00:00-07:00",
-      "blurb_kr": "GitHub는 Dependabot이 `*.pkg.github.com`과 `ghcr.io`에서 비공개 패키지를 가져올 때 작업별 GITHUB_TOKEN으로 packages: read를 요청하도록 바꿨다. 6월 초기 배포에서 발견된 npm 라우팅 충돌을 보완해 자동 자격 증명은 명시적 설정 뒤의 fallback으로만 동작한다.",
+      "blurb_kr": "GitHub Packages 쪽이라면 패키지 설정에서 업데이트를 요청한 저장소에 읽기 권한이 있는지 봅니다. 그다음에는 dependabot.yml에서 이 주소에 쓸 인증 정보를 따로 지정했는지 확인해요.",
       "content": [
         {
           "t": "h",
-          "text": "PAT 만료가 막던 구간을 패키지 권한이 대신한다"
+          "text": "이 패키지를 읽어야 하는 저장소는 어디인가요?"
         },
         {
           "t": "p",
-          "text": "비공개 GitHub Packages가 소비 저장소에 Read 접근을 허용하면 Dependabot은 GITHUB_TOKEN에 packages: read를 받아 패키지를 내려받는다. 이전에는 `read:packages` 권한을 가진 PAT를 Dependabot secret과 `dependabot.yml`에 연결했고, 토큰이 만료되거나 소유자가 조직을 떠나면 업데이트가 다운로드 전에 멈췄다."
+          "text": "공통 버튼 패키지를 쇼핑몰 앱이 가져다 쓴다고 해 볼게요. 업데이트에 필요한 건 그 패키지를 쇼핑몰 앱 저장소의 Dependabot이 읽을 수 있는 권한이에요. 예전에는 이를 위해 개인용 액세스 토큰(PAT)을 따로 등록하곤 했습니다."
         },
         {
           "t": "p",
-          "text": "이제 패키지 설정에서 소비 저장소를 Manage Actions access에 추가하고 Read를 주면, Dependabot 작업이 자동 `GITHUB_TOKEN`으로 `packages: read`를 요청한다. 토큰은 쓰기나 삭제 권한을 뜻하지 않는다. 패키지를 다운로드하고 메타데이터를 읽는 범위다."
+          "text": "지원 대상이라면 패키지의 Manage Actions access에 쇼핑몰 저장소를 추가하고 Read 권한을 줍니다. 그러면 Dependabot은 작업별 GITHUB_TOKEN으로 packages: read를 요청할 수 있어요. 다운로드와 메타데이터 조회에 쓰이는 권한입니다."
         },
         {
           "t": "ul",
@@ -316,7 +319,7 @@
         },
         {
           "t": "h",
-          "text": "자동 자격 증명은 명시한 설정 뒤에서만 움직인다"
+          "text": "인증 정보를 직접 지정해 두었다면"
         },
         {
           "t": "p",
@@ -333,7 +336,7 @@
         },
         {
           "t": "h",
-          "text": "PAT는 한 번 성공한 뒤 한 항목씩 걷어낸다"
+          "text": "토큰을 빼도 되는지 확인하는 순서"
         },
         {
           "t": "p",

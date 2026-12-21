@@ -21,7 +21,7 @@
     "보안 업데이트",
     "dependabot.yml"
   ],
-  "meta_description": "월요일 아침에 업데이트 PR 여덟 개가 왔어요. 테스트 도구 여섯 건, 결제 라이브러리 한 건, 보안 패치 한 건이에요. 회의까지 30분이라면 뭘 먼저 열어 볼까요? 개발용 패키지의 작은 업데이트만 묶고, 보안 패치가 별도로 검토될 수 있는지 확인합니다.",
+  "meta_description": "월요일 아침, Dependabot이 보낸 PR 여덟 개가 쌓였어요. 테스트 도구 여섯 개에 결제 라이브러리 하나, 나머지 하나는 보안 패치입니다. 이 예시에서는 테스트 도구 여섯 개만 묶어 볼게요. 그러면 받은 편지함에는 검토할 PR이 세 개 남고, 테스트…",
   "key_summary": [
     "1. Dependabot PR을 묶고 일반 업데이트의 속도를 늦추되 보안 업데이트는 빠르게 유지하는 방법",
     "직접 얻는 결과: 일반 버전 업데이트와 보안 업데이트의 목적·선행 조건·그룹 규칙을 구분하고, PR 소음을 줄이면서도 보안 패치 흐름을 유지하는 dependabot.yml 시작점을 얻는다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-30-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-30-adfit.html",
-  "source_sha256": "88ac8f9c891d2691fa9d7b51479fb39d120fa5563c79e69c855694c2d7bcedbe",
-  "html_sha256": "e5b2c5ad55e0e4f0f74ac1bf9a223688dd6d6bfc79c1c4063d7b78381612f40e",
-  "adfit_sha256": "090af059c8247a7244368185957afb9d822e8504f77367247fb6affecf666927",
+  "source_sha256": "56baf8f7dece0571f6162dc3991605781a1297eea7a5284914175dc362ff7dee",
+  "html_sha256": "8f1c3ab1c9009e12c9e86484a3b2ae545af561fb7f62ef0c3a0e3758f059af5c",
+  "adfit_sha256": "c655e94c9eb50f1f957c1a669a5129fa8854eaeef3c02f789a072e147ac6fbd0",
   "image_assets": [
     {
       "kind": "cover",

@@ -20,7 +20,7 @@
     "문서 이해",
     "API 선택"
   ],
-  "meta_description": "견적서 PDF를 읽은 AI가 합계는 1만 원이라고 답했어요. 계산도 맞아요. 그런데 이대로 1만 원을 결제해도 될까요? 직접 계산할 수 있는 가상의 견적서로 확인해 볼게요. A는 두 개에 7천 원, B는 한 개에 3천 원이에요.…",
+  "meta_description": "“이 견적서대로 송금하려면 얼마예요?” PDF를 읽은 AI가 1만 원이라고 답했어요. 계산기로 더해 봐도 딱 1만 원입니다. 가상의 견적서에 A 두 개 7천 원, B 한 개 3천 원을 적어 볼게요. “두 줄의 합은 얼마야?”와 “지금…",
   "key_summary": [
     "1. PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것",
     "직접 얻는 결과: PDF 질문의 결과물과 근거 페이지를 정하고 API 입력 경로를 선택한다."
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-20-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-20-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-20-automation-adfit.html",
-  "source_sha256": "6c86bcceeaefe911facec8c00c8aa9e138b6389a3c844c552606afdd5ca79101",
-  "html_sha256": "4aca197d6607ee88ef32e539220621631951ffba1d319788fbc2414d2c17c9fa",
-  "adfit_sha256": "3359876a3787a1bbb21bd226eecee95210178e9569cf27aee9ffc17cc8621e41",
+  "source_sha256": "8ce2c85902f24f6359d107ad78b3fd454f42a6041282bd567ec14ba49b526085",
+  "html_sha256": "667d8d05ade12cb49f00e21eb2c11fabe66a12d57810d2ac99d25f5894bd1423",
+  "adfit_sha256": "a5aaa4b97f961090c97d8c8576e72c3d39ffd0290a8950c21847c0f76e2674fd",
   "image_assets": [
     {
       "kind": "cover",

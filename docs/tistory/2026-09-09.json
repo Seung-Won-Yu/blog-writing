@@ -6,6 +6,7 @@
     "만료된 PAT 열쇠 대신 저장소 읽기 권한표로 GitHub Packages 문이 열리는 Dependabot 변화: 어제까…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-09-09",
   "publish_date": "2026-09-09",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "의존성 업데이트",
     "패키지 권한"
   ],
-  "meta_description": "자동 업데이트가 멈췄는데, 코드가 아니라 만료된 접근 열쇠를 갈아줘야 한다면 번거롭다. GitHub에서 라이브러리 업데이트를 제안하는 Dependabot도 회사 내부 패키지를 가져올 때 이런 문제를… GitHub는 Dependabot이 `*.pkg.github.com`과 `ghcr.i…",
+  "meta_description": "Dependabot이 회사 패키지를 받지 못한 날, 개인이 발급한 토큰의 만료일도 지났어요. 새 토큰을 만들어 다시 넣어야 할까요? GitHub Packages 쪽이라면 패키지 설정에서 업데이트를 요청한 저장소에 읽기 권한이 있는지 봅니다.…",
   "key_summary": [
     "1. Dependabot, 비공개 GitHub Packages에 자동 읽기 권한 지원",
     "직접 얻는 결과: 새 자동 인증이 적용되는 범위와 우선순위를 구분하고, 패키지별 Read 접근을 준 뒤 실제 업데이트 성공을 확인해 GitHub Packages용 PAT만 안전하게 걷어낼…"
@@ -31,12 +32,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 9,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-09-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-09-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-09-adfit.html",
-  "source_sha256": "9fb29852ff62f106266887fb49674106710d9ab519d385934282e2540a1aba00",
-  "html_sha256": "17b2ac3b64d27fe5d95fe68588ab4a7dc715722191a940d1bb0a05b89665a21c",
-  "adfit_sha256": "5ffcec45ccff9b0b8b4127c1595056952350ab706e7d3b62dd68f110249ac46c",
+  "source_sha256": "15b4ff5568e32786baacfb9a44c6907cb0156ed5f0554335ddeb9c1991081e16",
+  "html_sha256": "280807a4a448d0aed699bec50b39462dc44dc9bec3a5e6f874ee78fc77443e0b",
+  "adfit_sha256": "f27ce0d9a22e024a9ab910552a5f8fb75eb3af05ee4f9e4fcd7509a2a5a5b7ea",
   "image_assets": [
     {
       "kind": "cover",

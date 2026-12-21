@@ -1,0 +1,43 @@
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from blog_pipeline.publishing.build_integration_page import desk_file, load_revisions
+
+
+class ArticleRevisionTests(unittest.TestCase):
+    def test_rejects_conflicting_or_unsafe_replacements(self):
+        article = load_revisions()[0]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.json"
+            for records in ([article, article], [dict(article, changes=[["before", "<img>"]])],
+                            [dict(article, changes=[["before", "[##_Image|example_##]"]])]):
+                path.write_text(json.dumps(records), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_revisions(path)
+
+    @unittest.skipUnless(shutil.which("node"), "requires Node.js")
+    def test_only_known_paragraphs_change_and_repeat_is_safe(self):
+        script = desk_file("revisions.js") + """
+const assert = require('node:assert/strict');
+const posts = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+for (const post of posts) {
+  const body = side => '<article class="' + post.article + '">' +
+    '[##_Image|example_##]'.repeat(post.images) + '<table></table>'.repeat(post.tables) +
+    '<pre><code>sample</code></pre>'.repeat(post.code) +
+    '<figure data-ad-vendor="adfit"></figure><p>유지할 문단</p>' +
+    post.changes.map(pair => '<p class="lead">' + pair[side] + '</p>').join('') +
+    '</article>';
+  const original = body(0);
+  assert.equal(reviseArticle(original,post),body(1));
+  assert.equal(reviseArticle(body(1),post),body(1));
+  assert.throws(() => reviseArticle(original.replace(post.changes[0][0],'new edit'),post));
+  assert.throws(() => reviseArticle(original.replace('[##_Image|example_##]',''),post));
+  assert.throws(() => reviseArticle(original.replace('adfit',''),post));
+  assert.throws(() => reviseArticle(original.replace('</article>','<p>' + post.changes[0][0] + '</p></article>'),post));
+}
+"""
+        subprocess.run(["node", "-e", script], input=json.dumps(load_revisions()), text=True, check=True)
