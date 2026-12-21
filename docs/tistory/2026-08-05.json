@@ -6,6 +6,7 @@
     "GPT-5.6 Luna와 Terra의 가격 인하 뒤, 자동화 단계별로 모델을 나누는 비용 판단: 모델 가격이 내려갔을 때…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-08-05",
   "publish_date": "2026-08-05",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "프롬프트 캐싱",
     "에이전트 자동화"
   ],
-  "meta_description": "자동화가 한 번의 답변으로 끝나지 않으면 비용표는 생각보다 빨리 복잡해진다. 요구사항을 해석하고, 파일을 읽고, 코드를 고치고, 테스트를 돌리고, 실패를 다시 분석하는 단계가 한 묶음으로 움직이기 때… OpenAI는 GPT-5.6 Luna의 API 가격을 80%, Terra를 20%…",
+  "meta_description": "코드 한 줄을 고치는 데 AI를 몇 번이나 부를까? 파일을 찾을 때 한 번, 수정할 때 한 번, 테스트가 깨지면 로그를 읽느라 또 한 번이다. 그중 어디에 돈이 가장 많이 들었는지 보려고 2026년… OpenAI는 GPT-5.6 Luna의 API 가격을 80%, Terra를 20% 낮…",
   "key_summary": [
     "1. OpenAI, GPT-5.6 Luna와 Terra API 가격 인하 및 Sol Fast mode 발표",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: Sol·Terra·Luna의 역할과 현재 가격을 구분하고, 계획·반복 실행·검증·실패 재검토를 나눠 단계별 비용과 품질 경계를 설계할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: GPT-5.6 가격 인하 뒤, 에이전트 비용을 줄이는 모델 분리법"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 8,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-05.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-05-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-05-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-05-adfit.html",
-  "source_sha256": "8a68a12beb4dc40a5df5c6311ea0a7e30c9b5701c3f5fbaf514430702bb9c12d",
-  "html_sha256": "d87dc55ef59ca4701a2e397c70500ec1fb4d58ed503ff33bf837f333f9a33ada",
-  "adfit_sha256": "774953ac97a8996fe3d52cf13bea14d2e7601f633740f02e2257e33ef87a438e",
+  "source_sha256": "2f35b8d3aaddd8d66ddf17b05f89719e98007bb1596de29be593a81b5892c814",
+  "html_sha256": "e7451c6244a69b4479d23f3e81770f62260b03408659a1af1477cbec0bc2df9e",
+  "adfit_sha256": "fa4f72adbe71266ba1c34abdaee284fc2c25c670a3f09c23cfc6e7e38f9de423",
   "image_assets": [
     {
       "kind": "cover",

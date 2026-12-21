@@ -38,8 +38,8 @@
   <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <div class="digest-author"><p class="digest-greeting">안녕하세요. 하루의 생활연구소예요.</p></div>
-    <p class="digest-lead">“공지 여는 버튼 하나만 추가해 줘.” AI가 고친 파일을 열어 보니 버튼도 생겼고 문구도 맞았어요. 이대로 팀에 보내도 될까요?</p>
-    <p class="digest-bridge">금요일 회의 시간을 안내하는 페이지를 하나 만들어 봤습니다. 수정 전후 스크린샷만 비교하면 놓치기 쉬운 오류가 있었어요. 공지를 읽을 사람처럼 버튼을 눌러 보니 바로 드러났습니다.</p>
+    <p class="digest-lead">“공지 여는 버튼 하나만 추가해 줘.” AI가 보내 온 화면에는 버튼도 있고 문구도 맞아요. 그런데 링크를 받은 동료가 다시 묻습니다. “그래서 금요일 회의가 몇 시죠?”</p>
+    <p class="digest-bridge">금요일 회의를 안내하는 페이지를 두 개 준비했어요. 나란히 놓고 봐도 똑같아 보이지만 ‘공지 열기’를 눌러 보면 왜 동료가 시간을 다시 물었는지 알 수 있습니다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="../tistory/assets/2026-07-25-automation/AI-수정-버튼-검증-대표.webp" alt="AI 수정으로 멈춘 공지 버튼을 확인하고 작은 Git 복구 커밋으로 정상 동작을 되찾는 대표 일러스트" width="1200" height="630" loading="eager"></figure>
@@ -90,7 +90,7 @@ git diff -- index.html
 git diff --check</code></pre><p>status에서 index.html 옆에 M이 보이고 npm을 설치하면서 생긴 파일이 따로 보일 겁니다. diff에서는 방금 추가한 script 부분이 보이는지 확인하세요. 이미 git add를 했다면 일반 diff에 나오지 않으니 git diff --cached -- index.html로 살펴보세요.</p><p>마지막 명령은 공백 오류나 충돌 표시가 남았는지 확인하는 용도예요. 아무것도 출력되지 않아도 회의 시간이 정확한지는 알 수 없습니다. 거꾸로 버튼이 잘 눌려도 작업과 무관한 파일이 섞인 건 알 수 없죠. 저는 그래서 두 결과를 나란히 놓고 봅니다.</p><figure class="digest-content-figure"><img class="digest-content-image" src="../tistory/assets/2026-07-25-automation/버튼-오류-복구-흐름.webp" alt="버튼 클릭과 오류 로그, 작은 복구를 연결한 한국어 설명 도식" width="1200" height="630" loading="lazy"><figcaption>처음 오류를 확인한 지점부터 수정 범위와 재실행 결과를 대조하기까지의 순서입니다.</figcaption></figure><h4 class="digest-subheading">내 페이지에서 결과가 다를 때</h4><ul class="digest-bullet-list"><li>버튼을 못 찾는다면 화면에 보이는 이름과 테스트의 ‘공지 열기’가 같은지 확인하세요.</li><li>오류가 없는데 시간이 안 보이면 #notice가 실제로 변경되는 요소인지 살펴보세요.</li><li>로컬 파일만 통과하면 배포 미리보기 주소에서 외부 스크립트 경로와 로드 오류도 확인하세요.</li></ul><p>실제 페이지에서 파일 경로가 중요하다면 setContent를 미리보기 주소로 이동하는 page.goto 호출로 바꿉니다. 이 예제의 2초는 즉시 바뀌는 문구를 연습할 때 기다릴 시간이에요. 서버 응답을 기다리는 서비스에 그 숫자를 그대로 적용하면 느린 날에는 정상 동작도 실패로 기록할 수 있습니다.</p><p>마지막으로 실험 범위를 기억해 두세요. 여기서는 정적 HTML 한 장과 클릭 한 번을 확인했습니다. 로그인한 사람마다 보이는 공지가 다르거나 버튼이 진짜 메일을 보내는 경우라면 발송을 막아 둔 테스트 환경에서 수신 대상과 권한도 따로 확인해야 합니다.</p></div></div></section>
 
 <section class="digest-closing">
-  <p class="digest-closing-copy">동료에게 링크를 보내기 직전이라면 딱 한 번만 더 눌러 보세요. 공지 열기를 누른 사람이 별도로 “그래서 몇 시예요?”라고 묻지 않아도 되는지요. 다음에 AI에게 같은 일을 맡길 때는 그 한 문장을 테스트에 남겨 두면 검토 시간을 아낄 수 있습니다. 방금 고친 예제에서 16시를 17시로 바꿔 보세요. 함수가 있어도 시험이 실패하는 이유가 눈에 들어옵니다.</p>
+  <p class="digest-closing-copy">동료가 궁금했던 건 버튼이 생겼는지가 아니라 회의 시간이었어요. 다음에 AI에게 수정을 맡길 때는 “공지를 열면 금요일 16시가 보인다”까지 적어 두세요. 그 한 줄을 그대로 테스트에 옮기면 버튼만 남고 내용이 비었을 때도 알아챌 수 있습니다. 방금 고친 예제에서 16시를 17시로 바꿔 보세요. 함수가 있어도 시험이 실패하는 이유가 눈에 들어옵니다.</p>
 </section>
 
 <section class="digest-references" aria-label="참고한 자료"><h4>참고한 자료</h4><ul class="digest-reference-list"><li><a href="https://git-scm.com/docs/git-restore" target="_blank" rel="noopener">Git restore</a><span>공식 문서</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined" target="_blank" rel="noopener">MDN ReferenceError: not defined</a><span>참고 자료</span></li><li><a href="https://playwright.dev/docs/screenshots" target="_blank" rel="noopener">Playwright screenshots</a><span>공식</span></li><li><a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener">Git · 변경 내용 비교</a><span>공식</span></li><li><a href="https://playwright.dev/docs/api/class-page#page-event-page-error" target="_blank" rel="noopener">Playwright · pageerror</a><span>공식</span></li></ul></section>

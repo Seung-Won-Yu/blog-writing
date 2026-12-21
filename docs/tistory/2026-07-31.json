@@ -21,7 +21,7 @@
     "교육 도구",
     "평가 설계"
   ],
-  "meta_description": "“우산은 며칠까지 빌릴 수 있나요?” 정답은 하루예요. 그런데 금요일에 빌린 사람은 월요일까지 써도 돼요. 이 문제를 틀린 사람에게 점수를 깎아도 될까요? 우리 도서관은 평일에만 문을 열고 빌린 우산은 다음 개관일까지 돌려받는다고 해 볼게요. 이제 연휴가 없는 주의…",
+  "meta_description": "“우산은 며칠까지 빌릴 수 있나요?” 퀴즈의 정답은 하루라고 적혀 있어요. 금요일에 빌려 월요일에 반납한 학생이 사흘이라고 썼다면 정말 오답일까요? 우리 도서관은 평일에만 문을 열고 빌린 우산은 다음 개관일까지 돌려받는다고 해 볼게요. 이제 연휴가 없는 주의…",
   "key_summary": [
     "1. Google Forms에서 Gemini로 새 퀴즈를 빠르게 만드는 기능",
     "직접 얻는 결과: Gemini로 Google Forms 퀴즈 초안을 만드는 정확한 접근 조건과 생성 뒤 검토 순서, 사람이 반드시 결정해야 하는 범위를 구분할 수 있다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-31-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-31-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-31-adfit.html",
-  "source_sha256": "4b65496332d56a21d350e71fd721bc238707f993a8444cc2be0881d433913692",
-  "html_sha256": "99a6594fb75ea713c906f5ea7d9d2d379030df50a4937713a5787ebfc7c2af31",
-  "adfit_sha256": "2fd96b5c594b8cf29a2d5ae11288662f5c659a514b76800f68df38b92b187527",
+  "source_sha256": "8e2b66158b40612354abb5420d7bad4068d0b61ef4b776314403cb5d4b6be74b",
+  "html_sha256": "86a375dcf38e20d550a71c2be67606f7d17ea62d5d3029252a2ddddd4b2560b5",
+  "adfit_sha256": "9152e7ad22dde6e3b43441480db0b3da22caa02a87d3b8bb5d1f0022638aa361",
   "image_assets": [
     {
       "kind": "cover",

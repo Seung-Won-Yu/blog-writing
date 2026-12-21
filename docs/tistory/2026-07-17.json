@@ -20,7 +20,7 @@
     "AWS",
     "성능 최적화"
   ],
-  "meta_description": "서울에서 쇼핑몰을 열면 상품 사진이 한 장씩 늦게 떠요. 그런데 같은 사진을 새 창에서 다시 열면 금방 보여요. 서버가 싱가포르에 있어서 그렇다면 두 번째도 느려야 하지 않을까요? 여기서는 같은 주소에서 누구에게나 같은 사진을 보내는 가상의 쇼핑몰을 예로 들었어요.",
+  "meta_description": "서울에서 쇼핑몰을 열었더니 상품 사진 한 장이 한참 뒤에 떴어요. 사진 주소를 복사해서 새 탭에 붙여 넣으니 이번엔 바로 열립니다. 싱가포르에 있는 서버가 멀어서라면 왜 처음만 느릴까요? 여기서는 같은 주소에서 누구에게나 같은 사진을 보내는 가상의 쇼핑몰을 예로 들었어요.",
   "key_summary": [
     "1. Cloudflare, 퍼블릭 클라우드 원본용 Smart Tiered Cache 리전 힌트 지원"
   ],
@@ -44,9 +44,9 @@
   "before_ad_html": "docs/tistory/2026-07-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-17-adfit.html",
-  "source_sha256": "89e513e593a070bffdef6210574c19ad392d4b9a6661876769805231403ec300",
-  "html_sha256": "2c29c4b582d4d626218fddfb6c12e83dd20b560606db2dddef2fb707cd70d3a8",
-  "adfit_sha256": "9fb077538a8fc9e390eef83d7629d3b0b654f17c1c212c8e26b91e69b8b04372",
+  "source_sha256": "2139e73104cffd6950938cbac388cc165809fff2b7ef4329d77844e94e64be89",
+  "html_sha256": "e3553f3575c7d3d815330399bab212f4c2fe00acc8cab925416759e415e669c4",
+  "adfit_sha256": "e1d7c746843b9c06afc73082fbefb262d05b6a9d5b27ec10a23581b9112087fb",
   "image_assets": [
     {
       "kind": "cover",

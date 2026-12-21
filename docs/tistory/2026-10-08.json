@@ -22,7 +22,7 @@
     "가상 메모리",
     "스왑"
   ],
-  "meta_description": "브라우저와 문서 창을 함께 쓰다가 컴퓨터가 버벅이면 RAM부터 늘리고 싶어진다. RAM은 지금 처리할 자료를 펼쳐 두는 공간이라, 그 공간이 부족할 때 늘리면 도움이 된다. 하지만 계산이나 파일 읽기… RAM은 작업 공간이 모자랄 때 늘리는 것이 도움이 될 수 있다. 하지만 느림의 원…",
+  "meta_description": "브라우저 탭을 몇 개 닫았더니 문서 창이 다시 부드럽게 움직인다. 그런데 영상 내보내기는 탭을 전부 닫아도 똑같이 오래 걸린다. 같은 컴퓨터에서 생긴 두 가지 불편을 RAM만 늘려서 함께 해결할 수… RAM은 작업 공간이 모자랄 때 늘리는 것이 도움이 될 수 있다. 하지만 느림의 원인…",
   "key_summary": [
     "1. RAM 증설이 통하는 조건과 다른 느림의 경계",
     "직접 얻는 결과: RAM이 부족해 자료를 저장장치와 자주 주고받을 때는 증설이 도움이 될 수 있다. 하지만 계산이나 파일 읽기가 느린 작업은 RAM 용량만 늘려도 빨라진다고 보장할 수 없다."
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-10-08-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-08-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-08-adfit.html",
-  "source_sha256": "0ed32ae92c9e181f0fe21857a0075c6c7c0e2649bddad395401cbebd5edcc00f",
-  "html_sha256": "3679b792c3d3e6308c592081b966da5e80c511ee1ffc6bdd6d2f43de3d14f060",
-  "adfit_sha256": "e739c35088daf897f1a8a0630a4a92b3b2f5b9f65a22d0b5058b65e1f7b0ca33",
+  "source_sha256": "177d8934d04d9bca4f76845d1b3dd2063a5caa7fec61594e69432caac770cbcd",
+  "html_sha256": "ce26637da262dae4a632040a331ec6244441ece2b423d9b959f4d18f2c296c49",
+  "adfit_sha256": "14b6434c670e959a4c9827ad6698ade4d8c5743b984b3038b6f7b2c18b04bb16",
   "image_assets": [
     {
       "kind": "cover",

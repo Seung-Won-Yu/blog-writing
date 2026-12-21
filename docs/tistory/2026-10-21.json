@@ -6,6 +6,7 @@
     "Wrangler 소스맵 기본 업로드와 로그 복원 경계: 필름 아래 드러난 원본 위치"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-10-21",
   "publish_date": "2026-10-21",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "커스텀 빌드",
     "Vite 설정"
   ],
-  "meta_description": "오류 로그가 압축된 파일의 한 줄만 가리키면 고칠 원본을 찾기 어렵다. Wrangler 소스맵은 10월 20일 발표된 변경으로 기본 업로드되지만, 배포 성공이 모든 맵의 정상 적용을 뜻하지는 않는다.… Wrangler 기본 소스맵 업로드 변경을 계기로 설정 생략·true·커스텀 빌드와…",
+  "meta_description": "운영 오류를 눌렀더니 압축된 자바스크립트 파일의 첫 줄만 나온다. Wrangler가 소스맵을 알아서 올려 준다는데 왜 원본 줄 번호는 안 보일까? 오류가 난 배포 한 건을 골라 빌드할 때 생긴 파일과… Wrangler 기본 소스맵 업로드 변경을 계기로 설정 생략·true·커스텀 빌드와…",
   "key_summary": [
     "1. 기본 업로드와 오류 위치 복원을 구분하는 Workers 점검 기준",
     "직접 얻는 결과: 기본 업로드와 명시적 true의 실패 처리 차이를 알고, 실제 빌드 산출물과 같은 배포의 로그를 대조하는 순서로 원본 위치 복원을 확인한다."
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Wrangler 소스맵 기본 업로드: 배포 성공 뒤에도 확인할 세 단계"
   ],
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-10-21-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-21-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-21-adfit.html",
-  "source_sha256": "106433b173328df98601298a8416f91e19035dc7ef2f7b90ed70bf4dd3675a7f",
-  "html_sha256": "2cfea7fb74937c8ac67b5fd524faf695b28fcba22bd441424cd6660154d35ee5",
-  "adfit_sha256": "5677dd04c20f9e20b1f5e8b56d9d4c2b6c1a334b964351e635f929720d3bd408",
+  "source_sha256": "e6c5076c77fcd2218711ac7450766ebc557fe733f2941649c1d383b678a90fbe",
+  "html_sha256": "3a7b55a80a7c8698a2996f331571f804e0affc4a14a43fc781cae5c276d08635",
+  "adfit_sha256": "25de419eb5388eea6c2e702636f384b2caed03beb4462c7a4afeff3753e7a106",
   "image_assets": [
     {
       "kind": "cover",

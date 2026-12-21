@@ -6,6 +6,7 @@
     "Hugging Face 토큰 회전과 최소 권한으로 줄이는 계정 접근 위험: 서비스 사고 공지를 봤을 때 내 토큰은 왜 바…"
   ],
   "category": "데일리IT뉴스",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-07-19",
   "publish_date": "2026-07-19",
   "content_type": "daily_news",
@@ -20,22 +21,23 @@
     "AI 개발",
     "계정 보안"
   ],
-  "meta_description": "CI가 평소처럼 모델을 내려받고 있는데 보안 사고 공지가 뜨면, 가장 먼저 떠오르는 질문은 ‘우리 배포 토큰도 바꿔야 하나?’다. Hugging Face는 7월 16일 일부 내부 데이터셋과 서비스 자… Hugging Face는 일부 생산 인프라 침입과 제한된 내부 데이터셋·서비스 자격…",
+  "meta_description": "Hugging Face에서 보안 공지가 왔다. 배포 작업은 여전히 모델을 잘 내려받고 있는데, 지금 쓰는 토큰부터 바꾸면 되는 걸까? 7월 16일 공지에는 액세스 토큰 교체와 최근 활동 검토가 함께… Hugging Face는 일부 생산 인프라 침입과 제한된 내부 데이터셋·서비스 자격…",
   "key_summary": [
     "1. Hugging Face, 7월 보안 사고 공지…액세스 토큰 회전과 최근 활동 검토 권고",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 토큰 회전의 순서와 fine-grained 토큰의 적용 범위, 교체 뒤 확인 신호를 한 번에 점검할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 데일리IT뉴스로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-19.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-19-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-19-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-19-adfit.html",
-  "source_sha256": "ec55fe087d81bba23f55d56d57f6e86efd3ccccd64a77ab68988e7c39d91aec9",
-  "html_sha256": "ab1ac78a51b16572ad6d9778dc96b040979b9726983a73719f3bb8f2b964bd8f",
-  "adfit_sha256": "39b8b26fd63aa723705a20533001ac2149717a9e3ae5929bb0ec08088a902d47",
+  "source_sha256": "6946ddc0a8087fabad03ce74fd0746052cf2388201c07339a89c757f157e4f52",
+  "html_sha256": "fb0ca06c9bae8d81bb425c4af74fc20e077c64bd981595d3bd0cf6b24b761eaf",
+  "adfit_sha256": "5ff4f1fade127b1163da4f002371061146f6bf569c1235ed399bf5fc90404273",
   "image_assets": [
     {
       "kind": "cover",

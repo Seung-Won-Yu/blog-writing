@@ -21,7 +21,7 @@
     "사진 동기화",
     "최근 삭제된 항목"
   ],
-  "meta_description": "여행 마지막 날, 영상을 찍으려는데 아이폰이 꽉 찼어요. iCloud에 사진이 다 보이니 휴대폰에서 지워도 될까요? iCloud 사진이 켜져 있다면 지우지 마세요. 설정에 ‘128GB 중 127GB 사용’과 ‘200GB 중 120GB 사용’이 함께 보인다고 해 볼게요. 둘…",
+  "meta_description": "여행 마지막 날, 동영상을 찍으려는데 아이폰에 자리가 없어요. iCloud에는 어제 찍은 사진이 다 보입니다. 그럼 아이폰에서만 몇 장 지워도 괜찮을까요? 설정에 ‘128GB 중 127GB 사용’과 ‘200GB 중 120GB 사용’이 함께 보인다고 해 볼게요. 둘…",
   "key_summary": [
     "1. iCloud 사진이 동기화할 때 삭제와 최적화가 바꾸는 것",
     "직접 얻는 결과: iCloud 사진의 삭제와 저장 공간 최적화의 차이를 알고, 기기 용량·iCloud 용량·동기화 상태를 대조해 다음 행동을 고른다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-12-16-before-ad.html",
   "after_ad_html": "docs/tistory/2026-12-16-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-16-adfit.html",
-  "source_sha256": "865a8cf654890b9df24657a86bfad9cf38365f5d62c3913c4ac1138d0bcf6a37",
-  "html_sha256": "545cb2d2f505b2e9af71956cd734b853ec3ec50a449f915901296ddb44675fb2",
-  "adfit_sha256": "12ac0b15e6c9bb4c6039e36452e215c8572a433f53783cff0e456b466880f207",
+  "source_sha256": "7abee5b338e97d41edb662add5e9c9c34e3aa3b8eaa9070e93179616db0fffc9",
+  "html_sha256": "70c93e2bd6daf1006b1e0797a38ca0e443f133aaa788df1b424e02287ae44849",
+  "adfit_sha256": "1ae720365c8eaa2014bf8d75f2833d6033b64b6825810e5123267aeee5fc1e1d",
   "image_assets": [
     {
       "kind": "cover",

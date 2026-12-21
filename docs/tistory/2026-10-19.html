@@ -1,6 +1,6 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">Hive를 바꾼 뒤 Spark 잡만 실패한다. 관리 도구에서는 테이블이 보이는데 같은 이름을 조회하는 배치가 멈추면 무엇부터 고쳐야 할까? Spark Hive 연결 오류는 메타스토어 주소, 실제 클라이언트, 실패 요청을 나눠 확인해야 한다. 서버가 살아 있다는 사실과 Spark의 조회가 호환된다는 사실은 다르다. 오류가 난 지점을 좁히면 재설치나 공용 서버 변경에 앞서 작은 검증을 설계할 수 있다.</p>
+    <p class="digest-lead">Hive를 바꾸고 나서 밤마다 돌던 Spark 작업만 멈췄다. 관리 화면에서 테이블 이름을 검색하면 분명히 나온다. 그렇다면 배치도 같은 곳을 보고 있을까? 테이블을 다시 만들기 전에 두 화면에서 사용하는 메타스토어 주소와 클라이언트 버전부터 대조해 보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-19/Spark-Hive-요청불일치-대표.webp" alt="Spark Hive 연결 오류는 요청과 서버의 계약이 다를 때도 생긴다 — Spark Hive 연결 오류에서 왜 같은 테이블을 한쪽만 읽지 못할까?" width="1200" height="630" loading="eager"></figure>
@@ -32,6 +32,6 @@ SELECT * FROM analytics.sample_table LIMIT 1;</code></pre><p>DESCRIBE TABLE은 �
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">공용 메타스토어를 고치는 결정은 배치 하나의 성공보다 넓은 검증이 필요하다. 반대로 애플리케이션의 클라이언트 선택 문제라면 모든 사용자에게 서버 변경을 배포할 이유가 줄어든다. 먼저 확인한 실패 지점에 맞춰 변경 범위를 정하고, 메타데이터를 읽었다는 사실과 실제 데이터를 올바르게 읽었다는 사실을 구분하자. 검증 환경에서 의도한 메타스토어의 스키마·저장 위치와 대표 조회 결과가 맞고, 적용 설정과 되돌릴 배포본이 기록돼 있다면 운영 반영을 판단할 준비가 됐다.</p>
+  <p class="digest-closing-copy">테이블 목록에 이름이 다시 나타났다면 그 테이블이 가리키는 저장 위치까지 확인해 보자. 익숙한 날짜의 데이터 몇 줄을 읽어 예전 결과와 맞춰 보는 것도 좋다. 여러 작업이 함께 쓰는 메타스토어라면 한 배치가 성공한 뒤에도 나머지 작업의 확인이 남는다. 검증 환경에서 의도한 메타스토어의 스키마·저장 위치와 대표 조회 결과가 맞고, 적용 설정과 되돌릴 배포본이 기록돼 있다면 운영 반영을 판단할 준비가 됐다.</p>
 </section>
 </article>

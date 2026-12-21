@@ -21,7 +21,7 @@
     "Set-Cookie",
     "웹 성능"
   ],
-  "meta_description": "쇼핑몰 로고를 열었을 뿐인데 서버가 새 세션 쿠키를 보내요. 같은 주소를 두 번 열어도 응답에 BYPASS가 찍혀요. 로고 파일에서 쿠키 한 줄만 없애면 해결될까요? 가상의 쇼핑몰에서 공용 로고와 회원용 이미지를 나란히 검사해 볼게요. 테스트에는 개인 정보가 없는 연습 계정을…",
+  "meta_description": "쇼핑몰 로고를 두 번 열었는데 두 번 다 캐시 상태에 BYPASS가 찍혀요. 응답에는 새 세션 쿠키도 따라옵니다. 이미지 폴더 전체에서 쿠키를 지워도 될까요? 가상의 쇼핑몰에서 공용 로고와 회원용 이미지를 나란히 검사해 볼게요. 테스트에는 개인 정보가 없는 연습 계정을…",
   "key_summary": [
     "1. Cloudflare, 원본 응답 뒤 캐시 설정을 바꾸는 Cache Response Rules 공개",
     "직접 얻는 결과: 요청 단계 Cache Rules와 응답 단계 Cache Response Rules의 역할 차이, 우선순위, 안전한 검증 범위를 이해하고 작은 경로부터 적용할 수 있다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-27-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-27-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-27-adfit.html",
-  "source_sha256": "d1f63a909b996478c5d2e97ad3ef511574958aee0d70bac3e6e7b459690e4b5b",
-  "html_sha256": "f5ed9880741cf9d738b13b1ba063da6496aa85fd45d593e23194fc1151e24ad5",
-  "adfit_sha256": "90bb01b1cfc51c8a875a15940d81cc88ab5826ea44b302973fbf8f6fd408ffb9",
+  "source_sha256": "720683fdd837eb3655941928741e536ce7a2e8b9e965c62fbcd57c4b7f1df48a",
+  "html_sha256": "adc8bad373e02f815c09e439aba50e3326c9615b72339ba3fa6a1cee62a54da0",
+  "adfit_sha256": "7344a07fbf9e717097b8be18ee98e571ce754a9f204a4a3d82ef136f010a5078",
   "image_assets": [
     {
       "kind": "cover",

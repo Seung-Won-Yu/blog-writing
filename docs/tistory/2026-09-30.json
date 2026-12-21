@@ -6,6 +6,7 @@
     "GitHub Actions 워크플로의 애플리케이션 Node와 JavaScript 액션 런타임을 분리하고 Node 24 전…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-09-30",
   "publish_date": "2026-09-30",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "Actions Runner Controller",
     "CI 호환성"
   ],
-  "meta_description": "어제까지 통과하던 GitHub Actions가 `node24` 실행 파일을 찾지 못하거나 오래된 JavaScript 액션에서 멈춘다. 9월 23일부터 러너는 Node 20 대신 Node 24로 Jav… GitHub는 Actions 러너에서 Node 20을 제거하고 JavaScript…",
+  "meta_description": "GitHub Actions 로그에 node24를 찾을 수 없다고 뜬다. 우리 프로젝트는 아직 Node 20으로 테스트하는데 왜 24가 필요할까? 테스트에서 쓰는 Node와 테스트를 시작해 주는 액션이… GitHub는 Actions 러너에서 Node 20을 제거하고 JavaScript…",
   "key_summary": [
     "1. GitHub Actions 러너에서 Node 20 제거, JavaScript 액션은 Node 24로 전환",
     "직접 얻는 결과: 액션 사용자·액션 제작자·셀프 호스티드 러너 운영자별 확인 지점을 나누고, 오류 경로와 메타데이터를 근거로 최소 변경 범위를 결정할 수 있다."
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Actions Node 20 종료: GitHub 워크플로 확인 순서"
   ],
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-30-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-30-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-30-adfit.html",
-  "source_sha256": "e0e6ea59eb2202e42a1b924f7019925a87c60c94948298eb38b9f5955a0820e6",
-  "html_sha256": "07a52e0b320d4eb1429b76761a9f8ea9d4f0b4d27aaeff13c6be92e32d4c6b64",
-  "adfit_sha256": "36d0d5c8bf1065b89f2380a3a0b56575bef31a8254aba216dada34f0c60d9ced",
+  "source_sha256": "93f8f8b9b520641394e9c5791e5bdad15ee529008eea23a339574db9ba4c4f0d",
+  "html_sha256": "9d373e0efe78e84c096abdbf09a81a7fc09be0c652ddf5f44caad6f7684faecf",
+  "adfit_sha256": "8dc5329c730be367d14c027b185f5b5c945f1a4f658fe1397569fd2e54a7ae01",
   "image_assets": [
     {
       "kind": "cover",

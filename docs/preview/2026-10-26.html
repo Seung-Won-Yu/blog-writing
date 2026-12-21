@@ -37,7 +37,7 @@
             <div class="tt_article_useless_p_margin contents_style">
   <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">날짜 입력창에서 10월 26일을 골랐는데 저장된 값은 25일이다. JavaScript 날짜 하루 전 오류는 날짜만 필요한 값에 시각과 시간대 변환을 끼워 넣었을 때 생길 수 있다. 생일·마감일이라면 연월일을 그대로 보존하고, 특정 순간이라면 시간대가 드러나는 시각으로 다뤄야 한다. 먼저 입력·변환·저장·표시 중 어디서 값이 달라지는지 찾자.</p>
+    <p class="digest-lead">날짜 입력창에서 10월 26일을 골랐다. 서울에서는 그대로인데 로스앤젤레스에서 같은 화면을 열면 25일로 보인다. 출생 시각을 입력한 적도 없는데 생일이 왜 사는 곳에 따라 바뀔까? 자바스크립트에서 날짜에 시각이 붙는 순간을 따라가 보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="../tistory/assets/2026-10-26/JavaScript-선택일과저장일-v2.webp" alt="JavaScript 날짜 하루 전 오류는 달력 날짜와 UTC 시각을 혼동할 때 생긴다" width="1200" height="630" loading="eager"></figure>
@@ -83,7 +83,7 @@ const payload = { dueDate: dateOnly };
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">날짜를 시각으로 바꾸는 순간에는 원래 없던 기준을 선택하게 된다. 생일에 UTC 자정을 붙이는 선택과 회의 시각을 UTC로 저장하는 선택은 목적이 다르다. 한 줄짜리 보정 대신 필드가 보존해야 할 의미를 먼저 고정하면 프런트엔드와 서버가 서로 다른 날짜를 되돌려 주는 일을 줄일 수 있다. 날짜 전용 입력이 서울·로스앤젤레스 테스트에서 저장 후 다시 열어도 같고, 시각 필드는 의도한 시간대로 표시되며 되돌릴 변경이 기록됐다면 수정 확인이 끝난다.</p>
+  <p class="digest-closing-copy">생일을 입력한 사람은 어디로 이사해도 같은 날짜를 기대한다. 반면 화상 회의 초대를 받은 두 사람은 각자 사는 곳의 시계에 맞춰 접속해야 한다. 날짜를 저장하는 코드를 짤 때 이 두 장면을 구분해 두면 어느 쪽에 시간대가 필요한지 보인다. 날짜 전용 입력이 서울·로스앤젤레스 테스트에서 저장 후 다시 열어도 같고, 시각 필드는 의도한 시간대로 표시되며 되돌릴 변경이 기록됐다면 수정 확인이 끝난다.</p>
 </section>
 </article>
 

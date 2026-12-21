@@ -23,7 +23,7 @@
     "EventBridge",
     "인프라 운영"
   ],
-  "meta_description": "어젯밤에 주문 대기열이 길어져서 당직자가 서버를 두 대에서 네 대로 늘렸어요. 아침에 AWS 콘솔을 보니 네 대, 저장소의 설정 파일에는 두 대. 오늘 배포 전에 어디를 고쳐야 할까요? CloudFormation으로 관리하는 테스트 환경에 가상의 주문 처리 서버 그룹이 있다고 가정할게…",
+  "meta_description": "밤새 주문이 밀려 당직자가 서버를 두 대에서 네 대로 늘렸어요. 아침에 CloudFormation을 열었더니 여전히 두 대라고 적혀 있습니다. 이대로 배포하면 어떻게 될까요? CloudFormation으로 관리하는 테스트 환경에 가상의 주문 처리 서버 그룹이 있다고 가정할게요.",
   "key_summary": [
     "1. AWS, ClickOps를 관리형 IaC로 전환하는 CloudFormation 드리프트 운영법 공개",
     "직접 얻는 결과: CloudFormation 드리프트의 범위와 제한을 이해하고, 감지·상세 확인·import 또는 recreate·알림·제한적 복구 순서로 운영 규칙을 만들 수 있다."
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-08-24-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-24-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-24-adfit.html",
-  "source_sha256": "826664121a4a9b9ed86e6aefa32e7307bd5fd39bf83e12f6757524bddd795951",
-  "html_sha256": "c5adfe17e10c637e047038c67c8d3b7912ae448f288d482fa1d7cdc5825f2a1a",
-  "adfit_sha256": "335e3e439d7849b1a40246bf968b63f50770bde173e23150a151a5ce2b83b7c5",
+  "source_sha256": "88f3dc6251723bf7433772800e2ced8c2216bd7cf87208d61bd45a5efb6a5bfe",
+  "html_sha256": "1366d9162ea475a985a11ed86e050ae9b167079b141d5b75068b646dbf50e896",
+  "adfit_sha256": "feb0b3da2e719f694f9c413ce139895ebb393db99802a69c766de2024b3077c3",
   "image_assets": [
     {
       "kind": "cover",

@@ -21,7 +21,7 @@
     "다중 로그인",
     "브라우저 설정"
   ],
-  "meta_description": "회사에서 보낸 문서 링크를 눌렀더니 ‘액세스 요청’이 떠요. 어제까지 잘 열리던 문서인데요. 요청을 보내기 전에 지금 화면 오른쪽 위의 프로필부터 한번 눌러 보세요. 브라우저 창을 하나 더 열면 책상이 하나 더 생긴 기분이 들죠. 그런데 같은 프로필에서 연 일반 창끼리는 사이…",
+  "meta_description": "어제까지 잘 열리던 회사 문서에 ‘액세스 요청’이 뜹니다. 동료에게 권한을 다시 달라고 연락하기 전에 화면 오른쪽 위 프로필을 눌러 보세요. 혹시 개인 메일 주소가 보이시나요? 브라우저 창을 하나 더 열면 책상이 하나 더 생긴 기분이 들죠. 그런데 같은 프로필에서 연 일반 창끼리는 사…",
   "key_summary": [
     "1. Firefox 153, 컨테이너 기능을 브라우저 기본 미리보기로 도입",
     "직접 얻는 결과: 컨테이너가 분리하는 데이터와 분리하지 않는 범위를 이해하고, 우클릭과 새 탭 메뉴로 최소한의 업무·개인 경계를 만드는 순서를 익힌다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-23-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-23-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-23-adfit.html",
-  "source_sha256": "4dffe0788477f173639b7e60225be592390731d06646d586bab2443ea0a16a8c",
-  "html_sha256": "f23d065859a953c29936be31f16da3caae1c430e57174e55f20408ca3b34f2e0",
-  "adfit_sha256": "237c6b830663c3487fcb8407f3371139bd15cf6c88bba3de9a4d62086d31166d",
+  "source_sha256": "41739ad9d4db9a2306ec8dcc1b8245846068741b7ca799062a29af2920b6f759",
+  "html_sha256": "04b065b0a27f1c5add3954fb283a08c867d37b7a3bff1ff8d6a1b14b9287dd4c",
+  "adfit_sha256": "63d89a9aefbc90e167a05fe9cf5efde74de81f27f9596668a26071ab1717b530",
   "image_assets": [
     {
       "kind": "cover",

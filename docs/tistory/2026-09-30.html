@@ -1,6 +1,6 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">어제까지 통과하던 GitHub Actions가 <code>node24</code> 실행 파일을 찾지 못하거나 오래된 JavaScript 액션에서 멈춘다. 9월 23일부터 러너는 Node 20 대신 Node 24로 JavaScript 액션을 실행하고, 임시 우회 변수도 더는 받지 않는다. 워크플로의 Node 설치 단계보다 <code>uses:</code> 액션 버전, 액션의 <code>action.yml</code>, 셀프 호스티드 러너 환경을 먼저 나눠 봐야 한다.</p>
+    <p class="digest-lead">GitHub Actions 로그에 node24를 찾을 수 없다고 뜬다. 우리 프로젝트는 아직 Node 20으로 테스트하는데 왜 24가 필요할까? 테스트에서 쓰는 Node와 테스트를 시작해 주는 액션이 쓰는 Node가 서로 다를 수 있다. 실패한 줄이 어느 쪽인지 먼저 찾아보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-30/Actions-Node24-%EC%95%A1%EC%85%98%EB%9F%B0%ED%83%80%EC%9E%84-%EB%8C%80%ED%91%9C.webp" alt="GitHub Actions는 JavaScript 액션 실행 런타임을 Node 20에서 Node 24로 바꿨다. 이전 런타임 카트리지 옆에 Node 24 액션 런타임을 장착하는 장면" width="1200" height="630" loading="eager"></figure>
@@ -31,6 +31,6 @@ rg -n &quot;using:[[:space:]]*[&#x27;\&quot;]node(20|24)[&#x27;\&quot;]&quot; --
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">Node 20 종료는 워크플로 안에서 <code>node-version: 20</code>을 전부 지우라는 뜻이 아니다. 바뀐 것은 JavaScript 액션을 구동하는 러너 내장 런타임이다. 액션 사용자는 <code>uses:</code> 버전을, 제작자는 <code>action.yml</code>과 배포 번들을, 셀프 호스티드 운영자는 러너·운영체제·내장 런타임을 확인해야 한다. 세 층을 구분하면 애플리케이션 테스트 버전까지 성급히 바꾸지 않고 실패 지점을 좁힐 수 있다. 실패한 작업 하나에서 <code>uses:</code> 목록과 첫 오류 경로를 대조해 액션 버전·액션 번들·러너 환경 중 어느 층의 문제인지 표시한다.</p>
+  <p class="digest-closing-copy">오류 한 줄 때문에 저장소에 있는 20을 전부 24로 바꾸면 앱이 지원해야 할 버전까지 바뀔 수 있다. 첫 오류가 난 경로와 그때 실행한 액션 이름을 맞춰 보자. 러너가 액션을 시작하기도 전에 멈췄다면 앱 테스트는 아직 시작되지 않은 셈이다. 실패한 작업 하나에서 <code>uses:</code> 목록과 첫 오류 경로를 대조해 액션 버전·액션 번들·러너 환경 중 어느 층의 문제인지 표시한다.</p>
 </section>
 </article>

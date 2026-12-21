@@ -22,7 +22,7 @@
     "BYOK",
     "AI 코딩 도구"
   ],
-  "meta_description": "새 채팅을 열 때마다 “이 프로젝트는 npm 대신 pnpm을 써요”라고 정정하고 있나요? 어제 연결한 Ollama 모델이 오늘도 npm을 권한다면 어디를 봐야 할까요? JetBrains에서 GitHub Copilot을 쓸 때 헷갈리기 쉬운 두 가지를 다룹니다. 회사 코드를 열지…",
+  "meta_description": "새 대화를 열었더니 Copilot이 또 npm을 쓰라고 합니다. 어제도 분명 “우리는 pnpm을 써요”라고 알려 줬는데 매번 이 말을 다시 해야 할까요? JetBrains에서 GitHub Copilot을 쓸 때 헷갈리기 쉬운 두 가지를 다룹니다. 회사 코드를 열지…",
   "key_summary": [
     "1. GitHub Copilot for JetBrains에 메모리와 Ollama 지원 추가",
     "직접 얻는 결과: 메모리와 Ollama의 역할·범위·주의점을 구분하고, 개인과 팀이 작은 저장소에서 안전하게 시험할 순서를 정할 수 있다."
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-12-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-12-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-12-adfit.html",
-  "source_sha256": "24cfceebb2a1741689266a6862b62277dc5948c3ca38dae4023a5a221d863d64",
-  "html_sha256": "7879349a5745ae60e88b88d5a93fc60ceb7f7d48c030b13cf91a6a623f5b9351",
-  "adfit_sha256": "14e51e431f54a05ed20e05c7b52b471d75933cb23736d1815704b8f235f1ed9b",
+  "source_sha256": "8af1baca49ccbbc91d48db4f95e4373fdba3802b9cdd6373fb47f1d5f36c9da8",
+  "html_sha256": "a0542b02af57f408c627ca5566af3069dc4b844cbe7cb695459fa93630334c8b",
+  "adfit_sha256": "9ea147d64d3d267d922ed19dc5ba5c380207061d63ddd2f1cdcfac7294e01dec",
   "image_assets": [
     {
       "kind": "cover",

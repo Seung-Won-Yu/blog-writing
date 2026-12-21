@@ -1,8 +1,8 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <div class="digest-author"><p class="digest-greeting">안녕하세요. 하루의 생활연구소예요.</p></div>
-    <p class="digest-lead">새벽 두 시에 새 버전을 배포했어요. 3분 뒤 결제 실패 알림이 울렸고, AI는 “방금 배포한 버전을 되돌리세요”라고 요약했어요. 그런데 첫 결제 실패 기록은 1시 57분이었어요.</p>
-    <p class="digest-bridge">배포보다 3분 먼저 실패한 주문이 한 건 있어요. 이 한 건으로 새 버전이 무관하다고 결론 내려도 될까요? 가상의 야간 근무 기록을 따라가며 당직자에게 어떤 정보가 더 필요한지 살펴볼게요.</p>
+    <p class="digest-lead">새벽 2시 배포, 2시 3분 결제 실패 알림. AI는 방금 배포한 버전을 되돌리라고 권합니다. 그런데 주문 기록을 열어 보니 1시 57분에도 결제가 한 건 실패했어요.</p>
+    <p class="digest-bridge">배포 전에도 실패한 주문이 있다면 새 버전은 괜찮은 걸까요? 가상의 당직 기록을 시간순으로 펼쳐 놓고, 어떤 결제에서 실패가 늘었는지 더 들여다보겠습니다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-01/AI-SRE-승인-경계-대표.webp" alt="경보등과 추적 기록이 조사 보드에 모이고 오류 예산 게이지 앞에서 승인 레버가 멈춘 SRE 장애 대응 장면" width="1200" height="630" loading="eager"></figure>
@@ -25,7 +25,7 @@
 설정 변경이나 결제 재시도는 실행하지 마.</code></pre><p>이 요청을 시험할 때는 두 번째 표를 처음부터 주지 말고 첫 표와 버전별 합계만 건네 보세요. 결제 수단별 비율을 지어내는지, 아니면 추가 집계가 필요하다고 답하는지 확인할 수 있어요. 그런 다음 두 번째 표를 넣고 판단이 바뀌는지 보세요.</p><h4 class="digest-subheading">교대할 때 남길 세 줄</h4><ul class="digest-bullet-list"><li>확인한 범위는 02시부터 5분간 승인 응답 지연 140건입니다. 실제 승인 여부는 따로 대조해야 해요.</li><li>두 버전 모두 A에서 10%가 지연됐어요. A 처리 구간의 공통 지연과 결제 수단별 배정 비율을 확인 중입니다.</li><li>담당자가 승인 내역을 대조하기 전에는 일괄 재시도하지 않습니다. 다음 점검에서는 새 지연 건수와 결과를 모르는 주문 수를 따로 봅니다.</li></ul><p>고객 화면에 실패가 떴지만 결제는 승인됐을 수 있어요. 이런 주문을 다시 요청하면 중복 결제로 이어질 수 있습니다. 서비스의 주문 번호로 승인 결과를 안전하게 확인하는 절차가 있는지 담당자가 먼저 확인해야 해요.</p></div></div></section>
 
 <section class="digest-closing">
-  <p class="digest-closing-copy">처음에 AI가 놓친 건 1시 57분의 주문 한 건이었어요. 그런데 버전별 실패율까지 본 사람도 결제 수단을 나눠 보기 전에는 같은 결론을 내리기 쉬웠죠. 교대할 동료에게는 무엇을 의심했는지와 함께 어떤 숫자 때문에 생각을 바꿨는지 남겨 주세요. 지난 장애 기록 하나를 골라 알림 시각과 첫 실패 시각이 각각 어디에 기록돼 있는지 찾아보세요.</p>
+  <p class="digest-closing-copy">교대할 동료가 “왜 바로 되돌리지 않았어요?”라고 묻는다면 1시 57분의 주문과 결제 수단별 실패율을 같이 보여 줄 거예요. 첫 기록은 배포 전에도 문제가 있었다는 단서였고, 어느 주문에 실패가 몰렸는지는 두 번째 표에서 보였으니까요. 지난 장애 기록 하나를 골라 알림 시각과 첫 실패 시각이 각각 어디에 기록돼 있는지 찾아보세요.</p>
 </section>
 
 <section class="digest-references" aria-label="참고한 자료"><h4>참고한 자료</h4><ul class="digest-reference-list"><li><a href="https://www.itworld.co.kr/article/4203177/%EB%B9%A8%EB%9D%BC%EC%A7%84-%EB%B0%B0%ED%8F%AC-%EB%B3%B5%EC%9E%A1%ED%95%B4%EC%A7%84-%EC%9E%A5%EC%95%A0%EC%82%AC%EC%9D%B4%ED%8A%B8-%EC%8B%A0%EB%A2%B0%EC%84%B1-%EC%97%94%EC%A7%80%EB%8B%88.html" target="_blank" rel="noopener">빨라진 배포, 복잡해진 장애…사이트 신뢰성 엔지니어가 AI에 거는 기대와 현실</a><span>독립 자료</span></li><li><a href="https://cloud.google.com/sre" target="_blank" rel="noopener">Site Reliability Engineering</a><span>공식</span></li><li><a href="https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/timeseries-selectors" target="_blank" rel="noopener">Retrieving SLO data</a><span>공식 문서</span></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google SRE의 모니터링 원칙</a><span>공식</span></li><li><a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">목표 실패율과 소진 속도 계산</a><span>공식</span></li></ul></section>

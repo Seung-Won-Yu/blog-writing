@@ -6,6 +6,7 @@
     "OHTTP 요청이 클라이언트·릴레이·게이트웨이·대상 서버를 지나며 IP와 평문을 분리하는 경로: 명령은 한 줄인데, 요청…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/궁금한 IT 원리",
   "draft_id": "2026-08-03",
   "publish_date": "2026-08-03",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "CLI",
     "HTTP/3"
   ],
-  "meta_description": "프라이버시 프록시 장애는 평범한 HTTP 요청 하나가 어디에서 끊겼는지조차 바로 알기 어렵게 만든다. 클라이언트, 릴레이, 게이트웨이, 대상 서버가 각자 다른 정보를 보고, 요청 내용은 암호화되어 있… Cloudflare는 릴레이·게이트웨이·대상 서버 사이의 OHTTP 요청을 curl…",
+  "meta_description": "같은 주소가 curl로는 잘 열리는데 OHTTP를 거치면 응답이 없다. 대상 서버에 요청이 도착하기는 했을까? 릴레이와 게이트웨이가 각자 보는 정보가 달라 한쪽 로그만으로는 답하기 어렵다. Cloud… Cloudflare는 릴레이·게이트웨이·대상 서버 사이의 OHTTP 요청을 curl…",
   "key_summary": [
     "1. Cloudflare, OHTTP·프라이버시 프록시를 재현하는 pvcli를 오픈소스로 공개",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: pvcli 설치와 공개 테스트의 최소 흐름, 일반 HTTP와 OHTTP의 관측 차이, 쿠키·자격 증명·같은 사업자 운영이 프라이버시 보장을 약화시키는 조건을 구분할 수 있…"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/궁금한 IT 원리",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: OHTTP를 한 줄로 테스트하는 pvcli: 프라이버시 프록시에서 먼저 확인할 경계"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 10,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-03.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-03-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-03-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-03-adfit.html",
-  "source_sha256": "6f0eeefcddaa6c2feffa6809c2b9dca7c52b82eb1d70c78d1a01aba4791d586a",
-  "html_sha256": "cee33db95fc5c517b8527d3bd916ffbc02f6dc6acc671c038514df1304dd8466",
-  "adfit_sha256": "a3454795c770f4beb483d9bd4e22c938c6b949f74782a2cba1bd3b4948abbdf9",
+  "source_sha256": "b349b8a6b369b57815f90e36c6b3c2fc8f2a9dad5f521ea964f55b620d4e9088",
+  "html_sha256": "26bd81152687f049221a8c3a520caed51c8a99df9fc0e07c79f50976680158bc",
+  "adfit_sha256": "cc862aac6a37f97a5f514a6eaf6daf51dedfb51e74731cf82c81312aed887aa9",
   "image_assets": [
     {
       "kind": "cover",

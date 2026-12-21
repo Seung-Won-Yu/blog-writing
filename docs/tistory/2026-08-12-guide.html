@@ -1,6 +1,6 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">모바일 앱이나 SPA에서 소셜 로그인을 붙인 뒤 콜백 URL에 code가 보이면, 그 값만 가로채도 토큰을 바꿀 수 있는지 불안해진다. PKCE는 인가 요청을 시작한 클라이언트만 그 코드를 토큰으로 교환하도록 묶는 장치다. 이 글은 code_verifier와 S256 challenge가 언제 만들어지고, 리디렉션 URI·state·토큰 정책을 어디까지 함께 점검해야 하는지 실제 HTTP 요청 모양으로 정리한다.</p>
+    <p class="digest-lead">소셜 로그인을 마치고 앱으로 돌아왔더니 콜백 주소에 code라는 값이 보인다. 로그인에 쓰는 값이 주소창에 남아도 괜찮을까? 모바일 앱이나 브라우저 앱에서 PKCE가 어떻게 동작하는지 보려면 로그인 버튼을 누르기 직전으로 잠깐 돌아가야 한다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-12-guide/OAuth-PKCE-대표.webp" alt="인가 코드를 가로채도 verifier가 없으면 토큰으로 바꾸지 못하는 PKCE 장면" width="1200" height="630" loading="eager"></figure>
@@ -45,6 +45,6 @@ grant_type=authorization_code&amp;code=&lt;callback-code&gt;
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">PKCE는 리디렉션에서 코드가 노출될 수 있다는 현실을 없애지 않고, 코드만으로는 토큰을 교환할 수 없게 만든다. 랜덤 verifier를 거래마다 새로 만들고 S256 challenge, 정확한 redirect URI, 짧은 토큰 수명을 같은 흐름으로 검증해야 한다. 다음 로그인 연동에서는 브라우저 개발자 도구의 네트워크 기록에서 authorize 요청의 S256 challenge와 token 요청의 verifier가 한 거래로 짝을 이루는지부터 확인하자.</p>
+  <p class="digest-closing-copy">콜백 주소에서 봤던 코드는 로그인 과정의 중간 결과다. 처음 요청을 보낼 때 만든 값과 토큰을 요청할 때 제시하는 값이 어떻게 이어지는지 짚어 보자. 이 관계를 확인하고 나면 정확한 리디렉션 주소와 요청별 상태 검사를 왜 따로 챙기는지도 이해하기 쉽다. 다음 로그인 연동에서는 브라우저 개발자 도구의 네트워크 기록에서 authorize 요청의 S256 challenge와 token 요청의 verifier가 한 거래로 짝을 이루는지부터 확인하자.</p>
 </section>
 </article>

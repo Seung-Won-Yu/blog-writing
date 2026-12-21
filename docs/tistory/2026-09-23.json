@@ -6,6 +6,7 @@
     "C++ 헤더와 소스 파일 사이의 심볼 관계를 한 번 묶어 두고 반복 탐색에 다시 쓰는 Copilot CLI 변화: 매번…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-09-23",
   "publish_date": "2026-09-23",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "Find References",
     "compile_commands.json"
   ],
-  "meta_description": "수백 개 헤더가 얽힌 C++ 저장소에서 Copilot CLI에게 함수 정의를 찾아 달라고 했는데, 같은 관계를 다시 읽느라 답이 늦어진다. 9월 22일부터 C++ 언어 서버는 프로젝트 전체의 심볼 관… GitHub는 Copilot CLI의 Microsoft C++ Language Se…",
+  "meta_description": "C++ 프로젝트에서 함수 하나를 찾으려고 Copilot CLI를 열었다. 처음엔 헤더가 많아서 오래 걸린다고 생각했다. 그런데 방금 찾은 함수가 어디서 쓰이는지 물으니 또 한참을 기다려야 한다. 두… GitHub는 Copilot CLI의 Microsoft C++ Language Ser…",
   "key_summary": [
     "1. GitHub Copilot CLI, C++ 전체 코드베이스 인덱싱 기본 활성화",
     "직접 얻는 결과: WCI가 기본 활성화된 범위와 초기 비용을 구분하고, 로그·컴파일 데이터·재실행 결과를 확인한 뒤 유지할지 사용자 전역으로 끌지 결정할 수 있다."
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Copilot CLI C++ 인덱싱: 느린 코드 탐색 전 확인할 4가지"
   ],
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-23-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-23-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-23-adfit.html",
-  "source_sha256": "10d83b7763dfaaaf63fd5f168bc480a32567644800cce0d1ae5446095deb8c54",
-  "html_sha256": "1951cbcd7485203006136bbc04cb68c17cf13dca57677f79fe29d4b54bad93c2",
-  "adfit_sha256": "0d463a9b5b6fe4eedc139762ce9c376e9a22cd38fcedfae708d6020c9fd2ac9e",
+  "source_sha256": "262dcb870e0c1d309f8503836abab0e80bb1cd2b4fdfdccdd511b097056b1607",
+  "html_sha256": "4a247f13a9f5ccc877a2e3b0935d0db67b66c6dcac5e3356eaf4fdeca87e574b",
+  "adfit_sha256": "c2f788eb6c76844f2ae5d1cc08273e4cbdf48a24b573818a97a04ba3ecd2290e",
   "image_assets": [
     {
       "kind": "cover",

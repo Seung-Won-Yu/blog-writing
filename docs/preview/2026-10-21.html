@@ -37,7 +37,7 @@
             <div class="tt_article_useless_p_margin contents_style">
   <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">오류 로그가 압축된 파일의 한 줄만 가리키면 고칠 원본을 찾기 어렵다. Wrangler 소스맵은 10월 20일 발표된 변경으로 기본 업로드되지만, 배포 성공이 모든 맵의 정상 적용을 뜻하지는 않는다. Workers를 배포하는 개발자는 버전, 맵 생성, 실제 로그 복원을 나눠 확인해야 한다. 특히 커스텀 빌드라면 기본값만 믿고 설정을 지우기 전에 파일이 만들어지는 경로부터 살펴보자.</p>
+    <p class="digest-lead">운영 오류를 눌렀더니 압축된 자바스크립트 파일의 첫 줄만 나온다. Wrangler가 소스맵을 알아서 올려 준다는데 왜 원본 줄 번호는 안 보일까? 오류가 난 배포 한 건을 골라 빌드할 때 생긴 파일과 업로드 기록, 실제 오류 화면을 맞춰 보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="../tistory/assets/2026-10-21/소스맵-원본위치-필름.webp" alt="Wrangler 소스맵은 변환된 오류 위치와 원본 위치를 연결한다" width="1200" height="630" loading="eager"></figure>
@@ -70,7 +70,7 @@
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">기본 업로드는 시작 설정을 줄여 주지만 디버깅의 완료 조건까지 대신 정해 주지는 않는다. 필요한 맵이 빠져도 배포를 진행할지, 빠졌을 때 실패시킬지는 팀이 선택할 운영 기준이다. 이미 쓰던 true를 지우기 전에 그 설정이 지키던 조건을 먼저 확인하자. 같은 배포의 빌드 산출물·업로드 기록·오류 로그를 대조해 예상한 원본 파일과 줄 번호가 맞고, 복원되지 않은 줄의 후속 점검 대상을 기록했다면 확인이 끝난다.</p>
+  <p class="digest-closing-copy">오류가 난 버전과 같은 빌드의 소스맵을 찾았다면 확인하기 쉬운 줄 하나를 골라 시험 환경에서 오류를 재현해 보자. 화면에 내가 예상한 원본 파일 이름과 줄 번호가 함께 떠야 다음번에 긴 압축 파일을 처음부터 뒤지지 않아도 된다. 같은 배포의 빌드 산출물·업로드 기록·오류 로그를 대조해 예상한 원본 파일과 줄 번호가 맞고, 복원되지 않은 줄의 후속 점검 대상을 기록했다면 확인이 끝난다.</p>
 </section>
 </article>
 

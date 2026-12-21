@@ -1,6 +1,6 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">어제까지 통과하던 GitHub Actions가 <code>node24</code> 실행 파일을 찾지 못하거나 오래된 JavaScript 액션에서 멈춘다. 9월 23일부터 러너는 Node 20 대신 Node 24로 JavaScript 액션을 실행하고, 임시 우회 변수도 더는 받지 않는다. 워크플로의 Node 설치 단계보다 <code>uses:</code> 액션 버전, 액션의 <code>action.yml</code>, 셀프 호스티드 러너 환경을 먼저 나눠 봐야 한다.</p>
+    <p class="digest-lead">GitHub Actions 로그에 node24를 찾을 수 없다고 뜬다. 우리 프로젝트는 아직 Node 20으로 테스트하는데 왜 24가 필요할까? 테스트에서 쓰는 Node와 테스트를 시작해 주는 액션이 쓰는 Node가 서로 다를 수 있다. 실패한 줄이 어느 쪽인지 먼저 찾아보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-30/Actions-Node24-%EC%95%A1%EC%85%98%EB%9F%B0%ED%83%80%EC%9E%84-%EB%8C%80%ED%91%9C.webp" alt="GitHub Actions는 JavaScript 액션 실행 런타임을 Node 20에서 Node 24로 바꿨다. 이전 런타임 카트리지 옆에 Node 24 액션 런타임을 장착하는 장면" width="1200" height="630" loading="eager"></figure>

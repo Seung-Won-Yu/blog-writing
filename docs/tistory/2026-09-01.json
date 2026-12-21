@@ -22,7 +22,7 @@
     "웹사이트 오류",
     "정적 파일 버전"
   ],
-  "meta_description": "친구가 보내 준 예매 링크를 열었어요. 친구 화면엔 좌석 선택 버튼이 있는데 제 화면에선 날짜 밑에 반쯤 가려져요. 같은 URL인데 왜 다를까요? 예매 대기열에 들어가기 전, 공연 소개 페이지에서 겪는 상황으로 가정할게요. 대기 중이거나 결제를 진행하고 있…",
+  "meta_description": "친구가 보낸 예매 링크를 열었는데 제 화면에만 좌석 선택 버튼이 없어요. 같은 주소를 보고 있는데 친구는 벌써 좌석을 고르고 있습니다. 지금 캐시를 다 지워도 될까요? 예매 대기열에 들어가기 전, 공연 소개 페이지에서 겪는 상황으로 가정할게요. 대기 중이거나 결제를 진행하고 있…",
   "key_summary": [
     "1. 브라우저 캐시 삭제와 HTTP 재검증의 원리",
     "직접 얻는 결과: 브라우저가 같은 URL의 응답을 저장하고 다시 쓰는 원리, ETag 재검증, 캐시 삭제가 통하는 문제와 통하지 않는 문제를 구분할 수 있다."
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-01-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-01-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-01-adfit.html",
-  "source_sha256": "6f1f1a92ee3f9af8a67f22e3cef451ba8dc764c9c2ded22428d4ebdf932906b6",
-  "html_sha256": "63c257d4a87004e9b0ba786c2067f30f023b1d15b3cd9ce309a1672ce8e4734d",
-  "adfit_sha256": "72121bf6128d370e02aa67121d0123b73bd3a58b046802ddc80574cabf9ee84f",
+  "source_sha256": "9915428bdaea2755e6331aa3c08901fe584d7de31711d90da434e142045def06",
+  "html_sha256": "7c63243033d2fb97ed29bcd38b81d958d22d4f83178e966b2fe265d64c610bd2",
+  "adfit_sha256": "d97f5d3441072a0e46036c1f37ed2d19eb38efba2e512b1f2e1fa0611f0a78aa",
   "image_assets": [
     {
       "kind": "cover",

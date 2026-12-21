@@ -22,7 +22,7 @@
     "GitHub 사용법",
     "AI 코딩 도구"
   ],
-  "meta_description": "“3만 원 이상이면 무료배송인데, 딱 3만 원을 담으면 배송비가 붙어요.” 이 질문을 Copilot에 보내고 주문 코드를 보고 왔더니 채팅창이 사라졌어요. GitHub 웹에서 Copilot Chat을 띄워 두고 이슈와 코드를 오가는 상황을 가정할게요. 무료배송 조건…",
+  "meta_description": "“3만 원 이상 무료배송인데 딱 3만 원을 담으면 왜 배송비가 붙죠?” 어제 Copilot과 이 얘기를 한참 나눴는데 오늘 열어 보니 빈 채팅창입니다. 그때 어느 줄까지 확인했을까요? GitHub 웹에서 Copilot Chat을 띄워 두고 이슈와 코드를 오가는 상황을 가정할게요. 무료…",
   "key_summary": [
     "1. GitHub, Copilot 웹 채팅에 최소화·최근 대화·토큰 사용량 표시 추가",
     "직접 얻는 결과: 대화 최소화, 최근 대화 이어보기, 토큰 사용량 표시를 각각 언제 쓰는지 이해하고 보관 기간과 실제 청구 방식까지 구분해 사용할 수 있다."
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-11-extra-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-11-extra-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-11-extra-adfit.html",
-  "source_sha256": "ff39c5623b3040dbc6412e5ad650c331b7600770fd5511480e6a413cff91b54d",
-  "html_sha256": "4b24c8bb64daa8b7b0839f3fb1c6918020f479244c87e9c733225b44644cace1",
-  "adfit_sha256": "337a1448ab710d7072b162fdcbbaa4af0502d854684444ffd2345290b75205fa",
+  "source_sha256": "650ee3289824bff1cf458c092e52f9b434b74dc2422d149b314ab43923d6c5db",
+  "html_sha256": "5ffe9207aa647c2b8335a9b9122de823f70039dd2b578054699f07601bf76cb3",
+  "adfit_sha256": "8d16181866916cfa82865463317b5f2eb182b59cd3f49ff678fed7e5a2186ffd",
   "image_assets": [
     {
       "kind": "cover",

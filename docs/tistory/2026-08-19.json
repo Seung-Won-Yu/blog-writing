@@ -22,7 +22,7 @@
     "기술 부채",
     "프런트엔드 테스트"
   ],
-  "meta_description": "테스트 도구를 바꿨더니 모든 테스트가 통과했어요. 그런데 저장 버튼이 고장 나도 여전히 통과한다면, 이 교체를 끝났다고 해도 될까요? 5년 동안 이 일만 하던 팀이 갑자기 2주 만에 끝낸 상황으로 읽으면 비교가 어긋나요. 기존 업무와 병행하면서…",
+  "meta_description": "테스트를 새 도구로 옮겼더니 전부 통과했어요. 기뻐하기엔 조금 이릅니다. 저장 버튼을 일부러 망가뜨려도 초록불이 그대로라면 무엇을 확인한 걸까요? 5년 동안 이 일만 하던 팀이 갑자기 2주 만에 끝낸 상황으로 읽으면 비교가 어긋나요. 기존 업무와 병행하면서…",
   "key_summary": [
     "1. Asana가 Codex로 5년짜리 엔지니어링 작업을 2주 만에 정리한 사례",
     "직접 얻는 결과: AI 에이전트를 마이그레이션에 쓰려면 작업을 독립된 변경 묶음으로 나누고, 테스트 통과만이 아니라 리뷰·되돌리기·경계 검증을 성공 조건으로 둬야 한다."
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-19-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-19-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-19-adfit.html",
-  "source_sha256": "bc300910da71aea676e855f3dedb93806491f083aaa05dee5afd179ab76a32bd",
-  "html_sha256": "df3d9b1e2a7f6410ceed81ed08547cbca35a57ad6c33634574f47c6c44c39082",
-  "adfit_sha256": "b8470450a57fc81df6dab120724d6412757f02d00567fe183ae8662ed3c3357e",
+  "source_sha256": "7e832a98d96cb7bcc21a44a5f386e3d04ddb11e2b9be24e334cd31f68cae570e",
+  "html_sha256": "c994c41d3d0c9c34b5552e8629dbd5f51fc2be1ebf0864b877c31eb1140c45aa",
+  "adfit_sha256": "de7fb2383aa54eafa6952a520e8abab39a2675b4c4b210b64366db9ce8a2776d",
   "image_assets": [
     {
       "kind": "cover",

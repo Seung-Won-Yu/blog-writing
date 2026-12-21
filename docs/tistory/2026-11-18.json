@@ -21,7 +21,7 @@
     "체크포인트",
     "CI"
   ],
-  "meta_description": "검사 화면이 멈췄어요. 새로고침을 해도 결과가 없어요. 이때 ‘다시 실행’을 누르면 방금 하던 일은 어떻게 될까요? 예를 들어 10시에 시작한 검사를 기다리던 앱이 10시 5분에 응답을 포기했어요. 하나는 10시 7분에 정상…",
+  "meta_description": "오전 10시 5분, 검사 화면이 닫혔어요. 새로고침을 해도 결과가 없습니다. ‘다시 실행’을 누르면 아까 하던 검사가 이어질까요, 같은 검사가 두 번 시작될까요? 예를 들어 10시에 시작한 검사를 기다리던 앱이 10시 5분에 응답을 포기했어요. 하나는 10시 7분에 정상…",
   "key_summary": [
     "1. Codex Security 0.10.0, 중단된 Standard 검사 재개 지원",
     "직접 얻는 결과: 검사 ID와 저장된 상태로 중복 실행을 피하고, 재개 가능한 Standard 검사와 새로 시작해야 하는 검사를 구분한다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-11-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-18-adfit.html",
-  "source_sha256": "163774420fdb5776df9b05866408ae451170f4387d14a684c045e2bf993949c6",
-  "html_sha256": "609b1b265819ac98b04eb3ac9c1f06f85bde94e91276d19e57936d22732ef884",
-  "adfit_sha256": "62c0d26c272fe510818d1269dbac10a4364ba8f44c816822bb60802757673789",
+  "source_sha256": "93679451621c20bdc573db9860969239c2e701f172b239cb0796c3ffaa50d44b",
+  "html_sha256": "b3064cf6b8d4133ea29d6646aac4968098b5fb5b4f0c9a5f23b81a3f5127f019",
+  "adfit_sha256": "711f42c2aec5a9c8f66ae76995469dab642ed72fb76b85746c782917633356d2",
   "image_assets": [
     {
       "kind": "cover",

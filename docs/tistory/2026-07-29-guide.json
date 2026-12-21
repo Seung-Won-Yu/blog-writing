@@ -5,6 +5,7 @@
     "Redis 토큰 버킷으로 과도한 API 호출을 제어하는 실전 설계"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-07-29-guide",
   "publish_date": "2026-07-29",
   "content_type": "evergreen_guide",
@@ -20,7 +21,7 @@
     "API 보안",
     "백엔드"
   ],
-  "meta_description": "로그인 API가 평소보다 많이 호출된다고 해서 모두 공격은 아니다. 모바일 앱의 재시도, 잘못된 배치 작업, 한 사용자의 빠른 클릭도 같은 증상으로 보인다. 그러나 제한이 없으면 인증 서비스와 데이터… 토큰 버킷은 짧은 정상 버스트는 허용하면서 평균 호출량을 제한한다. Redis의 L…",
+  "meta_description": "출근 시간에 로그인 요청이 갑자기 몰렸다. 같은 사무실에서 여러 사람이 접속한 걸까, 앱 한 대가 응답을 못 받아 계속 재시도한 걸까? 두 상황에서 IP 주소 하나만 보고 요청을 막으면 누가 불편해질… 토큰 버킷은 짧은 정상 버스트는 허용하면서 평균 호출량을 제한한다. Redis의 L…",
   "key_summary": [
     "1. Redis 토큰 버킷으로 과도한 API 호출을 제어하는 실전 설계",
     "직접 얻는 결과: 고정 윈도우와 토큰 버킷의 차이, Redis 원자 연산 구조, HTTP 429 헤더, 키 설계·장애 대응·검증 순서를 구현할 수 있다."
@@ -30,12 +31,13 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Redis 토큰 버킷으로 API 레이트 리밋 설계하기: 429 응답부터 Lua 구현까지"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 12,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/guides/2026-07-29.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-29-guide-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-29-guide-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-29-guide-adfit.html",
-  "source_sha256": "424122c28b1532bcc862075c29cc9d566715f19f595afdcf4030741f340944e7",
-  "html_sha256": "d5a2842c66777fc97af7deb9092722c3e6ed83c155a92f9b977eaec3bfe0316a",
-  "adfit_sha256": "f72e30e0947b108c7401348d0ac41b5051d0666d747dac9c2e2dfff63f73ae3b",
+  "source_sha256": "ef918ae16930fab7ed96874f3e2844adf25aadd2d3579b609788a077fe46896f",
+  "html_sha256": "01e013632b8a922ddf068fbb0279fb858f9d41faca51c2827c240f22f74a006b",
+  "adfit_sha256": "9bb1097ba586f97c43bf4bc7e02ba052b0d9a257c3115d027854ae5fbbbc51e3",
   "image_assets": [
     {
       "kind": "cover",

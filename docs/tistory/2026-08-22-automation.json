@@ -23,7 +23,7 @@
     "자동화 복구",
     "Python"
   ],
-  "meta_description": "다운로드 폴더에 있는 ‘교육자료.pdf’를 옮기려는데 목적지에도 같은 이름의 파일이 있어요. 어느 쪽이 최신인지 모르겠고, 둘 다 필요할 수도 있죠. 이럴 때 자동 정리를 맡겨도 될까요? 두 강의에서 선생님이 올린 파일 이름이 우연히 같을 수 있어요. 반대로 이름은 달라도 같은 자료를…",
+  "meta_description": "다운로드 폴더의 ‘교육자료.pdf’를 옮기려는데 목적지에 같은 이름이 보입니다. 지난주 자료인지, 오늘 두 번 받은 파일인지 모르겠어요. 자동 정리라면 어느 쪽을 남겨야 할까요? 두 강의에서 선생님이 올린 파일 이름이 우연히 같을 수 있어요. 반대로 이름은 달라도 같은 자료를 두 번…",
   "key_summary": [
     "1. 다운로드 폴더를 안전하게 자동 정리하는 Python 실험",
     "직접 얻는 결과: 확장자와 수정 월로 파일을 나누고, 실행 전 미리보기·동일 이름 번호 붙이기·manifest 기반 원상복구를 갖춘 작은 Python 자동화를 직접 재현할 수 있다."
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-08-22-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-22-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-22-automation-adfit.html",
-  "source_sha256": "971d1c0a0ccfe620eabc9f90b6db83c42c96c676f863a03c98324a07723d1cc1",
-  "html_sha256": "1fd0691fa89e096daf9a2ade7f5f14727d049691ab8ac83ab3b57693b59693f3",
-  "adfit_sha256": "d40eecb25f63bb9ae6d0bb2f9ce770234e0ba8165a95a91d9a823d7ae7254f97",
+  "source_sha256": "51e1d55fd66baaae7625a598ccf02d59782fd1ddea9d329dc7eafd3901cffd3c",
+  "html_sha256": "f5ba5fbee2957b63ab0b03ea9873e120c602c869153294a7a6b988f7f431b871",
+  "adfit_sha256": "5b6f945353bc915bbed4e7a190c16b2fd5f26b06dc02d550724d0d988fb531cd",
   "image_assets": [
     {
       "kind": "cover",

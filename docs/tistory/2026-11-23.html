@@ -1,8 +1,8 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <div class="digest-author"><p class="digest-greeting">안녕하세요. 개발자가 쓰는 하루의 생활연구소예요.</p></div>
-    <p class="digest-lead">CSV 파일을 엑셀에서 열었더니 세 열이 A열 한 칸에 다 들어가요. 파일을 다시 보내 달라고 해야 할까요?</p>
-    <p class="digest-bridge">CSV 파일을 열었을 때 A1에 열 이름 세 개와 쉼표 두 개가 보인다면 구분자 설정부터 살펴보세요. 반대로 열은 잘 나뉘는데 한글만 깨졌다면 다른 설정을 볼 차례예요.</p>
+    <p class="digest-lead">동료가 보내 준 CSV를 엑셀로 열었더니 열 세 개가 A열에 몰려 있어요. 파일을 다시 만들어 달라고 부탁하기 전에 A1 셀을 한 번만 눌러 보세요.</p>
+    <p class="digest-bridge">열 이름 사이에 쉼표 두 개가 그대로 보이나요? 그렇다면 엑셀이 어디서 칸을 나눌지 몰랐을 수 있어요. 세 칸으로 잘 나뉘었는데 한글만 깨졌다면 다른 설정을 확인해야 합니다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-대표.webp" alt="Get-CimInstance CSV 저장은 화면의 값을 파일에 옮기는 마지막 확인이 필요하다." width="1200" height="630" loading="eager"></figure>
@@ -36,7 +36,7 @@ if ($rows.Count -ne $cpu.Count) {
 }</code></pre><p>한 행을 통째로 한 칸에 넣어도 행 수는 같을 수 있죠. 열 이름은 별도로 확인하세요. 같은 창에서 <code>$rows[0].PSObject.Properties.Name</code>을 실행하면 첫 행의 속성 이름을 볼 수 있어요. 데이터가 있을 때만 쓰세요.</p><p>CPU 이름이 전부 영문이면 한글이 잘 전달되는지는 아직 몰라요. 별도 시험 파일에 ‘서울’ 같은 값을 한 행 넣어 같은 인코딩으로 저장하고 다시 읽어 보세요. 실제로 전달할 장비 목록에는 시험용 행을 섞지 마세요.</p><h4 class="digest-subheading">Excel에서 글자와 열을 따로 맞춰 보세요</h4><p>Microsoft는 BOM이 있는 UTF-8 CSV를 Excel에서 바로 열 수 있다고 안내해요. 하지만 이 표시가 쉼표와 세미콜론 중 어느 쪽으로 열을 나눌지까지 정해 주지는 않아요.</p><p>가져오기 미리보기에서 이번 파일은 UTF-8과 쉼표를 선택해 보세요. 원본이 세미콜론으로 구분된 다른 파일이라면 거기에 맞춰야 해요. 깨진 화면에서 그대로 저장하지 말고 원본으로 돌아가세요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-23/Get-CimInstance-CSV-저장-설명-2.webp" alt="Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다." width="1200" height="800" loading="lazy"><figcaption>Get-CimInstance CSV 저장 후 한글이 깨지면 인코딩을, 값이 한 열에 몰리면 구분자를 먼저 확인한다. 원본 사본을 보존하고 가져오기 미리보기에서 다시 확인한다.</figcaption></figure><div class="digest-table-wrap" role="region" aria-label="어느 단계까지 맞았는지에 따라 볼 곳" tabindex="0"><table class="digest-compact-table"><caption>어느 단계까지 맞았는지에 따라 볼 곳</caption><thead><tr><th scope="col">확인한 상태</th><th scope="col">다음 행동</th></tr></thead><tbody><tr><td>ClassId 같은 표시용 머리글</td><td>Select-Object 이후 원래 객체를 저장했는지 확인한다.</td></tr><tr><td>한글이 깨지지만 열은 맞음</td><td>저장 인코딩과 가져오기 인코딩을 대조한다.</td></tr><tr><td>값이 한 열에 몰림</td><td>CSV 파일과 가져오기의 구분자를 맞춘다.</td></tr><tr><td>원본보다 행이 적거나 많음</td><td>조회 결과와 저장 대상·덧붙임 이력을 확인한다.</td></tr></tbody></table></div><h4 class="digest-subheading">파일을 건네면서 이 한 줄을 같이 보내세요</h4><p>“UTF-8 BOM, 쉼표 구분, Name과 코어 수 두 열을 합해 총 세 열, 데이터 한 행입니다.” 행 수는 실제 결과에 맞춰 바꾸세요. 받은 사람이 엑셀을 열자마자 무엇을 비교할지 알 수 있어요.</p><p>원래 조회한 열과 파일의 인코딩, 가져올 때 쓴 구분자를 따로 적어 두면 글자가 깨진 시점과 열이 합쳐진 시점을 구별할 수 있어요.</p><p>Microsoft와 Unicode 문서를 비교한 가이드예요. 이 예제는 Windows 기기의 CIM 조회나 Excel 가져오기를 이번에 직접 실행해 얻은 결과가 아니에요.</p></div></div></section>
 
 <section class="digest-closing">
-  <p class="digest-closing-copy">처음처럼 A열에 이름 세 개가 한꺼번에 보였는데 가져오기에서 쉼표를 선택하자 세 칸으로 갈라졌다면, 다시 받을 건 파일이 아니었어요. 다음에 파일을 보낼 때는 열 이름과 구분자를 알려 주는 한 줄도 같이 보내세요. 받은 파일을 수정하기 전에 Excel의 가져오기 미리보기에서 열 세 개와 한글 샘플을 확인하고 원래 행 수와 맞춰 보세요.</p>
+  <p class="digest-closing-copy">쉼표를 선택하자 미리보기에서 이름 세 개가 각자 제 칸을 찾았다면 동료에게 파일을 다시 받을 필요는 없어요. 다음번에 제가 파일을 보낼 때는 “쉼표로 나눈 세 열이 보이면 됩니다”라고 한 줄 적어 두려고요. 받는 쪽에서도 어디까지 잘 열렸는지 바로 알 수 있으니까요. 받은 파일을 수정하기 전에 Excel의 가져오기 미리보기에서 열 세 개와 한글 샘플을 확인하고 원래 행 수와 맞춰 보세요.</p>
 </section>
 
 <section class="digest-project-aid" aria-label="30초 요약">

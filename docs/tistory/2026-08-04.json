@@ -22,7 +22,7 @@
     "AI 보안",
     "DLP"
   ],
-  "meta_description": "거래처가 보낸 견적서를 Word Copilot으로 요약했더니 “추가 비용 없음”이라고 나와요. 원문 맨 아래에는 ‘설치비 별도’라고 적혀 있고요. 어디까지 믿고 팀에 전달해도 될까요? 가상의 견적서예요. 본문에는 ‘장비 100만 원’, 아래쪽에는 ‘설치비는 현장 확인 후 별도 산정’이…",
+  "meta_description": "가상의 장비 견적서를 Word Copilot으로 요약했더니 “추가 비용 없음”이라는 답이 돌아왔어요. 그런데 견적서 맨 아래엔 ‘설치비 별도’라고 쓰여 있습니다. 팀에 뭐라고 알려야 할까요? 가상의 견적서예요. 본문에는 ‘장비 100만 원’, 아래쪽에는 ‘설치비는 현장 확인 후 별도…",
   "key_summary": [
     "1. 숨은 Word 텍스트가 Copilot 문서 작업을 바꾸고 다음 문서로 이어질 수 있다는 연구 사례 공개",
     "직접 얻는 결과: 간접 프롬프트 인젝션이 문서 작업에서 생기는 경로와 한계를 구분하고, 자동 검색 제한·외부 문서 분리·변경 승인·출처 추적을 실제 문서 흐름에 적용할 우선순위를 잡을 수…"
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-04-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-04-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-04-adfit.html",
-  "source_sha256": "696519f9a3a83f2a06a86809688ec48ff3e3a9f993545925724ef30bd99c25ab",
-  "html_sha256": "f0f1998882f16890936359a811fa7841c8493b09b144788a17c1f57fd3a1a9f9",
-  "adfit_sha256": "5aad80b15aa92c47f6c207e49e554cd61b429c561b8f76f5af47df26f9e5da5d",
+  "source_sha256": "9a23e537da1708fbb15af593afca514c157117bcd7a44cad012be21a82aee9c0",
+  "html_sha256": "2c77b27f465398f6db19efe16f14b15a79f9e6cca1bc9e4a3dda37c5965d9782",
+  "adfit_sha256": "807b576e1a0c3de65dc825783fd638af90bfa9b72391ff3f9d26185e696adfd6",
   "image_assets": [
     {
       "kind": "cover",

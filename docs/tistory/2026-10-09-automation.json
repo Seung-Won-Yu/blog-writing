@@ -21,7 +21,7 @@
     "BEIR",
     "검색 평가"
   ],
-  "meta_description": "사내 챗봇에 출장 숙박비를 물었더니 3만 원이라고 해요. 규정은 지난달에 5만 원으로 바뀌었는데요. 새 문서를 올린 뒤에도 지난 금액만 답한다면 어디를 봐야 할까요? 검색 결과가 구 규정, 교통비, 식비, 새 규정 순서였다고 해 볼게요. 이 중 모델이 실제로 읽은 건 앞의 세…",
+  "meta_description": "출장 숙박비가 지난달에 5만 원으로 올랐는데 사내 챗봇은 아직도 3만 원이라고 답해요. 바뀐 규정까지 올려 뒀는데 예전 숫자는 어디서 끌고 온 걸까요? 검색 결과가 구 규정, 교통비, 식비, 새 규정 순서였다고 해 볼게요. 이 중 모델이 실제로 읽은 건 앞의 세…",
   "key_summary": [
     "1. RAG 검색은 임베딩만으로 충분할까: BM25·재순위화 선택 기준",
     "직접 얻는 결과: 후보 누락·순위 실패·전달 실패를 나눠 BM25·임베딩·재순위화의 도입과 생략을 결정한다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-10-09-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-09-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-09-automation-adfit.html",
-  "source_sha256": "714132143a2b26ca55bbb2a91776670c0120f4bef30b7f4dfb7ca75dca551ba3",
-  "html_sha256": "ee3d7f51e9b9c8250dea75497887e7e840ee98598ea4400f6dae62f6a3b0c3fc",
-  "adfit_sha256": "bcd053904455cb1de057300d9124b0deffd193099c02575986238c56136c96b6",
+  "source_sha256": "d2f8d440d1f0aa3765ab17a7e5174e324472f54068cc1eedc8b763242cce60d1",
+  "html_sha256": "d60bf19ebbbc9f815787e5f7ae6197eca615609385b97df669dfd1fbee4e61ab",
+  "adfit_sha256": "ea02fabc42a35cbf0920a7fe46a14a694dcf8dce0327dfad7b87ced79b266be0",
   "image_assets": [
     {
       "kind": "cover",

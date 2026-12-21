@@ -1,7 +1,7 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <p class="digest-kicker">2026. 8. 3 (월) · 약 10분</p>
-    <p class="digest-lead">프라이버시 프록시 장애는 평범한 HTTP 요청 하나가 어디에서 끊겼는지조차 바로 알기 어렵게 만든다. 클라이언트, 릴레이, 게이트웨이, 대상 서버가 각자 다른 정보를 보고, 요청 내용은 암호화되어 있기 때문이다. Cloudflare가 공개한 pvcli는 이 복잡한 경로를 curl과 비슷한 명령으로 재현하고 상세 로그까지 볼 수 있게 한다. 다만 명령이 짧아졌다고 OHTTP의 프라이버시 보장이 자동으로 생기는 것은 아니다. 어떤 서버가 IP를 보고 어떤 서버가 내용을 보는지, 그리고 쿠키나 인증 정보가 왜 별도 문제인지부터 확인해야 안전하게 테스트할 수 있다.</p>
+    <p class="digest-lead">같은 주소가 curl로는 잘 열리는데 OHTTP를 거치면 응답이 없다. 대상 서버에 요청이 도착하기는 했을까? 릴레이와 게이트웨이가 각자 보는 정보가 달라 한쪽 로그만으로는 답하기 어렵다. Cloudflare의 pvcli로 요청 한 건을 보내고 어느 구간까지 확인할 수 있는지 살펴보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-03/OHTTP-릴레이-게이트웨이-대표.webp" alt="릴레이가 IP 주소 표지만 보고 게이트웨이가 봉인된 요청의 내용만 여는 OHTTP 프라이버시 프록시 장면" width="1200" height="630" loading="eager"></figure>

@@ -6,6 +6,7 @@
     "JavaScript 날짜 하루 전 오류의 날짜와 시각 경계: 26일을 골랐는데 왜25일이 저장될까?"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-10-26",
   "publish_date": "2026-10-26",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "날짜 입력",
     "프런트엔드 오류"
   ],
-  "meta_description": "날짜 입력창에서 10월 26일을 골랐는데 저장된 값은 25일이다. JavaScript 날짜 하루 전 오류는 날짜만 필요한 값에 시각과 시간대 변환을 끼워 넣었을 때 생길 수 있다. 생일·마감일이라면… Date 파싱과 UTC 직렬화의 서로 다른 경계를 두 시간대에서 재현하고, 날짜 전용…",
+  "meta_description": "날짜 입력창에서 10월 26일을 골랐다. 서울에서는 그대로인데 로스앤젤레스에서 같은 화면을 열면 25일로 보인다. 출생 시각을 입력한 적도 없는데 생일이 왜 사는 곳에 따라 바뀔까? 자바스크립트에서… Date 파싱과 UTC 직렬화의 서로 다른 경계를 두 시간대에서 재현하고, 날짜 전용…",
   "key_summary": [
     "1. 날짜 전용 값과 순간을 구분하는 JavaScript 저장·표시 진단",
     "직접 얻는 결과: 원본·파싱·직렬화·표시를 나눠 오류가 생긴 경계를 찾고, 날짜 전용 문자열 보존과 특정 시각의 시간대 표시 중 맞는 수정 경로를 고를 수 있다."
@@ -30,12 +31,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: JavaScript 날짜 하루 전 오류 해결: UTC 변환 전에 나눌 두 값"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 13,
+  "estimated_read_minutes": 12,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -48,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-10-26-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-26-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-26-adfit.html",
-  "source_sha256": "b35de35f1f8a2ba4df3a8a41de9f35edfb2c9f5c6f171150481ab067244342d6",
-  "html_sha256": "68443d642ee44a66bd86c9d532ee579a3be4b17e200609f06e520d5e6a41ed7f",
-  "adfit_sha256": "a92580a01d4a56b436953aecd5b77c8c9d30fe60f2e346fa58003b84b39e54a2",
+  "source_sha256": "f2fbb569ecfac25d287925ffb212d7bc9e524da58cfaf38477b0f13ce4d484fc",
+  "html_sha256": "5d227111cdf3fcd60565f018a446313f6dcd4d1f534e7b588f4d778f7f841b70",
+  "adfit_sha256": "5e2b301e1432c4b4787b7f946d9e292cbb6133cac45f6901802e7017632aefa0",
   "image_assets": [
     {
       "kind": "cover",

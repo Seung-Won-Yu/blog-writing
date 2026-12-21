@@ -1,7 +1,7 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <p class="digest-kicker">2026. 8. 14 (금) · 약 8분</p>
-    <p class="digest-lead">도메인 인증서 경보 메일은 대개 갱신이나 백업 인증서 때문에 온다. 그래서 받은편지함에서 넘기기 쉽지만, 누군가가 내 도메인을 포함한 인증서를 새로 발급받았다면 확인을 늦출 이유도 없다. Cloudflare는 8월 13일 Certificate Transparency Monitoring을 정식 제공으로 바꾸면서, 자사가 대신 발급한 인증서는 경보에서 자동으로 걸러 준다고 밝혔다. 남는 경보는 ‘무조건 사고’가 아니라, 발급 주체·DNS 이름·유효 기간을 빠르게 대조할 목록이 된다.</p>
+    <p class="digest-lead">도메인 인증서가 새로 발급됐다는 메일이 왔다. 갱신 날짜는 아직 남았고 팀에서 신청했다는 사람도 없다. 백업 인증서가 추가된 걸까, 정말 모르는 인증서가 발급된 걸까? 메일 한 통에서 출발해 인증서 투명성 기록과 우리 팀의 발급 내역을 맞춰 보자. 같은 도메인이라도 운영팀이 직접 갱신하는 인증서가 있고 서비스 업체가 대신 관리하는 인증서도 있다. 담당자에게 물어볼 때는 “이거 맞나요?”라는 말만 쓰기보다 발급한 곳과 시각, 인증서에 함께 적힌 다른 도메인 이름도 챙겨 두면 확인이 빠르다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-14/CT-모니터링-대표.webp" alt="봉인된 TLS 인증서와 승인된 발급 기록을 대조하는 종이 콜라주 장면" width="1200" height="630" loading="eager"></figure>
@@ -25,6 +25,6 @@
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">CT 모니터링은 잘못 발급된 인증서를 막아 주는 장치가 아니라, 이미 공개 로그에 남은 발급 사실을 빨리 발견하게 하는 장치다. 그래서 경보를 켜는 일보다 더 중요한 것은 정상 발급의 소유자와 이름을 미리 정리하고, 낯선 항목이 나왔을 때 CA와 보안 담당자에게 넘길 증거를 남기는 일이다. Cloudflare를 쓰는 도메인이라면 Edge Certificates에서 알림을 켠 뒤, 새 경보 하나를 열어 발급자·DNS 이름·기간을 팀의 정상 발급 목록과 대조해 보자.</p>
+  <p class="digest-closing-copy">다음 알림을 열었을 때 가장 먼저 찾게 될 자료는 지난번에 확인한 발급자와 도메인 목록이다. 평소 쓰는 백업 인증서까지 적어 두면 처음 보는 조합이 눈에 띈다. 설명되지 않는 기록은 발급 시각과 대상 이름을 함께 남겨 담당자에게 확인하자. Cloudflare를 쓰는 도메인이라면 Edge Certificates에서 알림을 켠 뒤, 새 경보 하나를 열어 발급자·DNS 이름·기간을 팀의 정상 발급 목록과 대조해 보자.</p>
 </section>
 </article>

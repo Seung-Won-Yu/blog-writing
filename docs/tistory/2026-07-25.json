@@ -21,7 +21,7 @@
     "FinOps",
     "GitHub Enterprise"
   ],
-  "meta_description": "“개발팀에 월 30달러 한도를 걸었는데 왜 다른 팀 몫까지 쓰고 있죠?” GitHub Copilot 예산을 설정할 때 ‘팀에 30달러’라는 말에는 세 가지 뜻이 숨어 있어요. 여기서는 GitHub Enterprise Cloud에서 Copilot Business나 Enterprise를…",
+  "meta_description": "“팀 예산을 30달러로 설정했는데 왜 다른 팀이 쓸 크레딧까지 줄었죠?” Copilot 예산 화면을 열기 전에 회의에서 나온 ‘30달러’가 누구 몫이었는지 짚어 볼게요. 여기서는 GitHub Enterprise Cloud에서 Copilot Business나 Enterprise를…",
   "key_summary": [
     "1. GitHub, 비용센터 화면에서 Copilot AI 크레딧 풀 관리 지원",
     "직접 얻는 결과: AI 크레딧 풀 한도와 비용센터 예산의 차이, 자동 한도가 계산되는 조건, 설정 전 확인할 배정 규칙을 이해한다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-25-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-25-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-25-adfit.html",
-  "source_sha256": "dd96af2d29add34841532bc29b9f7e9d9bbd8de5b47040c912108507ab99054b",
-  "html_sha256": "5827a130931ebe9409cb945f23b18ddc221300f061006e2f02a1972fe245dc59",
-  "adfit_sha256": "eca71194becd0f28cadcebed70a4c17377192afd27d3d4e1136739b92d469fc5",
+  "source_sha256": "d1342c039b42166418c73df9014a2d17b4ef309d270b47805e0b0b13472eb28d",
+  "html_sha256": "9be695dc6b47b0e67bb6662d461ff86425baaf8f169901680afa733d47826294",
+  "adfit_sha256": "cf1314ce1582d30b33e2867b34b45058690a9ec3b346d826f6e79caca2ba3e19",
   "image_assets": [
     {
       "kind": "cover",

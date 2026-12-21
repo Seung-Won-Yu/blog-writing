@@ -37,7 +37,7 @@
             <div class="tt_article_useless_p_margin contents_style">
   <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <p class="digest-lead">업무용 SaaS 상태 페이지가 초록색으로 바뀌고 로그인도 다시 된다. 그런데 장애 중 접수된 주문 하나는 사라졌고, 다른 요청은 두 번 처리됐다. 화면이 열린 시점과 업무가 복구된 시점은 같지 않다. 장애 시간대를 고정하고 접수 기록·비동기 큐·처리 결과·다운스트림을 같은 작업 식별자로 맞춰야 복구 완료를 말할 수 있다.</p>
+    <p class="digest-lead">서비스 상태 페이지가 초록색으로 바뀌었다. 로그인도 된다. 그런데 장애 중에 받은 주문을 찾아보니 하나는 사라졌고 다른 하나는 두 번 처리됐다. 지금 고객에게 복구가 끝났다고 알려도 될까? 접수 시각을 기준으로 주문 두 건을 다시 따라가 보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="../tistory/assets/2026-09-28/SaaS-%EC%9E%A5%EC%95%A0%EB%B3%B5%EA%B5%AC-%EC%B2%98%EB%A6%AC%EB%8C%80%EA%B8%B0-%EB%8C%80%ED%91%9C.webp" alt="SaaS 로그인 정상화만으로는 장애 시간대의 큐·예약 작업·중복 처리가 복구됐다고 판단할 수 없다 — 정상 상태등 뒤의 처리 대기 트레이" width="1200" height="630" loading="eager"></figure>
@@ -68,7 +68,7 @@
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">SaaS 제공자의 상태 페이지는 외부 서비스가 응답한다는 신호이지, 우리 업무가 모두 처리됐다는 증명은 아니다. 복구의 끝은 장애 시간대에 기대했던 작업을 목록으로 만들고, 누락·중복·순서 역전·다운스트림 불일치를 조정한 뒤 새 요청이 정상 경로로 흐르는지 확인하는 지점이다. 평소에 작업 식별자와 대기열 보존, 제한 재시도, 수동 처리 경로를 준비해 두면 다음 장애에서 ‘로그인은 된다’와 ‘업무가 끝났다’를 구분할 수 있다. 최근 사용하는 SaaS 통합 하나를 골라 장애 시간대·작업 식별자·큐 위치·다운스트림 대조 기준·재개 승인자를 한 줄씩 적는다.</p>
+  <p class="digest-closing-copy">고객이 알고 싶은 건 자신의 주문이 접수됐는지, 결제는 한 번만 됐는지다. 장애가 난 시간대의 주문번호를 들고 접수 기록과 처리 결과를 맞춰 보자. 결과를 찾지 못한 주문과 두 번 처리된 주문은 대응 방법부터 서로 다르다. 최근 사용하는 SaaS 통합 하나를 골라 장애 시간대·작업 식별자·큐 위치·다운스트림 대조 기준·재개 승인자를 한 줄씩 적는다.</p>
 </section>
 </article>
 

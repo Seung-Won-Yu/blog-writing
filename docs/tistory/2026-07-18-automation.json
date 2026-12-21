@@ -20,7 +20,7 @@
     "테스트 자동화",
     "반복 작업"
   ],
-  "meta_description": "화면에 버튼이 딱 하나 있는데, Playwright는 찾은 버튼이 0개라고 했어요. 사람이 보면 누를 곳이 뻔한데 뭐가 달랐을까요? 클릭 한 번을 자동화하면서 어떤 결과까지 확인해야 다음 일로 넘어갈 수 있는지 살펴봅니다.",
+  "meta_description": "화면에 누를 버튼이 딱 하나 보이는데 Playwright는 0개를 찾았다고 합니다. 버튼을 못 찾는 이유를 알아내고 나니 이번에는 한 번만 등록할 일이 두 줄로 늘었어요. 클릭 한 번을 자동화하면서 어떤 결과까지 확인해야 다음 일로 넘어갈 수 있는지 살펴봅니다.",
   "key_summary": [
     "1. Playwright 1.61.1로 로컬 점검 목록 한 건을 등록하고 결과를 확인한 실험"
   ],
@@ -44,9 +44,9 @@
   "before_ad_html": "docs/tistory/2026-07-18-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-18-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-18-automation-adfit.html",
-  "source_sha256": "cbb003bea1d49d45b0f3fefcbd9b660654f68828691ac9e6994e9fe2ac830dc6",
-  "html_sha256": "074bf229c9434ef9946ad1c6f6e76eee34629444060333608719f79c98557258",
-  "adfit_sha256": "53f554c7222539b0eddba4ded902f57e7f2e1a2e532d245439c6aa4ad5167330",
+  "source_sha256": "be8c609123c7f6e1fbaa84cd6da48c8c7ce339ff40bc4d128120bc26abf31343",
+  "html_sha256": "dfc3993e53953172e065d0dd1b792172c50dffc9c8d78ef9a2ddd2bc126d02be",
+  "adfit_sha256": "bf3766efc33092b0face8c847f50a32b1f3ab4b352d0504a7dab5f68a078511e",
   "image_assets": [
     {
       "kind": "cover",

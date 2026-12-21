@@ -22,7 +22,7 @@
     "압축 풀기",
     "JPEG 재압축"
   ],
-  "meta_description": "메일에 사진을 첨부하려고 ZIP으로 압축했는데 오히려 파일이 커졌어요. 압축을 잘못한 걸까요? 사진이 JPEG라면 한 번 더 압축해도 거의 줄지 않을 수 있어요. 암호도 안 걸고 파일도 하나만 넣었는데 118바이트가 늘었어요. 두 번째 ZIP은 똑같은 파일을 넣었는데 15…",
+  "meta_description": "여행 사진 스무 장을 메일 한 통에 보내려고 ZIP으로 묶었어요. 그런데 첨부하려고 보니 사진을 전부 더한 것보다 파일이 더 큽니다. 분명 압축을 눌렀는데 왜 늘었을까요? 암호도 안 걸고 파일도 하나만 넣었는데 118바이트가 늘었어요. 두 번째 ZIP은 똑같은 파일을 넣었는데 15…",
   "key_summary": [
     "1. ZIP이 반복을 짧게 적고 같은 바이트를 되살리는 원리",
     "직접 얻는 결과: 반복 구간을 참조로 바꾸고 자주 나오는 값을 짧게 기록하는 무손실 압축 원리, 역복원 과정, JPEG 재압축의 한계를 이해한다."
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-29-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-29-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-29-adfit.html",
-  "source_sha256": "10a4b72c871113be364a4cb9c634e740c7793f17e1f50cf673befe31618c9b5b",
-  "html_sha256": "60f4183ddbd016afae967d8fb41eb8ee102ca51b4eceb2a179667ba33d86fbe0",
-  "adfit_sha256": "090f19e47640cc85665ad2b6c614c2d0f6b35ba2041df398c0d27a7aca3338b4",
+  "source_sha256": "7387059308e37598c8325dd167fcc3c83c893e925b7491d51b398f2c6149107d",
+  "html_sha256": "0d4046843620d48d1de720aef05e72e37a03dde9b455d4a777c77a6308daa9af",
+  "adfit_sha256": "ed4f6da37d2bdbe2451f947dc54eb96c2b29082544ecf0890441e628697c5072",
   "image_assets": [
     {
       "kind": "cover",

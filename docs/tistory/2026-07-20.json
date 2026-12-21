@@ -6,6 +6,7 @@
     "Google Workspace 관리형 Windows 로그인에 FIDO2 보안 키를 두 번째 인증 수단으로 더하는 흐름:…"
   ],
   "category": "데일리IT뉴스",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-07-20",
   "publish_date": "2026-07-20",
   "content_type": "daily_news",
@@ -20,7 +21,7 @@
     "2단계 인증",
     "GCPW"
   ],
-  "meta_description": "회사 Windows PC에서 로그인할 때마다 휴대전화 알림을 확인하는 흐름은 익숙하지만, 현장이나 공유 공간에서는 그 한 단계가 자주 막힙니다. Google은 GCPW(Google Credential… Google은 GCPW에서 FIDO2 호환 물리 보안 키와 근처 블루투스 휴대전화의…",
+  "meta_description": "휴대전화를 두고 출근한 날, 회사 PC에서 로그인 알림을 승인하라고 합니다. 미리 등록해 둔 보안 키가 있다면 이 단계에서 쓸 수 있을까요? Google 계정으로 Windows에 로그인하는 GCPW… Google은 GCPW에서 FIDO2 호환 물리 보안 키와 근처 블루투스 휴대전화의…",
   "key_summary": [
     "1. Google Credential Provider for Windows, FIDO2 물리 보안 키를 두 번째 인증 수단으로 지원",
     "직접 얻는 결과: FIDO2 키는 이번 기능에서 비밀번호를 없애는 단독 로그인 수단이 아니라 GCPW의 두 번째 인증 선택지입니다. 키 등록, 2단계 인증 정책, 예비 수단과 실제 Wind…"
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 데일리IT뉴스로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서"
   ],
@@ -45,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-20-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-20-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-20-adfit.html",
-  "source_sha256": "9c1b968751bc4a232da931c2831ee27d7e76e5711d4fe3d702baea0859949a6e",
-  "html_sha256": "c93e3075f0d6beb8c75838dc15e38e9855b9b3b2c79b4dc726833b20d4204ef6",
-  "adfit_sha256": "e3489e3ea084b219614d630dc012a567c9f96519b0c0611e71026e42b4be4d1a",
+  "source_sha256": "616280c9f7ccf5d27bac0d6aedc1541dc6567cf2186c70ca4e419767fc842be1",
+  "html_sha256": "17dbbbc62b34b9d39bd66547455c05c10086bee0c28a76b195b7e61140d6f0b5",
+  "adfit_sha256": "e24b9705bc392224bbe302af2c8aebaef89d569a547d8411301af76b742a2683",
   "image_assets": [
     {
       "kind": "cover",

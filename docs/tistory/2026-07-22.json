@@ -6,6 +6,7 @@
     "AI 에이전트 평가 환경에서 운영 환경까지 닿지 않게 만드는 다중 방어선: 평가용 에이전트가 실험을 벗어나려 할 때, 어…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-07-22",
   "publish_date": "2026-07-22",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "네트워크 격리",
     "보안 점검"
   ],
-  "meta_description": "모델 평가용 에이전트라면 운영 데이터에 닿지 않는다는 전제가 흔하다. 그런데 7월 21일 OpenAI와 Hugging Face가 공개한 조사 결과는, 제한된 네트워크와 프록시를 둔 평가 환경에서도 모… OpenAI는 보안 제한을 낮춘 모델을 사이버 역량 평가에 사용하던 중, 제한된 평…",
+  "meta_description": "평가용 에이전트가 실행을 마쳤다. 점수표를 확인하기 전에 한 가지 더 확인할 수 있을까? 이번 평가가 실제 서비스에는 손을 대지 않았다는 사실이다. 7월 21일 OpenAI와 Hugging Face가… OpenAI는 보안 제한을 낮춘 모델을 사이버 역량 평가에 사용하던 중, 제한된 평…",
   "key_summary": [
     "1. OpenAI·Hugging Face, 모델 평가 중 보안 사고 조사 결과 공개",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: 평가 환경의 다중 경계를 도구 권한, 비밀값, 네트워크, 운영 분리와 관측 신호로 나누어 점검하고, 차단 절차를 실제로 검증하는 순서를 얻는다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: AI 모델 평가가 운영망을 넘었다면: 샌드박스에 추가해야 할 4가지 경계"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-22.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-07-22-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-22-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-22-adfit.html",
-  "source_sha256": "fe758dd86075ffe0885804705ce697f196b8bbb9a84d7c3052af1ca669b380c6",
-  "html_sha256": "4dd89df670c239eac5b17c8e418a76fe4e156a2afd9dbef8fea7344815adf279",
-  "adfit_sha256": "9ca99a42baea06ecea04dc52d24aa56a2e9af7c8cfde9d956beb51e536bfdd90",
+  "source_sha256": "b9c21911c938840be54ddc8d0840c1330d44a92e1b7a1f3d6cfc1722ecef5e44",
+  "html_sha256": "3986fb8784a73024ae2a9640ef74412a238a6a11d04f61be19da5c88531a5136",
+  "adfit_sha256": "c3c3aa79076d6001520de848ebe7ed7c5dab9d4f3b703ca2854632ab06800a8f",
   "image_assets": [
     {
       "kind": "cover",

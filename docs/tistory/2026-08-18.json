@@ -22,7 +22,7 @@
     "JsonValue",
     "Java API"
   ],
-  "meta_description": "서버가 보낸 JSON 한 줄에서 이름과 회원 등급만 읽고 싶어요. 이 작은 도구에도 Jackson을 넣어야 할까요? 같은 응답을 읽더라도 한 번 쓰는 점검 도구와 매일 운영하는 서비스가 어떤 선택을 할지 비교해 봅니다.",
+  "meta_description": "회원 이름과 등급 두 칸만 읽으면 되는데 이 작은 Java 도구에도 Jackson을 붙여야 할까요? 응답에서 숫자 3을 찾아 따옴표로 감싸 보니 고민할 게 하나 더 생겼습니다. 같은 응답을 읽더라도 한 번 쓰는 점검 도구와 매일 운영하는 서비스가 어떤 선택을 할지 비교해 봅니다.",
   "key_summary": [
     "1. JDK 28에 Simple JSON API가 들어간다",
     "직접 얻는 결과: JDK 28 Simple JSON API의 사용 범위와 엄격한 파싱 규칙을 이해하고, Jackson 같은 외부 라이브러리가 필요한 시점을 구분할 수 있다."
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-18-adfit.html",
-  "source_sha256": "87647b5a3ecf6731bdd259e18f2c8edf1dc8793de5151fb0c23eb3befb91879f",
-  "html_sha256": "fd253bba462249c1408dca7cbbce803ec0a45085dd73516b341f25bd6e2b9172",
-  "adfit_sha256": "0de99eb8124afdea2c43fbb6c72da235a7a12b3840b006304e5695dffc502a63",
+  "source_sha256": "e4346c5900f54b901af7554ea264b97ecf519637b1ed57a9371d8d6bc3f33717",
+  "html_sha256": "97769fe1f4f435788257ab62a3c575f35cc8f7cf95edf5641c0884756d4edd8a",
+  "adfit_sha256": "592479575293e6ae188954e4bd0bab21cbe9b07abea7ce850f4d3bebecf5c7d6",
   "image_assets": [
     {
       "kind": "cover",

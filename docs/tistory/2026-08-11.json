@@ -6,6 +6,7 @@
     "배송 라벨 한 장에서 여러 브랜드의 고객 통지 봉투로 흔적이 퍼지는 물류 작업대: 한 번의 물류사 침해가 왜 서로 다른…"
   ],
   "category": "최신 IT·개발 소식",
+  "tistory_category": "생활 정보",
   "draft_id": "2026-08-11",
   "publish_date": "2026-08-11",
   "content_type": "daily_news",
@@ -21,22 +22,23 @@
     "개인정보 보호",
     "제3자 위험"
   ],
-  "meta_description": "온라인 쇼핑몰에서 물건을 산 뒤 처음 보는 물류회사 이름으로 개인정보 유출 안내를 받는다면 당황하기 쉽다. 판매사에 입력한 이름·주소·전화번호가 주문 처리 과정에서 물류 파트너에게 전달되기 때문이다.… CEVA Logistics의 유럽 계약물류 시스템 침해가 여러 기업의 고객 통지로…",
+  "meta_description": "주문한 곳은 늘 쓰던 쇼핑몰인데 개인정보 유출 안내에는 처음 듣는 물류회사 이름이 적혀 있다. 택배 상자에서조차 본 적 없는 회사가 내 배송 정보를 어떻게 알았을까? CEVA Logistics 사례를… CEVA Logistics의 유럽 계약물류 시스템 침해가 여러 기업의 고객 통지로…",
   "key_summary": [
     "1. CEVA 물류 데이터 유출, 은행·유통·Steam 고객 통지로 확산",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "직접 얻는 결과: CEVA 침해가 여러 브랜드로 번진 데이터 경로와 현재까지 확인된 범위를 이해하고, 통지 메일을 받은 개인과 위탁사를 쓰는 기업이 각각 먼저 확인할 일을 구분할 수 있다."
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 생활 정보",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: CEVA 데이터 유출: 배송 정보는 어떻게 은행·유통·Steam으로 번졌나"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 11,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-08-11.json",
@@ -45,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-11-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-11-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-11-adfit.html",
-  "source_sha256": "c22663f50eca933f642bbce943b954ad50cadd8237ea2efc32dc1f594d7d0ea0",
-  "html_sha256": "cf65cd1931a3ab540a89d324e3df269a773d2af45d172f7f56b94ccc1a48617c",
-  "adfit_sha256": "93dbdcca64f65135da05821644f760e4fd70a7734323b124174490c0921dbfcb",
+  "source_sha256": "970ff505b062996e32cf9f428aa070e9a242408e96e215ad91b1354206e67baf",
+  "html_sha256": "a17fb471a4a9ed1b51ef63a952bc04737835161d2bf9acd2035b5a79fd80ffe6",
+  "adfit_sha256": "5a8b6f47d4adfaf1cb5253e49bb26c0439b5d857498f238d05a738b93ee5c3b9",
   "image_assets": [
     {
       "kind": "cover",

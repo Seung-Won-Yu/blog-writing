@@ -22,7 +22,7 @@
     "GitHub Copilot",
     "개발 자동화 보안"
   ],
-  "meta_description": "사내 대시보드에 CSV 다운로드 버튼 하나를 부탁했어요. AI 코딩 에이전트가 올린 변경을 보니 파일은 잘 내려받아져요. 그런데 배포 설정까지 바뀌어 있네요. 연습용 화면에는 상품명과 재고 수량이 세 줄 있어요. 화면의 목록을 그대로 파일로 저장하면 끝나는 요청이에요.…",
+  "meta_description": "사내 대시보드에 CSV 다운로드 버튼을 달아 달라고 했어요. 버튼은 잘 작동합니다. 그런데 AI가 올린 변경 목록을 보니 권한 설정까지 바뀌었네요. 이대로 승인해도 될까요? 연습용 화면에는 상품명과 재고 수량이 세 줄 있어요. 화면의 목록을 그대로 파일로 저장하면 끝나는 요청이에요.…",
   "key_summary": [
     "1. AI 코딩 에이전트가 만든 앱, 의존성과 권한을 추적하지 못하면 프로덕션 위험으로 이어진다",
     "직접 얻는 결과: 에이전트가 만든 변경을 패키지 출처, 네트워크 허용 목록, 작업별 최소 권한, 사람의 배포 승인으로 나눠 확인하고 프로토타입이 운영 서비스가 되기 전에 통제 지점을 만들…"
@@ -37,7 +37,7 @@
     "추천 제목: AI 코딩 에이전트 보안: 패키지·권한·배포 전 확인할 4가지"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 9,
+  "estimated_read_minutes": 8,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-10-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-10-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-10-adfit.html",
-  "source_sha256": "8931de44e09ceb557656dc489a7ec7440a6063fb96a29f2c76e775c75e308982",
-  "html_sha256": "a0acf03dbb2d9bac2f37b238f73faed174d2b18855859f5a2e312b05406e2918",
-  "adfit_sha256": "350740ebbbab5f3fd06b85a7c625d85142ac20b9805318433495d5bf43f438eb",
+  "source_sha256": "39291713b8d7a3b98e10898f784eced0490193e854ff5a555fea58bd9de22682",
+  "html_sha256": "0375df2b456102adab088a2f05fd83b79f072b49b1e73ddb4039cddd6a4e2f70",
+  "adfit_sha256": "53ce50acb602c8878a46ed6b66e2f1af0f6cc4cae620a6af9663185944e84a69",
   "image_assets": [
     {
       "kind": "cover",

@@ -6,6 +6,7 @@
     "WordPress 보안 패치와 Cloudflare WAF의 서로 다른 방어 층: WAF가 막아 주는데도 왜 WordPre…"
   ],
   "category": "데일리IT뉴스",
+  "tistory_category": "데일리IT뉴스",
   "draft_id": "2026-07-18",
   "publish_date": "2026-07-18",
   "content_type": "daily_news",
@@ -19,22 +20,22 @@
     "WAF",
     "웹사이트 보안"
   ],
-  "meta_description": "사이트는 평소처럼 열리는데, 관리 화면의 업데이트 알림 하나가 늦은 밤에는 꽤 다른 의미가 된다. 7월 17일 공개된 WordPress 7.0.2는 보안 수정이 포함된 릴리스이고, Cloudflare… Cloudflare는 WordPress 보안팀과 협력해 두 건의 고위험 취약점에 대…",
+  "meta_description": "밤늦게 WordPress 관리 화면에 보안 업데이트 알림이 떴다. Cloudflare 쪽에서는 이미 방화벽 규칙을 배포했다는데, 내 사이트에서 할 일이 또 남았을까? 7월 17일 공개된 WordPre… Cloudflare는 WordPress 보안팀과 협력해 두 건의 고위험 취약점에 대…",
   "key_summary": [
-    "1. Cloudflare, WordPress 고위험 취약점 두 건에 WAF 규칙 배포…WordPress 7.0.2 보안 릴리스",
-    "각 소식의 핵심을 확인한 뒤 궁금한 내용은 원문에서 이어서 살펴보세요."
+    "1. Cloudflare, WordPress 고위험 취약점 두 건에 WAF 규칙 배포…WordPress 7.0.2 보안 릴리스"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 최신 IT·개발 소식로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: WordPress 7.0.2 보안 업데이트: Cloudflare WAF가 있어도 패치해야 하는 이유"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 9,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-07-18.json",
@@ -43,9 +44,9 @@
   "before_ad_html": "docs/tistory/2026-07-18-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-18-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-18-adfit.html",
-  "source_sha256": "5573b8577c8d9528fe7527bb3e4cfcccfa9cf78eb18fd225f34e6643d730441a",
-  "html_sha256": "c565e48f77ce0aa15510d0ccf3a4361db3adece3118dd4b1cccd8b72c9289c17",
-  "adfit_sha256": "578d300fc53f53235459dcc974ef7e69ce850b2d16c5ad4e8b24880ffef96d80",
+  "source_sha256": "be00ef1fa4d029711f1db05a7a9aafad94d38325776101d48713ec47f2573414",
+  "html_sha256": "915f86bbf1accac89ea7f7ba54f3b2410f761ffcdaaedcab5d4ec4aa72a7977e",
+  "adfit_sha256": "649c3888fb5362016f967d9f1bfea8bb5e7952a0307006daf93126453583eea3",
   "image_assets": [
     {
       "kind": "cover",

@@ -6,6 +6,7 @@
     "OOMKilled 해결에서 컨테이너 한도와 노드 부족을 구분하는 판단: 노드에 빈칸이 남았는데 작은 컨테이너만 꽉 찬 장면"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-10-12",
   "publish_date": "2026-10-12",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "cgroup v2",
     "Pod 퇴거"
   ],
-  "meta_description": "Pod가 재시작했는데 지금 메모리 그래프는 낮다. OOMKilled 해결을 위해 limit부터 두 배로 올리면 될까? 먼저 컨테이너 한도 초과와 노드 전체 메모리 부족을 나누고, Evicted 상태도… 최근 cgroup v2 공식 설명을 단서로 컨테이너 한도·노드 OOM·Pod 퇴거를…",
+  "meta_description": "자리를 비운 사이에 Pod가 재시작했다. 종료 이유에는 OOMKilled라고 적혀 있는데 지금 메모리 그래프는 한참 아래에 있다. 한도를 두 배로 올려야 할까? 방금 올라온 컨테이너의 그래프를 잠시… 최근 cgroup v2 공식 설명을 단서로 컨테이너 한도·노드 OOM·Pod 퇴거를…",
   "key_summary": [
     "1. Kubernetes cgroup v2 설명으로 확인하는 메모리 종료의 경계",
     "직접 얻는 결과: 컨테이너 한도, 노드 전체 부족, Pod 퇴거의 근거를 종료 시각으로 묶고 서로 다른 수정과 되돌리기 기준을 선택할 수 있다."
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: OOMKilled 해결: 메모리 limit을 올리기 전에 구분할 세 가지"
   ],
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-10-12-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-12-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-12-adfit.html",
-  "source_sha256": "cf5ce51df3562395cbb344a79c7b6448548f871ac3224beaf88902d638119fe6",
-  "html_sha256": "de48c6a5c56638a5fc1e3e9d91688e2b93521ea399e6a2ee060cbc23c5afba0a",
-  "adfit_sha256": "10b297a820b5b8f59b0bab65dad19bfbb8db9a44775c5eba0eb67fe1a7f904f6",
+  "source_sha256": "7f8569e65065fd00bf18e40ffbbf6fcef745e776f2f5724c5f66a1b2e216196a",
+  "html_sha256": "826963a52fa6f6a851c9a4960f8315703baacbac38ec58be54b8d7499c106940",
+  "adfit_sha256": "f7ad699a4c0bd738f48fd343144e2738033a61b98782719f6c9c4e71e01119ef",
   "image_assets": [
     {
       "kind": "cover",

@@ -9,6 +9,6 @@ rg -n &quot;using:[[:space:]]*[&#x27;\&quot;]node(20|24)[&#x27;\&quot;]&quot; --
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">Node 20 종료는 워크플로 안에서 <code>node-version: 20</code>을 전부 지우라는 뜻이 아니다. 바뀐 것은 JavaScript 액션을 구동하는 러너 내장 런타임이다. 액션 사용자는 <code>uses:</code> 버전을, 제작자는 <code>action.yml</code>과 배포 번들을, 셀프 호스티드 운영자는 러너·운영체제·내장 런타임을 확인해야 한다. 세 층을 구분하면 애플리케이션 테스트 버전까지 성급히 바꾸지 않고 실패 지점을 좁힐 수 있다. 실패한 작업 하나에서 <code>uses:</code> 목록과 첫 오류 경로를 대조해 액션 버전·액션 번들·러너 환경 중 어느 층의 문제인지 표시한다.</p>
+  <p class="digest-closing-copy">오류 한 줄 때문에 저장소에 있는 20을 전부 24로 바꾸면 앱이 지원해야 할 버전까지 바뀔 수 있다. 첫 오류가 난 경로와 그때 실행한 액션 이름을 맞춰 보자. 러너가 액션을 시작하기도 전에 멈췄다면 앱 테스트는 아직 시작되지 않은 셈이다. 실패한 작업 하나에서 <code>uses:</code> 목록과 첫 오류 경로를 대조해 액션 버전·액션 번들·러너 환경 중 어느 층의 문제인지 표시한다.</p>
 </section>
 </div>

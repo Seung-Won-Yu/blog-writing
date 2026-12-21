@@ -6,6 +6,7 @@
     "Durable Objects 백그라운드 작업의 연결 종료·유휴 제거·재시작 복구 경계: 연결이 떨어진 보고서 작업 장치…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/궁금한 IT 원리",
   "draft_id": "2026-10-07",
   "publish_date": "2026-10-07",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "작업 복구",
     "멱등성"
   ],
-  "meta_description": "보고서 생성을 눌러 두고 창을 닫았는데 완료 기록이 남지 않는다. Durable Objects에서는 10월 1일 변경으로 일부 대기 작업이 사용자의 연결 종료 뒤에도 객체를 유지한다. 다만 오래 살아… Cloudflare는 일부 대기 작업이 연결된 클라이언트 없이도 Durable Ob…",
+  "meta_description": "보고서 생성을 눌렀다가 브라우저 창을 닫았다. 다시 접속했더니 완성된 파일도, 실패했다는 표시도 없다. 연결이 끊기는 순간 보고서 작업까지 같이 사라진 걸까? Cloudflare Durable Obj… Cloudflare는 일부 대기 작업이 연결된 클라이언트 없이도 Durable Ob…",
   "key_summary": [
     "1. Durable Objects, 연결 종료 뒤 대기 작업의 유휴 제거 보호 확대",
     "직접 얻는 결과: 호환성 날짜와 보호 대상 작업을 대조하고, 연결 종료와 재시작을 따로 시험해 유지·복구·중복 처리의 책임을 구분할 수 있다."
@@ -31,7 +32,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/궁금한 IT 원리",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Durable Objects 백그라운드 작업: 연결 종료 뒤 바뀐 유지 조건"
   ],
@@ -49,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-10-07-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-07-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-07-adfit.html",
-  "source_sha256": "d43307268bac44a32bf438e16b96a023d9182a6d1a7761eaec7462e96984df58",
-  "html_sha256": "3309222dafdaf4f2150158884473dae373f257dd66fca11c35dfc44f923d15ac",
-  "adfit_sha256": "3eaad1665c47272b2ea111e12b682a0e40266ad47e9a642f8e6149e4744b64ba",
+  "source_sha256": "73c068e5a6fb3caeecde3810b71bc50cf615d689821477184373973080f2dc3a",
+  "html_sha256": "d2f9fcee53403e7f339903b5739a20d6441fd040f44e3aec5e7c4a413d52f59e",
+  "adfit_sha256": "01ad3d31ed4e91e0d7fee2dd42485caa15c5122390b1fc8413888590df9b2fe8",
   "image_assets": [
     {
       "kind": "cover",

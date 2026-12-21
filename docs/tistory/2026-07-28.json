@@ -21,7 +21,7 @@
     "AI 활용",
     "업무 분담"
   ],
-  "meta_description": "월요일 아침, 영업팀에서 “이번 달 재구매율 좀 뽑아 주세요” 대신 SQL 한 장을 보냈어요. “AI랑 여기까지 해 봤는데, 이 숫자를 회의에서 써도 될까요?” “재구매한 사람을 어떻게 셌어요?” 질문은 하나인데 답은 두 개가 나올 수 있어요. 예시를 풀기 전에, 이런…",
+  "meta_description": "월요일 아침, 영업팀에서 재구매율을 뽑아 달라는 대신 SQL을 보내 왔어요. “AI랑 여기까지 해 봤는데 이 숫자를 회의에서 써도 될까요?” “재구매한 사람을 어떻게 셌어요?” 질문은 하나인데 답은 두 개가 나올 수 있어요. 예시를 풀기 전에, 이런…",
   "key_summary": [
     "1. OpenAI 연구: 업무 메시지의 직무 간 이동이 역할 분담을 바꾸고 있다",
     "직접 얻는 결과: 직무 간 업무 이동이라는 연구 결과를 과장 없이 해석하고, 현업 담당자·AI·전문가 사이의 초안과 검토 경계를 설계하는 기준을 얻을 수 있다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-28-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-28-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-28-adfit.html",
-  "source_sha256": "d5b6b059b729bf665417742d9a4d7e115acbe57badd246c5238b676753f0c975",
-  "html_sha256": "69c06f7a95f628710d3ecd24de1249f779cb6ce39a056331b01876cdd6939e8e",
-  "adfit_sha256": "c8ac86dc96e320b95aba48c4e417d1360f89097e0893f42ed6beccad75c96736",
+  "source_sha256": "e18b0328e392e4677b7cb000817b1bcd056317d63b365cc3ae86fc527af40cf5",
+  "html_sha256": "bfabfc3d4507d93e4316a3203ecfe6792cb9ced343d83ed3616c1968d8964e80",
+  "adfit_sha256": "ee08f06728ab3e1b7f1d898f20c42f7def41d952ba16b9718b1c9dc204fa9b0e",
   "image_assets": [
     {
       "kind": "cover",

@@ -1,7 +1,7 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <p class="digest-kicker">2026. 8. 3 (월) · 약 10분</p>
-    <p class="digest-lead">프라이버시 프록시 장애는 평범한 HTTP 요청 하나가 어디에서 끊겼는지조차 바로 알기 어렵게 만든다. 클라이언트, 릴레이, 게이트웨이, 대상 서버가 각자 다른 정보를 보고, 요청 내용은 암호화되어 있기 때문이다. Cloudflare가 공개한 pvcli는 이 복잡한 경로를 curl과 비슷한 명령으로 재현하고 상세 로그까지 볼 수 있게 한다. 다만 명령이 짧아졌다고 OHTTP의 프라이버시 보장이 자동으로 생기는 것은 아니다. 어떤 서버가 IP를 보고 어떤 서버가 내용을 보는지, 그리고 쿠키나 인증 정보가 왜 별도 문제인지부터 확인해야 안전하게 테스트할 수 있다.</p>
+    <p class="digest-lead">같은 주소가 curl로는 잘 열리는데 OHTTP를 거치면 응답이 없다. 대상 서버에 요청이 도착하기는 했을까? 릴레이와 게이트웨이가 각자 보는 정보가 달라 한쪽 로그만으로는 답하기 어렵다. Cloudflare의 pvcli로 요청 한 건을 보내고 어느 구간까지 확인할 수 있는지 살펴보자.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-03/OHTTP-릴레이-게이트웨이-대표.webp" alt="릴레이가 IP 주소 표지만 보고 게이트웨이가 봉인된 요청의 내용만 여는 OHTTP 프라이버시 프록시 장면" width="1200" height="630" loading="eager"></figure>
@@ -36,6 +36,6 @@ pvcli --ohttp \
 </section>
 
   <section class="digest-closing">
-  <p class="digest-closing-copy">pvcli의 가치는 OHTTP를 일반 프록시처럼 보이게 만드는 데 있지 않다. 릴레이와 게이트웨이를 나눈 설계, 요청마다 새 암호화 문맥이 필요한 이유, 로그에 무엇을 남기면 안 되는지를 실제 명령과 함께 확인하게 하는 데 있다. 먼저 공개 echo 대상에서 경로와 응답을 검증하고, 그 다음에만 조직의 릴레이·게이트웨이 조합으로 범위를 좁히자. 프라이버시 프록시의 성공 신호는 요청이 통과했다는 한 줄이 아니라, 어느 당사자가 어떤 정보를 볼 수 없는지 설명할 수 있는 상태다. 테스트 환경에서 공개 OHTTP echo 대상에 한 번 요청한 뒤, 릴레이 URL·게이트웨이 URL·헤더·로그 보존 범위를 표로 나눠 기록해 본다.</p>
+  <p class="digest-closing-copy">테스트 요청에 응답이 돌아왔다면 이번에는 릴레이와 게이트웨이의 입장에서 기록을 읽어 보자. 누가 접속한 사람의 IP를 볼 수 있고 누가 요청 내용을 읽을 수 있는지 구분해 보면, 쿠키나 인증 정보를 보내기 전에 왜 따로 살펴야 하는지 이해하기 쉽다. 테스트 환경에서 공개 OHTTP echo 대상에 한 번 요청한 뒤, 릴레이 URL·게이트웨이 URL·헤더·로그 보존 범위를 표로 나눠 기록해 본다.</p>
 </section>
 </article>

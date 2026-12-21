@@ -5,6 +5,7 @@
     "OAuth 2.0 PKCE로 인가 코드 탈취를 막는 구현 점검"
   ],
   "category": "개발 가이드",
+  "tistory_category": "실전 IT/개발 가이드",
   "draft_id": "2026-08-12-guide",
   "publish_date": "2026-08-12",
   "content_type": "evergreen_guide",
@@ -20,7 +21,7 @@
     "토큰 보안",
     "Spring Security"
   ],
-  "meta_description": "모바일 앱이나 SPA에서 소셜 로그인을 붙인 뒤 콜백 URL에 code가 보이면, 그 값만 가로채도 토큰을 바꿀 수 있는지 불안해진다. PKCE는 인가 요청을 시작한 클라이언트만 그 코드를 토큰으로… PKCE는 인가 요청의 code_challenge와 토큰 요청의 code_verifi…",
+  "meta_description": "소셜 로그인을 마치고 앱으로 돌아왔더니 콜백 주소에 code라는 값이 보인다. 로그인에 쓰는 값이 주소창에 남아도 괜찮을까? 모바일 앱이나 브라우저 앱에서 PKCE가 어떻게 동작하는지 보려면 로그인… PKCE는 인가 요청의 code_challenge와 토큰 요청의 code_verifi…",
   "key_summary": [
     "1. OAuth 2.0 PKCE로 인가 코드 탈취를 막는 구현 점검",
     "직접 얻는 결과: PKCE S256 요청을 만들고 토큰 교환을 검증하며, redirect URI·state·scope·토큰 회전의 점검 기준을 적용할 수 있다."
@@ -30,12 +31,13 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 개발 가이드로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/개발 가이드",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: OAuth 2.0 PKCE 구현 방법: 인가 코드 탈취 막는 리디렉션 URI 점검"
   ],
   "generation_provider": "codex-agent",
   "estimated_read_minutes": 13,
+  "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/guides/2026-08-12.json",
@@ -44,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-12-guide-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-12-guide-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-12-guide-adfit.html",
-  "source_sha256": "bb093739d4b2e57c869309b2c515447cf3311bdc458ef29754c085b6207b5dc9",
-  "html_sha256": "858faecb23382b51a3c07aaf9055badd2f4bdfa9ee73ea05e172592cae6673dd",
-  "adfit_sha256": "a28bdbae0be30258aa9bdcdf55e20cacbac79da98b9be15b64b53166bb3e3a93",
+  "source_sha256": "b55da34b2397a011183c8d284434e03e5cb422b51b4cec3ff6e36df58425ba45",
+  "html_sha256": "4504a62b7a34b9d74b88648782f183624fdede8779743f053484ef7488b0869b",
+  "adfit_sha256": "d505a655c3a9e984b7fa67097630ccae7242487ea9baa38b39b96031fd35754d",
   "image_assets": [
     {
       "kind": "cover",

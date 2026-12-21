@@ -23,7 +23,7 @@
     "보안 업데이트",
     "개발 자동화"
   ],
-  "meta_description": "금요일 오후에 기다리던 버그 수정판이 나왔어요. 월요일 아침에 노트북을 켰는데 Dependabot이 올려 줄 거라던 PR이 없네요. 금·토·일, 이미 사흘이 지났는데 말이죠. 패키지가 공개된 시각과 저장소가 업데이트를 확인하는 시각을 같은 달력에 놓고 다음 후보일을 찾아봅니다.",
+  "meta_description": "금요일 오후 네 시에 버그 수정판이 나왔어요. Dependabot에 사흘을 기다리라고 해 뒀는데 월요일 아침에도 업데이트 PR이 없습니다. 주말은 계산에서 빠지는 걸까요? 패키지가 공개된 시각과 저장소가 업데이트를 확인하는 시각을 같은 달력에 놓고 다음 후보일을 찾아봅니다.",
   "key_summary": [
     "1. Dependabot 기본 3일 쿨다운, 무엇이 바뀌었나"
   ],
@@ -47,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-07-16-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-16-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-16-adfit.html",
-  "source_sha256": "93d622a2f0ee5e698813a0ae18ab7105d652ce5355110626bd0f0a4496f8a387",
-  "html_sha256": "c0607005a5ce115b2b5b1be3471d5450256b06d6f556a9e20b086c6d790a5091",
-  "adfit_sha256": "800bc41425752118dbeb599c9ebf6535d04d10b21201f91ab8025dcba612a94b",
+  "source_sha256": "c7f6ffa0aef84244734267dfcc35a8e64964d38f6cd7a3282d75a4515d926d60",
+  "html_sha256": "acaac421323e7c2af941a41bfe0bd52f08147859149df8338cd34c99ee7a4b4a",
+  "adfit_sha256": "e18fe9a6596b4e53a71606c11e900045bd70ece3322d929367206e7571b39df7",
   "image_assets": [
     {
       "kind": "cover",
