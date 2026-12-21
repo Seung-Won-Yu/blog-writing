@@ -65,6 +65,12 @@ def writing_brief(item):
     if "reader_case" in market and "counter_search" in market:
         brief.update(reader_case=market["reader_case"], counter_search=market["counter_search"],
                      handoff="독자가 수행할 두 단계, 성공 판정, 실패 시 대안과 약속한 결과물을 본문에 넣으세요.")
+    brief["lab_notes"] = {
+        "reader_action": "처음 막힌 상황에서 바로 확인할 한 곳을 짚고, 조건을 바꾸면 결론이 뒤집히는 사례를 보여 주세요.",
+        "reuse": "글 밖에서도 다시 쓸 자료에 입력·절차·기대 결과·실패 시 대안을 함께 남기세요. 개인정보는 가상 값으로 바꾸세요.",
+        "proof": "공식 자료와 직접 관찰한 결과, 가상 예시를 구분하고 버전·단위·조건을 결과 바로 곁에 붙이세요.",
+        "next": market.get("followup_question") or "자연스럽게 이어질 별도 과제가 있는지 확인하세요.",
+    }
     brief["click_reason"] = market["google_serp"]["click_reason"]
     if market["track"] == "it":
         brief.update({key: market[key] for key in (
@@ -128,6 +134,13 @@ def editing_notes(source, market=None):
         if re.search(r"예제코드|실행코드|코드예제|테스트스크립트", promise):
             if not any(b.get("t") == "code" and (b.get("text") or "").strip() for b in blocks):
                 notes.append("실행 예제를 약속했습니다. 복사할 코드와 예상 출력을 확인하세요.")
+        case = market.get("reader_case") or {}
+        if case.get("format") == "code" and not any(
+                b.get("t") == "code" and (b.get("text") or "").strip() for b in blocks):
+            notes.append("재사용할 코드가 빠졌습니다. 예제 입력과 정상·실패 결과를 확인하세요.")
+        if blocks and market.get("track") == "experiment" and not any(
+                b.get("t") in {"table", "visual", "code"} for b in blocks[:max(4, len(blocks)//3)]):
+            notes.append("처음 3분의 1 안에 직접 비교할 증거가 없습니다. 같은 입력의 전후 화면을 먼저 보여 주세요.")
         if market.get("track") == "it" and market.get("evidence_mode") == "research":
             prose = " ".join(filter(None, parts + [b.get("text") for b in blocks if b.get("t") == "p"]))
             if re.search(r"직접\s*(?:돌려|실행|실험|측정|테스트)|(?:제가|저는)\s*(?:돌린|실행한|측정한|돌려|실험해|측정해|써\s*봤)", prose):

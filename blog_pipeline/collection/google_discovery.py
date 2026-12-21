@@ -61,6 +61,12 @@ def review_groups(rows, brief, day=None):
     order = []
     if brief and brief["track"] == "experiment":
         order = ["생활 실험", "시간 절약", "저장 공간"]
+    if brief and brief["track"] == "practical" and day:
+        order = {
+            0: ["통신비", "취소·환불", "생활요금"],
+            1: ["저장 공간", "휴대폰 사용", "계정 관리"],
+            3: ["취소·환불", "통신비", "공공서비스"],
+        }.get(day.weekday(), [])
     if brief and brief["track"] == "it" and day:
         order = [FOCUS_ORDER[focus(day)]]
 
@@ -75,6 +81,21 @@ def review_groups(rows, brief, day=None):
                            related=[r["keyword"] for r in ranked[1:]], needs_review=True))
     return sorted(groups, key=lambda r: (bool(LIST_ONLY.search(r["keyword"])),
                                         order.index(r["family"]) if r["family"] in order else len(order)))
+
+
+def lab_prompt(family, seed, lane):
+    """Investigation instructions, not observations or invented measurements."""
+    if lane == "it":
+        return {
+            "스킬 호출": "동일한 요청 쌍에서 스킬 누락과 오호출을 나눠 세고 채점표로 남긴다.",
+            "모델 선택": "같은 입력·도구·예산에서 검증된 성공 한 건당 비용을 계산한다.",
+            "평가와 재현": "시도 횟수에 따른 성공률 차이를 같은 원자료로 다시 계산한다.",
+        }.get(family, "같은 변경의 전후 테스트와 실패 사례, 사람이 확인할 항목을 남긴다.")
+    if re.search("결제|요금|환불|배송|위약금|환급", seed):
+        return "합성 청구서에서 조건 하나를 바꿔 총액이 역전되는 지점과 독자용 계산식을 보여 준다."
+    if re.search("사진|문서|영상|스캔|pdf|csv|엑셀|파일", seed, re.I):
+        return "같은 가상 파일에 설정 하나만 바꿔 크기와 잃은 정보를 대조한다. 원본과 판독 샘플을 준비한다."
+    return "처음 막힌 화면과 정상 화면의 차이를 한 가지로 좁힌다. 되돌리는 절차와 예외를 짝짓는다."
 
 
 def research_queue(google, leads, lane, seeds=()):
@@ -117,7 +138,8 @@ def research_queue(google, leads, lane, seeds=()):
             if len(nearby) == 2:
                 break
         queue.append(dict(family=family, lead=keyword, origin=origin, related_leads=nearby,
-                          case_query=case, competitor_query=comparison, needs_review=True))
+                          case_query=case, competitor_query=comparison,
+                          lab_prompt=lab_prompt(family, seed, lane), needs_review=True))
 
     for group in google.get("review_groups", []):
         keyword = group["keyword"]
@@ -131,11 +153,16 @@ def research_queue(google, leads, lane, seeds=()):
             words = re.findall(r"[가-힣a-zA-Z0-9]{2,}", title)
             if words:
                 add(row.get("topic") or lane, title, " ".join(words[:5]), "feed")
+    # A popular feed can otherwise occupy every slot with one product.
     for topic, seed in seeds:
-        if len(queue) >= 3:
+        if len({q["family"] for q in queue}) >= 3:
             break
-        add(topic, seed, seed, "catalog")
-    return queue
+        if topic not in {q["family"] for q in queue}:
+            add(topic, seed, seed, "catalog")
+    first = {}
+    for lead in queue:
+        first.setdefault(lead["family"], lead)
+    return list(first.values()) + [q for q in queue if first[q["family"]] is not q]
 
 
 def collect(seeds, day, lane, fetch=fetch_url):
@@ -186,7 +213,7 @@ def read_inbox(root, day, lane):
     try:
         data = json.loads(path.read_text())
         if (data["day"] == str(day) and data["lane"] == lane and isinstance(data["candidates"], list)
-                and all(isinstance(r, dict) and isinstance(r.get("topic"), str) and isinstance(r.get("keyword"), str) and r.get("signal") == "google_kr_suggestion"
+                and all(isinstance(r, dict) and isinstance(r.get("topic"), str) and isinstance(r.get("keyword"), str) and isinstance(r.get("seed", ""), str) and r.get("signal") == "google_kr_suggestion"
                         for r in data["candidates"])
                 and isinstance(data["sources"], dict) and all(isinstance(v, dict) for v in data["sources"].values())):
             data["status"] = "REVIEW_REQUIRED" if data["candidates"] else "DIRECT_RESEARCH_REQUIRED"
