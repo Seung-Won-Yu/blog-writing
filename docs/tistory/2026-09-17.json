@@ -21,7 +21,7 @@
     "외장 저장장치",
     "파일 보호"
   ],
-  "meta_description": "발표 직전에 마지막 슬라이드의 날짜를 고쳤어요. USB에 다시 복사하고 이제 뽑으려는데 ‘사용 중’이래요. 복사 창은 벌써 사라졌는데요. 최근 문서에서 열면 컴퓨터에 있는 원본이 열릴 수 있어요. 파일 탐색기에서 USB 드라이브를 직접 찾아 들어가…",
+  "meta_description": "발표 직전에 마지막 슬라이드의 날짜를 고치고 USB에 다시 복사했어요. 복사 창은 사라졌는데 USB를 꺼내려니 ‘사용 중’이라고 뜹니다. ‘최근 문서’에서 연 파일은 컴퓨터에 있는 원본일 수 있어요. 탐색기에서 USB 드라이브를 열고 그 안의 발표…",
   "key_summary": [
     "1. USB 제거 정책과 저장 진행 상태의 경계",
     "직접 얻는 결과: USB를 그냥 뽑았다고 항상 파일이 망가지는 것은 아니다. 하지만 쓰는 도중 분리하면 자료를 잃을 수 있으므로 복사와 저장을 끝내고 꺼내기 완료를 확인한다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-17-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-17-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-17-adfit.html",
-  "source_sha256": "89135e9d75eda43ac25c8e8dbeda1571735a4c8371de0fc783341be6276ca1d3",
-  "html_sha256": "ab1b62a9686c68221fc8af0018c8c0e5f036fb7d7a21e445b506be3fc4ed5ed5",
-  "adfit_sha256": "0bcfda5976cd6891a810f0e99dea9a4e446daaa5b548bf6fff18290c51d5434a",
+  "source_sha256": "28030ff5862ce6faa237c4f4fcf66d34ca9e73f5e51367ea290acc61a400b0ba",
+  "html_sha256": "e3778f7411824c31840b0d9a28b531b3ff045baa01b61e0d396c1c8489f94fcd",
+  "adfit_sha256": "0b37f3cb4d4bb3fefcc4c06c9ccedec8b6e9755a60ce0f10df9d7efd11307371",
   "image_assets": [
     {
       "kind": "cover",

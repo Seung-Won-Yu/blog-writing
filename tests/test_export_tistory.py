@@ -402,6 +402,8 @@ class SaturdayAutomationExportTests(unittest.TestCase):
     def test_story_opens_with_evidence_before_recap_and_links(self):
         from blog_pipeline.publishing.editorial_quality import editorial_length_rules
         source = json.loads((Path(__file__).resolve().parents[1] / "data/days/2026-09-22.json").read_text())
+        # Exercise the legacy fallback even when the published article has a custom heading.
+        source["editorial"].pop("story_heading", None)
         self.assertEqual(editorial_length_rules(source)["opening"][0], 120)
         source["editorial"]["story_heading"] = "사본 <두 장>의 차이"
         self.assertEqual(editorial_length_rules(source)["opening"], (35, 110))
@@ -433,6 +435,8 @@ class SaturdayAutomationExportTests(unittest.TestCase):
             ).read_text(encoding="utf-8")
         )
 
+        # Exercise the legacy fallback even when the published article has a custom heading.
+        source["editorial"].pop("story_heading", None)
         rendered = render_post("2026-09-22", source)
 
         self.assertIn("원리를 쉽게 풀어보면", rendered)

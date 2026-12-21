@@ -22,7 +22,7 @@
     "주소 자동 할당",
     "공용 와이파이"
   ],
-  "meta_description": "휴대폰은 와이파이 세 칸인데 인터넷이 안 돼요. 옆에 둔 노트북은 잘되고요. 공유기를 껐다 켜기 전에 두 기기로 같은 사이트를 열어 보세요. 아까 열어 둔 메일은 읽히는데 새 메일을 확인하려니 노트북도 빙글빙글 돌아요. 이러면 휴대폰 설정을 아무리 뒤…",
+  "meta_description": "휴대폰에 와이파이가 세 칸이나 뜨는데 주문 페이지가 안 열려요. 같은 카페에 앉아 있는 친구는 노트북으로 메일까지 읽고 있는데 말이죠. 친구도 주문 페이지를 열 수 없다면 둘이서 다른 사이트를 하나 더 열어 보세요. 주문만 안 되는지, 어느 곳에…",
   "key_summary": [
     "1. 가까운 와이파이와 바깥 인터넷 연결은 따로 실패할 수 있다",
     "직접 얻는 결과: 무선 연결·주소 설정·이름 조회·외부 경로를 구분하고 다른 기기와 사이트를 비교해 실패 범위를 좁힌다."
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-10-06-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-06-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-06-adfit.html",
-  "source_sha256": "431b3bebcd3e3eeeff4f504fd93549b0707b3762aa581b6bd6f8f16262f64a1b",
-  "html_sha256": "2123a8be5e3a23d121573b378bab23f15f787640ad15e1ff2380350b6b02141c",
-  "adfit_sha256": "c439b741addb386d3694536602a6e32bd9a0426736de0acb15257f4fc3b575b7",
+  "source_sha256": "545719b18eeb9aed78aa4f8d7b741d07952fbab8734907b6d352581490a9e60d",
+  "html_sha256": "849a5a96661f0b9546daa16f0e46a8d38733d4414c755ca5006c846057cf5596",
+  "adfit_sha256": "07401ff5700203e5341bb2c4c441dbdb4509b77ddd6241af09a6b1397a8b0b5f",
   "image_assets": [
     {
       "kind": "cover",

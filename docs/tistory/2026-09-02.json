@@ -22,7 +22,7 @@
     "익명 계정",
     "대체 앱스토어"
   ],
-  "meta_description": "Aurora Store에서 앱 검색은 되는데 설치·업데이트만 `Server busy`로 멈춘다면, 먼저 실패 단계와 계정 유형을 기록한다. 8월 장애는 9월 23일 관리자가 익명 계정 발급 서버 문제… 8월 31일 공개 이슈는 익명 계정의 설치 실패와 캐시 삭제·VPN 전환 등의 실패…",
+  "meta_description": "Aurora Store에서 앱 이름을 검색하면 설명과 사진까지 잘 뜹니다. 그런데 설치를 누르는 순간 `Server busy`가 떠요. 왜 이때만 막힐까요? 8월에 올라온 신고는 9월에 해결됐지만 10월에 같은 문구를 봤다는 댓글이 다시 달렸어요. 두 기록에서 확인할…",
   "key_summary": [
     "1. Aurora Store 익명 계정 설치에서 Server busy 오류 보고",
     "직접 얻는 결과: 8월 장애의 관리자 해결 기록과 10월 재발 댓글을 구분하고, 현재 실패 단계에 맞춰 대기·공식 배포처·샌드박스 Play 중 필요한 경로를 고를 수 있다."
@@ -37,7 +37,7 @@
     "추천 제목: Aurora Store 설치 오류: 익명 계정 Server busy 확인 순서"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 10,
+  "estimated_read_minutes": 8,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-02-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-02-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-02-adfit.html",
-  "source_sha256": "adec7ee9a31b5ac7e80f59aea890b2aa30a5a419975899154f6db5de39ace784",
-  "html_sha256": "0326f772c48b897d0bc23f6915ab83652718301154d799996d8536c80298be9c",
-  "adfit_sha256": "bc081406c61e65807dc6473672adfba64768f8d4e6b5fef44649cc5eb9a27d03",
+  "source_sha256": "90aaf0bc3a9b93ebb93d19a566d738135967eddaddc5fddfb901e4303289d789",
+  "html_sha256": "9e631781589ca2645218945156bdfdebd99ec348984c97fc949119d059394170",
+  "adfit_sha256": "9633cce2b211f31b85b2ce02a19e4d821bfec9ee65ce76075401950728722e5d",
   "image_assets": [
     {
       "kind": "cover",

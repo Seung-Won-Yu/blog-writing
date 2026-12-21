@@ -21,7 +21,7 @@
     "모델 서빙",
     "LLM 관측성"
   ],
-  "meta_description": "사내 챗봇에 “출장비 한도가 얼마예요?”라고 물었더니 어제는 5만 원, 오늘은 3만 원이래요. 모델부터 바꿔야 할까요? 숫자와 문서는 설명을 위해 만든 예시예요. 작은 사내 챗봇을 한 명이 만들고, 동료가 쓰기 시작하고, 끝내 저…",
+  "meta_description": "같은 챗봇에 출장비 한도를 물었는데 어제는 5만 원, 오늘은 3만 원이라고 합니다. 답변에 달린 출처를 눌러 보니 오늘은 작년 규정이 열리네요. 출장비는 설명을 위해 만든 예예요. 이 챗봇을 내 PC에서 혼자 쓸 때, 동료들이 동시에 접속할 때, 어제와…",
   "key_summary": [
     "1. Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준",
     "직접 얻는 결과: 모델 실행, 요청 관문, 실행 추적의 역할 지도와 상황별 도입 순서를 얻는다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-09-18-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-18-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-18-automation-adfit.html",
-  "source_sha256": "f7671f254f29e9fb425659ce6d21cb3812fdb9dd79a37b000e19607ff0b927ec",
-  "html_sha256": "315419570596381ce8ea4e6770e74c19488c87baa06cd8485f33ee9448f959b0",
-  "adfit_sha256": "5f88d0d1c954ce627df86cfb0ebabfe551617596dfdb60df74a81df6ad08809e",
+  "source_sha256": "276585f2dc88b325617a4c16c71bfa02e781cde83c06d5d50926b8b312c01dfa",
+  "html_sha256": "486ea4fc874104973f166f01c97d451b87b6d1309b9b0c71017fe32b240670bb",
+  "adfit_sha256": "818397a53fa1c1c04f6dbe5c5391ba5a4327cd6ddab35c7044abaeaf8f46298b",
   "image_assets": [
     {
       "kind": "cover",

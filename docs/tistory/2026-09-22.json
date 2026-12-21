@@ -22,7 +22,7 @@
     "세로 가로 전환",
     "1분 확인"
   ],
-  "meta_description": "스마트폰을 옆으로 돌렸는데 화면은 그대로다. 고장일까? 꼭 그렇지는 않다. 휴대폰이 방향을 알아내는 일과 앱이 화면을 돌리는 일은 별개다. 그 차이를 알면 회전 잠금을 먼저 볼지, 앱을 바꿔 볼지 판… 가속도 센서는 세 축에서 중력과 움직임을 읽고, 운영체제는 안정된 아래 방향과 사용…",
+  "meta_description": "휴대폰을 손에 들고 옆으로 돌리면 영상이 가로로 커집니다. 그런데 책상 위에 평평하게 놓고 똑같이 90도 돌리면 화면이 가만히 있어요. 무슨 차이일까요? 세로로 든 휴대폰의 충전 단자가 바닥을 향하고 있다고 상상해 보세요. 이제 옆으로 돌리면 긴 옆면이 바닥을 향…",
   "key_summary": [
     "1. 스마트폰 가속도 센서가 중력 방향으로 화면 회전을 판단하는 원리",
     "직접 얻는 결과: 가속도 센서가 중력 방향을 세 축으로 읽는 원리, 운영체제가 흔들림을 걸러 화면을 다시 그리는 과정, 평평한 자세와 앱 설정이라는 실패 경계를 이해한다."
@@ -37,7 +37,7 @@
     "추천 제목: 스마트폰 화면 자동 회전은 어떻게 방향을 알아챌까? 가속도 센서의 원리"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 7,
+  "estimated_read_minutes": 6,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -45,14 +45,14 @@
   "quality_reasons": [],
   "publish_ready": true,
   "source": "data/days/2026-09-22.json",
-  "source_page": "https://won0322.tistory.com/236",
+  "source_page": null,
   "html": "docs/tistory/2026-09-22.html",
   "before_ad_html": "docs/tistory/2026-09-22-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-22-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-22-adfit.html",
-  "source_sha256": "65bd758ae40d183113fddb7a2d437e69d6a92ecf0f97517c2443ec91149457a1",
-  "html_sha256": "ded0da7f13e33da9ff51faae1169a6947f2fabc306d0d9ef54138cf2decd5b27",
-  "adfit_sha256": "bbf35ca83b7a4e2cb1927f47b7b1d44bf8a6ade74677baadf4a3d85fb09937c4",
+  "source_sha256": "0d88195385c4e81ce63d8c5a4a4350dc15be9f6d224a5384e934ea1849cb8adb",
+  "html_sha256": "2543c9b4b8d5381e5440927677abd63baafab6db113d83c8ee9de128e425ed61",
+  "adfit_sha256": "db3d61edb24042664c751004ab6c9e6b49acc47f384efcb48e92484e924f22d5",
   "image_assets": [
     {
       "kind": "cover",

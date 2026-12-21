@@ -22,7 +22,7 @@
     "저장장치 용량",
     "디스크 공간"
   ],
-  "meta_description": "새로 산 1TB 외장 SSD를 연결했더니 931GB가 떠요. 파일 하나 안 넣었는데 벌써 69GB를 쓴 걸까요? 우선 용량 옆에 ‘전체’와 ‘남은 공간’ 중 뭐라고 적혀 있는지 보세요. 1 뒤에 0을 열두 개 붙이면 1조예요. 제조사가 1TB를 1조 바이트로 표기한 제품이라면 지금부터…",
+  "meta_description": "상자에는 1TB라고 적혀 있는데 새 SSD를 연결하니 931GB가 뜹니다. 파일 하나 복사하지 않았는데 69GB는 누가 쓴 걸까요? 1 뒤에 0을 열두 개 붙이면 1조예요. 제조사가 1TB를 1조 바이트로 표기한 제품이라면 지금부터 이 숫자…",
   "key_summary": [
     "1. 1TB 용량 표시와 실제 사용 가능 공간의 경계",
     "직접 얻는 결과: 1TB 용량이 약 931로 보이는 것은 같은 바이트 수를 더 큰 이진 단위로 나눠 표시하기 때문일 수 있다. 이 차이는 데이터 손실이 아니지만, 포맷·파일·예약 공간 때문…"
@@ -37,7 +37,7 @@
     "추천 제목: 1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 8,
+  "estimated_read_minutes": 7,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-10-01-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-01-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-01-adfit.html",
-  "source_sha256": "19d623ff3a6665b2a9bb65acbb77e9a300e287cfbedf9dbe1b06ac4c59ee10f5",
-  "html_sha256": "db32d51909f69152ba39c0fff8de300307de30ba087c6e7b2d1e08e26740e731",
-  "adfit_sha256": "43b321c61eacf3599c486f51b74d5dfa5dbb036558864ab158ea507537b7606a",
+  "source_sha256": "71e1a8cd7107d7eda331580d73ec6a1036269a63851a0ca1843b2b5e09f8a6c5",
+  "html_sha256": "4e293f1a1447331068feff3bf2ac41bf6e04d3d3408b1dd80970501959600702",
+  "adfit_sha256": "17fee0282dc2de7a99ec00e35d179ec570772bdf1cbeedde981243562476c7c3",
   "image_assets": [
     {
       "kind": "cover",

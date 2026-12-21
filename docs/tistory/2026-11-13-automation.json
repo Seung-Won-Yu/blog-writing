@@ -20,7 +20,7 @@
     "Promise",
     "마이그레이션"
   ],
-  "meta_description": "결제 완료 메일을 보내는 함수 앞에서 await를 지웠어요. 그런데 TypeScript 검사 결과는 여전히 초록색입니다. 이 상태로 병합해도 될까요? TypeScript 7과 타입 정보를 사용하는 ESLint가 하나의 Promise를 어떻게 다르게 보는지 확인…",
+  "meta_description": "영수증 메일을 보내는 함수 앞에서 `await`를 지웠습니다. 발송이 끝나기 전에 주문 완료 화면이 뜰 수도 있는데 TypeScript 검사는 그대로 통과했어요. 같은 파일을 TypeScript 7과 ESLint에 각각 넣었어요. 한쪽은 통과하고 다른 쪽은 문제를 짚어 냈…",
   "key_summary": [
     "1. TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법",
     "직접 얻는 결과: 같은 커밋에서 TypeScript 7 검사와 ESLint 규칙의 합격 여부를 기록하고 전환할 작업을 고른다."
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-11-13-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-11-13-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-13-automation-adfit.html",
-  "source_sha256": "e7c67fe883915751e0e7606759462b4e7b9fe9eb43211b5e30628973167a703b",
-  "html_sha256": "7a1de4cb730f0edbd56c4adf4714f7c0c448f5e78a589273aefa56dc6a965e8f",
-  "adfit_sha256": "699fa0afecd5e0f558db503a16d170dc3b067bac5e4ee069eead3309747045d3",
+  "source_sha256": "91dc3fb815144a6f571c9c9ba950153610aa9f2f6fb87d67097871a817108eb9",
+  "html_sha256": "2e4c004e2445dffccfe3045349bd57d51d42aab2b2dd9364be375846310f5e2b",
+  "adfit_sha256": "302384930c99029a25374449814a776f9158ef3d7604177e88e00fc70b893f1d",
   "image_assets": [
     {
       "kind": "cover",

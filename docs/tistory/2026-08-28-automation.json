@@ -21,7 +21,7 @@
     "GitHub Copilot",
     "Claude Code"
   ],
-  "meta_description": "코드 리뷰를 맡길 때마다 같은 문장을 복사하시나요? “오류가 나도 입력한 내용이 남는지 확인해 줘.” 이 한 줄 때문에 리뷰 기준을 통째로 다시 붙인다면, 어디까지 스킬로 옮기면 좋을까요? 리뷰할 파일은 매번 달라져요. 하지만 저장을 시도하고, 실패한 뒤 입력값을 확인하고, 다시 저장…",
+  "meta_description": "댓글을 한참 썼는데 저장에 실패하면서 글이 통째로 사라졌어요. 다음 코드 리뷰 때도 “저장에 실패해도 입력한 글이 남는지 봐 줘”라고 매번 붙여 넣어야 할까요? “댓글 컴포넌트를 읽어 줘”에서 ‘댓글’을 ‘주문서’로 바꾸면 매번 다른 요청이 됩니다. 반면 “저장이 실패한…",
   "key_summary": [
     "1. Agent Skills는 어디에 쓰일까: 프롬프트·MCP와의 차이",
     "직접 얻는 결과: 독자는 네 방식의 차이와 Agent Skills의 실제 구조를 이해하고, 코드 리뷰·문서·배포 같은 반복 업무에 스킬을 쓸지 판단하는 선택표와 설치 전 점검표를 얻는다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-08-28-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-28-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-28-automation-adfit.html",
-  "source_sha256": "accfa802d3b8fa24f61b2db70d3ca9025be72ff0c34cd9cb1946885f3ab9f066",
-  "html_sha256": "2043ba87cbb684eeb9d518af7d194d9b896b98cf06ea59925ffe1d9d379c75df",
-  "adfit_sha256": "be48b9640ad58f57c74dd1e4ce5fed38a53bdf4e4518e16b6fa56b3dc40c012e",
+  "source_sha256": "d8c422afd66aa010f360bc36b9425020235db6a1c43194ccc256b0ad3c1568c0",
+  "html_sha256": "4e04db276a477e1bd97711a30fddd1a0d427bf545ac85e96c13af9c5588fb398",
+  "adfit_sha256": "36eb659291c2689e1829eeed4a4027064c1c26c2ef300a8a2766241ba5b4c4ad",
   "image_assets": [
     {
       "kind": "cover",

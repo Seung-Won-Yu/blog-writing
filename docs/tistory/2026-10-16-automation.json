@@ -21,7 +21,7 @@
     "AI 문서 처리",
     "공식 문서"
   ],
-  "meta_description": "PDF 설명서를 넣고 AI에게 충전 시간을 물었더니 “문서에 없습니다”라는 답이 돌아와요. 두 번째 쪽 표에 분명히 있는데요. 이럴 땐 AI에 건넨 텍스트에서 ‘충전’을 찾아보세요. 첫 쪽은 컴퓨터로 작성한 사용 안내, 둘째 쪽은 종이 사양표를 스캔한 부록이라고 해 볼게요. 표에는 ‘…",
+  "meta_description": "설명서 두 번째 쪽에 ‘충전 시간 90분’이라고 적혀 있는데 AI는 “문서에 없습니다”라고 답합니다. AI가 읽은 설명서에도 그 표가 있었을까요? 예를 들어 설명서에는 기본형 90분, 고속형 45분이라고 적혀 있어요. 이 표를 검색할 수 있게 만들려면 글자…",
   "key_summary": [
     "1. PDF 텍스트 추출은 언제 OCR이 필요할까: AI 입력 준비 기준",
     "직접 얻는 결과: PDF 페이지별로 추출·OCR·수동 검토 경로와 다음 단계에 넘길 완료 조건을 정한다."
@@ -49,9 +49,9 @@
   "before_ad_html": "docs/tistory/2026-10-16-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-10-16-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-16-automation-adfit.html",
-  "source_sha256": "2951a454704824028c38433fd84a9e83a14b256e321bf9ceff7074678a4c8258",
-  "html_sha256": "96bdfdf1b548c0d231edd3d9f733b803f203bcd988f13bd670b877f39e967366",
-  "adfit_sha256": "7fa2cf29cdba17cb5651129d4a586e007cfc505390b3885c71a927f58c256d63",
+  "source_sha256": "f86435084710e946911a246b809220a2c6c0654de39d33ad0244659cdbc2c019",
+  "html_sha256": "e49e7d441a40388a72a8fc443e8de4d5e6741f4c84946b0ff111a3903ec6a529",
+  "adfit_sha256": "9a605274ec67ee31593f31f9a4910e369f3b72bcb7683c62aee9c6d9518db7c7",
   "image_assets": [
     {
       "kind": "cover",

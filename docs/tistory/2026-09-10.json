@@ -22,7 +22,7 @@
     "NIST 비밀번호 지침",
     "계정 보안"
   ],
-  "meta_description": "특수문자로 느낌표를 넣자 가입 화면의 경고가 사라졌어요. 그런데 비밀번호 관리자는 바꾸래요. 어느 쪽을 믿어야 할까요? 가령 쇼핑몰에 가입하려다 늘 쓰던 메일 비밀번호를 그대로 넣었다고 해 볼게요. 쇼핑몰은 가입을 허용했지만 관리…",
+  "meta_description": "비밀번호 끝에 느낌표를 붙였더니 가입 화면의 경고가 사라졌어요. 그런데 비밀번호 관리자는 여전히 ‘재사용’이라고 경고합니다. 어느 쪽 말이 맞을까요? 쇼핑몰에 가입하면서 늘 쓰던 메일 비밀번호를 그대로 썼다고 가정해 볼까요? 쇼핑몰의 문자 조건을 모두 통과해도…",
   "key_summary": [
     "1. 특수문자 하나와 실제 비밀번호 강도의 경계",
     "직접 얻는 결과: 문자 종류 강제와 실제 비밀번호 강도를 구분하고, 길이·고유성·유출 차단·다중 인증을 1분 점검으로 확인할 수 있다."
@@ -50,9 +50,9 @@
   "before_ad_html": "docs/tistory/2026-09-10-before-ad.html",
   "after_ad_html": "docs/tistory/2026-09-10-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-10-adfit.html",
-  "source_sha256": "ffb887a9ddb786bd326ff1b0d7638e771d296d26ce51b294deed5ee60121240f",
-  "html_sha256": "9a3964ec603fd43d6d89b750d1156e8f19a6ea008e733082b6b5a6517ad21097",
-  "adfit_sha256": "c5c6c6c88a72b379bd4410f5597d4331a94382395e2e91b1de769125c24ec969",
+  "source_sha256": "b4b407b72489451ca9cd32879ea76bab9646891ee01345dd595c971b5a263a25",
+  "html_sha256": "42589a2df80545762aeeba318519b8a5bfb31943f9a60df952aa97a094d86864",
+  "adfit_sha256": "034d5a633274033c945cb2601798d1a99814ed892ebf375c656143a0d37c8caa",
   "image_assets": [
     {
       "kind": "cover",

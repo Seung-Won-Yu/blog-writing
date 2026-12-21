@@ -21,7 +21,7 @@
     "업무 자동화",
     "Google Workspace"
   ],
-  "meta_description": "“회의 끝날 때 금요일까지 보내기로 한 거 맞죠?” 확인하려고 지난주 Google Meet 회의록을 열었는데, 이번 주 내용만 보여요. 지난 파일은 어디로 갔을까요? 캘린더에서 지난주 날짜를 먼저 눌러 보세요. 매주 쓰는 회의 이름은 같아도 지금 찾는 건 그날의 발언이에요.…",
+  "meta_description": "지난주 회의에서 “금요일까지 보내 주세요”라고 했던 것 같은데, Drive를 열어 보니 이번 주 회의록만 보입니다. 지난주 파일은 어디에 있을까요? 회의 이름보다 날짜와 주최자가 더 좋은 단서예요. 주최자라면 회의를 예약한 계정의 Drive에서 Google…",
   "key_summary": [
     "1. Google Meet, 회의록·스크립트·녹화를 Drive의 회의별 폴더로 자동 정리",
     "직접 얻는 결과: 새 Google Meet 폴더 구조, 호스트 원본과 참석자 바로가기의 차이, 반복 회의 처리 방식과 기존 자동화의 점검 지점을 한 번에 이해한다."
@@ -46,9 +46,9 @@
   "before_ad_html": "docs/tistory/2026-07-24-before-ad.html",
   "after_ad_html": "docs/tistory/2026-07-24-after-ad.html",
   "adfit_html": "docs/tistory/2026-07-24-adfit.html",
-  "source_sha256": "2839187efef86cfc94eef0866e036382806bc181cee2e0cdbe484e738b269bdd",
-  "html_sha256": "9cd44dae40254b4c63552fdfae52500a785b3af03d719b5d977182756d2a4a27",
-  "adfit_sha256": "5b1eec9fad40810d1aba63c2bad451a5d17efc700a6a9040aea4a200cedcbcdb",
+  "source_sha256": "9d2a56500f85bae5771e1b88bce80150e7b5f21929fcf7793219c3b1735312f6",
+  "html_sha256": "b41165def6295bdb749f5cfa8c84fd5d25c406700c27a53ac1072a9131b21b7c",
+  "adfit_sha256": "929937d5039d9f80c832b39b5329ea2a0ae127b8df0956e8c57b835511faa0b8",
   "image_assets": [
     {
       "kind": "cover",

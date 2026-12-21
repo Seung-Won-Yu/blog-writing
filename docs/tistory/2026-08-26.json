@@ -6,6 +6,7 @@
     "가입 서버의 이메일 규칙 카드에서 Sign in with Apple 주소만 새 도메인으로 갈라지는 장면: 같은 Apple…"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "디지털 생활",
   "draft_id": "2026-08-26",
   "publish_date": "2026-08-26",
   "content_type": "daily_news",
@@ -21,7 +22,7 @@
     "이메일 허용 목록",
     "Apple Developer"
   ],
-  "meta_description": "Apple 로그인을 쓰는 앱·웹사이트라면 올해 후반부터 새 릴레이 주소의 도메인이 바뀐다. 기존 주소는 계속 작동하지만 회원가입 검증, 도메인 허용 목록, 인증 메일 발송 규칙이 새 주소를 막을 수… Apple은 올해 후반부터 새 Sign in with Apple 릴레이 주소에 pri…",
+  "meta_description": "Apple로 로그인했는데 인증 메일이 안 와요. 앱에 뜬 주소는 처음 보는 `privaterelay.appleid.com`으로 끝납니다. 이 메일은 어디서 읽어야 할까요? 가입 화면에서 아예 주소를 거절했다면 기다려도 메일이 오지 않겠죠. 반대로 ‘발송했습니다’까지 봤다면 전달 대…",
   "key_summary": [
     "1. Apple 로그인 새 릴레이 도메인, 올해 후반부터 적용",
     "직접 얻는 결과: 기존 릴레이 주소를 유지하면서 새 도메인을 추가하고, 가입 검증부터 Apple 릴레이 발신 설정과 반송 목록까지 네 곳을 확인할 수 있다."
@@ -31,12 +32,12 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 디지털 생활",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 애플 로그인 이메일 오류: 새 도메인 확인 4곳"
   ],
   "generation_provider": "codex-agent",
-  "estimated_read_minutes": 12,
+  "estimated_read_minutes": 10,
   "reader_scores": {},
   "quality_reasons": [],
   "publish_ready": true,
@@ -46,9 +47,9 @@
   "before_ad_html": "docs/tistory/2026-08-26-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-26-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-26-adfit.html",
-  "source_sha256": "a81b476a40265b60fd26663646f8555eb8666b4e22b6b62b53c0cfa3ff242fa4",
-  "html_sha256": "1ef049890899aa75f84aa5975720db42c27f60deb57438114e47da3c8ed82f57",
-  "adfit_sha256": "915e74daaa5c821a51b57a1aac31595cd9f61772934907fb6b2d14770643c7bf",
+  "source_sha256": "7485bf786dce166d9b6a9982d093f77dac4389c8360196bc11a7f07136d7ac1c",
+  "html_sha256": "a6d42047d1e0d1edae8baa7f1df2f96ff10d1b95ef73f74ad31766993044eeb1",
+  "adfit_sha256": "28407f337ea307ddce2355b69b69e0cc3bfd7576ca8e6246e4ea683423300b32",
   "image_assets": [
     {
       "kind": "cover",

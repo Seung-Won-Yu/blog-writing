@@ -1,18 +1,18 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-    <div class="digest-author"><p class="digest-greeting">안녕하세요. 개발자가 쓰는 하루의 생활연구소예요.</p></div>
-    <p class="digest-lead">월요일에 문의 답변을 30분 했어요. 화요일에 받은 파일에도 월요일 기록이 남아 있네요. 두 파일을 합치면 제가 일한 시간이 30분 늘어나요.</p>
-    <p class="digest-bridge">그렇다고 같은 이름의 업무를 무조건 빼면 화요일에 또 한 일까지 사라져요. 그래서 네 줄짜리 예제에서 날짜와 시간만 바꿔 가며 어느 줄을 남겨야 할지 확인했어요.</p>
+    <div class="digest-author"><p class="digest-greeting">안녕하세요. 하루의 생활연구소입니다.</p></div>
+    <p class="digest-lead">월요일에 30분 걸린 문의 답변이 화요일 CSV에도 한 줄 들어 있어요. 두 파일을 그냥 합치면 같은 일을 두 번 했다고 보고할 수도 있겠네요.</p>
+    <p class="digest-bridge">그렇다고 ‘문의 답변’ 한 줄을 덜어 내도 될까요? 화요일에도 같은 일을 했다면 이번엔 반대로 30분이 사라집니다.</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-01-automation/중복-보고서-대표.webp" alt="두 업무 CSV에서 중복 행을 찾아 주간 보고서를 저장하는 대표 일러스트" width="1200" height="630" loading="eager"></figure>
 
-  <h2 class="digest-news-heading">운영팀이 일한 시간은 60분일까요, 90분일까요?</h2>
+  <h2 class="digest-news-heading">운영팀 합계가 60분과 90분 사이에서 갈리는 이유</h2>
 
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
   <div class="digest-news-copy">
-    <p class="digest-blurb">월요일 파일에는 문의 답변 30분과 원고 교정 45분이 있어요. 화요일 파일에는 문의 답변 30분과 재고 확인 30분이 있고요. 두 번째 ‘문의 답변’이 어느 날의 일인지부터 봐야 해요.</p>
-    <div class="digest-full-content"><h4 class="digest-subheading">파일은 화요일에 받았지만 업무 날짜는 월요일이에요</h4><p>이번에 다시 만든 예제에서는 월요일이 7월 27일, 화요일이 28일이에요. 문의 답변과 재고 확인은 운영팀, 교정은 콘텐츠팀이 맡았어요. 두 파일에 있는 문의 답변의 날짜는 모두 27일이에요.</p><p>화요일 파일이 어제 기록까지 포함한 누적 목록이라고 가정할게요. 이때 같은 날짜와 팀, 업무명이 한 건을 뜻한다면 월요일 문의 답변은 한 번만 더해야 해요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-01-automation/입력-4행-실제-캡처.webp" alt="두 테스트 CSV에서 네 행을 읽은 실제 Playwright 캡처" width="1200" height="630" loading="lazy"><figcaption>처음 실험의 입력 화면이에요. monday.csv와 tuesday.csv에 두 행씩 들어 있어요.</figcaption></figure><h4 class="digest-subheading">숫자를 더하기 전에 종이에 세 칸을 그려 보세요</h4><p>첫 칸에 업무 날짜, 두 번째에 팀, 세 번째에 업무명을 써요. ‘7월 27일 / 운영 / 문의 답변’이 두 번 나와요. 이렇게 같은 일을 찾아내는 데 쓰는 값의 묶음을 중복 키라고 해요.</p><p>시간이 두 줄 모두 30분이라면 한 줄을 빼도 이번 가정에 맞아요. 그런데 한 줄이 40분이면 어떨까요? 수정해서 다시 보낸 기록일 수도 있고 다른 상담일 수도 있어요. 지금 파일로는 구분하기 어려워요.</p><blockquote class="digest-evidence-quote">이번 예제의 규칙은 간단해요. 같은 키에 같은 시간이면 한 번만 더하고, 시간이 다르면 멈춰서 확인해요.</blockquote><h4 class="digest-subheading">파일을 준비하지 않아도 실행할 수 있어요</h4><p>아래 코드를 report.py로 저장하세요. Python 3.9 이상에서 별도 패키지 없이 실행할 수 있어요. 터미널에서 파일이 있는 폴더로 이동해 다음 명령을 입력하세요. Windows에서는 py -3 report.py로도 실행할 수 있어요.</p><pre class="digest-code-block language-bash"><code>python3 report.py</code></pre><details class="digest-code-details"><summary>전체 Python 코드 펼치기</summary><pre class="digest-code-block language-python"><code>from collections import defaultdict
+    <p class="digest-blurb">월요일 파일에는 문의 답변 30분과 원고 교정 45분, 화요일 파일에는 문의 답변 30분과 재고 확인 30분이 있어요. 원고 교정은 콘텐츠팀 일이고 나머지는 운영팀 일이에요.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">파일은 화요일에 받았지만 업무 날짜는 월요일이에요</h4><p>이번에 다시 만든 예제에서는 월요일이 7월 27일, 화요일이 28일이에요. 문의 답변과 재고 확인은 운영팀, 교정은 콘텐츠팀이 맡았어요. 두 파일에 있는 문의 답변의 날짜는 모두 27일이에요.</p><p>화요일 파일이 어제 기록까지 포함한 누적 목록이라고 가정할게요. 이때 같은 날짜와 팀, 업무명이 한 건을 뜻한다면 월요일 문의 답변은 한 번만 더해야 해요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-01-automation/입력-4행-실제-캡처.webp" alt="두 테스트 CSV에서 네 행을 읽은 실제 Playwright 캡처" width="1200" height="630" loading="lazy"><figcaption>처음 실험의 입력 화면이에요. monday.csv와 tuesday.csv에 두 행씩 들어 있어요.</figcaption></figure><h4 class="digest-subheading">두 줄을 나란히 놓고 날짜, 팀, 업무명을 비교합니다</h4><p>첫 칸에 업무 날짜, 두 번째에 팀, 세 번째에 업무명을 써요. ‘7월 27일 / 운영 / 문의 답변’이 두 번 나와요. 이렇게 같은 일을 찾아내는 데 쓰는 값의 묶음을 중복 키라고 해요.</p><p>시간이 두 줄 모두 30분이라면 한 줄을 빼도 이번 가정에 맞아요. 그런데 한 줄이 40분이면 어떨까요? 수정해서 다시 보낸 기록일 수도 있고 다른 상담일 수도 있어요. 지금 파일로는 구분하기 어려워요.</p><blockquote class="digest-evidence-quote">이번 예제의 규칙은 간단해요. 같은 키에 같은 시간이면 한 번만 더하고, 시간이 다르면 멈춰서 확인해요.</blockquote><h4 class="digest-subheading">파일을 준비하지 않아도 실행할 수 있어요</h4><p>아래 코드를 report.py로 저장하세요. Python 3.9 이상에서 별도 패키지 없이 실행할 수 있어요. 터미널에서 파일이 있는 폴더로 이동해 다음 명령을 입력하세요. Windows에서는 py -3 report.py로도 실행할 수 있어요.</p><pre class="digest-code-block language-bash"><code>python3 report.py</code></pre><details class="digest-code-details"><summary>전체 Python 코드 펼치기</summary><pre class="digest-code-block language-python"><code>from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import csv

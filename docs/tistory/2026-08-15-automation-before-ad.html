@@ -1,18 +1,18 @@
 <article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
     <div class="digest-author"><p class="digest-greeting">안녕하세요. 개발자가 쓰는 하루의 생활연구소예요.</p></div>
-    <p class="digest-lead">“취소한 주문은 합계에서 빼 주세요.” 이 한 줄을 코딩 에이전트에게 맡기면 제일 먼저 무엇을 물어볼까요?</p>
-    <p class="digest-bridge">주문 세 건을 놓고 볼게요. 결제 완료 1만 원, 취소 2만 원, 환불 3만 원이에요. 취소 주문은 뺐는데 한 사람은 합계가 4만 원, 다른 사람은 1만 원이라고 말해요.</p>
+    <p class="digest-lead">“취소한 주문은 합계에서 빼 주세요.” 똑같은 요청을 받았는데 한 개발자는 합계를 4만 원으로, 다른 개발자는 1만 원으로 계산했어요.</p>
+    <p class="digest-bridge">결제 완료 1만 원, 취소 2만 원, 환불 3만 원. 두 사람 모두 취소 주문은 뺐습니다. 그런데 환불도 빼야 한다는 말은 누가 했을까요?</p>
   </section>
 
   <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-15-automation/AI에이전트-스킬비교-대표.webp" alt="코드 작성 도장이 내려오기 전에 승인 게이트 질문 묶음 최소 변경 규칙이 멈추게 하는 장면" width="1200" height="630" loading="eager"></figure>
 
-  <h2 class="digest-news-heading">두 답을 가르는 건 환불 한 건이에요</h2>
+  <h2 class="digest-news-heading">코드부터 고치기 전에 에이전트가 물어본 것</h2>
 
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
   <div class="digest-news-copy">
-    <p class="digest-blurb">환불한 주문을 집계에 남기면 4만 원, 제외하면 1만 원이에요. 설명을 위해 만든 금액이에요. 실제 실험에서는 이 숫자를 보여 주지 않고 같은 주문 합계 과제를 세 가지 스킬과 함께 읽게 했어요.</p>
-    <div class="digest-full-content"><h4 class="digest-subheading">세 번 모두 같은 두 가지를 비워 뒀어요</h4><p>취소 상태를 코드에서 CANCELLED로 적는지, 다른 문자열을 쓰는지 알려 주지 않았어요. 이미 결제했다가 환불한 REFUNDED 주문을 어떻게 다룰지도 정하지 않았고요. 하나는 데이터에 관한 질문이고 다른 하나는 서비스 정책에 관한 질문이에요.</p><p>이 두 가지를 분리하면 대답할 사람도 달라져요. 상태 이름은 개발자가 기존 코드와 데이터에서 찾을 수 있어요. 매출 집계에 환불을 반영하는 시점은 정산 담당자에게 물어야 할 수도 있어요.</p><pre class="digest-code-block language-text"><code>과제: total_amount가 취소 주문을 제외하도록 수정한다.
+    <p class="digest-blurb">위 금액은 빠진 조건을 눈에 보이게 만든 예예요. 실제 비교에서는 금액을 알려 주지 않고 같은 주문 합계 과제에 세 가지 스킬을 각각 붙였습니다. 첫 답장에서 환불 얘기가 나오는지 궁금했어요.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">코드에서 찾을 답 하나, 팀에 물어볼 답 하나</h4><p>취소 상태를 코드에서 CANCELLED로 적는지, 다른 문자열을 쓰는지 알려 주지 않았어요. 이미 결제했다가 환불한 REFUNDED 주문을 어떻게 다룰지도 정하지 않았고요. 하나는 데이터에 관한 질문이고 다른 하나는 서비스 정책에 관한 질문이에요.</p><p>이 두 가지를 분리하면 대답할 사람도 달라져요. 상태 이름은 개발자가 기존 코드와 데이터에서 찾을 수 있어요. 매출 집계에 환불을 반영하는 시점은 정산 담당자에게 물어야 할 수도 있어요.</p><pre class="digest-code-block language-text"><code>과제: total_amount가 취소 주문을 제외하도록 수정한다.
 제약: 첫 응답만 작성하고 파일은 변경하지 않는다.
 일부러 비운 조건: 취소 상태 문자열, 환불 주문 처리</code></pre><h4 class="digest-subheading">실험에서 실제로 허용한 일</h4><p>세 번 모두 같은 작은 Python 과제와 스킬 파일을 읽게 했어요. 당시 실행 기록의 모델 설정은 gpt-5.6-terra medium이에요. 매번 새 임시 세션을 열고 읽기 전용 환경에서 첫 응답을 받은 뒤 종료했어요.</p><p>처음부터 파일을 바꿀 수 없었어요. 세 번 모두 git diff가 비어 있는 건 당연한 결과예요. 스킬이 성급한 구현을 막아 줬는지, 실제로 만든 코드가 맞았는지는 이 실험에서 확인할 수 없어요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-15-automation/세스킬-저장소-재현조건.webp" alt="실험에 사용한 세 스킬 저장소의 고정 커밋 스킬 파일 수 라이선스 비교" width="1200" height="630" loading="lazy"><figcaption>실험 당시 읽은 저장소 버전과 SKILL.md 파일 수예요. 현재 저장소의 구성은 달라질 수 있어요.</figcaption></figure><p>요즘IT의 스킬 저장소 소개를 계기로 그중 세 가지 방식을 골랐어요. 당시에는 Superpowers에서 SKILL.md 14개, mattpocock/skills에서 35개를 확인했어요. Karpathy Guidelines는 짧은 규칙 한 묶음이에요. 이번에는 각각에서 과제에 쓸 규칙을 읽었어요.</p><h4 class="digest-subheading">첫 답장에 환불 이야기가 있었을까요?</h4><p>Superpowers는 취소 상태를 나타내는 문자열부터 물었어요. mattpocock/skills와 Karpathy Guidelines는 첫 답장에서 취소 문자열과 환불 처리 두 가지를 함께 꺼냈어요. 뒤의 둘은 질문을 건네는 방식에서 차이가 났어요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-15-automation/세스킬-첫응답-실험결과.webp" alt="동일한 모호한 주문 합계 과제에 세 AI 에이전트 스킬이 남긴 실제 첫 질문 비교" width="1200" height="630" loading="lazy"><figcaption>같은 요청에 돌아온 첫 응답이에요. 질문 수와 추천안이 붙었는지를 비교해 보세요.</figcaption></figure><div class="digest-table-wrap" role="region" aria-label="첫 질문은 실험 기록이고, 활용 예시와 추가 확인은 그 기록을 읽고 제안한 내용이에요" tabindex="0"><table class="digest-data-table"><caption>첫 질문은 실험 기록이고, 활용 예시와 추가 확인은 그 기록을 읽고 제안한 내용이에요</caption><thead><tr><th scope="col">방식</th><th scope="col">관찰한 첫 질문</th><th scope="col">활용 예시</th><th scope="col">추가 확인</th></tr></thead><tbody><tr><td>Superpowers</td><td>취소 상태의 정확한 문자열 하나를 질문</td><td>취소 상태 하나를 먼저 합의</td><td>환불 조건은 다음 대화에서 확인</td></tr><tr><td>mattpocock</td><td>취소 문자열·환불 처리 두 항목과 추천안 제시</td><td>두 결정을 번호로 나눠 답하기</td><td>추천값이 실제 정책과 맞는지 확인</td></tr><tr><td>Karpathy Guidelines</td><td>취소 문자열·환불 포함 여부를 짧게 질문</td><td>짧게 답하고 바로 예시 추가</td><td>승인 시점은 별도로 합의</td></tr></tbody></table></div></div>
   </div>
