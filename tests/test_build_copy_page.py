@@ -10,6 +10,7 @@ from blog_pipeline.publishing.build_copy_page import (
     draft_work_date,
     json_for_script,
     load_drafts,
+    link_archived_drafts,
     render,
     render_preview_page,
     safe_image_assets,
@@ -21,6 +22,20 @@ from blog_pipeline.publishing.build_copy_page import (
 
 
 class CopyPageTests(unittest.TestCase):
+    def test_archived_draft_links_only_to_its_own_revision(self):
+        old = {"draft_id": "2026-07-13", "title": "실험"}
+        other = dict(old, draft_id="2026-07-14")
+        revision = {"id": 121, "title": "실험", "archived_draft": old["draft_id"]}
+        with self.assertRaises(ValueError):
+            link_archived_drafts([dict(old, title="다른 글")], [revision])
+        with self.assertRaises(ValueError):
+            link_archived_drafts([old], [revision, revision])
+        link_archived_drafts([old, other], [revision])
+        self.assertEqual(old["revision_id"], 121)
+        self.assertEqual(old["replacement_target_url"], "https://won0322.tistory.com/121")
+        self.assertNotIn("revision_id", other)
+
+
     def test_refresh_completion_date_sorts_old_article_before_yesterday_new_draft(self):
         original = {
             "draft_id": "2026-08-08-automation",

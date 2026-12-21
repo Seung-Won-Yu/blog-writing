@@ -603,6 +603,7 @@
   },
   {
     "id": 121,
+    "archived_draft": "2026-07-13",
     "title": "러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지",
     "article": "daily-digest-post editorial-post",
     "images": 0,
@@ -1427,6 +1428,7 @@
   },
   {
     "id": 213,
+    "archived_draft": "2026-08-25-project-revision",
     "title": "좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유",
     "article": "daily-digest-post",
     "images": 0,
@@ -1451,6 +1453,7 @@
   },
   {
     "id": 218,
+    "archived_draft": "2026-08-29-project",
     "title": "주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?",
     "article": "daily-digest-post",
     "images": 0,
@@ -1475,6 +1478,7 @@
   },
   {
     "id": 223,
+    "archived_draft": "2026-09-05-project",
     "title": "주식 앱 실패 기준: 수익률보다 먼저 정한 이유",
     "article": "daily-digest-post",
     "images": 0,
@@ -1499,6 +1503,7 @@
   },
   {
     "id": 229,
+    "archived_draft": "2026-09-12-project",
     "title": "주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유",
     "article": "daily-digest-post",
     "images": 0,

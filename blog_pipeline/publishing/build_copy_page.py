@@ -420,6 +420,26 @@ def render_skin_contract_status(contract):
     )
 
 
+def link_archived_drafts(drafts, revisions):
+    """Route superseded exports to the verified Tistory paragraph editor."""
+    by_draft = {}
+    for post in revisions:
+        key = post.get("archived_draft")
+        if not key:
+            continue
+        if key in by_draft or type(post["id"]) is not int or post["id"] <= 0:
+            raise ValueError("기존 원고와 공개 글 연결을 확인하세요.")
+        by_draft[key] = post
+    for draft in drafts:
+        post = by_draft.get(draft.get("draft_id"))
+        if not post or draft.get("replacement_target_url"):
+            continue
+        if draft["title"] != post["title"]:
+            raise ValueError(f"교정 대상과 보관 원고의 제목이 다릅니다. {draft['draft_id']}")
+        draft["revision_id"] = post["id"]
+        draft["replacement_target_url"] = f"https://won0322.tistory.com/{post['id']}"
+
+
 def render(drafts, skin_contract=None):
     drafts = sort_drafts(drafts)
     if skin_contract is None:
@@ -489,6 +509,12 @@ def render(drafts, skin_contract=None):
           </div>
         </details>
       </div>
+      <section id="revisionDesk" hidden aria-labelledby="revisionTitle">
+        <h2 id="revisionTitle"></h2>
+        <p>티스토리에 교정본을 반영했습니다. 다시 수정할 때는 공개 글의 HTML을 가져오면 이미지와 광고 위치를 유지할 수 있습니다.</p>
+        <a id="revisionLink" class="btn primary">교정 문단 확인하기 →</a>
+      </section>
+      <div id="copyDesk">
       <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
       <section class="sheet" aria-label="티스토리 붙여넣기">
         <div class="fields">
@@ -542,6 +568,7 @@ def render(drafts, skin_contract=None):
       <section class="preview-pane" id="previewPane" aria-label="블로그 본문 미리보기" hidden>
         <iframe class="preview-frame" id="previewFrame" title="블로그 본문 미리보기" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
       </section>
+      </div>
     </main>
   </div>
   <dialog id="imageViewer" aria-labelledby="imageLabel">
@@ -808,13 +835,22 @@ def render(drafts, skin_contract=None):
       currentBaseHtml = "";
       currentAdfitHtml = "";
       currentFinalHtml = "";
-      renderCover(draft.image_assets, revision, retry);
+      get("copyDesk").hidden = Boolean(draft.revision_id);
+      get("revisionDesk").hidden = !draft.revision_id;
       setPreviewMode(false);
       els.previewButton.disabled = true;
       previewSize?.disconnect();
       els.previewFrame.style.removeProperty("height");
       els.previewFrame.removeAttribute("src");
       currentPreviewPath = "";
+      els.htmlCode.value = "";
+      if (draft.revision_id) {{
+        get("revisionTitle").textContent = draft.title;
+        get("revisionLink").href = "integration.html?revision=" + draft.revision_id;
+        updateCopyState();
+        return;
+      }}
+      renderCover(draft.image_assets, revision, retry);
       els.htmlCode.value = "불러오는 중...";
       updateCopyState();
       try {{
@@ -951,6 +987,8 @@ def main():
         drafts = apply_refresh_handoffs(
             drafts, json.loads(plan_path.read_text(encoding="utf-8"))
         )
+    revisions = ROOT / "data/integrated_posts/revisions.json"
+    link_archived_drafts(drafts, json.loads(revisions.read_text(encoding="utf-8")))
     OUT_PATH.write_text(render(drafts), encoding="utf-8")
     print(f"built: {OUT_PATH}")
 

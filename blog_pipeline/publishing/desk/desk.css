@@ -61,6 +61,9 @@ details[open]>summary:after {transform:rotate(225deg);margin-top:7px}
 .skin-contract strong {display:block;color:var(--green)}
 .notice,.skin-contract.is-error strong,#imageState.failed {color:#a2391b}
 .notice {padding:9px 14px;background:#fff5dc;margin-bottom:8px;border-radius:7px;font-size:14px;font-weight:550}
+#revisionDesk {border-top:1px solid var(--line);padding:20px 0;word-break:keep-all;overflow-wrap:anywhere}
+#revisionDesk p {max-width:36em;line-height:1.75;margin:12px 0 20px}
+#revisionDesk .btn {display:inline-flex}
 .notice a {text-decoration:underline;margin-left:6px}
 /* Give the title and artwork the full reading width. */
 .field {display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:12px;align-items:center;overflow-wrap:anywhere;font-weight:500}
