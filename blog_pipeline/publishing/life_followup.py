@@ -90,14 +90,16 @@ def check_selected(root, day, draft, group, review, *, source_only=False):
     if not review or day < LIFE_START:
         raise ValueError("Provide --review with the validated selection file")
     plan = json.loads((root / "config/content_growth_trial.json").read_text())
-    result = review_result(worklist(plan, day, root=root), review)
+    expected = ("data/automation_cases/" if group == IT_GROUP else "data/days/") + str(day) + ".json"
+    source = json.loads((root / expected).read_text())
+    manual_it = (group == IT_GROUP and day.weekday() < 4
+                 and source.get("publication_mode") == "manual_extra")
+    result = review_result(worklist(plan, day, root=root, manual_it=manual_it), review)
     selected = result.get("target", {})
     market = selected.get("market", {})
-    expected = ("data/automation_cases/" if group == IT_GROUP else "data/days/") + str(day) + ".json"
     if (market.get("group") != group or market.get("lifetime") not in LIFETIMES
             or selected.get("source") != expected):
         raise ValueError("Draft, group or source does not match selection. " + result.get("reason", ""))
-    source = json.loads((root / expected).read_text())
     if (source.get("draft_id") != draft or source.get("publish_date") != str(day)
             or source.get("editorial", {}).get("market_group") != group
             or source.get("editorial", {}).get("search_demand") != selected["external_demand"]):

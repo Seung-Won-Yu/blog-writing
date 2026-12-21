@@ -100,11 +100,11 @@ class MarketTest(unittest.TestCase):
         self.assertEqual(next_week["life_status"], "NOT_APPLICABLE")
         self.assertEqual(technical_leads(self.root, DAY), [])
 
-    def candidate(self):
+    def candidate(self, day=DAY):
         gap = "같은 과제에서 스킬을 활성화했을 때 발생하는 호출 오류를 비교한다."
         evidence = dict(question="코딩 스킬을 등록해도 호출되지 않는 이유는 뭔가요?", basis="external",
                         question_url="https://stackoverflow.com/questions/79883573/title",
-                        checked_on=str(DAY), existing_page_urls=[], intent_gap=gap,
+                        checked_on=str(day), existing_page_urls=[], intent_gap=gap,
                         official_url="https://agentskills.io/specification")
         market = dict(group="심화 IT", lifetime="evergreen", cluster="스킬 검증", keyword="skills",
                       competitor_url="https://one.org/article", second_competitor_url="https://two.org/article",
@@ -112,7 +112,7 @@ class MarketTest(unittest.TestCase):
                       engineering_method="기준 요청과 비대상 요청을 함께 입력해 혼동 행렬로 검산한다.",
                       followup_question="작업 설명을 바꾸면 과거 성공한 요청이 여전히 통과하는가?",
                       reader_result="기대 호출과 실제 호출을 대조하는 과제별 평가표를 작성한다.",
-                      google_serp=dict(country="KR", checked_on=str(DAY), query="skills",
+                      google_serp=dict(country="KR", checked_on=str(day), query="skills",
                           click_reason=gap, ai_overview="partial", covered=False,
                           results=[dict(type="publisher", url=f"https://{h}.org/article",
                                         finding={"one":"적용 단계와 로그 조회 방법은 설명했지만 오호출 비교가 없다.",
@@ -120,18 +120,18 @@ class MarketTest(unittest.TestCase):
                                    for h in ("one", "two", "three", "four", "five")]), limitations=gap, test_plan="스킬을 불러야 하는 요청과 무관한 요청의 로그를 대조한다.", surprise=gap,
                       lasting_principle=gap, failure_case=gap, agent_field="skills",
                       developer_task=gap, controls=gap, metric="실제 호출 중 올바른 호출의 비율인 정밀도를 측정한다.",
-                      evidence_mode="run", checked_on=str(DAY), study_url="https://arxiv.org/abs/2603.15401",
+                      evidence_mode="run", checked_on=str(day), study_url="https://arxiv.org/abs/2603.15401",
                       question_date="2026-11-05", support_url="https://forum.example.org/skills")
-        market.update(reader_case=dict(context="developer", checked_on=str(DAY), url=evidence["question_url"],
+        market.update(reader_case=dict(context="developer", checked_on=str(day), url=evidence["question_url"],
                            constraint="같은 스킬이 언제 불필요하게 실행되는지 구별해야 한다.",
                            format="steps", deliverable="호출 결과 확인 순서"),
-                      counter_search=dict(checked_on=str(DAY), query="agent skill invocation evaluation",
+                      counter_search=dict(checked_on=str(day), query="agent skill invocation evaluation",
                            url="https://another.org/benchmark", covered=False, finding="도구별 속도만 비교하고 실제 호출 여부는 기록하지 않았다.",
                            missing=gap))
         return dict(market=market, external_demand=evidence, queries=[], action="new_article",
                     decision="gap_confirmed", reason=gap, distinct_outcome=gap, existing_page_urls=[],
                     official_evidence=[evidence["official_url"]], public_evidence="catalog.json",
-                    source="data/automation_cases/2026-12-18.json")
+                    source=f"data/automation_cases/{day}.json")
 
     def test_friday_requires_independent_sources_and_experiment(self):
         report = worklist(self.plan, DAY, root=self.root)
@@ -153,18 +153,37 @@ class MarketTest(unittest.TestCase):
             score(item, report)
 
     def test_friday_handoff_uses_source_id_and_actual_proof(self):
-        draft = "2026-12-18-automation"
+        self.check_developer_handoff(DAY)
+
+    def test_explicit_extra_uses_current_date_and_developer_evidence(self):
+        day = DAY + dt.timedelta(days=3)
+        self.assertEqual(worklist(self.plan, day, root=self.root)["market"]["trial"]["track"], "practical")
+        report = worklist(self.plan, day, root=self.root, market_only=True, manual_it=True)
+        self.assertEqual(report["selection_day"], str(day))
+        self.assertEqual(report["market"]["trial"]["track"], "it")
+        self.assertEqual(report["market"]["trial"]["agent_focus"], "skills")
+        with self.assertRaisesRegex(ValueError, "independent_agent_evaluation_required"):
+            item = self.candidate(day)
+            item["market"]["study_url"] = item["external_demand"]["official_url"]
+            score(item, report)
+        self.check_developer_handoff(day, manual_it=True)
+
+    def check_developer_handoff(self, day, *, manual_it=False):
+        draft = f"{day}-automation"
         self.save("config/content_growth_trial.json", self.plan)
-        item = self.candidate()
+        item = self.candidate(day)
         review = dict(snapshot=self.plan["demand_snapshot"], reviews=[item], rejected_new=[
             dict(question=q, reason=item["reason"], url=f"https://example.org/{i}") for i, q in
             enumerate(["깃에 이미 올린 파일은 왜 추적되나요?", "비동기 반복문은 왜 먼저 끝나나요?"])])
-        result = review_result(worklist(self.plan, DAY, root=self.root), review)
+        if manual_it:
+            ordinary = review_result(worklist(self.plan, day, root=self.root), review)
+            self.assertEqual(ordinary["reason"], "weekday_life_only")
+        result = review_result(worklist(self.plan, day, root=self.root, manual_it=manual_it), review)
         self.assertEqual(result["status"], "SELECTED")
         self.assertIn("오호출", result["writing_brief"]["angle"])
         self.assertIn("greeting", result["writing_brief"]["author_voice"])
         self.assertEqual(result["writing_brief"]["metric"], item["market"]["metric"])
-        self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(DAY),
+        self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(day),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))
         proof = dict(draft_id=draft, evidence_mode="run", study_url=item["market"]["study_url"],
                      metric="정밀도는 전체 호출 중 올바른 호출의 비율", scope="합성 요청 두 건만 사용했다",
@@ -177,7 +196,7 @@ class MarketTest(unittest.TestCase):
                      variable="리뷰 스킬 사용 여부", before="기본 설정에서 결함 한 건을 찾았다",
                      after="스킬을 켜도 한 건만 찾았다", limits="요청 유형이 달라지면 결과도 달라진다")
         path = self.save(f".local-drafts/it-proof/{draft}.json", proof)
-        source = dict(draft_id=draft, publish_date=str(DAY), content_type="automation_case",
+        source = dict(draft_id=draft, publish_date=str(day), content_type="automation_case",
                       content_label="개발·AI 인사이트", format="lead-story-v1",
                       editorial=dict(search_demand=item["external_demand"], opening=proof["decision"],
                                      market_group="심화 IT", story_heading="호출 기록에 빠진 요청"),
@@ -188,24 +207,31 @@ class MarketTest(unittest.TestCase):
                                  references=[dict(title="공식", url=item["external_demand"]["official_url"]),
                                              dict(title="논문", url=proof["study_url"])])])
         self.save(item["source"], source)
+        if manual_it:
+            with self.assertRaisesRegex(ValueError, "weekday_life_only"):
+                check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
+            source.update(publication_mode="manual_extra",
+                          manual_extra_reason="사용자가 같은 날짜의 개발 글 추가 제작을 승인했다.",
+                          scheduled_at=f"{day}T09:00:00+09:00")
+            self.save(item["source"], source)
         records = {}
         with self.assertRaisesRegex(ValueError, "technical results"):
-            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+            check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
         proof["failure"] = "오호출"
         path.write_text(json.dumps(proof))
         with self.assertRaisesRegex(ValueError, "greeting"):
-            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+            check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
         source["editorial"].update(greeting="안녕하세요. 하루의 생활연구소입니다.",
                                    bridge="스킬이 호출됐는데도 놓친 결함이 있는지 로그를 같이 볼까요?")
         self.save(item["source"], source)
         with self.assertRaisesRegex(ValueError, "story_plan"):
-            check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+            check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
         proof["story_plan"] = dict(
             references=[dict(url="https://example.org/guide", purpose="호출 진단", flow="문제 뒤에 기록", adapt="첫 요청을 로그와 대조"),
                         dict(url="https://example.org/test", purpose="누락 발견", flow="예제 뒤에 실패", adapt="최종 검출 수를 비교")],
             outline="같은 요청에서 호출과 검출을 나눠 팀의 사용 기준을 정한다", evidence=proof["before"])
         path.write_text(json.dumps(proof))
-        check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+        check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
         from blog_pipeline.publishing.export_tistory import render_post
         html = self.root / f"docs/tistory/{draft}.html"
         rendered = render_post(draft, source)
@@ -226,7 +252,7 @@ class MarketTest(unittest.TestCase):
                            (dict(editorial=dict(source["editorial"], search_demand={})), "search_demand")]:
             self.save(item["source"], dict(source, **bad))
             with self.assertRaisesRegex(ValueError, error):
-                check_selected(self.root, DAY, draft, "심화 IT", review, source_only=True)
+                check_selected(self.root, day, draft, "심화 IT", review, source_only=True)
         self.assertEqual(records[draft]["lifetime"], "evergreen")
 
     def test_no_old_scores_or_unsupported_technical_bonus(self):

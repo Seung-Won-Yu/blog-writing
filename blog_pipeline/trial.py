@@ -15,10 +15,12 @@ QUESTIONS = (
 )
 
 
-def slot(day):
+def slot(day, *, manual_it=False):
     weekday = day.weekday()
     if day < LIFE_START or weekday >= 5:
         return None
+    if manual_it:
+        weekday = 4
     week = (day - LIFE_START).days // 7
     if weekday == 4:
         lane = "it"

@@ -57,7 +57,7 @@ def trends(base, day):
     return {"refresh_due": True, "groups": []}
 
 
-def market_report(root, day):
+def market_report(root, day, *, manual_it=False):
     base = Path(root) / ".local-drafts"
     try:
         records = json.loads((base / "followup.json").read_text())
@@ -67,30 +67,30 @@ def market_report(root, day):
         recent = [r["group"] for r in published]
     except (OSError, ValueError, AttributeError, KeyError, TypeError):
         recent, published = [], []
-    brief = slot(day)
+    brief = slot(day, manual_it=manual_it)
     if brief:
         brief["published"] = {k: sum(r.get("track") == k for r in published) for k in brief["target_per_20"]}
-    friday = day.weekday() == 4
+    developer_edition = bool(brief and brief["track"] == "it") or day.weekday() == 4
     groups = list(PRIORITY_TOPICS)
     if brief:
         focus_group = ("생활비 절약", "디지털 생활", "AI·업무 효율", "구매·소비 판단", IT_GROUP)[day.weekday()]
         groups.sort(key=lambda group: (group != focus_group, recent.count(group)))
     research = {}
-    if friday and brief:
+    if developer_edition and brief:
         brief["agent_focus"] = focus(day)
         brief["agent_fields"] = list(FIELDS)
-    inbox = previous(base / ("it-inbox/questions.json" if friday else f"life-inbox/{day}.json"), day)
-    if friday and inbox.get("focus") == focus(day):
+    inbox = previous(base / ("it-inbox/questions.json" if developer_edition else f"life-inbox/{day}.json"), day)
+    if developer_edition and inbox.get("focus") == focus(day):
         research = inbox
     collection = inbox.get("collection") or {"status": "DIRECT_RESEARCH_REQUIRED",
                                               "manual": ["당일 수집 상태를 확인하고 공개 자료에서 질문을 직접 찾는다."]}
     data = observations(base, day)
-    return {"collection": collection, "google": read_inbox(root, day, "it" if friday else "life"),
+    return {"collection": collection, "google": read_inbox(root, day, "it" if developer_edition else "life"),
             "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "trial": brief,
-            "lane": "developer_insight" if friday else "life",
-            "recurring": [] if friday else recurring_leads(data), "observations": data,
-            "technical_leads": technical_leads(root, day) if friday else [],
-            "research_first": [] if friday else [
+            "lane": "developer_insight" if developer_edition else "life",
+            "recurring": [] if developer_edition else recurring_leads(data), "observations": data,
+            "technical_leads": technical_leads(root, day) if developer_edition else [],
+            "research_first": [] if developer_edition else [
                 {"group": g, "topics": PRIORITY_TOPICS[g]} for g in groups]}
 
 
@@ -128,10 +128,12 @@ def score(item, report):
             or any(type(totals[k]) is not int or not 0 <= totals[k] <= cap for k, cap in WEIGHTS.items())
             or not all(totals[k] for k in ("demand", "durability", "gap", "proof"))):
         raise ValueError("invalid_market_evidence")
-    friday = dt.date.fromisoformat(report["selection_day"]).weekday() == 4
-    if friday != (market["group"] == IT_GROUP):
-        raise ValueError("friday_it_only" if friday else "weekday_life_only")
-    if friday:
+    day = dt.date.fromisoformat(report["selection_day"])
+    brief = slot(day, manual_it=report.get("manual_it") is True)
+    developer_edition = bool(brief and brief["track"] == "it")
+    if developer_edition != (market["group"] == IT_GROUP):
+        raise ValueError("friday_it_only" if developer_edition else "weekday_life_only")
+    if developer_edition:
         if (market.get("lifetime") != "evergreen" or market.get("agent_field") not in tuple(FIELDS)
                 or market.get("evidence_mode") not in ("research", "run")):
             raise ValueError("agent_development_task_required")
@@ -140,7 +142,6 @@ def score(item, report):
             raise ValueError("independent_agent_evaluation_required")
         try:
             question = dt.date.fromisoformat(market["question_date"])
-            day = dt.date.fromisoformat(report["selection_day"])
             if not 0 <= (day - question).days <= 180 or market.get("checked_on") != str(day):
                 raise ValueError
         except (ValueError, TypeError, KeyError):
@@ -171,15 +172,14 @@ def score(item, report):
             raise ValueError("additional_demand_evidence_required")
         points["demand"] = min(points["demand"], 17 if suggested else 12)
     persistent = annual.get("months_at_half_peak", 0) >= 8
-    if lifetime == "evergreen" and not friday and annual.get("peak") and not persistent:
+    if lifetime == "evergreen" and not developer_edition and annual.get("peak") and not persistent:
         raise ValueError("check_seasonality")
-    if (not persistent and not friday) or lifetime != "evergreen":
+    if (not persistent and not developer_edition) or lifetime != "evergreen":
         points["durability"] = min(points["durability"], 7)
     if (not all(explanation(market.get(k)) for k in ("comparison", "reader_result"))
             or market["comparison"].strip() == market["reader_result"].strip()):
         raise ValueError("original_comparison_and_takeaway_required")
     points["gap"] = min(points["gap"], opportunity_cap(market, report))
-    brief = slot(dt.date.fromisoformat(report["selection_day"]))
     if not brief or market.get("track") != brief["track"]:
         raise ValueError("check_trial_track")
     if not explanation(market.get("test_plan")):

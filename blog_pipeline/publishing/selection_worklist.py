@@ -47,13 +47,17 @@ def life_shortlist(root, day, queries, sources, *, research_first=()):
         return "DIRECT_RESEARCH_REQUIRED", []
 
 
-def worklist(plan, day, *, root=ROOT, market_only=False):
+def worklist(plan, day, *, root=ROOT, market_only=False, manual_it=False):
+    if manual_it and (day < LIFE_START or day.weekday() >= 4):
+        raise ValueError("manual_it_requires_a_monday_through_thursday_edition")
+    selection_mode = {"manual_it": True} if manual_it else {}
+    developer_edition = day.weekday() == 4 or manual_it
     if market_only and day >= LIFE_START:
-        market = market_report(root, day)
-        status, candidates = ("NOT_APPLICABLE", []) if day.weekday() == 4 else life_shortlist(
+        market = market_report(root, day, manual_it=manual_it)
+        status, candidates = ("NOT_APPLICABLE", []) if developer_edition else life_shortlist(
             root, day, [], [], research_first=market["research_first"])
         return dict(status="REVIEW_REQUIRED", selection_day=str(day), snapshot=plan["demand_snapshot"],
-                    market=market, life_status=status, life_candidates=candidates)
+                    market=market, life_status=status, life_candidates=candidates, **selection_mode)
 
     try:
         report = demand_report(load_snapshot(plan["demand_snapshot"], root=root), day)
@@ -87,8 +91,9 @@ def worklist(plan, day, *, root=ROOT, market_only=False):
                           "refresh_eligible": entry.get("status") != "ready_for_review", "lexical_score": score})
         row["source_hints"] = sorted(hints, key=lambda h: (-h["lexical_score"], h["draft_id"]))[:3]
     report.update({"status": "REVIEW_REQUIRED", "snapshot": plan["demand_snapshot"], "selection_day": day.isoformat()})
-    report["market"] = market_report(root, day)
-    report["life_status"], report["life_candidates"] = ("NOT_APPLICABLE", []) if day >= LIFE_START and day.weekday() == 4 else life_shortlist(
+    report.update(selection_mode)
+    report["market"] = market_report(root, day, manual_it=manual_it)
+    report["life_status"], report["life_candidates"] = ("NOT_APPLICABLE", []) if day >= LIFE_START and developer_edition else life_shortlist(
         root, day, report["queries"], sources,
         research_first=report["market"]["research_first"] if day >= LIFE_START else (),
     )
@@ -247,6 +252,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--today", action="store_true")
     parser.add_argument("--day", type=dt.date.fromisoformat)
+    parser.add_argument("--manual-it", action="store_true",
+                        help="Evaluate a user-requested additional developer article dated Monday through Thursday.")
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--check-review", type=Path)
     options.add_argument("--market-only", action="store_true")
@@ -254,7 +261,7 @@ def main(argv=None):
     day = args.day or dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     try:
         plan = json.loads((ROOT / "config/content_growth_trial.json").read_text())
-        report = worklist(plan, day, market_only=args.market_only)
+        report = worklist(plan, day, market_only=args.market_only, manual_it=args.manual_it)
         if args.market_only and day < LIFE_START:
             report = {k: report[k] for k in ("status", "selection_day", "snapshot", "market", "life_status", "life_candidates", "refresh_due")}
         if args.check_review:

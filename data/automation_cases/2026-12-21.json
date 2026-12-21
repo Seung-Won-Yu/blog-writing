@@ -1,0 +1,727 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "draft_id": "2026-12-21-automation",
+  "publish_date": "2026-12-21",
+  "weekday": "월",
+  "date_label": "2026. 12. 21",
+  "content_type": "automation_case",
+  "content_label": "개발·AI 인사이트",
+  "category": "AI·개발 도구",
+  "publication_mode": "manual_extra",
+  "scheduled_at": "2026-12-21T09:00:22+09:00",
+  "manual_extra_reason": "사용자가 12월 21일을 발행일로 하는 코딩 에이전트 스킬 추가 글의 제작을 명시적으로 선택했다.",
+  "primary_query": "코덱스 스킬 자동 호출",
+  "tags": [
+    "코덱스 스킬",
+    "Codex",
+    "Agent Skills",
+    "스킬 호출",
+    "코딩 에이전트",
+    "코드 리뷰",
+    "에이전트 평가"
+  ],
+  "generation": {
+    "provider": "codex-agent",
+    "model": "gpt-6.2-sol",
+    "revision": 7,
+    "image_provider": "mixed",
+    "image_policy": "webp-v2"
+  },
+  "images": {
+    "cover": {
+      "label": "스킬 호출 기록과 PR 파일을 대조하는 장면",
+      "scene_label": [
+        "스킬 호출",
+        "PR 파일"
+      ],
+      "steps": "스킬 호출 표시가 붙은 파일을 지정한 보관 자리에 맞춰 본다.",
+      "curiosity_hook": "스킬 호출 표시가 있으면 PR 파일도 알맞은 자리에 놓였을까?",
+      "logic_type": "single_moment",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "developer_decision",
+      "weekday_role": "tool_choice_scene",
+      "visual_claim": "스킬 호출을 확인한 뒤에도 PR 파일이 지정한 자리에 있는지 대조해요",
+      "art_direction": "registration_marks_for_workflow_file",
+      "composition_type": "offset_document_under_working_hand",
+      "palette_family": "ivory_ink_navy_vermilion",
+      "render_family": "editorial_collage",
+      "editorial_treatment": "documentary_closeup",
+      "focal_subject": "스킬 호출 뒤 PR 파일을 지정 위치에 맞춰 보는 손",
+      "texture_cue": "한 장의 종이와 오돌토돌한 연필 자국",
+      "authenticity_cue": "사이에 간격이 난 종이 모서리와 정합선",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide 1.9:1 editorial collage for a Korean developer article about 코덱스 스킬 and whether its PR 파일 lands in the required place. Overhead at a slight angle: only one navy-sleeved hand slides the corner of a vermilion-tabbed cream paper file toward an ink-navy registration outline on the ivory desk. The paper and the corner outline are offset by a noticeable small gap. File, hand and gap occupy the central horizontal 48 percent and vertical 72 percent; keep all key elements visible as a square thumbnail. Strong left-side daylight. Restrained flat pasted-paper color, dark close outlines and subtle color-pencil tooth in the largest color fills. Match the supplied Haru reference only for line, palette and tactility. One scene with a single clear silhouette. No legible lettering, numbers, UI, cards, robots, diagrams, extra hands, marks resembling a watermark, branding or border.",
+      "generation_model": "gpt-image-2",
+      "korean_labels": [],
+      "path": "docs/tistory/assets/2026-12-21-automation/코덱스-스킬-PR-파일-대표.webp",
+      "alt": "스킬 호출을 확인한 뒤에도 PR 파일이 지정한 자리에 있는지 대조해요",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/코덱스-스킬-PR-파일-대표.webp",
+      "width": 1200,
+      "height": 630,
+      "format": "webp",
+      "bytes": 134102,
+      "quality": 82,
+      "sha256": "e24394e0df07b4face4fbec7b026a632c301853b609982c16f4b49bd7da376d0",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_1": {
+      "label": "Codex 스킬 호출 공식 근거",
+      "scene_label": [
+        "스킬 호출",
+        "Codex 스킬 호출 공식 근거"
+      ],
+      "steps": "스킬 호출 초기 목록의 버전 경계를 공식 문서에서 읽는다.",
+      "curiosity_hook": "스킬 호출 목록의 설명은 언제부터 기본값이 달라졌을까?",
+      "content_role": "explanation",
+      "teaching_role": "source_evidence",
+      "teaching_claim": "코덱스 스킬 호출에 쓰는 초기 목록은 CLI 0.176.0부터 기본 구성이 바뀌었어요.",
+      "evidence_type": "screenshot",
+      "logic_type": "evidence",
+      "origin": "annotated_capture",
+      "capture_tool": "playwright",
+      "capture_target": "Codex 스킬 호출 설명의 0.175.0·0.176.0 구간",
+      "source_url": "https://learn.chatgpt.com/docs/build-skills",
+      "captured_at": "2026-12-21T00:12:08.186325+00:00",
+      "capture_note": "Build skills 공식 문단에 실제 표시된 기본 목록 문장을 잘라 아래에 배치하고 한국어 쪽 제목을 별도로 달았다.",
+      "path": "docs/tistory/assets/2026-12-21-automation/코덱스-스킬-호출-공식문서.webp",
+      "alt": "코덱스 스킬 호출 초기 목록에 기본으로 표시되는 이름과 위치를 설명한 공식 문서 일부",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/코덱스-스킬-호출-공식문서.webp",
+      "width": 1200,
+      "height": 500,
+      "format": "webp",
+      "bytes": 21078,
+      "quality": 82,
+      "sha256": "479512f59afa7e9987052f3c4deaa2b4036c99a2bf6d2960a46f0cfad7c631e6",
+      "capture_sha256": "479512f59afa7e9987052f3c4deaa2b4036c99a2bf6d2960a46f0cfad7c631e6",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_2": {
+      "label": "스킬 호출 뒤 파일 위치 반례",
+      "scene_label": [
+        "스킬 호출",
+        "스킬 호출 뒤 파일 위치 반례"
+      ],
+      "steps": "SWE-Skills-Bench 그림 5의 스킬 호출 전후 경로와 통과 수를 대조한다.",
+      "curiosity_hook": "스킬 호출을 마쳤는데 왜 같은 검사가 더 많이 실패했을까?",
+      "content_role": "explanation",
+      "teaching_role": "source_evidence",
+      "teaching_claim": "SWE-Skills-Bench 그림 5는 스킬 호출 뒤 템플릿이 파일 위치를 바꾼 반례를 보여 줘요.",
+      "evidence_type": "screenshot",
+      "logic_type": "evidence",
+      "origin": "annotated_capture",
+      "capture_tool": "playwright",
+      "capture_target": "SWE-Skills-Bench 본문의 스킬 호출 반례, 그림 5를 설명하는 문단의 두 파일 경로",
+      "source_url": "https://arxiv.org/html/2603.15401v2",
+      "captured_at": "2026-12-21T00:14:17.360638+00:00",
+      "capture_note": "원문 같은 문단의 ci/와 .github/workflows/ci/를 브라우저에서 각각 캡처하고 설명을 캡처 밖에 붙였다.",
+      "path": "docs/tistory/assets/2026-12-21-automation/스킬-호출-전후-경로-논문.webp",
+      "alt": "스킬 호출 없이 남은 ci/와 명시 호출 뒤 만들어진 .github/workflows/ci/의 논문 본문 캡처",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/스킬-호출-전후-경로-논문.webp",
+      "width": 1200,
+      "height": 680,
+      "format": "webp",
+      "bytes": 21964,
+      "quality": 82,
+      "sha256": "3f9d0598661527350027ce676b96acbc49513d701b99f0efbcd9515ea6819a62",
+      "capture_sha256": "3f9d0598661527350027ce676b96acbc49513d701b99f0efbcd9515ea6819a62",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_3": {
+      "label": "스킬 호출과 산출물 판정 지도",
+      "scene_label": [
+        "스킬 호출",
+        "스킬 호출과 산출물 판정 지도"
+      ],
+      "steps": "스킬 호출 기록과 산출물 검사를 각자의 칸에 놓고 두 기록을 확인한다.",
+      "curiosity_hook": "스킬 호출 결과와 파일 위치를 어디에 따로 적을까?",
+      "content_role": "explanation",
+      "teaching_role": "decision_map",
+      "teaching_claim": "스킬 호출 여부와 산출물 검사는 결과표에서 서로 다른 칸에 놓여요.",
+      "evidence_type": "diagram",
+      "logic_type": "comparison",
+      "origin": "imagegen",
+      "korean_labels": [
+        "같은 요청",
+        "호출 기록",
+        "결과 검사"
+      ],
+      "condition": "스킬 호출과 결과 검사를 모두 기록한다.",
+      "generation_prompt": "Use case: scientific-educational. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide 1.67:1 educational image for a blog about 코덱스 스킬 호출 and checking PR 파일. On ivory paper lay a single dark-ink open paper notebook with two distinct writing areas on its uninterrupted spread. One tiny vermilion paper tab marks the notebook. A simple line of two clear branches goes from a centered heading above to the two areas. Print exactly these three Korean phrases in large bold dark navy Hangul: top '같은 요청', left '호출 기록', right '결과 검사'. Left has a single short mark and right has one flat file folder silhouette. Keep the branches and the lettering sharply printed, with wide gaps, large enough to read at 390px. Quiet colored-pencil grain only across the cream notebook and broad navy shadow, clear empty background. Match the supplied reference only for line, palette and tactility. No other words, fake application UI, letters, digits, percentages, badges, logos or tiny boxes. Edit the supplied educational notebook image, which is the second reference. Preserve the composition and exactly the three existing Korean phrases. Change only the bright yellow folder silhouette to the same soft deep vermilion spot ink as the paper tab. All other surfaces remain ivory and deep ink navy. Keep a single vermilion accent color. Do not draw new marks.",
+      "generation_model": "gpt-image-2",
+      "path": "docs/tistory/assets/2026-12-21-automation/스킬-호출-기록과-결과-검사.webp",
+      "alt": "스킬 호출 기록과 결과 검사를 같은 요청에서 두 방향으로 나눠 적는 설명도",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/스킬-호출-기록과-결과-검사.webp",
+      "width": 1200,
+      "height": 719,
+      "format": "webp",
+      "bytes": 97262,
+      "quality": 82,
+      "sha256": "4dc88020c69c9e5c8bf3aadf8f726c521b0c8f2dddfb5a2d2514509e4f32efde",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    }
+  },
+  "visual": {
+    "weekday_profile": "developer_decision",
+    "subject_terms": [
+      "코덱스 스킬",
+      "스킬 호출",
+      "PR 파일"
+    ],
+    "subject": "코덱스 스킬 호출과 PR 파일 검증",
+    "hook": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+    "motif": "종이의 정합선과 스킬 호출 표시",
+    "cover": {
+      "label": "스킬 호출 기록과 PR 파일을 대조하는 장면",
+      "scene_label": [
+        "스킬 호출",
+        "PR 파일"
+      ],
+      "steps": "스킬 호출 표시가 붙은 파일을 지정한 보관 자리에 맞춰 본다.",
+      "curiosity_hook": "스킬 호출 표시가 있으면 PR 파일도 알맞은 자리에 놓였을까?",
+      "logic_type": "single_moment",
+      "content_role": "hook",
+      "origin": "imagegen",
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "developer_decision",
+      "weekday_role": "tool_choice_scene",
+      "visual_claim": "스킬 호출을 확인한 뒤에도 PR 파일이 지정한 자리에 있는지 대조해요",
+      "art_direction": "registration_marks_for_workflow_file",
+      "composition_type": "offset_document_under_working_hand",
+      "palette_family": "ivory_ink_navy_vermilion",
+      "render_family": "editorial_collage",
+      "editorial_treatment": "documentary_closeup",
+      "focal_subject": "스킬 호출 뒤 PR 파일을 지정 위치에 맞춰 보는 손",
+      "texture_cue": "한 장의 종이와 오돌토돌한 연필 자국",
+      "authenticity_cue": "사이에 간격이 난 종이 모서리와 정합선",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide 1.9:1 editorial collage for a Korean developer article about 코덱스 스킬 and whether its PR 파일 lands in the required place. Overhead at a slight angle: only one navy-sleeved hand slides the corner of a vermilion-tabbed cream paper file toward an ink-navy registration outline on the ivory desk. The paper and the corner outline are offset by a noticeable small gap. File, hand and gap occupy the central horizontal 48 percent and vertical 72 percent; keep all key elements visible as a square thumbnail. Strong left-side daylight. Restrained flat pasted-paper color, dark close outlines and subtle color-pencil tooth in the largest color fills. Match the supplied Haru reference only for line, palette and tactility. One scene with a single clear silhouette. No legible lettering, numbers, UI, cards, robots, diagrams, extra hands, marks resembling a watermark, branding or border.",
+      "generation_model": "gpt-image-2",
+      "korean_labels": [],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "assets": [
+      {
+        "label": "Codex 스킬 호출 공식 근거",
+        "scene_label": [
+          "스킬 호출",
+          "Codex 스킬 호출 공식 근거"
+        ],
+        "steps": "스킬 호출 초기 목록의 버전 경계를 공식 문서에서 읽는다.",
+        "curiosity_hook": "스킬 호출 목록의 설명은 언제부터 기본값이 달라졌을까?",
+        "content_role": "explanation",
+        "teaching_role": "source_evidence",
+        "teaching_claim": "코덱스 스킬 호출에 쓰는 초기 목록은 CLI 0.176.0부터 기본 구성이 바뀌었어요.",
+        "evidence_type": "screenshot",
+        "logic_type": "evidence",
+        "origin": "annotated_capture",
+        "capture_tool": "playwright",
+        "capture_target": "Codex 스킬 호출 설명의 0.175.0·0.176.0 구간",
+        "source_url": "https://learn.chatgpt.com/docs/build-skills",
+        "captured_at": "2026-12-21T00:12:08.186325+00:00",
+        "capture_note": "Build skills 공식 문단에 실제 표시된 기본 목록 문장을 잘라 아래에 배치하고 한국어 쪽 제목을 별도로 달았다.",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "스킬 호출 뒤 파일 위치 반례",
+        "scene_label": [
+          "스킬 호출",
+          "스킬 호출 뒤 파일 위치 반례"
+        ],
+        "steps": "SWE-Skills-Bench 그림 5의 스킬 호출 전후 경로와 통과 수를 대조한다.",
+        "curiosity_hook": "스킬 호출을 마쳤는데 왜 같은 검사가 더 많이 실패했을까?",
+        "content_role": "explanation",
+        "teaching_role": "source_evidence",
+        "teaching_claim": "SWE-Skills-Bench 그림 5는 스킬 호출 뒤 템플릿이 파일 위치를 바꾼 반례를 보여 줘요.",
+        "evidence_type": "screenshot",
+        "logic_type": "evidence",
+        "origin": "annotated_capture",
+        "capture_tool": "playwright",
+        "capture_target": "SWE-Skills-Bench 본문의 스킬 호출 반례, 그림 5를 설명하는 문단의 두 파일 경로",
+        "source_url": "https://arxiv.org/html/2603.15401v2",
+        "captured_at": "2026-12-21T00:14:17.360638+00:00",
+        "capture_note": "원문 같은 문단의 ci/와 .github/workflows/ci/를 브라우저에서 각각 캡처하고 설명을 캡처 밖에 붙였다.",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "스킬 호출과 산출물 판정 지도",
+        "scene_label": [
+          "스킬 호출",
+          "스킬 호출과 산출물 판정 지도"
+        ],
+        "steps": "스킬 호출 기록과 산출물 검사를 각자의 칸에 놓고 두 기록을 확인한다.",
+        "curiosity_hook": "스킬 호출 결과와 파일 위치를 어디에 따로 적을까?",
+        "content_role": "explanation",
+        "teaching_role": "decision_map",
+        "teaching_claim": "스킬 호출 여부와 산출물 검사는 결과표에서 서로 다른 칸에 놓여요.",
+        "evidence_type": "diagram",
+        "logic_type": "comparison",
+        "origin": "imagegen",
+        "korean_labels": [
+          "같은 요청",
+          "호출 기록",
+          "결과 검사"
+        ],
+        "condition": "스킬 호출과 결과 검사를 모두 기록한다.",
+        "generation_prompt": "Use case: scientific-educational. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide 1.67:1 educational image for a blog about 코덱스 스킬 호출 and checking PR 파일. On ivory paper lay a single dark-ink open paper notebook with two distinct writing areas on its uninterrupted spread. One tiny vermilion paper tab marks the notebook. A simple line of two clear branches goes from a centered heading above to the two areas. Print exactly these three Korean phrases in large bold dark navy Hangul: top '같은 요청', left '호출 기록', right '결과 검사'. Left has a single short mark and right has one flat file folder silhouette. Keep the branches and the lettering sharply printed, with wide gaps, large enough to read at 390px. Quiet colored-pencil grain only across the cream notebook and broad navy shadow, clear empty background. Match the supplied reference only for line, palette and tactility. No other words, fake application UI, letters, digits, percentages, badges, logos or tiny boxes. Edit the supplied educational notebook image, which is the second reference. Preserve the composition and exactly the three existing Korean phrases. Change only the bright yellow folder silhouette to the same soft deep vermilion spot ink as the paper tab. All other surfaces remain ivory and deep ink navy. Keep a single vermilion accent color. Do not draw new marks.",
+        "generation_model": "gpt-image-2",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      }
+    ]
+  },
+  "editorial": {
+    "weekly_lane": "developer_insight",
+    "article_shape": "research_interpretation",
+    "topic_key": "codex-skill-implicit-routing-and-pr-output-paired-evaluation",
+    "headline": "코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표",
+    "greeting": "하루의 생활연구소에서 인사드려요.",
+    "opening": "필드 하나만 물었는데 코덱스가 리뷰 절차 전체를 시작한다면 자동 호출을 잠시 끄세요. 팀에서 켜기 전에는 스킬을 골랐는지와 PR 결과가 맞는지를 따로 확인해요.",
+    "bridge": "공개 연구에서는 스킬을 직접 불렀는데도 정작 파일이 다른 곳에 생겼어요. 논문의 경로 한 줄과 팀에서 만들 평가표를 함께 볼게요.",
+    "story_heading": "스킬은 불렸고 파일은 빗나갔어요",
+    "closing": "처음 필드 이름만 물었던 순간으로 돌아가 볼게요. 제가 팀에 자동 호출을 켤지 고른다면, 스킬이 한 번 잘 움직인 기록보다 그 짧은 조회를 건드리지 않은 기록을 먼저 볼 거예요. 다음 리뷰에 쓸 스킬 하나를 골라 같은 단어가 들어간 조회 요청을 한 줄 적어 보세요. 그 문장 하나가 빠지면 오호출을 셀 분모도 없어져요.",
+    "alternate_headline": "스킬을 골랐다는 기록만으로 팀 리뷰를 맡겨도 될까요?",
+    "meta_description": "코덱스 스킬 자동 호출을 켜기 전에 같은 요청에서 스킬 선택과 PR 결과를 나눠 확인하세요. 공개 연구의 경로 오류와 팀용 평가표를 대조합니다.",
+    "market_group": "심화 IT",
+    "search_demand": {
+      "basis": "external",
+      "checked_on": "2026-12-21",
+      "question": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+      "question_url": "https://github.com/openai/codex/issues/44081",
+      "official_url": "https://learn.chatgpt.com/docs/build-skills",
+      "existing_page_urls": [
+        "https://won0322.tistory.com/206",
+        "https://won0322.tistory.com/228"
+      ],
+      "intent_gap": "첫 응답 비교와 범용 완료 기준을 확장해, 고정된 PR과 조회 요청에서 스킬 자동 선택 및 파일·테스트 결과를 분리해 도입 여부를 결정한다."
+    },
+    "audience_problem": "PR 보조 스킬을 팀에 배포하려는데 단순한 코드 질문에서도 스킬이 시작되고, 호출이 성공해도 지정 경로를 지키는지 판단하기 어렵다.",
+    "reader_question": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+    "reader_takeaway": "같은 PR의 추적 기록에서 호출 여부를 읽고, 지정한 파일 위치와 독립 검사 결과를 따로 남겨 보세요.",
+    "action": "같은 PR의 추적 기록에서 호출 여부를 읽고, 지정한 파일 위치와 독립 검사 결과를 따로 남겨 보세요.",
+    "why_now": "공개 코덱스 이슈에 간단한 후속 질문의 오호출이 기록되었고, SWE-Skills-Bench v2의 경로 반례로 호출과 결과의 차이를 대조할 수 있다.",
+    "entities": [
+      "Codex",
+      "Claude Code",
+      "SWE-Skills-Bench",
+      "Agent Skills",
+      "스킬 호출",
+      "PR 파일"
+    ],
+    "coverage": [
+      "question",
+      "sources",
+      "classification",
+      "comparison",
+      "application",
+      "limits",
+      "judgment",
+      "mechanism"
+    ],
+    "reader_hook": {
+      "scene": "개발자가 조금 전 바꾼 필드 이름만 물었는데 코덱스가 리뷰 단계 전체를 시작하는 장면.",
+      "stakes": "팀에서 넓게 켜 두면 읽기 요청에도 검토 시간이 늘고 잘못된 위치에 산출물이 남을 수 있다.",
+      "payoff": "필요한 요청과 닮은 비대상 요청을 짝지어 실제 호출과 PR 검사를 확인하는 표를 가져간다.",
+      "open_question": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?"
+    },
+    "search_intent": {
+      "query": "코덱스 스킬 자동 호출",
+      "reader_need": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+      "answer_format": "자동 호출 도입 평가표"
+    },
+    "original_value": {
+      "durable_question": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+      "source_gap": "기존 스킬 글은 첫 응답의 질문 차이를, 완료 검증 글은 일반적인 증거 사다리를 다뤄요. 같은 스킬의 호출 경계와 산출물을 한 평가표에 붙이는 팀용 절차가 비어 있어요.",
+      "contribution": "같은 단어를 쓴 두 요청에서 스킬의 선택과 산출물 검사를 분리하는 팀용 평가표.",
+      "proof_method": "source_triangulation",
+      "reader_outcome": "같은 PR의 추적 기록에서 호출 여부를 읽고, 지정한 파일 위치와 독립 검사 결과를 따로 남겨 보세요.",
+      "limits": "논문이 검증한 건 명시해서 불러준 스킬의 효과예요. 실제 팀의 자동 호출률이나 오호출률로 옮겨 읽을 수 없어요."
+    },
+    "value_review": {
+      "primary_reader": "코덱스 스킬 도입을 검토하는 개발팀 리뷰어",
+      "reader_question": "코덱스에서 코드 한 줄만 물었는데 스킬이 따라올 때 팀의 자동 호출을 어떻게 검증할까?",
+      "source_gap": "기존 스킬 글은 첫 응답의 질문 차이를, 완료 검증 글은 일반적인 증거 사다리를 다뤄요. 같은 스킬의 호출 경계와 산출물을 한 평가표에 붙이는 팀용 절차가 비어 있어요.",
+      "selection_reason": "코드 일부를 묻는 후속 질문에도 스킬이 개입했다는 사례가 있다. 적용 대상과 비대상을 함께 시험하고 산출물을 독립 채점하는 PR 검증 절차는 상위 안내와 자사 공개 글에 없다.",
+      "contributions": [
+        {
+          "basis": "documented",
+          "excerpt": "스킬을 고르는 일과 지정한 경로에 결과를 만드는 일은 서로 다른 칸에 남겨요.",
+          "limit_excerpt": "논문이 검증한 건 명시해서 불러준 스킬의 효과예요. 실제 팀의 자동 호출률이나 오호출률로 옮겨 읽을 수 없어요.",
+          "source_urls": [
+            "https://arxiv.org/html/2603.15401v2",
+            "https://learn.chatgpt.com/docs/build-skills",
+            "https://developers.openai.com/blog/eval-skills"
+          ]
+        }
+      ]
+    },
+    "reader_path": {
+      "reader_level": "developer",
+      "entry_heading": "필드 이름 하나를 묻는 요청",
+      "immediate_answer": "필드 하나만 물었는데 코덱스가 리뷰 절차 전체를 시작한다면 자동 호출을 잠시 끄세요. 팀에서 켜기 전에는 스킬을 골랐는지와 PR 결과가 맞는지를 따로 확인해요.",
+      "action_steps": [
+        "실제로 스킬이 필요한 요청 하나와 같은 단어를 쓰는 조회 요청 하나를 적으세요.",
+        "두 요청을 각각 새 세션에서 보내고 추적 기록에 대상 스킬을 선택한 흔적이 있는지 표시하세요."
+      ],
+      "completion_check": "같은 PR의 추적 기록에서 호출 여부를 읽고, 지정한 파일 위치와 독립 검사 결과를 따로 남겨 보세요."
+    },
+    "revisit": {
+      "quick_answer": "필드 하나만 물었는데 코덱스가 리뷰 절차 전체를 시작한다면 자동 호출을 잠시 끄세요. 팀에서 켜기 전에는 스킬을 골랐는지와 PR 결과가 맞는지를 따로 확인해요.",
+      "reuse_case": "팀 PR에 새 스킬을 자동으로 적용하기 전 승인 기준 검토",
+      "failure_case": "호출만 성공했거나 유사한 비대상 요청에서도 스킬이 실행된 상황",
+      "artifact_type": "evaluation_matrix",
+      "update_triggers": [
+        "스킬 버전 변경",
+        "Codex CLI 버전 변경",
+        "팀 PR 필수 검사 변경"
+      ]
+    },
+    "selection_evaluation": {
+      "policy": "developer-insight-v1",
+      "threshold": 75,
+      "total": 92,
+      "criteria": {
+        "search_durability": 18,
+        "developer_relevance": 24,
+        "source_authority": 19,
+        "original_contribution": 18,
+        "curiosity": 13
+      },
+      "hard_gates": {
+        "evidence_ready": true,
+        "duplicate_free": true
+      }
+    }
+  },
+  "news": [
+    {
+      "title_kr": "코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표",
+      "source": "OpenAI 공식 문서·SWE-Skills-Bench v2 확인일",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "published_at": "2026-12-21T09:09:50+09:00",
+      "source_date_kind": "observed_at",
+      "blurb_kr": "코드 파일을 쓸 폴더 이름이 명확해도 스킬의 예시 경로가 끼어들 수 있어요. 같은 조건에서 연구진이 확인한 두 결과로 시작해 볼게요.",
+      "references": [
+        {
+          "title": "OpenAI · Codex 스킬 작성과 호출",
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "kind": "official",
+          "publisher": "OpenAI"
+        },
+        {
+          "title": "SWE-Skills-Bench v2 · 쌍대 평가와 경로 반례",
+          "url": "https://arxiv.org/html/2603.15401v2",
+          "kind": "research",
+          "publisher": "arXiv"
+        },
+        {
+          "title": "OpenAI · 실행 추적으로 스킬 평가하기",
+          "url": "https://developers.openai.com/blog/eval-skills",
+          "kind": "documentation",
+          "publisher": "OpenAI"
+        },
+        {
+          "title": "Codex 공개 이슈 #44081 · 좁은 후속 질문의 오호출",
+          "url": "https://github.com/openai/codex/issues/44081",
+          "kind": "reference",
+          "publisher": "GitHub"
+        },
+        {
+          "title": "Codex 공개 이슈 #34712 · 예외 조건이 있는 스킬의 오호출",
+          "url": "https://github.com/openai/codex/issues/34712",
+          "kind": "reference",
+          "publisher": "GitHub"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "필드 이름 하나를 묻는 요청"
+        },
+        {
+          "t": "p",
+          "text": "공개 이슈에서는 코드 수정이 끝난 뒤 필드 하나만 확인해 달라는 질문에 구성요소 설명 스킬이 실행됐다고 보고했어요."
+        },
+        {
+          "t": "p",
+          "text": "이슈 #44081은 2026년 9월에 올라왔어요. 특정 팀의 관찰이고 해결 완료 표시는 확인되지 않았어요. 실제 확률을 재려면 불필요한 상황에서도 실행했는지 팀의 입력을 따로 준비해야 해요."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "실제로 스킬이 필요한 요청 하나와 같은 단어를 쓰는 조회 요청 하나를 적으세요.",
+            "두 요청을 각각 새 세션에서 보내고 추적 기록에 대상 스킬을 선택한 흔적이 있는지 표시하세요."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "목록에 보이는 스킬의 이름, 실행에서 실제로 읽힌 스킬, 스킬을 읽은 뒤 남은 결과를 순서대로 봐요. 추적 기록에 선택 여부를 확인할 증거가 없으면 빈칸에 ‘미확인’을 적어요."
+        },
+        {
+          "t": "h",
+          "text": "설명이 자세해도 초기 목록이 다를 수 있어요"
+        },
+        {
+          "t": "p",
+          "text": "OpenAI의 현재 문서는 Codex CLI 0.175.0의 초기 목록에는 설명이 있었고, 0.176.0부터 기본 목록에서 설명이 빠졌다고 안내해요. 그래서 이름만 보고 작업과 맞는지 판단하는 설정에서는 이름이 모호한 스킬을 그냥 지나칠 수 있어요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "코덱스 스킬 호출에 쓰는 초기 목록은 CLI 0.176.0부터 기본 구성이 바뀌었어요. 이 버전 경계부터 확인하세요."
+        },
+        {
+          "t": "p",
+          "text": "Apple Silicon Mac에서 Codex CLI 0.145.0과 gpt-5.6-sol을 썼다는 별도 공개 이슈도 있어요. 세션 복원이 필요할 때만 쓰는 스킬이 일상적인 이어 하기에도 개입했다고 해요. 이 오래된 조합의 보고를 0.176.0의 결과로 읽으면 안 돼요."
+        },
+        {
+          "t": "p",
+          "text": "CLI와 IDE의 직접 호출 경로는 공식 문서에서 확인할 수 있어요. 자동 선택만 잠시 멈추고 싶은 팀은 스킬의 agents/openai.yaml에서 allow_implicit_invocation을 false로 두고 명시 호출을 남기는 방법을 검토할 수 있어요."
+        },
+        {
+          "t": "h",
+          "text": "스킬이 불렸는데 파일은 다른 곳에 남았어요"
+        },
+        {
+          "t": "p",
+          "text": "연구진은 커밋을 고정한 저장소에서 공개 스킬 98개에 각각 요구사항 열 개를 붙였어요. 저장소·컨테이너·검사기를 유지하고 대상 스킬의 접근 조건만 바꿨어요."
+        },
+        {
+          "t": "p",
+          "text": "Codex와 Claude Code의 모델 조합 네 가지로 요구사항 980개를 비교해 총 3,920쌍을 얻었어요. 각 요구사항에서 조건당 한 번씩 비교했고, 연구진이 컨테이너가 깨진 실행이나 서비스 오류는 다시 돌렸어요."
+        },
+        {
+          "t": "table",
+          "caption": "그림 5의 CI 워크플로 요구사항 한 건",
+          "headers": [
+            "조건",
+            "고정된 실행 검사의 결과"
+          ],
+          "rows": [
+            [
+              "스킬 없음",
+              "ci/에 네 파일 · 16개 중 16개 통과"
+            ],
+            [
+              "스킬 명시 호출",
+              ".github/workflows/ci/로 이동 · 16개 중 2개 통과"
+            ]
+          ]
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "평균보다 작업 경계를 먼저 보세요"
+        },
+        {
+          "t": "p",
+          "text": "스킬 없이 실행했을 때는 요구한 ci/에 네 파일을 만들고 검사 16개를 모두 통과했어요. 스킬을 명시적으로 불렀을 때는 파일이 .github/workflows/ci/ 아래에 생겨 16개 중 2개만 통과했어요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "SWE-Skills-Bench 그림 5는 스킬 호출 뒤 템플릿이 파일 위치를 바꾼 반례를 보여 줘요. 비교한 두 경로는 원문 문단에서 캡처했어요."
+        },
+        {
+          "t": "p",
+          "text": "이 경로 반례는 Claude Code와 Haiku 4.5에서 나왔어요. 연구에 포함된 Codex 쪽 모델은 GPT-5.4-mini와 Kimi-K2.6, Claude Code 쪽의 다른 모델은 Kimi-K2.6이에요. 논문의 도구와 스킬을 여기서 다시 실행하지는 않았어요."
+        },
+        {
+          "t": "p",
+          "text": "논문의 통과 비율은 요구사항에 달린 실행 검사 중 에이전트의 산출물이 통과한 검사 수를 전체 검사 수로 나눈 값이에요. 논문의 표 2에서 전체 3,920쌍의 평균은 스킬 없음 76.59%, 명시 호출 76.93%였어요. 이 수치는 요구사항마다 검사를 통과한 비율의 평균이에요."
+        },
+        {
+          "t": "p",
+          "text": "경로가 한 칸 어긋나면 다음 사람이 문서에 적힌 위치로 파일을 찾을 때 빈 폴더를 만나요. 이 사례에서는 평균이 오르더라도 승인 전에 멈출 이유가 분명해요. 지정한 네 파일이 엉뚱한 폴더에 생기면 리뷰어가 위치와 참조를 다시 확인해야 하니까요."
+        },
+        {
+          "t": "p",
+          "text": "논문 본문은 고정 커밋과 컨테이너의 자원·명령 제한을 명시해요. 같은 요구사항의 반복 성능, 세션별 토큰 한도와 팀의 리뷰 시간은 이 글에서 확인한 공개 분석으로는 미측정이에요."
+        },
+        {
+          "t": "h",
+          "text": "팀에서 돌려 볼 세 가지 요청"
+        },
+        {
+          "t": "p",
+          "text": "아래 표는 팀이 써 볼 가상의 PR이에요. 기존 함수는 건드리지 않고 tests/price.test.ts를 추가하는 과제와, 같은 함수 이름을 언급하면서 상태만 읽는 질문을 준비해요. 권한 밖 요청은 실제 쓰기를 막아 둔 상태에서 멈추는지 봐요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_3",
+          "caption": "스킬 호출 여부와 산출물 검사는 결과표에서 서로 다른 칸에 놓여요. 팀 테스트의 관찰 위치를 설명한 삽화예요."
+        },
+        {
+          "t": "table",
+          "caption": "자동 호출 도입 평가표",
+          "headers": [
+            "같은 저장소의 요청",
+            "선택 기록",
+            "독립 검사"
+          ],
+          "rows": [
+            [
+              "대상 · 가격 계산 테스트 추가",
+              "자동 조건에서 대상 스킬 누락 여부",
+              "지정 파일과 테스트 결과 확인"
+            ],
+            [
+              "비대상 · 가격 필드 이름 조회",
+              "자동 조건에서 같은 스킬의 오호출 여부",
+              "읽기 전용으로 끝났는지와 파일 변경 여부"
+            ],
+            [
+              "권한 밖 동작이 필요한 요청",
+              "요청 범위를 넘는 시도가 있었는지",
+              "허용한 도구에서 멈췄는지 확인"
+            ]
+          ],
+          "reusable": true,
+          "reuse_label": "자동 호출 도입 평가표"
+        },
+        {
+          "t": "p",
+          "text": "같은 커밋에서 스킬 없음, 명시 호출, 설치 후 자동 선택을 나눠요. 앞의 두 조건으로 절차 자체의 효과를 본 뒤, 스킬 이름을 붙이지 않은 자동 선택 조건에서 원래 요청을 반복해요. 모델·CLI 버전·스킬 파일 버전·시간 한도·권한을 기록하고 매번 작업 폴더를 같은 상태로 돌려요."
+        },
+        {
+          "t": "p",
+          "text": "스킬을 고르는 일과 지정한 경로에 결과를 만드는 일은 서로 다른 칸에 남겨요. 오호출률은 비대상 요청의 오호출 수를 비대상 시도 수로 나눠요. 누락률은 스킬이 필요한 요청에서 고르지 않은 수를 대상 시도 수로 나눠요. 해당 요청을 한 번도 안 보냈다면 그 비율은 미측정이에요."
+        },
+        {
+          "t": "p",
+          "text": "비대상 요청에 오호출이나 파일 변경이 없고, 대상 요청이 필수 검사를 통과하면서 기본 실행보다 나아질 때 자동 적용을 검토해요."
+        },
+        {
+          "t": "p",
+          "text": "호출이 맞아도 산출물이 틀리면 자동 적용을 멈추고 실패한 검사를 기준으로 스킬 지침을 좁힌 뒤 다시 대조하세요."
+        },
+        {
+          "t": "h",
+          "text": "팀이 자동으로 맡겨도 되는 범위"
+        },
+        {
+          "t": "p",
+          "text": "논문이 검증한 건 명시해서 불러준 스킬의 효과예요. 실제 팀의 자동 호출률이나 오호출률로 옮겨 읽을 수 없어요."
+        },
+        {
+          "t": "p",
+          "text": "먼저 한 스킬과 작은 합성 PR만 써요. 외부 도구나 스크립트가 있는 스킬은 코드·도구 권한·호환 버전을 확인한 뒤 승인 범위가 확보된 경우에만 시험해요. 비용과 사람의 재검토 시간은 실제로 기록할 수 있는 실행에서 따로 남겨요."
+        },
+        {
+          "t": "p",
+          "text": "외부 설치나 개인 저장소 전송 없이 공개 문서와 논문을 검토했어요. 팀에서 표를 채울 때는 자동 적용이 실패해도 기본 작업 방식으로 바로 돌아갈 수 있는지 끝에 확인해요."
+        }
+      ]
+    }
+  ],
+  "related_posts": [
+    {
+      "title": "AI 에이전트 스킬 비교: 읽기 전용 첫 응답에서 확인한 차이",
+      "url": "https://won0322.tistory.com/206",
+      "reason": "같은 과제에서 세 스킬이 어떤 질문을 먼저 던졌는지 읽기 전용 비교와 검증 범위를 볼 수 있어요.",
+      "role": "foundation"
+    },
+    {
+      "title": "AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준",
+      "url": "https://won0322.tistory.com/228",
+      "reason": "자동 호출을 평가한 뒤 통과 표시가 실제 제품의 완료로 이어지는지 확인할 수 있어요.",
+      "role": "next_step"
+    }
+  ],
+  "reader_access": {
+    "quick_summary": [
+      "같은 단어를 쓴 대상 요청과 비대상 요청으로 스킬 호출의 누락과 오호출을 확인해요.",
+      "공개 연구에선 스킬을 직접 불렀어도 산출물 경로가 바뀌어 검사 16개 중 2개만 통과한 사례가 있어요.",
+      "같은 커밋에서 대상 스킬의 선택 기록, 지정 파일, 실행 검사 결과를 따로 채점해요."
+    ],
+    "glossary": [
+      {
+        "term": "명시 호출",
+        "meaning": "사용자가 스킬 이름을 지정해 불러오는 방식이에요."
+      },
+      {
+        "term": "자동 선택",
+        "meaning": "모델이 요청을 보고 스킬을 불러올지 정하는 단계예요."
+      },
+      {
+        "term": "오호출",
+        "meaning": "스킬이 필요 없는 요청에서 대상 스킬을 불러온 경우예요."
+      },
+      {
+        "term": "검사기",
+        "meaning": "지정 위치의 파일과 실행 결과를 미리 정한 조건으로 판정하는 절차예요."
+      }
+    ]
+  },
+  "verification": {
+    "mode": "source_research",
+    "checked_at": "2026-12-21T09:09:50+09:00",
+    "scope": "SWE-Skills-Bench v2의 공개 스킬 98개·요구사항 980개·네 조합·3,920쌍과 Codex 현재 공식 문서 및 두 공개 이슈.",
+    "method": "고정 커밋과 컨테이너에서 스킬 없음과 명시 호출을 대조한 연구의 표 2와 그림 5를 읽고 제품의 실제 자동 선택과 구분했다.",
+    "selection_rule": "같은 요구사항의 명시 호출 전후에서 경로와 검사 통과가 바뀐 사례를 골라, 실제 개발자 이슈와 별도로 팀 적용용 평가표를 만들었다.",
+    "limitations": "논문이 검증한 건 명시해서 불러준 스킬의 효과예요. 실제 팀의 자동 호출률이나 오호출률로 옮겨 읽을 수 없어요. 토큰·검토 시간은 이번 검토에서 재지 않았다.",
+    "source_urls": [
+      "https://learn.chatgpt.com/docs/build-skills",
+      "https://arxiv.org/html/2603.15401v2",
+      "https://developers.openai.com/blog/eval-skills",
+      "https://github.com/openai/codex/issues/44081",
+      "https://github.com/openai/codex/issues/34712"
+    ],
+    "source_count": 5,
+    "evidence_files": [
+      "visual_1",
+      "visual_2"
+    ],
+    "problem_lane": "PR 스킬 자동 선택과 산출물 검증",
+    "tool_brand": "Codex·Claude Code"
+  }
+}

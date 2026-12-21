@@ -23,6 +23,10 @@
 
 사용자가 현재 대화에서 당일 추가 발행을 명시한 경우에만 `publication_mode: "manual_extra"`를 사용할 수 있습니다. 이때 `manual_extra_reason`에 요청 근거를 남기고 `scheduled_at`은 같은 날짜의 KST 실행 시각으로 기록합니다. 수집기·정기 워크플로는 이 값을 만들지 않으며, 별도 요청이 없는 비금요일 실행은 계속 건너뜁니다.
 
+월~목에 추가 개발·AI 인사이트를 명시적으로 요청받으면 `selection_worklist --today --manual-it`에
+`--market-only` 또는 `--check-review 실제파일`을 붙여 같은 날짜의 심화 IT 질문을 검증합니다.
+`life_followup`은 원고의 `publication_mode`를 읽어 같은 경로로 선정 근거를 대조합니다.
+
 ## 시작 조건과 단일 실행
 
 1. `agent/REPOSITORY_SYNC.md`를 먼저 읽고 공통 동기화 계약을 적용한 뒤 금요일 글 자체의 당일 상태를 확인합니다. 다른 예약 글의 누락과 관계없이 이 금요일 글을 독립적으로 진행합니다.
