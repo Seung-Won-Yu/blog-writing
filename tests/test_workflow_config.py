@@ -675,7 +675,10 @@ class WorkflowConfigTests(unittest.TestCase):
 
             with self.subTest(contract=contract_path.name):
                 self.assertIn("대표 이미지의 한국어 라벨", contract)
-                self.assertIn("1~3개", contract)
+                self.assertIn("대표 이미지의 한국어 라벨은 0개", contract)
+                self.assertIn("HARU_PRINT.md", contract)
+                self.assertNotIn("photorealistic_natural", contract)
+                self.assertNotIn("editorial_collage", contract)
                 self.assertIn("억지", contract)
 
     def test_all_editorial_contracts_require_search_intent_and_link_roles(self):

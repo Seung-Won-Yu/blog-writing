@@ -10,6 +10,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from .editorial_format import story_heading
+from .haru_print import print_reasons
 from .reader_value import reader_value_reasons
 from ..collection.search_demand import source_demand_reasons
 
@@ -3422,6 +3423,7 @@ def source_authoring_reasons(source, identity):
         lambda: _reader_path_reasons(source, identity),
         lambda: _reader_access_reasons(source, identity),
         lambda: _prose_reasons(source, identity),
+        lambda: print_reasons(source, identity),
         lambda: _visual_role_reasons(source, identity, require_images=False),
         lambda: _weekly_visual_reasons(source, identity, require_images=False),
         lambda: _toon_reasons(source, identity, require_images=False),
@@ -3440,6 +3442,7 @@ def source_quality_reasons(source, identity):
     validators = (
         lambda: _schema_reasons(source, identity),
         lambda: _visual_reasons(source, identity),
+        lambda: print_reasons(source, identity, final=True),
         lambda: _visual_role_reasons(source, identity),
         lambda: _weekly_visual_reasons(source, identity),
         lambda: _toon_reasons(source, identity),

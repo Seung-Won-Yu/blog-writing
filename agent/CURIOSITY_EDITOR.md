@@ -117,7 +117,7 @@
 - 2026-09-08 이후 화요일은 `하루의 IT 원리툰` 네 컷으로 고정합니다. `일상 질문 → 숨은 원리 → 1분 확인 → 예외 경계`를 각각 한 컷에 하나씩 맡기고, 모든 컷은 실제 `imagegen`에서 기준 시트를 참조합니다. 본문 대사는 이미지 안의 말풍선으로 생성합니다(`image_bubbles`). 짧은 대사 원문은 `visual.dialogue`에 기록하고 이미지 아래 중복 대사 대신 쉬운 설명 1~2문장만 둡니다. 최종 이미지의 오탈자와 390px 가독성을 직접 검수합니다. 제목에는 `[AI툰]` 같은 접두어를 붙이지 않고 독자가 검색할 질문을 그대로 앞세웁니다.
 - 대표는 문제·결과가 한 장면에 보이는 `cover_kind: editorial_scene`으로 만듭니다. `art_direction`, `composition_type`, `palette_family`, `render_family`, `editorial_treatment`, `focal_subject`, `texture_cue`, `authenticity_cue`를 주제에 맞게 기록합니다. 생성 프롬프트에는 `Asset intent: editorial-scene`을 넣습니다.
 - 최근 7개 대표 이미지와 구도를 비교합니다. `three_column_cards`, `four_step_cards`, `linear_flow`, `comparison_grid`, `timeline_cards`, `split_panel_infographic`, `dashboard`, `title_slide`를 대표 이미지 구성으로 반복하지 않습니다. 대표 이미지에는 단계 화살표나 작은 설명 카드를 빽빽하게 넣지 않습니다.
-- 대표 이미지의 한국어 라벨은 1~3개로 제한합니다. 화면의 45~70%는 핵심 사물·장면이 차지해야 하며 `노트북 앞 사람` 같은 포괄적인 AI 장면을 피합니다. `images.cover.alt`는 핵심 검색어와 실제 장면을 포함한 15~160자로 씁니다.
+- 대표 이미지의 한국어 라벨은 0개입니다. [하루 표지 기준](HARU_PRINT.md)에 따라 모든 문자를 빼고 단일 장면을 만듭니다. 화면의 45~70%는 핵심 사물·장면이 차지해야 하며 `노트북 앞 사람` 같은 포괄적인 AI 장면을 피합니다. `images.cover.alt`는 핵심 검색어와 실제 장면을 포함한 15~160자로 씁니다.
 - 본문 첫 이미지는 원리의 `원인 → 결과`를 보여 주는 설명도, 두 번째는 오해와 실제 경계 또는 사례 비교로 만듭니다. 각 `visual.assets`에는 `scene_label`, `steps`, `curiosity_hook`, `evidence_type`, `logic_type`, `origin`, `content_role`, `qa`를 기록합니다. 실제 화면이 필요하면 캡처를 사용하며 생성 이미지로 가짜 UI나 측정 결과를 꾸미지 않습니다.
 - 생성 직후 `1초 안에 주제가 읽히는가`, `기사 고유 시각 단서가 있는가`, `짧은 한국어 설명이 정확한가`, `본문 어느 문단을 이해시키는가`, `대표와 본문 구도가 겹치지 않는가`를 검사하고 실패한 이미지만 다시 만듭니다. 결정적 대체 이미지는 발행 준비를 통과하지 않으므로 최종 `imagegen` 이미지나 실제 캡처로 교체합니다.
 - 광고는 정확히 한 개만 두고 비광고 블록의 35~45% 위치에서 완결된 설명 뒤, 다음 소제목 전에 배치합니다. 인라인 `style`이나 본문 `<style>`은 만들지 않고 기존 티스토리 CSS와 `digest-news-copy` 구조를 재사용합니다.

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageChops, ImageOps
 
 from blog_pipeline.collection.news_pipeline import validate_day_id
+from . import haru_print
 from .draft_identity import resolve_draft_identity
 from .editorial_format import image_kinds_for_day, is_lead_story
 from .editorial_quality import measurement_digest
@@ -379,7 +380,7 @@ def inspect_draft_images(draft_id, *, root=ROOT):
     day_path = root / identity.source
     day = json.loads(day_path.read_text(encoding="utf-8"))
     resolve_draft_identity(identity.draft_id, day)
-    reasons = []
+    reasons = haru_print.print_reasons(day, identity, final=True)
     strict_content = dt.date.fromisoformat(identity.publish_date) >= IMAGE_CONTENT_POLICY_START
     raw_generation = day.get("generation")
     generation = raw_generation if isinstance(raw_generation, dict) else {}
@@ -422,6 +423,11 @@ def inspect_draft_images(draft_id, *, root=ROOT):
                     opened.load()
                     actual_format = opened.format
                     actual_size = opened.size
+                    if kind == "cover" and haru_print.active(identity):
+                        if not haru_print.reference_ok(root):
+                            reasons.append("haru_reference_invalid")
+                        if actual_size == IMAGE_SIZE:
+                            reasons.extend(haru_print.pixel_reasons(opened))
                     cover_padding = _letterbox_fraction(opened) if native_policy and kind == "cover" else 0.0
                     grayscale = opened.convert("L")
                     grayscale_extrema = grayscale.getextrema()
@@ -482,6 +488,8 @@ def inspect_draft_images(draft_id, *, root=ROOT):
             inspected_urls.append(
                 unicodedata.normalize("NFC", str(asset.get("url") or "")).casefold()
             )
+            if kind == "cover" and haru_print.active(identity):
+                reasons.extend(haru_print.review_reasons(day, actual_digest))
             inspected_digests.append(actual_digest)
     if (
         len(set(inspected_paths)) != len(inspected_paths)
