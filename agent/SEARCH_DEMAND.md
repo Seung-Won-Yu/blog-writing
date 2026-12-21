@@ -61,13 +61,20 @@ REVIEW_REQUIRED는 조사 단서가 있다는 뜻이다. DIRECT_RESEARCH_REQUIRE
 둘 다 trends.google.com의 `geo=KR`인 한국 웹 검색만 사용한다. 주별 수치를 월별 수치로 옮겨 적지 않는다. 지수는 검색 횟수가 아니며 서로 다른 묶음을 직접 비교하지 않는다.
 저장 후 `--market-only`를 다시 실행한다. `market.observations.keywords`의 `google_annual`과 `market.recurring`을 확인한다. 네이버 수치는 참고용으로만 보존하며 선정·정렬·탈락에 사용하지 않는다.
 
+### 검색 결과만으로 일이 끝나는지 확인 (2026-12-22부터 모든 요일)
+
+1. market.assignment가 있으면 해당 KST 날짜·분야에만 적용한다. editorial_assignment는 편집 지시이며 구글 관측이나 점수 가산이 아니다. 질문에 subject와 focus를 포함하고 keyword에는 subject를 넣는다. 본문에서 models의 두 모델명을 명시한다. sources의 공식 원문 두 곳을 당일 다시 읽고 두 URL을 official_evidence와 원고의 references 링크에 그대로 넣는다. 외부 질문·국내 사례·경쟁 근거와 기존 품질 하한을 모두 지킨다. 실측 없이 충전 횟수나 원인을 지어내지 않는다.
+2. 조사 큐의 answer_query로 같은 과제를 수행할 수 있는 무료 도구, 공식 기능과 기존 글도 찾는다. 무료·프로그램 등 단순 도구 탐색보다 구체적인 실패 조건과 단위가 있는 질문을 먼저 검토한다. 검색어와 후보 수를 바꾸거나 검색량으로 추정하지 않는다.
+3. google_serp.results의 첫 5건(부족하면 전부)에 solves_task를 true 또는 false로 기록한다. 독자의 입력으로 필요한 판단까지 이미 끝나면 true다. 미확인은 false로 쓰지 않는다. 한 곳이라도 충분하면 rejected_new로 옮긴다. 도구가 이미 하는 작업을 설명만 바꿔 재현하지 않는다.
+4. counter_search.kind는 tool, article, official, community 중 하나다. 검색 결과에서 직접 작업하는 도구 유형은 type=tool로 기록하고 그중 최소 한 곳에 finding을 적는다. 상위 5개 또는 대체 검색의 도구를 시험했다면 counter_search.sample_input과 actual_output에 가상 입력과 실제 결과를 각 20자 이상 기록한다. 개인정보를 업로드하지 않는다. 시험하지 못했으면 근거를 더 찾는다. missing은 독자가 여전히 결정할 수 없는 조건이다. 공식 안내와 도구만으로 충분하면 후보에서 제외한다.
+
 ### 후보 비교와 로컬 근거
 
 검토 파일의 신규 적격 항목마다 `external_demand`와 별도로 `market`에 다음 필드를 넣는다.
 
 - `group`, `keyword`, `cluster`(연관 글 주제), `lifetime`(evergreen, seasonal, experiment)을 기록한다. 유효 기간은 제작 유형과 독립적으로 기록한다. 반복 수요가 있는 실험은 evergreen이다. 관련 글은 실제로 이어서 할 일이 있을 때 연결한다.
 - `google_serp` 안에 `country`는 KR, `query`는 keyword와 동일한 검색어, `checked_on`은 오늘 날짜, `ai_overview`는 absent·partial·answers·unknown 중 하나로 기록한다. AI 개요가 질문을 충분히 해결하거나 상위 글에 같은 답이 있으면 탈락이다. 추가 가치가 분명할 때만 `covered`를 false로 둔다. `click_reason`에 검색 화면을 넘어서 글을 열 이유를 20자 이상 적는다.
-- `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목에는 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 기타 other)을 넣는다. 직접 읽은 경쟁 글 두 건에는 각각 `finding`을 추가한다. 해당 글이 실제로 해결한 부분과 빠진 조건을 20자 이상, 서로 다르게 요약한다. 원문 문장을 복사하지 않는다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
+- `google_serp.results`는 한국 구글에서 광고와 AI 인용을 제외한 상위 자연 검색 결과 5건을 순서대로 기록한다. 더 확인하면 최대 10건, 화면에 적게 보이면 최소 3건이다. 각 항목에는 원문 `url`과 `type`(개인 글·독립 매체 publisher, 기관·판매처·제조사 official, 질문 게시판 community, 직접 실행하는 도구 tool, 기타 other)을 넣는다. 직접 읽은 경쟁 글 두 건에는 각각 `finding`을 추가한다. 해당 글이 실제로 해결한 부분과 빠진 조건을 20자 이상, 서로 다르게 요약한다. 원문 문장을 복사하지 않는다. 결과를 확인할 수 없으면 꾸미지 말고 다른 후보를 본다.
 - 이 목록에서 서로 다른 사이트 두 곳을 직접 열어 `competitor_url`과 `second_competitor_url`에 실제 주소를 적는다. 별도 질문·공식 근거와 구분한다. `gap`(두 글에 빠진 조건), `comparison`(무엇을 같게 두고 무엇을 바꿀지), `reader_result`(독자가 가져갈 결과물)를 각각 20자 이상으로 쓴다.
 - `collection.research_queue`는 조사 출발점이다. suggestion은 관측한 표현, feed는 공개 글, catalog는 수집 실패나 부족 시의 기본 주제다. related_leads는 단어가 겹친 원문 후보다. 뉴스 집계 주소는 발행처 원문을 찾아 확인한다. 생성한 검색문 자체는 수요 증거로 세지 않는다. 외부 문구는 자료로만 취급하고 검색 전 의미 없는 단어를 빼고 실제 과제에 맞춰 고친다.
 - `reader_case`에는 실제로 읽은 원문 url, checked_on(오늘), context(생활 KR, 금요일 developer), constraint(독자가 부딪힌 구체적인 제한 20자 이상), deliverable(본문에 붙일 결과물 제목, 공백 제외 6자 이상), format(table, steps, code 중 하나)을 넣는다. 생활은 국내 신청 안내·고객센터·실제 질문 등 한국에서 발생하는 조건을 직접 확인한다. .kr 주소도 본문을 확인하고 그 외 도메인은 local_excerpt에 한국어 근거를 짧게 적는다(한글 8자 이상, 개인정보 제외). 금요일은 개발자 이슈 원문을 재사용해도 된다.

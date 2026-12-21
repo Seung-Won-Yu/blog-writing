@@ -13,6 +13,7 @@ from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
 from .editorial_format import story_heading
 from .writing import check_copy, editing_notes
+from ..editorial_assignment import check_assignment_copy
 from .market import TARGETS, IT_GROUP, LIFETIMES
 from ..collection.search_demand import LIFE_START
 from .tistory_category import CATEGORIES
@@ -116,6 +117,7 @@ def check_selected(root, day, draft, group, review, *, source_only=False):
         html = render_post(draft, source)
     else:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
+    check_assignment_copy(result["writing_brief"].get("assignment"), html)
     require_plan = day >= dt.date(2026, 12, 18)
     editorial = source["editorial"]
     check_proof(root, draft, market, html=html, official_url=selected["external_demand"]["official_url"],

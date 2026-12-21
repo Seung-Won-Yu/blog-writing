@@ -7,6 +7,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from ..collection.search_demand import evidence_host
 from ..trial import slot, LIFE_START, REVIEW
+from ..editorial_assignment import assignment_for
 from ..collection.google_discovery import read_inbox
 from ..collection.inbox_io import previous
 from ..collection.agent_research import FIELDS, focus
@@ -95,7 +96,8 @@ def market_report(root, day, *, manual_it=False):
     collection = inbox.get("collection") or {"status": "DIRECT_RESEARCH_REQUIRED",
                                               "manual": ["당일 수집 상태를 확인하고 공개 자료에서 질문을 직접 찾는다."]}
     data = observations(base, day)
-    return {"collection": collection, "google": read_inbox(root, day, "it" if developer_edition else "life"),
+    return {"assignment": assignment_for(day, "it" if developer_edition else "life"),
+            "collection": collection, "google": read_inbox(root, day, "it" if developer_edition else "life"),
             "technical_research": research, "trends": trends(base, day), "weights": weights.copy(), "trial": brief,
             "lane": "developer_insight" if developer_edition else "life",
             "recurring": [] if developer_edition else recurring_leads(data), "observations": data,
@@ -258,6 +260,22 @@ def reader_evidence_issues(item, report):
             or not explanation(counter.get("finding")) or not explanation(counter.get("missing"))
             or normalize_term(counter["finding"]) == normalize_term(counter["missing"])):
         issues.append("counter_search")
+    if day >= str(LAB_START):
+        # Only explicit editorial observations can establish that a tool finishes a task.
+        top = market["google_serp"]["results"][:5]
+        if any(type(r.get("solves_task")) is not bool for r in top):
+            issues.append("inspect_direct_answers")
+        if any(r.get("solves_task") is True for r in top):
+            issues.append("task_already_solved")
+        if counter.get("kind") not in ("tool", "article", "official", "community"):
+            issues.append("classify_alternative")
+        if any(r["type"] == "tool" for r in top):
+            if not any(r["type"] == "tool" and explanation(r.get("finding")) for r in top):
+                issues.append("test_tool_with_reader_input")
+        if counter.get("kind") == "tool" or any(r["type"] == "tool" for r in top):
+            if (not explanation(counter.get("sample_input")) or not explanation(counter.get("actual_output"))
+                    or normalize_term(counter["sample_input"]) == normalize_term(counter["actual_output"])):
+                issues.append("tool_input_output")
     if counter.get("covered") is not False:
         issues.append("counter_answer_unresolved")
     return issues
@@ -270,16 +288,17 @@ def opportunity_cap(market, report):
             or search.get("query") != market["keyword"] or search.get("country") != "KR"
             or not explanation(search.get("click_reason"))):
         raise ValueError("inspect_google_kr_results")
-    if search.get("covered") is not False or search.get("ai_overview") == "answers":
+    answered = search.get("covered") is True or search.get("ai_overview") == "answers"
+    if type(search.get("covered")) is not bool or (answered and report["selection_day"] < str(LAB_START)):
         raise ValueError("existing_answer_sufficient")
-    if search.get("ai_overview") not in ("absent", "partial", "unknown"):
+    if search.get("ai_overview") not in ("absent", "partial", "unknown", "answers"):
         raise ValueError("check_ai_overview")
     rows = search.get("results")
     if not isinstance(rows, list) or not 3 <= len(rows) <= 10:
         raise ValueError("review_organic_results")
     keys = set()
     for row in rows:
-        if (not isinstance(row, dict) or row.get("type") not in ("publisher", "official", "community", "other")
+        if (not isinstance(row, dict) or row.get("type") not in ("publisher", "official", "community", "other", "tool")
                 or not source_key(row.get("url"))):
             raise ValueError("invalid_organic_result")
         keys.add(source_key(row["url"]))
@@ -290,6 +309,8 @@ def opportunity_cap(market, report):
     if (not all(explanation(text) for text in findings)
             or len({normalize_term(text).rstrip(".!?") for text in findings}) != 2):
         raise ValueError("record_two_competitor_findings")
+    if answered:
+        return 0  # Hold only this candidate and continue comparing the rest.
     top = rows[:5]
     if sum(r["type"] == "official" for r in top) >= 4:
         return 6

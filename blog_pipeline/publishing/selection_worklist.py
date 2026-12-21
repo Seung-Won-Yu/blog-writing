@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import argparse
-from .schedule_audit import audit
 import datetime as dt
 import json
 import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .schedule_audit import audit
+from ..editorial_assignment import matches_assignment
 from .market import market_report, reader_evidence_issues, score, source_key
 from .writing import writing_brief
 from .tistory_category import CATEGORIES
@@ -106,6 +107,8 @@ def worklist(plan, day, *, root=ROOT, market_only=False, manual_it=False):
     if day >= LIFE_START:
         report["selection_rule"] = "외부 수요와 경쟁 결과의 공백을 먼저 확인한다. 기존 유입은 신규 선정에서 제외한다."
         report["next_action"] = "금요일은 심화 IT, 월~목은 생활 질문을 조사한다. 피드가 비면 직접 검색한다. 외부 질문 3개 이상을 비교하고 모두 탈락한 경우에만 기존 글을 보완한다."
+        if report["market"].get("assignment"):
+            report["next_action"] = "지정 질문과 다른 두 질문을 검토한다. 지정 주제의 검증이 부족하면 같은 주제에서 근거를 보완한다."
     return report
 
 
@@ -132,6 +135,7 @@ def review_result(report, review):
     new_first = report.get("selection_day", "") >= LIFE_START.isoformat()
     rejected = rejected_questions(review)
     ranked = []
+    assignment = report.get("market", {}).get("assignment")
     if new_first:
         seen = set(rejected)
         links = set(rejected.values())
@@ -203,7 +207,7 @@ def review_result(report, review):
             blocked = set(report.get("protected_handoffs", []))
             if item["source"] in blocked:
                 return {"status": "RESEARCH_REQUIRED", "reason": "pending_handoff_protected"}
-            if not ranked:
+            if not ranked and not assignment:
                 return {"status": "SELECTED", "target": item}
     if ranked:
         # Apply after evidence caps. A large headline demand cannot hide a missing experiment.
@@ -214,20 +218,30 @@ def review_result(report, review):
             weak = [k for k, value, minimum in (("gap", gap, 8), ("demand", demand, 8), ("proof", proof, 12))
                     if value < minimum]
             weak.extend(reader_evidence_issues(item, report))
+            if not matches_assignment(assignment, item):
+                weak.append("outside_editorial_assignment")
             if weak:
                 held.append(dict(question=item["external_demand"]["question"], weak=weak))
             else:
                 eligible.append((key, item))
+        if not eligible and assignment:
+            return {"status": "RESEARCH_REQUIRED", "reason": "verify_assigned_topic",
+                    "assignment": assignment, "held": held}
         if not eligible:
             return {"status": "RESEARCH_REQUIRED", "reason": "weak_reader_value", "held": held}
         ranked = eligible
+        brief = writing_brief(ranked[0][1])
+        if assignment:
+            brief["assignment"] = assignment
         return {"status": "SELECTED", "target": ranked[0][1], "held": held,
-                "writing_brief": writing_brief(ranked[0][1]),
+                "writing_brief": brief,
                 "tistory_category": CATEGORIES[ranked[0][1]["market"]["group"]],
                 "score_note": "근거에 따라 상한을 적용한 후보 비교 점수입니다. 검색량·유입 예측이나 원고 자체 평가와 구분하세요.",
                 "ranking": [dict(question=i["external_demand"]["question"], total=k[0], gap=k[1], proof=k[3],
                                  demand=k[2], lifetime=i["market"]["lifetime"])
                             for k, i in ranked]}
+    if assignment:
+        return {"status": "RESEARCH_REQUIRED", "reason": "verify_assigned_topic", "assignment": assignment}
     if new_first:
         return {"status": "EXHAUSTED", "rejected_new": len(rejected), "note": "외부 질문 검토 결과. 발행 완료를 뜻하지 않는다."}
     missing = sorted(actual - covered)

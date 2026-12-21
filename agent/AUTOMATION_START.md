@@ -63,6 +63,9 @@
    `search_refresh_attempt: {status: "unavailable", checked_at: 실제시간대포함시각,
    reason: 20자이상구체적접근불가사유}`가 필요하다. 어제의 실패를 복사하지 않는다.
 5. 외부 추세와 공개 질문에서 새 질문 3개 이상을 조사해 실제 공개 본문과 공식 자료에 대조한다.
+   2026-12-22부터 market.assignment를 먼저 확인한다. 지정일에는 지정 질문과 두 비교 대상을 유지하고 다른 두 질문도 조사한다. 지정 과제는 수요 증거가 아니다.
+   12월 22일 화요일은 보조배터리 정격 용량 비교다. verify_assigned_topic이면 같은 과제에서 근거와 비교 조건을 보완한다. 다른 글로 바꾸거나 과거 글 보완으로 소진 처리하지 않는다.
+   아래 후보를 검사할 때 SEARCH_DEMAND의 solves_task·counter_search.kind와 도구 대조 기록을 적용한다.
    market.collection.research_queue에서 서로 다른 과제를 고른다. case_query로 실제 제약을, competitor_query로 더 넓은 대체 검색어의 강한 경쟁 글을 찾는다.
    신규 후보마다 market.reader_case와 market.counter_search를 기록한다. held는 근거를 보강하거나 다른 후보로 교체한다. 점수만으로 채택하지 않는다.
    SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 신규 선정에서 자사 통계를 제외한다. 금요일은 실제 에이전트 과제와 독립 평가를 읽고 연구 해설과 직접 실행을 구분한다. 검수 후 신규는 SEARCH_DEMAND의 `life_followup --prepare`에 선정 파일을 `--review`로 전달한다. 수집이 비면 직접 조사한다.

@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 from . import agent_research, google_discovery
+from ..editorial_assignment import assignment_for
 from .collect_news import fetch_url
 from .inbox_io import previous, save
 from .search_demand import ROOT
@@ -150,6 +151,18 @@ def run(lane, now, *, root=ROOT, fetch=request):
     except (OSError, KeyError, ValueError, IndexError, TypeError):
         seeds = []
     queue = google_discovery.research_queue(google, result[fields[0]], lane, seeds)
+    assignment = assignment_for(day, lane)
+    if assignment:
+        # Keep the editorial angle separate from Google's actual wording and counts.
+        family = assignment["family"]
+        observed = [q["lead"] for q in queue if q["family"] == family and q["origin"] == "suggestion"]
+        queue = [q for q in queue if q["family"] != family]
+        queue.insert(0, dict(family=family, lead=assignment["question"], observed_keywords=observed,
+                             origin="editorial_assignment", related_leads=[],
+                             case_query=assignment["keyword"] + " " + assignment["focus"] + " 차이",
+                             competitor_query=assignment["seed"] + " 비교 두 제품",
+                             answer_query=assignment["keyword"] + " 계산기",
+                             check_direct_answer=True, lab_prompt=assignment["method"], needs_review=True))
     if failures and not any(counts[k] for k in (fields[0], "google")):
         manual.append("질문 채널을 확인하세요. 네트워크 권한 오류라면 승인된 환경에서 같은 수집기를 실행합니다. 403·429 채널은 보류하고 직접 조사합니다.")
     summary = dict(research_queue=queue, day=str(day), lane=lane, status=status, counts=counts,

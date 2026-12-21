@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 from ..trial import LIFE_START, slot
+from ..editorial_assignment import assignment_for
 from .collect_news import fetch_url
 from .inbox_io import save
 from .agent_research import focus
@@ -39,6 +40,10 @@ def discovery_seeds(root, day, lane):
         fortnight, offset = divmod((day - LIFE_START).days, 14)
         index = 3 * fortnight + (0 if offset == 0 else 1 if offset == 6 else 2)
         seeds.insert(0, ("생활 실험", catalog["lab"][index % len(catalog["lab"])]))
+    assignment = assignment_for(day, lane)
+    if assignment:
+        seeds = [(assignment["family"], assignment["seed"])] + [
+            pair for pair in seeds if pair[0] != assignment["family"]]
     return seeds
 
 
@@ -47,6 +52,10 @@ NOISE = re.compile(r"디시|참교육|쿠폰|크랙|갤러리 추천|불법 다�
 TASK = re.compile(r"사용법|설정|방법|검증|측정|예시|실험|자동화|테스트|잘리|metrics?|example|testing|compar", re.I)
 LIST_ONLY = re.compile(r"추천|모음|순위|베스트|사이트|다운로드|초기화|갤러리|reddit", re.I)
 FOCUS_ORDER = {"skills": "스킬 호출", "models": "모델 선택", "workflows": "개발 과제", "evals": "평가와 재현"}
+
+
+TOOL_INTENT = re.compile(r"무료|어플|앱$|프로그램|계산기|변환기|사이트|다운로드|템플릿|온라인 도구")
+CONCRETE = re.compile(r"\d+\s*(?:kb|mb|gb|wh|mah|원|개|장|분)|정격|안됨|오류|실패|차이|깨짐|초과", re.I)
 
 
 def review_groups(rows, brief, day=None):
@@ -72,7 +81,8 @@ def review_groups(rows, brief, day=None):
 
     def priority(row):
         term = row["keyword"]
-        return (bool(LIST_ONLY.search(term)), not row.get("condition"), not TASK.search(term))
+        return (bool(LIST_ONLY.search(term)), bool(TOOL_INTENT.search(term)) and not row.get("condition"),
+                not row.get("condition"), not CONCRETE.search(term), not TASK.search(term))
 
     groups = []
     for family, candidates in families.items():
@@ -91,6 +101,8 @@ def lab_prompt(family, seed, lane):
             "모델 선택": "같은 입력·도구·예산에서 검증된 성공 한 건당 비용을 계산한다.",
             "평가와 재현": "시도 횟수에 따른 성공률 차이를 같은 원자료로 다시 계산한다.",
         }.get(family, "같은 변경의 전후 테스트와 실패 사례, 사람이 확인할 항목을 남긴다.")
+    if "보조배터리" in seed:
+        return "같은 셀 에너지와 같은 출력 전압·전류 조건에서 정격 용량을 Wh로 환산하고 실제 충전 횟수와 구분한다."
     if re.search("결제|요금|환불|배송|위약금|환급", seed):
         return "합성 청구서에서 조건 하나를 바꿔 총액이 역전되는 지점과 독자용 계산식을 보여 준다."
     if re.search("사진|문서|영상|스캔|pdf|csv|엑셀|파일", seed, re.I):
@@ -139,7 +151,9 @@ def research_queue(google, leads, lane, seeds=()):
                 break
         queue.append(dict(family=family, lead=keyword, origin=origin, related_leads=nearby,
                           case_query=case, competitor_query=comparison,
-                          lab_prompt=lab_prompt(family, seed, lane), needs_review=True))
+                          lab_prompt=lab_prompt(family, seed, lane),
+                          answer_query=f"{seed} " + ("공식 문서 예제 평가 도구" if lane == "it" else "공식 안내 무료 도구"),
+                          check_direct_answer=True, needs_review=True))
 
     for group in google.get("review_groups", []):
         keyword = group["keyword"]
