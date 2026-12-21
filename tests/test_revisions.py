@@ -33,6 +33,9 @@ for (const post of posts) {
     '</article>';
   const original = body(0);
   assert.equal(reviseArticle(original,post),body(1));
+  const reopened = original.replaceAll('<strong>','<b>').replaceAll('</strong>','</b>')
+    .replaceAll('<em>','<i>').replaceAll('</em>','</i>').replaceAll('·','&middot;');
+  assert.equal(reviseArticle(reopened,post),body(1));
   assert.equal(reviseArticle(body(1),post),body(1));
   assert.throws(() => reviseArticle(original.replace(post.changes[0][0],'new edit'),post));
   assert.throws(() => reviseArticle(original.replace('[##_Image|example_##]',''),post));

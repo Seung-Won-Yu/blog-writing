@@ -801,9 +801,11 @@ function reviseArticle(source, post) {
   }
 
   const entities = {lsquo:"‘", rsquo:"’", ldquo:"“", rdquo:"”", middot:"·",
-    ndash:"–", mdash:"—", hellip:"…", times:"×", nbsp:" ", quot:'"', amp:"&"};
+    ndash:"–", mdash:"—", hellip:"…", times:"×", plusmn:"±", minus:"−", divide:"÷", le:"≤", ge:"≥", rarr:"→", nbsp:" ", quot:'"', amp:"&"};
   function normalize(text) {
-    return text.replace(/&([a-z]+);/g, (entity, name) => entities[name] ?? entity)
+    // Tistory serializes strong/em as b/i when reopening an article.
+    return text.replace(/<(\/?)b>/g, "<$1strong>").replace(/<(\/?)i>/g, "<$1em>")
+      .replace(/&([a-z]+);/g, (entity, name) => entities[name] ?? entity)
       .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
       .replace(/\s+/g, " ").trim();
   }
