@@ -77,6 +77,7 @@
    `demand_selected_refresh`를 수행한다. 최근 변화나 검색 수요를 꾸며 글 수를 채우지 않는다.
    review를 selection_worklist --check-review로 검사한다. 신규 SELECTED의 writing_brief를 읽고 LAB_MONTH의 집필·검증 절차를 따른다.
    글과 이미지를 만들기 전에 writing_brief.story_plan과 LAB_MONTH의 ‘집필 전 구성안’을 따른다. 원문 두 편을 읽고 각각의 목적과 전개, 가져올 장점과 우리 글의 순서를 비공개 proof에 먼저 적는다.
+   2026-12-22부터 모든 요일에 LAB_MONTH 필자 말투의 교정 절차를 적용한다. 직전 두 편과 도입과 끝을 비교하고 --check-source의 edit_notes를 검토한다. 반복 문장이 검출되면 같은 글을 다시 고쳐 근거 인용까지 재검증한다. 보완 글도 동일하게 읽는다.
    12월 18일부터 월~금 모두 LAB_MONTH ‘하루의 생활연구소 필자 말투’와 writing_brief.author_voice를 적용한다. 새 글은 editorial.greeting(짧은 인사), opening(독자의 상황과 첫 판단), bridge(비교할 이유)를 구분한다. 직전 원고와 도입·맺음말을 대조하고, 글 중간과 끝에도 같은 사람이 이야기하는지 읽어 본다. 보완 글은 기존 형식 안에서 같은 말투로 다듬는다.
    신규 글은 writing_brief.story_prompt에 맞춰 editorial.story_heading(첫 장면의 소제목)과 opening(35~110자)을 작성한다. 집필 뒤 story_plan.evidence에 첫 근거를 인용한다. 누락되면 그 부분을 보완하고 같은 실행에서 다시 검사한다.
    집필 후 LAB_MONTH의 steps·success·fallback·deliverable을 실제 본문에서 인용해 원고와 최종 HTML 모두 검사한다.

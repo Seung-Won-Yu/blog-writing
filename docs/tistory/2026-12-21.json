@@ -23,7 +23,7 @@
   "meta_description": "알뜰폰 번호이동을 앞두고 같은 400MB 파일을 개통 전후에 받을 때 추가요금이 달라지는 조건을 계산합니다. 두 회선의 한도를 대입하는 표를 제공합니다.",
   "key_summary": [
     "1. 알뜰폰 번호이동 전후, 400MB 추가요금 차이",
-    "직접 얻는 결과: 양쪽의 일할 한도에 각각 예상 사용량과 파일 크기를 넣어 추가요금이 없는 회선을 골라요. 여유가 없으면 와이파이에서 받아요."
+    "직접 얻는 결과: 개통 전에 딱 한 가지만 물어보세요. “내일 개통하면 이번 달 말까지 추가요금 없이 몇 MB를 쓸 수 있나요?”"
   ],
   "publish_checklist": [
     "제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기",
@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-12-21-before-ad.html",
   "after_ad_html": "docs/tistory/2026-12-21-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-21-adfit.html",
-  "source_sha256": "c3fada4b27643c553444461a149eb648f4a79249ac89d41464f3f30d9fc517de",
-  "html_sha256": "0ceb5807b85839e56018946482988f12abdc77a24ccd7858be379ab593f376c6",
-  "adfit_sha256": "42778a40200c7c8a2504b168a9d579b20763777db123fe890d8e4aadcd0527a9",
+  "source_sha256": "63c42a40bfcd84ceba6ec5f8c696a4c3c4f8915333d9c8dbdb3b51e9cd186ffe",
+  "html_sha256": "38c4dabfcfe62dcd101006fac62d34f190c4705483ba84709ed4d09fe7dd2b0e",
+  "adfit_sha256": "87586591158b3a1475ac29625c2887fa1fc52b9f02a2786c3efa6e4082e74c8d",
   "image_assets": [
     {
       "kind": "cover",

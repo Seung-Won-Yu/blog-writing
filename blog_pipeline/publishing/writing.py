@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 from .editorial_format import story_heading
 from .public_article import VOID
+from .voice import voice_notes
 
 
 # The prompts guide investigation. They are not headings or boilerplate for the article.
@@ -48,8 +49,8 @@ def writing_brief(item):
                  official_url=evidence["official_url"])
     brief["author_voice"] = (
         "editorial.greeting에 하루의 생활연구소 필자의 짧은 인사, opening에 독자가 막힌 상황과 첫 판단, "
-        "bridge에 왜 이 근거를 골랐는지 쓴다. 본문에서는 독자가 직접 볼 단서를 짚고 마지막에 그 단서로 처음의 고민을 풀어 준다. "
-        "직전 글과 같은 인사·질문·맺음말을 복제하지 않는다. "
+        "bridge에 왜 이 근거를 골랐는지 쓴다. 첫 판단은 독자가 바로 고를 수 있는 선택지나 한 줄의 질문으로 보여 줘도 된다. 쉬운 해요체로 대화하고 사실과 판단에는 합니다체도 자연스럽게 쓴다. "
+        "직전 두 글의 진행 순서와 결말을 비교한다. 형식적인 장면 전환과 안내 멘트를 덜고, 생활 글은 손에 든 물건과 금액을, 개발 글은 실제 입력과 예상 결과를 먼저 보여 준다. "
         + ("연구진의 관찰과 개발자로서 권할 검증을 구별한다. 직접 사용한 경험을 꾸미지 않는다."
            if market.get("evidence_mode") == "research" else
            "직접 해 본 일은 기록이 있는 범위에서만 1인칭으로 설명한다. 가정한 상황은 예시로 밝힌다.")
@@ -58,7 +59,7 @@ def writing_brief(item):
                             for row in market["google_serp"]["results"] if row.get("finding")]
     brief["story_plan"] = {
         "references": "읽은 글 두 편마다 url, purpose(독자가 해결할 일), flow(장면·근거·행동 순서), adapt(우리 자료에 적용할 구조)를 기록한다.",
-        "outline": "첫 장면 → 독자가 시도할 일 → 판단을 바꿀 근거 → 예외 → 마지막 행동을 우리 사례로 먼저 설계한다. 순서는 독자의 과제에 맞게 조절한다.",
+        "outline": "독자가 던질 질문과 답이 보이는 지점을 정한다. 결과부터 보여 주거나, 두 선택을 맞붙이거나, 대화 한 줄에서 시작한다. 매번 같은 순서를 강제하지 않는다.",
         "evidence": "완성 후 첫 비교나 증거의 본문 문구를 인용한다. 이미지 설명이나 표도 가능하다.",
         "layout": "모바일에서 증거와 설명을 같이 읽을 수 있는지, 비교할 대상의 순서·배율·단위가 맞는지 확인한다.",
     }
@@ -101,7 +102,7 @@ def editing_notes(source, market=None):
     editorial = source["editorial"]
     opening = editorial.get("opening") or ""
     headline = editorial.get("headline") or ""
-    notes = []
+    notes = voice_notes(source)
     if headline and compact(opening).startswith(compact(headline)):
         notes.append("첫 문장이 제목을 반복합니다. 답이나 선택 조건부터 시작해 보세요.")
     parts = [editorial.get("greeting", ""), opening, editorial.get("bridge", ""),
