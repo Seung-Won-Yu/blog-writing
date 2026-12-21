@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
@@ -6,9 +7,41 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from blog_pipeline.collection import weekday, google_discovery as google
+from blog_pipeline.collection import collect_it, collect_life, weekday, google_discovery as google
 from blog_pipeline.collection.inbox_io import previous
 from blog_pipeline.publishing.market import market_report
+
+
+class CollectorCLI(unittest.TestCase):
+    def test_help_and_invalid_arguments_never_collect(self):
+        for module in (collect_life, collect_it):
+            for arg, code in (("-h", 0), ("--help", 0), ("--typo", 2), ("unexpected", 2)):
+                with (
+                    self.subTest(module=module.__name__, arg=arg),
+                    patch("sys.argv", [module.__name__, arg]),
+                    patch("sys.stdout", new_callable=StringIO) as out,
+                    patch("sys.stderr", new_callable=StringIO) as err,
+                    patch.object(weekday, "run", return_value={}) as run,
+                ):
+                    with self.assertRaises(SystemExit) as exit_info:
+                        module.main()
+                    run.assert_not_called()
+                    self.assertEqual(exit_info.exception.code, code)
+                    self.assertIn("--help" if code == 0 else arg, (out if code == 0 else err).getvalue())
+
+    def test_scheduled_command_without_options_still_collects_once(self):
+        for module, lane in ((collect_life, "life"), (collect_it, "it")):
+            with (
+                self.subTest(lane=lane),
+                patch("sys.argv", [module.__name__]),
+                patch("sys.stdout", new_callable=StringIO) as out,
+                patch.object(weekday, "run", return_value={"lane": lane}) as run,
+            ):
+                module.main()
+                run.assert_called_once()
+                self.assertEqual(run.call_args.args[0], lane)
+                self.assertEqual(run.call_args.args[1].tzinfo, module.KST)
+                self.assertEqual(json.loads(out.getvalue()), {"lane": lane})
 
 
 class ScheduledCollection(unittest.TestCase):

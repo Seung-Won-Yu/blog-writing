@@ -1,4 +1,5 @@
 """Friday agent research. Legacy question comparisons remain available for historical reviews."""
+import argparse
 import datetime as dt
 import gzip
 from html import unescape
@@ -179,6 +180,12 @@ def collect_questions(now, fetch=fetch_url, lookup=search, archive=()):
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="금요일 IT 주제 수집기입니다. 인자 없이 실행하면 개발자 질문과 연구 자료, Google 자동완성에서 후보를 수집해 로컬 후보함을 갱신합니다.",
+        allow_abbrev=False,
+    )
+    parser.parse_args()
+
     from .weekday import run
     print(json.dumps(run("it", dt.datetime.now(KST)), ensure_ascii=False))
 

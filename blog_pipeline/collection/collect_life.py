@@ -1,5 +1,6 @@
 """Weekday discovery for Haru. Public feed requests never include private queries."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from html import unescape
@@ -156,6 +157,12 @@ def recurring_leads(data):
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="월~목 생활 주제 수집기입니다. 인자 없이 실행하면 공개 피드와 Google 자동완성에서 후보를 수집해 로컬 후보함을 갱신합니다.",
+        allow_abbrev=False,
+    )
+    parser.parse_args()
+
     from .weekday import run
     print(json.dumps(run("life", datetime.now(KST)), ensure_ascii=False))
 
