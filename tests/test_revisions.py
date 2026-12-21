@@ -47,6 +47,9 @@ for (const post of posts) {
   } else if (post.ads !== 0) {
     assert.throws(() => reviseArticle(empty,post));
   }
+  const widget = '<ins class="kakao_ad_area" data-ad-unit="sample"></ins>';
+  assert.equal(reviseArticle(original.replace(ad,widget),post),body(1).replace(ad,widget));
+  assert.throws(() => reviseArticle(original.replace('</article>',widget + '</article>'),post));
   const reopened = original.replaceAll('<strong>','<b>').replaceAll('</strong>','</b>')
     .replaceAll('<em>','<i>').replaceAll('</em>','</i>').replaceAll('·','&middot;');
   assert.equal(reviseArticle(reopened,post),body(1));

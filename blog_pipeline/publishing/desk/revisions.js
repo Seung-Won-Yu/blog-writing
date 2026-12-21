@@ -10,11 +10,15 @@ function reviseArticle(source, post) {
     }
     source = source.replace(blank, '<div class="ad-slot">' + post.slotMarkup + '</div>');
   }
+  // Older posts can contain the embedded widget itself, without an editor marker.
+  const widgets = count(/<ins\b[^>]*class="kakao_ad_area"[^>]*data-ad-unit="[^"]+"/gi);
+  const markers = count(/data-ad-vendor="adfit"/g);
   if (!source.includes('<article class="' + post.article + '"') ||
       count(/<article\b/gi) !== 1 || count(/<\/article>/gi) !== 1 ||
       count(/\[##_Image\|[\s\S]*?_##\]/g) !== post.images ||
       count(/<img\b/gi) !== (post.externalImages ?? 0) ||
-      count(/data-ad-vendor="adfit"/g) !== (post.ads ?? 1) ||
+      markers + widgets !== (post.ads ?? 1) ||
+      widgets !== count(/<ins\b[^>]*class="kakao_ad_area"/gi) ||
       count(/<pre\b/gi) !== post.code || count(/<table\b/gi) !== post.tables) {
     throw new Error("선택한 글의 HTML 전체를 확인하세요. 이미지, 광고, 표, 코드가 모두 필요합니다.");
   }
