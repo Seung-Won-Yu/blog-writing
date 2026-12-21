@@ -251,7 +251,7 @@
 /* Haru AdFit 20261221 — reserve the native unit width in the article gutter. */
 #wrap #container #content .daily-digest-post .revenue_unit_wrap:has(.adfit) {
   --slot:320px;
-  --rail:min(100vw,max(100%,var(--slot)));
+  --rail:min(100vw,calc(100% + 40px),max(100%,var(--slot)));
   width:var(--rail)!important;
   max-width:100vw!important;
   margin-inline:calc((100% - var(--rail)) / 2)!important;
@@ -278,5 +278,18 @@
     text-align:center;
     font:12px/2 var(--sans);
     color:#596565;
+  }
+}
+
+@media (max-width:767px) {
+  #wrap #container #content #article-view > .revenue_unit_wrap:has(.adfit) {
+    --gutter:40px;
+    --rail:min(100vw,calc(100% + var(--gutter)),max(100%,320px));
+    width:var(--rail)!important;
+    margin-inline:calc((100% - var(--rail)) / 2)!important;
+    overflow-x:auto!important;
+  }
+  #wrap #container #content #article-view:has(.daily-digest-post) > .revenue_unit_wrap:has(.adfit) {
+    --gutter:76px;
   }
 }

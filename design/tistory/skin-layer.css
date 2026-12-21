@@ -639,7 +639,7 @@ body #content > .inner:has(> .post-item) > .post-item:nth-child(3n+1) {
 
 #tt-body-page #article-view > ins.adsbygoogle {
   display: block !important;
-  margin: 0 0 var(--sw-space-5) !important;
+  margin-block: 0 var(--sw-space-5) !important;
 }
 
 .entry-content > h2,
@@ -2248,4 +2248,50 @@ body #content > .inner:has(> .post-item) > .post-item:nth-child(3n+1) {
   color: var(--sw-ink) !important;
   font-weight: 780 !important;
   background: var(--sw-surface-subtle) !important;
+}
+
+/* Haru AdFit 20261221 — reserve the native unit width in the article gutter. */
+#wrap #container #content .daily-digest-post .revenue_unit_wrap:has(.adfit) {
+  --slot:320px;
+  --rail:min(100vw,calc(100% + 40px),max(100%,var(--slot)));
+  width:var(--rail)!important;
+  max-width:100vw!important;
+  margin-inline:calc((100% - var(--rail)) / 2)!important;
+  padding-inline:0!important;
+  box-sizing:border-box;
+  overflow-x:auto!important;
+}
+#wrap #container #content .daily-digest-post .revenue_unit_wrap:has(.adfit [data-ad-width^="728"]) {
+  --slot:min(728px,calc(100% + 28px));
+}
+#wrap #container #content .daily-digest-post .revenue_unit_wrap > .adfit {
+  width:max-content!important;
+  margin-inline:auto!important;
+}
+@media (max-width:767px) {
+  #wrap #container #content .daily-digest-post .revenue_unit_wrap:has(.adfit [data-ad-width^="728"]) {
+    --slot:100%;
+  }
+  #wrap #container #content .daily-digest-post .revenue_unit_wrap:has(.adfit [data-ad-width^="728"])::before {
+    content:"광고를 좌우로 스크롤할 수 있습니다";
+    display:block;
+    position:sticky;
+    left:0;
+    text-align:center;
+    font:12px/2 var(--sans);
+    color:#596565;
+  }
+}
+
+@media (max-width:767px) {
+  #wrap #container #content #article-view > .revenue_unit_wrap:has(.adfit) {
+    --gutter:40px;
+    --rail:min(100vw,calc(100% + var(--gutter)),max(100%,320px));
+    width:var(--rail)!important;
+    margin-inline:calc((100% - var(--rail)) / 2)!important;
+    overflow-x:auto!important;
+  }
+  #wrap #container #content #article-view:has(.daily-digest-post) > .revenue_unit_wrap:has(.adfit) {
+    --gutter:76px;
+  }
 }

@@ -93,6 +93,10 @@ class TistorySkinTests(unittest.TestCase):
         self.assertIn(".daily-digest-post .digest-meta-intro", layer_css)
         self.assertIn("display: block !important;", automatic_ad)
         self.assertIn("display: block !important;", title_ad)
+        self.assertNotIn("margin:", title_ad)
+        self.assertNotIn("margin-inline", title_ad)
+        reader = (LAYER_PATH.parents[1] / "haru" / "reader.css").read_text()
+        self.assertIn(reader[reader.index("/* Haru AdFit"):], layer_css)
         self.assertIn("display: none !important;", layer_css)
         self.assertIn("--sw-content: 720px;", layer_css)
 
