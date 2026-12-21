@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "kind": "news",
-  "target_day": "2026-12-14",
+  "target_day": "2026-12-21",
   "editorial_lane": "evergreen_problem",
-  "generated_at": "2026-12-14T09:38:34.521040+00:00",
+  "generated_at": "2026-12-21T00:38:02.894744+00:00",
   "state": "READY",
   "reasons": [],
   "quality": {
     "ok": true,
     "reasons": [],
-    "successful_sources": 30,
-    "candidate_sources": 26,
-    "candidates": 126,
+    "successful_sources": 32,
+    "candidate_sources": 28,
+    "candidates": 127,
     "selected": 3
   }
 }
