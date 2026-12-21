@@ -29,6 +29,15 @@ PRIORITY_TOPICS = {
 WEIGHTS = {"demand": 25, "gap": 20, "durability": 20, "proof": 20, "engineering": 10, "series": 5}
 
 
+LAB_START = dt.date(2026, 12, 22)
+LAB_WEIGHTS = dict(demand=20, gap=20, durability=15, proof=20, takeaway=10, series=10, engineering=5)
+
+
+def weights_for(day):
+    # Keep historical selections and in-flight handoffs reproducible.
+    return LAB_WEIGHTS if day >= LAB_START else WEIGHTS
+
+
 def trends(base, day):
     """Keep each four-week comparison on its own scale. Only use closed weeks."""
     for path in sorted((base / "market").glob("????-??-??.json"), reverse=True):
@@ -59,6 +68,7 @@ def trends(base, day):
 
 def market_report(root, day, *, manual_it=False):
     base = Path(root) / ".local-drafts"
+    weights = weights_for(day)
     try:
         records = json.loads((base / "followup.json").read_text())
         published = [r for r in records.values() if r.get("published_on")
@@ -86,7 +96,7 @@ def market_report(root, day, *, manual_it=False):
                                               "manual": ["당일 수집 상태를 확인하고 공개 자료에서 질문을 직접 찾는다."]}
     data = observations(base, day)
     return {"collection": collection, "google": read_inbox(root, day, "it" if developer_edition else "life"),
-            "technical_research": research, "trends": trends(base, day), "weights": WEIGHTS.copy(), "trial": brief,
+            "technical_research": research, "trends": trends(base, day), "weights": weights.copy(), "trial": brief,
             "lane": "developer_insight" if developer_edition else "life",
             "recurring": [] if developer_edition else recurring_leads(data), "observations": data,
             "technical_leads": technical_leads(root, day) if developer_edition else [],
@@ -121,14 +131,15 @@ def score(item, report):
     if None in sources or len(set(sources)) < 4:
         raise ValueError("distinct_market_sources_required")
     totals = market.get("scores")
+    day = dt.date.fromisoformat(report["selection_day"])
+    weights = weights_for(day)
     if (market.get("group") not in TARGETS or not evidence_host(competitor)
             or competitor in (evidence.get("question_url"), evidence.get("official_url"))
             or not isinstance(market.get("gap"), str) or len(market["gap"].strip()) < 20
-            or not isinstance(totals, dict) or totals.keys() != WEIGHTS.keys()
-            or any(type(totals[k]) is not int or not 0 <= totals[k] <= cap for k, cap in WEIGHTS.items())
+            or not isinstance(totals, dict) or totals.keys() != weights.keys()
+            or any(type(totals[k]) is not int or not 0 <= totals[k] <= cap for k, cap in weights.items())
             or not all(totals[k] for k in ("demand", "durability", "gap", "proof"))):
         raise ValueError("invalid_market_evidence")
-    day = dt.date.fromisoformat(report["selection_day"])
     brief = slot(day, manual_it=report.get("manual_it") is True)
     developer_edition = bool(brief and brief["track"] == "it")
     if developer_edition != (market["group"] == IT_GROUP):
@@ -193,6 +204,14 @@ def score(item, report):
     claims = [market[k] for k in ("gap", "comparison", "reader_result", "test_plan")]
     if len({normalize_term(text).rstrip(".!?") for text in claims}) != len(claims):
         raise ValueError("distinct_gap_comparison_result_and_test_required")
+    if "takeaway" in weights:
+        # No bonus for an unspecified template or an unrelated next article.
+        case = market.get("reader_case")
+        if not isinstance(case, dict) or not case.get("deliverable"):
+            points["takeaway"] = 0
+        if points["series"] and normalize_term(market["followup_question"]) in {
+                normalize_term(v) for v in [*claims, evidence.get("question", "")]}:
+            points["series"] = 0
     return sum(points.values()), points["gap"], points["demand"], points["proof"]
 
 
@@ -209,6 +228,8 @@ def reader_evidence_issues(item, report):
     competitors = {source_key(market[k]) for k in ("competitor_url", "second_competitor_url")}
     issues = []
     developer = market["group"] == IT_GROUP
+    if day >= str(LAB_START) and market["scores"].get("takeaway", 0) < 6:
+        issues.append("reusable_material")
     case = case if isinstance(case, dict) else {}
     host = evidence_host(case.get("url"))
     deliverable = case.get("deliverable")

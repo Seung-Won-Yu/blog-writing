@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from .schedule_audit import audit
 import datetime as dt
 import json
 import re
@@ -266,6 +267,9 @@ def main(argv=None):
             report = {k: report[k] for k in ("status", "selection_day", "snapshot", "market", "life_status", "life_candidates", "refresh_due")}
         if args.check_review:
             report = review_result(report, json.loads(args.check_review.read_text()))
+        elif day >= LIFE_START:
+            # Reconcile only at handoff. An audit must not affect ranking or historical replay.
+            report["market"]["previous_slots"] = audit(ROOT, day)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         report = {"status": "RESEARCH_REQUIRED", "reason": str(exc)}
     print(json.dumps(report, ensure_ascii=False, indent=2))

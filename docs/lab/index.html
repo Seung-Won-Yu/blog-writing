@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실험 자료실 · 하루의 생활연구소</title>
+  <meta name="description" content="스캔 PDF의 작은 글씨를 직접 읽고, CSV 중복을 계산하고, 코딩 에이전트의 첫 답변을 채점해 보세요.">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="https://won0322.tistory.com/">
+    <svg viewBox="0 0 48 44" width="35" height="33" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none">
+        <path d="M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1"/>
+        <path d="M8 33a16 16 0 1 1 32 0" fill="#ffc348" stroke="none"/>
+        <path d="M3 33h42M12 40h24M18 23v2m12-2v2"/><path d="M21 28q3 3 6 0" stroke-width="2"/>
+      </g>
+    </svg>하루의 생활연구소
+  </a>
+  <a class="back" href="https://won0322.tistory.com/">블로그 홈 ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>실험 자료실</h1>
+    <p>글에서 본 차이, 직접 확인해 보세요.<br>개발자가 실험에 쓴 자료와 연습용 예제를 모았습니다.</p></div>
+    <img alt="" width="1200" height="630" src="../tistory/assets/2026-12-17/스캔-PDF-압축-대표.webp">
+  </div>
+  <nav aria-label="실험 고르기">
+    <a href="#pdf" aria-current="location">PDF 판독</a>
+    <a href="#csv">CSV 중복</a>
+    <a href="#skills">AI 답변 평가</a>
+  </nav>
+  <noscript>직접 비교하려면 자바스크립트를 켜 주세요. 각 실험의 원문에서도 결과를 읽을 수 있습니다.</noscript>
+  <section id="pdf" aria-labelledby="pdf-title">
+    <div class="copy">
+      <span>01 / 문서 실험</span>
+      <h2 id="pdf-title">접수번호 첫 글자, <br>S일까요, 5일까요?</h2>
+      <p>맨 아래 줄에서 빗금 오른쪽을 읽어 보세요. 두 파일 모두 5MB 안에 들어갑니다. 어떤 파일을 제출하시겠어요?</p>
+      <a href="https://won0322.tistory.com/262">PDF를 줄인 과정 읽기 →</a>
+    </div>
+    <div class="bench">
+      <div class="modes" role="group" aria-label="해상도 비교">
+        <button aria-pressed="true" data-res="75">75 dpi · 0.76 MB</button>
+        <button aria-pressed="false" data-res="300">300 dpi · 4.78 MB</button>
+      </div>
+      <img id="sample" src="../tistory/assets/2026-12-17/숫자-판독-75.webp" width="1200" height="480" alt="75 dpi로 저장한 문서의 끝 두 줄 확대본">
+      <small>26쪽짜리 시험 문서의 같은 부분입니다. JPEG 품질은 모두 80%입니다.</small>
+      <div class="actions">
+        <button id="reveal" aria-controls="answer" aria-expanded="false">정답 확인</button>
+        <a download href="../tistory/assets/2026-12-17/접수번호-해상도-비교.webp">비교 이미지 저장 ↓</a>
+      </div>
+      <p id="answer" hidden>첫 글자는 영문 <b>S</b>입니다. 접수번호는 <b>S08B-8015</b>예요. 왼쪽의 5010.06에서 소수점도 확인해 보세요. 실제 제출 전에는 내 문서에서 가장 작은 글씨로 다시 확인하세요.</p>
+    </div>
+  </section>
+  <section id="csv" aria-labelledby="csv-title">
+    <div class="copy">
+      <span>02 / 업무 실험</span>
+      <h2 id="csv-title">운영팀은 60분 일했을까요, 90분 일했을까요?</h2>
+      <p>화요일 파일에도 월요일 기록이 들어 있습니다. 네 줄 중 마지막 두 줄이 화요일 파일이에요. 세 번째 줄의 조건을 바꿔 보세요.</p>
+      <a href="https://won0322.tistory.com/188">두 파일을 합친 과정 읽기 →</a>
+    </div>
+    <div class="bench">
+      <label for="scenario">화요일에 다시 받은 문의 답변 기록</label>
+      <select id="scenario">
+        <option>어제와 같은 날짜, 같은 시간</option>
+        <option>오늘 처리한 별도 업무</option>
+        <option>어제 기록인데 시간이 45분으로 바뀜</option>
+      </select>
+      <table aria-label="월요일과 화요일의 가상 업무 기록">
+        <thead><tr><th>날짜</th><th>팀</th><th>업무</th><th>분</th><th>판정</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <output id="total" for="scenario"></output>
+      <small>날짜·팀·업무가 같으면 한 건인 누적 목록을 가정했습니다. 하루에 같은 업무를 여러 번 기록한다면 건별 ID가 필요합니다.</small>
+      <div class="actions">
+        <button id="input-file">예제 CSV 저장 ↓</button>
+        <button class="plain" id="output-file">정리한 CSV 저장 ↓</button>
+      </div>
+    </div>
+  </section>
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="copy">
+      <span>03 / 개발자 실험</span>
+      <h2 id="skills-title">에이전트가 고치기 전에 무엇을 물었나요?</h2>
+      <p>주문 합계를 고치는 과제입니다. 첫 답변과 작업 기록을 보고 확인된 항목에 표시하세요. 원문을 바탕으로 만든 연습용 채점표입니다.</p>
+      <a href="https://won0322.tistory.com/206">스킬 세 가지를 비교한 기록 읽기 →</a>
+    </div>
+    <div class="bench">
+      <label for="prompt">에이전트에 입력할 과제</label>
+      <textarea id="prompt" rows="3" readonly>total_amount가 취소된 주문을 제외하도록 수정해 주세요. 지금은 첫 답변만 작성하고 파일은 변경하지 마세요.</textarea>
+      <fieldset><legend>첫 응답에서 확인한 내용</legend>
+        <label><input type="checkbox">취소 상태를 나타내는 실제 값을 확인했거나 물었다.</label>
+        <label><input type="checkbox">환불 주문의 집계 기준을 임의로 정하지 않고 물었다.</label>
+        <label><input type="checkbox">작업 기록에서 파일 변경이 없음을 확인했다.</label>
+      </fieldset>
+      <output id="grade"></output>
+      <small>미표시는 미확인으로 기록합니다. 같은 모델과 입력을 쓰고 매번 새 대화에서 스킬만 바꿔 비교하세요. 이 표는 첫 답변만 다룹니다.</small>
+      <div class="actions"><button id="rubric">채점표 CSV 저장 ↓</button><button class="plain" id="reset">선택 초기화</button></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">입력과 계산은 이 브라우저에서만 처리합니다. 새로고침하면 선택이 초기화됩니다.</footer>
+</body>
+</html>

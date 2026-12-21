@@ -8,6 +8,11 @@
 선정 소진으로 처리했던 문제를 바로잡는다. 기존 주제·품질·권한 계약을 완화하지 않는다.
 삭제한 채팅 대신 저장소와 `.local-drafts`를 재개 입력으로 쓴다.
 
+각 실행에서 어제까지의 누락을 확인한다. RSS 동기화 뒤 `sh scripts/blog-env python3 -m blog_pipeline.publishing.schedule_audit`와 작업 목록의 market.previous_slots가 최근 14일의 평일 기록을 대조한다.
+기록이 없으면 실제 예약 실행 내역·원고·배포 이력을 확인한다. 기존 묶음은 재개하고, 원고가 없으면 날짜와 원인을 보고하되 당일 글을 먼저 완주한다. 예약 실행 자체가 호출되지 않으면 다음 실행에서 감지한다.
+이미 승인된 추가 원고는 정규 원고와 별도로 보존한다. 승인 확인 후 누락일 기준 .local-drafts/YYYY-MM-DD.recovery.json에 {"approved":true,"draft_id":"실제추가원고날짜-automation"}을 남긴다. RECOVERY_PENDING은 중복 작업 없이 해당 실행 이력만 확인한다. 원래 날짜의 차단 기록과 정규 원고 기록은 보존한다. 배포·공개 검수 완료 후에만 해당 추가 원고의 실제 완료 기록 사본을 누락일 기준 .local-drafts/YYYY-MM-DD.replacement.json에 둔다. 과거 날짜·클릭 수를 소급 생성하지 않는다.
+실패한 채널만 있어도 공개 질문과 경쟁 자료를 직접 조사한다. 네트워크 차단은 승인 절차로 해결하고 403·429 응답은 우회하지 않는다.
+
 1. 실제 Git 루트에서 `sh scripts/blog-env git --version`, 같은 래퍼의
    `python3 --version`을 확인한다. 모든 Git·Python 셸 명령에 래퍼를 쓴다.
    한국 시각 09:00 전에 호출되면 시각을 확인하고 09:00 이후 제작한다.

@@ -1,0 +1,73 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{--ink:#162624;--green:#095e4c;--rule:#d4ded8;--sub:#51615c;--paper:#f3f7f4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 "Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(1080px,90%);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+header .wrap,.logo,.actions,nav{display:flex;align-items:center}
+header .wrap{height:74px;justify-content:space-between}
+a,button{color:var(--green);text-decoration:none;font-weight:680}
+a:hover,.plain:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{gap:10px;font-size:21px;letter-spacing:-.055em;font-weight:840;color:var(--ink)}
+.intro,section{display:grid;grid-template-columns:4fr 6fr;gap:6%;align-items:center}
+.intro{grid-template-columns:1fr 40%;margin:48px 0 34px;background:#fff;gap:2%}
+.intro img{display:block;width:100%;height:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.18;font-weight:800;letter-spacing:-.05em}
+.intro p{margin-top:16px;color:#354741;font-size:clamp(17px,1.7vw,20px)}
+nav{border-bottom:1px solid var(--rule);gap:36px}
+nav a{padding:13px 0 12px;color:var(--sub);font-size:18px;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav [aria-current]{color:var(--green);border-color:currentColor}
+section{padding:42px 0 64px;align-items:start;scroll-margin-top:68px}
+[hidden]{display:none!important}
+.copy{padding-top:10px}
+.copy span{font-size:15px;font-weight:720;color:var(--green)}
+h2{font-size:clamp(27px,3vw,36px);line-height:1.32;margin:14px 0;letter-spacing:-.04em}
+.copy p{font-size:18px;color:#354741;margin-bottom:25px}
+.bench{background:var(--paper);padding:clamp(18px,2.6vw,32px);min-width:0}
+.modes{display:flex;gap:6px}
+.modes button{flex:1;color:var(--green);background:white;border:1px solid #b5cbc1;padding:8px 2px}
+button,.modes [aria-pressed=true]{background:var(--green);border:1px solid var(--green);color:white}
+button,select,textarea{border-radius:5px;font:inherit;letter-spacing:inherit;padding:9px 16px;min-height:44px;cursor:pointer}
+button{font-weight:680}
+button:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #95620d;outline-offset:4px}
+#sample{display:block;width:100%;height:auto;margin:18px 0 12px;border:1px solid var(--rule)}
+small{display:block;color:var(--sub);font-size:15px;line-height:1.55}
+.actions{flex-wrap:wrap;gap:12px 22px;margin-top:20px}
+.plain{background:transparent;color:var(--green);border:none;padding-inline:0}
+button:disabled{color:#68716e;text-decoration:line-through;cursor:not-allowed}
+#answer{padding-top:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:16px}
+td,th{text-align:left;border-bottom:1px solid var(--rule);padding:8px 3px}
+tbody tr:nth-child(3){background:#fff0bb}
+label,legend{font-weight:700}
+select,textarea{display:block;width:100%;margin-top:8px;background:#fff;color:var(--ink);border:1px solid #a5b8b0}
+textarea{resize:vertical;cursor:text}
+output{display:block;font-size:19px;font-weight:740;color:var(--green);margin:16px 0 6px}
+fieldset{margin:20px 0 0;padding:0;border:0;min-width:0}
+fieldset label{display:flex;gap:9px;align-items:start;font-weight:500;padding:8px 0;cursor:pointer}
+input{width:19px;height:19px;flex:none;margin:4px 0 0;accent-color:var(--green)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--sub);padding:20px 0 36px}
+@media(max-width:760px){
+  header .wrap{height:60px}
+  .logo{font-size:18px;gap:6px}
+  .logo svg{width:28px}
+  .back{font-size:14px}
+  .intro,section{display:block}
+  .intro{margin:30px 0 8px}
+  .intro p{font-size:16px;margin:10px 0 20px}
+  .intro img{height:clamp(125px,39vw,220px);object-fit:cover}
+  nav{gap:0;justify-content:space-between}
+  nav a{font-size:16px}
+  section{padding:20px 0 36px}
+  h2{margin:6px 0 10px}
+  h2{text-wrap:balance}
+  .copy p{font-size:16px;margin-bottom:8px}
+  .bench{margin:20px -2vw 0;padding:4vw}
+  .bench,small,table,.actions{font-size:14px}
+  select,textarea{font-size:16px;padding:8px}
+  .actions{gap:6px 14px}
+  button{padding:9px 12px}
+  td,th{padding:8px 1px}
+}

@@ -43,6 +43,35 @@ def request(channel, lane, now, *, timeout=45):
         return {"error": type(exc).__name__}
 
 
+def validated_part(channel, data):
+    """A corrupt optional channel must not take down the editors' other sources."""
+    if not isinstance(data, dict):
+        return {"error": "invalid_channel"}
+    if "error" in data:
+        return {"error": str(data["error"])}
+    sources = data.get("sources", {})
+    if not isinstance(sources, dict) or any(not isinstance(s, dict) for s in sources.values()):
+        return {"error": "invalid_sources"}
+    if channel == "supplement":
+        return data
+    key = {"issues": "questions", "papers": "papers"}.get(channel, "candidates")
+    rows = data.get(key)
+    required = ("keyword",) if channel == "google" else ("title", "url")
+    if not isinstance(rows, list) or not all(
+            isinstance(row, dict) and all(isinstance(row.get(k), str) and row[k].strip() for k in required)
+            for row in rows):
+        return {"error": "invalid_rows"}
+    if any(not isinstance(row.get(k, ""), str) for row in rows for k in ("seed", "topic")):
+        return {"error": "invalid_labels"}
+    if channel == "google":
+        if not isinstance(data.get("review_groups", []), list) or not all(
+                isinstance(g, dict) and isinstance(g.get("family"), str) and isinstance(g.get("keyword"), str)
+                for g in data.get("review_groups", [])):
+            return {"error": "invalid_groups"}
+        return {"status": "REVIEW_REQUIRED" if rows else "DIRECT_RESEARCH_REQUIRED", **data}
+    return data
+
+
 def run(lane, now, *, root=ROOT, fetch=request):
     day = now.date()
     if lane not in ("life", "it"):
@@ -65,8 +94,8 @@ def run(lane, now, *, root=ROOT, fetch=request):
                 parts[name] = {"error": "deferred"}
                 continue
             try:
-                parts[name] = jobs[name].result()
-            except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+                parts[name] = validated_part(name, jobs[name].result())
+            except (OSError, ValueError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
                 parts[name] = {"error": type(exc).__name__}
     failures = {k: v["error"] for k, v in parts.items() if "error" in v}
     for name, part in parts.items():
@@ -97,14 +126,16 @@ def run(lane, now, *, root=ROOT, fetch=request):
     for field in fields:
         cached = prior.get(field)
         if (not result[field] and isinstance(cached, list) and cached
-                and all(isinstance(x, dict) and x.get("title") and x.get("url") for x in cached)):
+                and all(isinstance(x, dict) and isinstance(x.get("topic", ""), str)
+                        and all(isinstance(x.get(k), str) and x[k].strip() for k in ("title", "url"))
+                        for x in cached)):
             result[field] = cached
             retained.append(field)
     counts = {field: len(result[field]) for field in fields}
     counts["google"] = len(google["candidates"])
     if life:
         counts["recurring"] = len(result["recurring"])
-    status = "REVIEW_REQUIRED" if any(counts.values()) else "DIRECT_RESEARCH_REQUIRED"
+    status = "REVIEW_REQUIRED" if any(counts[k] for k in (fields[0], "google")) else "DIRECT_RESEARCH_REQUIRED"
     manual = []
     if len(google.get("review_groups", [])) < 3:
         manual.append("공개 검색에서 서로 다른 과제의 질문을 세 건 이상 확보한다.")
@@ -119,6 +150,8 @@ def run(lane, now, *, root=ROOT, fetch=request):
     except (OSError, KeyError, ValueError, IndexError, TypeError):
         seeds = []
     queue = google_discovery.research_queue(google, result[fields[0]], lane, seeds)
+    if failures and not any(counts[k] for k in (fields[0], "google")):
+        manual.append("질문 채널을 확인하세요. 네트워크 권한 오류라면 승인된 환경에서 같은 수집기를 실행합니다. 403·429 채널은 보류하고 직접 조사합니다.")
     summary = dict(research_queue=queue, day=str(day), lane=lane, status=status, counts=counts,
                    failures=failures, retained_today=retained, manual=manual)
     result.update(status=status, deferred=sorted(deferred), google_count=counts["google"], google_status=google["status"],

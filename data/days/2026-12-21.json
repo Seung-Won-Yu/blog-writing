@@ -1,0 +1,688 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "draft_id": "2026-12-21",
+  "publish_date": "2026-12-21",
+  "date_label": "2026. 12. 21",
+  "weekday": "월",
+  "content_type": "daily_news",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-12-21T09:00:00+09:00",
+  "category": "개발 가이드",
+  "content_label": "개발 가이드",
+  "primary_query": "알뜰폰 번호이동",
+  "tags": [
+    "알뜰폰 번호이동",
+    "알뜰폰 데이터",
+    "월말 개통",
+    "일할 계산",
+    "데이터 초과요금",
+    "통신비 절약"
+  ],
+  "visual": {
+    "subject": "알뜰폰 번호이동과 데이터 한도",
+    "subject_terms": [
+      "알뜰폰 번호이동",
+      "데이터 한도"
+    ],
+    "hook": "알뜰폰 번호이동 전후, 400MB 추가요금 차이",
+    "motif": "다운로드 버튼 앞의 스마트폰과 두 구간으로 접힌 달력",
+    "weekday_profile": "practical_diagnosis",
+    "cover": {
+      "label": "알뜰폰 번호이동 직전의 다운로드 버튼",
+      "scene_label": [
+        "스마트폰",
+        "유심",
+        "다운로드 버튼"
+      ],
+      "steps": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요.",
+      "curiosity_hook": "번호이동 전과 후 중 언제 눌러야 할까요?",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "content_role": "hook",
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요.",
+      "art_direction": "annotated_closeup",
+      "composition_type": "finger-hovering-on-phone",
+      "palette_family": "ink_navy_vermilion_ivory",
+      "render_family": "ink_drawing",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "번호이동 직전 다운로드 버튼이 있는 스마트폰",
+      "texture_cue": "별색 잉크 아래 드러나는 종이 결",
+      "authenticity_cue": "작은 유심과 화면 위에 멈춘 손가락",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. 알뜰폰 번호이동, 다운로드 직전. Wide 1.91:1 single Korean magazine cover, ink drawing with thick navy contours and sparse colored hatching. A single upright smartphone on a cream desk, seen as a macro close-up just before an anonymous fingertip taps its one large embossed download arrow on a vermilion paper tab. One tiny SIM chip tucked near the foot of the phone, no other props. The phone silhouette and arrow fit in the central 50% width and 76% height. Long pine-blue shadow points lower right in morning light. No UI detail, typography, letters, numbers or logos. Use the provided sheet only as a reference for ink edges, paper and spot colors. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "assets": [
+      {
+        "label": "알뜰폰 번호이동 월에 데이터 한도를 나누는 달력",
+        "scene_label": [
+          "이전 회선",
+          "새 회선",
+          "번호이동"
+        ],
+        "steps": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요.",
+        "curiosity_hook": "번호이동 날짜를 기준으로 데이터 한도는 어떻게 나뉠까요?",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "flow",
+        "evidence_type": "diagram",
+        "teaching_role": "diagnosis_flow",
+        "teaching_claim": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요.",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. 알뜰폰 번호이동, 데이터 한도를 따로 세는 흐름. Landscape 3:2. One long strip of unnumbered paper calendar squares spanning the composition, interrupted by one vertical navy fold near the right edge. Above the left region put exactly '이전 회선', above the right region exactly '새 회선'. Below the central fold put exactly '번호이동'. Give the short right region wide enough label space, clean straight navy divider with vermilion dot. A single paper calendar silhouette, no phones, no UI, no numbers, no other words. High-contrast bold Korean type readable at 390px. Use the provided sheet only for material and colors. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+        "korean_labels": [
+          "이전 회선",
+          "새 회선",
+          "번호이동"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "같은 파일이 데이터 한도를 넘는 경우",
+        "scene_label": [
+          "여유 있음",
+          "한도 초과"
+        ],
+        "steps": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요.",
+        "curiosity_hook": "같은 파일이 데이터 한도를 넘는 경우를 확인해 봐요.",
+        "content_role": "explanation",
+        "origin": "imagegen",
+        "logic_type": "comparison",
+        "evidence_type": "diagram",
+        "teaching_role": "recovery_boundary",
+        "teaching_claim": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요.",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Use case: scientific-educational. 알뜰폰 번호이동, 같은 파일이 데이터 한도를 넘는 조건. Landscape 3:2. One flat, graphic folded paper gauge with two branches. The LEFT branch shows the same mint file tile fitting completely inside a long navy outlined space and has one large exact label '여유 있음'. The RIGHT shows an identical mint tile extending well beyond a short navy bracket, with the overflow tinted vermilion. Give it one large exact label '한도 초과'. No numbers or other lettering; crisp straight outlines, ample ivory negative space. One recognizable folded-paper gauge silhouette. Use the provided sheet as material and palette reference only. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+        "korean_labels": [
+          "여유 있음",
+          "한도 초과"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "번호이동 달의 데이터 한도를 설명한 공식 FAQ",
+        "scene_label": [
+          "번호이동",
+          "일할 계산",
+          "데이터 한도"
+        ],
+        "steps": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요.",
+        "curiosity_hook": "데이터 한도는 공식 FAQ 어디에 설명돼 있을까요?",
+        "content_role": "explanation",
+        "origin": "capture",
+        "evidence_type": "screenshot",
+        "logic_type": "evidence",
+        "teaching_role": "real_evidence",
+        "teaching_claim": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요.",
+        "source_url": "https://www.eyagi.co.kr/shop/cs/faqList.php",
+        "capture_target": "이야기모바일 FAQ의 알뜰폰 번호이동 제공량 문답",
+        "capture_tool": "playwright",
+        "capture_note": "로그인 없이 공개 FAQ 문답만 촬영했습니다. 화면의 10GB 예시는 사업자 설명이며 글의 3,000MB 가정과 별개입니다.",
+        "captured_at": "2026-12-21T09:10:21.582330+09:00",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      }
+    ]
+  },
+  "editorial": {
+    "headline": "알뜰폰 번호이동 전후, 400MB 추가요금 차이",
+    "opening": "월말에 알뜰폰으로 옮기기 직전, 400MB 파일을 받아야 해요. 두 회선에서 이번 달에 실제로 인정되는 데이터 한도를 각각 확인하고, 여유가 남는 쪽에서 받으세요.",
+    "closing": "처음의 400MB 파일이라면 저는 이전 회선에서 받을 거예요. 예시에서는 기존 회선에 500MB가 남고 새 회선에는 100MB가 남거든요. 내 숫자가 다르면 선택도 달라져요. 두 칸이 모두 작거나 숫자를 확인할 수 없다면, 와이파이에 연결될 때까지 미루면 돼요.",
+    "action": "다운로드하기 전에 내가 쓸 회선 한 칸에 파일 크기까지 더해 한도를 넘는지 확인하세요.",
+    "greeting": "하루의 생활연구소에서 인사드려요.",
+    "bridge": "이전 회선에 데이터가 남아도 새 회선에 이어 붙일 수는 없어요. 같은 파일을 받는 쪽만 바꿔, 첫 달 비용이 달라지는 경계를 계산해 봤어요.",
+    "story_heading": "받기 버튼을 누르기 전에",
+    "alternate_headline": "월말에 새 유심을 꽂으면 데이터가 얼마나 들어올까?",
+    "meta_description": "알뜰폰 번호이동을 앞두고 같은 400MB 파일을 개통 전후에 받을 때 추가요금이 달라지는 조건을 계산합니다. 두 회선의 한도를 대입하는 표를 제공합니다.",
+    "audience_problem": "월말 번호이동을 앞두고 큰 파일을 받아야 하는 사람이 기존 회선의 최종 한도와 새 회선의 첫 달 한도 사이에서 선택해야 해요.",
+    "reader_takeaway": "양쪽의 일할 한도에 각각 예상 사용량과 파일 크기를 넣어 추가요금이 없는 회선을 골라요. 여유가 없으면 와이파이에서 받아요.",
+    "why_now": "할인 종료와 월말 번호이동 때 같은 데이터 사용량이라도 개통 전후 어느 사업자에게 잡히는지에 따라 추가요금이 달라질 수 있어요.",
+    "topic_key": "mvno-porting-prorated-data-download-side",
+    "reader_question": "번호이동일을 바꾸지 않을 때, 같은 파일을 개통 전과 후 중 어디서 받아야 데이터 초과요금을 피할 수 있을까요?",
+    "entities": [
+      "알뜰폰 번호이동",
+      "데이터 한도",
+      "이야기모바일"
+    ],
+    "coverage": [
+      "change",
+      "mechanism",
+      "comparison",
+      "application",
+      "limits",
+      "decision"
+    ],
+    "article_shape": "troubleshooting",
+    "weekly_lane": "evergreen_problem",
+    "market_group": "생활비 절약",
+    "sources_checked_on": "2026-12-21",
+    "reader_hook": {
+      "scene": "월말에 알뜰폰으로 옮기기 직전, 400MB 파일을 받아야 해요. 두 회선에서 이번 달에 실제로 인정되는 데이터 한도를 각각 확인하고, 여유가 남는 쪽에서 받으세요.",
+      "stakes": "월말의 새 회선은 첫 달 기본량이 적어서 파일 한 번으로 모바일 데이터 한도를 넘을 수 있어요.",
+      "payoff": "같은 400MB 파일을 어디서 받아야 할지 양쪽 회선의 남는 양을 대조해 골라요.",
+      "open_question": "이전 회선에서 미리 받으면 같은 데이터인데 왜 예상 비용이 달라질까요?"
+    },
+    "reader_path": {
+      "reader_level": "practitioner",
+      "entry_heading": "월말이면 새 회선에 남은 날부터 세어 봐요",
+      "immediate_answer": "월말에 알뜰폰으로 옮기기 직전, 400MB 파일을 받아야 해요. 두 회선에서 이번 달에 실제로 인정되는 데이터 한도를 각각 확인하고, 여유가 남는 쪽에서 받으세요.",
+      "action_steps": [
+        "이전 통신사에 이동 예정일의 인정 이용일수와 마지막 정산용 데이터 한도를 물어보세요.",
+        "새 통신사에 개통일부터 월말까지 받을 기본량과 초과 후 처리 방식을 확인하세요.",
+        "각 회선의 예상 사용량을 MB로 맞춰 적고, 파일 한 개를 받을 쪽에만 그 크기를 더하세요."
+      ],
+      "completion_check": "다운로드하기 전에 내가 쓸 회선 한 칸에 파일 크기까지 더해 한도를 넘는지 확인하세요."
+    },
+    "revisit": {
+      "quick_answer": "월말에 알뜰폰으로 옮기기 직전, 400MB 파일을 받아야 해요. 두 회선에서 이번 달에 실제로 인정되는 데이터 한도를 각각 확인하고, 여유가 남는 쪽에서 받으세요.",
+      "reuse_case": "번호이동 전에 각 회선의 인정 사용량과 받을 파일 크기를 비교해 다운로드할 쪽을 정해요.",
+      "failure_case": "두 회선 모두 여유가 부족하거나 한도가 확인되지 않으면 와이파이에서 받으세요.",
+      "artifact_type": "decision_matrix",
+      "update_triggers": [
+        "사용일수와 당일 포함 기준 변경",
+        "초과 과금과 차단 조건 변경"
+      ]
+    },
+    "search_intent": {
+      "query": "알뜰폰 번호이동",
+      "reader_need": "이동 전후 파일 다운로드 때문에 데이터 초과요금이 붙는 경계를 확인해요.",
+      "answer_format": "같은 사용량의 회선별 비용 비교와 일할 한도 판단표"
+    },
+    "original_value": {
+      "durable_question": "월말 번호이동 전후 같은 파일을 받을 때 어느 회선에서 추가요금이 나올까요?",
+      "source_gap": "기존 답변은 양쪽 회선 한도를 설명하지만 이동일을 고정하고 같은 다운로드를 앞뒤로 옮겼을 때 어느 쪽 예산을 넘는지 한 표로 계산하지 않는다.",
+      "contribution": "같은 달, 동일한 총사용량에서 400MB 파일을 받는 회선만 바꿔 총지출을 계산하고 두 회선의 남는 용량으로 결정하는 표를 남겨요.",
+      "proof_method": "document_comparison",
+      "reader_outcome": "양쪽 회선의 한도를 대조해 파일을 미리 받을지, 새 회선에서 받을지, 와이파이를 기다릴지 골라요.",
+      "limits": "이 금액은 가상 요금 계산이에요. 실제 이동일 산입, 소수점 처리, 속도 제한과 초과요금 상한은 계약마다 달라요."
+    },
+    "selection_evaluation": {
+      "editorial_score": 87,
+      "search_durability": 32,
+      "problem_solving": 27,
+      "evidence": 19,
+      "current_interest": 5,
+      "existing_connection": 4
+    },
+    "value_review": {
+      "primary_reader": "월말 번호이동을 앞둔 알뜰폰 사용자",
+      "reader_question": "알뜰폰 번호이동 전후에 데이터를 쓰면 어느 회선에 초과요금이 붙을까?",
+      "source_gap": "기존 답변은 양쪽 회선 한도를 설명하지만 이동일을 고정하고 같은 다운로드를 앞뒤로 옮겼을 때 어느 쪽 예산을 넘는지 한 표로 계산하지 않는다.",
+      "selection_reason": "실제 번호이동 정산 문의와 공식 일할 안내를 확인하고 동일 데이터 사용량에서 회선별 추가요금 차이를 검산할 수 있었어요.",
+      "contributions": [
+        {
+          "basis": "documented",
+          "excerpt": "새 회선에서 파일을 받으면 500MB를 사용해 300MB가 초과돼요.",
+          "limit_excerpt": "이 금액은 가상 요금 계산이에요. 실제 이동일 산입, 소수점 처리, 속도 제한과 초과요금 상한은 계약마다 달라요.",
+          "source_urls": [
+            "https://www.eyagi.co.kr/shop/cs/faqList.php",
+            "https://www.eyagi.co.kr/shop/plan/detail.php?agent_code=KSP4102&comm_code=SKT2019002"
+          ]
+        }
+      ]
+    },
+    "search_demand": {
+      "basis": "external",
+      "checked_on": "2026-12-21",
+      "question": "알뜰폰 번호이동 전후에 데이터를 쓰면 어느 회선에 초과요금이 붙을까?",
+      "question_url": "https://m.dcinside.com/board/mvnogallery/473559",
+      "official_url": "https://www.eyagi.co.kr/shop/cs/faqList.php",
+      "existing_page_urls": [],
+      "intent_gap": "기존 답변은 양쪽 회선 한도를 설명하지만 이동일을 고정하고 같은 다운로드를 앞뒤로 옮겼을 때 어느 쪽 예산을 넘는지 한 표로 계산하지 않는다."
+    }
+  },
+  "news": [
+    {
+      "title_kr": "알뜰폰 번호이동 전후, 400MB 추가요금 차이",
+      "source": "킴프로의 생활가이드",
+      "url": "https://kimpro-life.tistory.com/434",
+      "published_at": "2026-11-14T00:00:00+09:00",
+      "date_precision": "day",
+      "blurb_kr": "번호이동을 마친 다음 날부터 월말까지 이틀만 남았다면, 새 회선은 한 달치 데이터를 다 받을 수 있을까요? 먼저 한도부터 짚어 봐요.",
+      "references": [
+        {
+          "kind": "official",
+          "publisher": "이야기모바일",
+          "title": "월 중 번호이동과 기본 제공량 일할 계산 FAQ",
+          "url": "https://www.eyagi.co.kr/shop/cs/faqList.php"
+        },
+        {
+          "kind": "official",
+          "publisher": "이야기모바일",
+          "title": "요금제 안내의 데이터 초과 요율 예시",
+          "url": "https://www.eyagi.co.kr/shop/plan/detail.php?agent_code=KSP4102&comm_code=SKT2019002"
+        },
+        {
+          "kind": "independent",
+          "publisher": "킴프로의 생활가이드",
+          "title": "번호이동 뒤 이전 회선에 데이터 초과요금이 붙는 경우",
+          "url": "https://kimpro-life.tistory.com/434"
+        },
+        {
+          "kind": "independent",
+          "publisher": "당근 카페 세종24",
+          "title": "월말 신규 회선에서 데이터가 빨리 소진되는 이유",
+          "url": "https://cafe.daangn.com/haengjeong-anje/posts/%EC%95%8C%EB%9C%B0%ED%8F%B0-%EA%B0%9C%ED%86%B5-%EC%9D%B4%ED%8B%80-%EB%A7%8C%EC%97%90-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%86%8C%EC%A7%84-%EC%9B%94%EB%A7%90-%EC%9D%BC%ED%95%A0-%EA%B3%84%EC%82%B0-%EC%9D%B4%EC%9C%A0%EC%99%80-%EC%9A%94%EA%B8%88-%ED%8F%AD%ED%83%84-%EC%98%88%EB%B0%A9-%EC%84%A4%EC%A0%95%EB%B2%95-dYLN4mYP"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "월말이면 새 회선에 남은 날부터 세어 봐요"
+        },
+        {
+          "t": "p",
+          "text": "새 회선의 인정 이용일이 이틀이면, 이 예시의 첫 달 한도는 200MB예요."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "이전 통신사에 이동 예정일의 인정 이용일수와 마지막 정산용 데이터 한도를 물어보세요.",
+            "새 통신사에 개통일부터 월말까지 받을 기본량과 초과 후 처리 방식을 확인하세요.",
+            "각 회선의 예상 사용량을 MB로 맞춰 적고, 파일 한 개를 받을 쪽에만 그 크기를 더하세요."
+          ]
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요."
+        },
+        {
+          "t": "p",
+          "text": "이야기모바일의 안내처럼 월 중간에 개통하거나 해지하면, 한 달치 기본 제공량을 이용한 날에 맞춰 나누는 요금제가 있어요. 30일을 모두 쓰지 않았다면 앱에 표시된 월 제공량 전체를 쓸 수 있다고 생각하기 쉬워요."
+        },
+        {
+          "t": "h",
+          "text": "파일 하나만 옮겨서 계산했어요"
+        },
+        {
+          "t": "p",
+          "text": "30일인 달에 두 회선 모두 월 3,000MB와 월 기본료 12,000원을 적용한다고 가정했어요."
+        },
+        {
+          "t": "p",
+          "text": "이전 회선에 28일, 새 회선에 2일이 인정된다고 놓았어요. 파일을 빼면 각각 2,300MB와 100MB를 씁니다. 양쪽 기본료의 합은 12,000원이고 데이터 한도는 2,800MB와 200MB예요."
+        },
+        {
+          "t": "p",
+          "text": "이동일과 데이터 총량은 고정하고, 400MB 파일을 다운로드하는 회선만 바꿨어요."
+        },
+        {
+          "t": "table",
+          "caption": "400MB 파일을 받는 쪽만 바꾼 가상 계산",
+          "headers": [
+            "파일을 받는 쪽",
+            "이전 회선 사용량",
+            "새 회선 사용량",
+            "예상 합계"
+          ],
+          "rows": [
+            [
+              "이전 회선",
+              "2,700MB",
+              "100MB",
+              "12,000원"
+            ],
+            [
+              "새 회선",
+              "2,300MB",
+              "500MB",
+              "18,759원"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "이전 회선에서 파일을 받으면 2,700MB와 100MB를 사용해 두 한도 안에 들어요."
+        },
+        {
+          "t": "p",
+          "text": "새 회선에서 파일을 받으면 500MB를 사용해 300MB가 초과돼요."
+        },
+        {
+          "t": "p",
+          "text": "22.53원/MB를 초과분에 그대로 적용하면 300MB × 22.53원으로 6,759원이 추가돼요. 단가는 이야기모바일이 특정 요금제에 공개한 예를 가져왔어요. 월 기본료와 한도는 제가 비교를 위해 정했어요."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "남는 500MB가 새 회선으로 넘어가진 않아요"
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요."
+        },
+        {
+          "t": "p",
+          "text": "새 회선에서 받을 때도 두 회선의 사용량을 합하면 2,800MB예요. 그런데 이전 회선에는 500MB가 남고 새 회선에는 처음부터 200MB만 들어 있어요. 이전 쪽에 남겨 둔 데이터를 새 쪽 초과분에 보탤 수 없어요."
+        },
+        {
+          "t": "p",
+          "text": "다운로드를 결정할 때 필요한 건 ‘일할 한도 − 파일을 빼고 쓸 양’이에요. 이 예에선 이전 회선 500MB, 새 회선 100MB가 남아요. 파일이 100MB 이하라면 둘 다 가능하고, 500MB를 넘으면 둘 다 부족해요. 실제로는 자동 업데이트 등도 감안해서 여유를 두세요."
+        },
+        {
+          "t": "h",
+          "text": "같은 파일을 어디서 받을지 고르는 표"
+        },
+        {
+          "t": "p",
+          "text": "기존 앱의 월 잔량과 해지일 기준으로 인정되는 한도를 나란히 적어 보세요."
+        },
+        {
+          "t": "table",
+          "caption": "자기 번호이동에 대입하는 확인표",
+          "headers": [
+            "적을 값",
+            "내 회선에서 확인할 곳"
+          ],
+          "rows": [
+            [
+              "① 이동 전 한도와 예상 사용량",
+              "이전 통신사에 해지 정산 한도를 묻고, 이번 달 사용량에 이동 전까지 더 쓸 양을 더해요."
+            ],
+            [
+              "② 이동 후 한도와 예상 사용량",
+              "새 통신사에 첫 달 제공량을 묻고, 개통 뒤 월말까지 쓸 양을 따로 적어요."
+            ],
+            [
+              "③ 파일 크기와 남는 양",
+              "각 회선의 한도에서 예상 사용량을 빼고 다운로드 크기까지 들어가는 쪽을 골라요."
+            ]
+          ],
+          "reusable": true,
+          "reuse_label": "번호이동 전후 데이터 확인표"
+        },
+        {
+          "t": "p",
+          "text": "받을 회선의 예상 사용량이 확인한 한도 안에 들면 그 회선에서 받으세요."
+        },
+        {
+          "t": "p",
+          "text": "두 회선 모두 여유가 부족하거나 한도가 확인되지 않으면 와이파이에서 받으세요."
+        },
+        {
+          "t": "h",
+          "text": "내 청구서에 그대로 대입하기 전"
+        },
+        {
+          "t": "p",
+          "text": "이 금액은 가상 요금 계산이에요. 실제 이동일 산입, 소수점 처리, 속도 제한과 초과요금 상한은 계약마다 달라요."
+        },
+        {
+          "t": "p",
+          "text": "속도 제한형은 기본량을 다 써도 추가 과금 없이 느린 속도로 이어질 수 있어요. 차단형이면 다운로드가 멈출 수 있고요. 첫 달 보너스 데이터가 지급되는지도 확인하세요. 유심비, 위약금과 결합 할인은 같은 조건으로 고정하거나 별도 줄에 적어 비교하세요."
+        },
+        {
+          "t": "p",
+          "text": "새 회선 청구서에 이전 사업자의 미정산 요금이 함께 보일 수도 있어요. 확인할 때는 청구서가 어디에서 발행됐는지보다 ‘어느 회선에서 쓴 데이터인지’와 해당 사용 기간을 보세요."
+        },
+        {
+          "t": "h",
+          "text": "이동일에 쓴 데이터는 어디로 갈까요?"
+        },
+        {
+          "t": "p",
+          "text": "같은 날 오전에 이전 유심으로 받고 오후에 번호이동을 마쳤다면, 다운로드는 이전 회선에 잡혀요. 다만 그날이 제공량 산정에 포함되는지는 별도예요. 통신사가 이동일을 어느 쪽에 넣는지 확인해 받아 적으세요."
+        },
+        {
+          "t": "p",
+          "text": "일할 계산을 직접 할 때는 월 제공량에 인정 일수를 곱한 뒤 그달 일수로 나눠요. 단순히 달력을 보고 28일과 2일을 복사하면, 31일인 달이나 사업자가 개통 당일을 다르게 세는 경우에 결과가 달라져요. 아래 원문은 10GB 요금제를 예로 듭니다."
+        },
+        {
+          "t": "visual",
+          "image": "visual_3",
+          "caption": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요."
+        },
+        {
+          "t": "p",
+          "text": "요금제 상세에 월 제공량과 추가 제공량이 따로 적혀 있으면 두 숫자를 더하기 전에 지급일을 보세요. 다음 달부터 들어오는 혜택이면 이달 파일을 받는 데 사용할 수 없어요. 요금제에 따라 일 단위 제공이나 속도 제한이 이어지기도 해요."
+        },
+        {
+          "t": "p",
+          "text": "기본료는 두 회선의 월정액이 각각 다를 때도 같은 칸에 합쳐 적을 수 있어요. 이번 비교처럼 이동일을 그대로 둔다면 기본료 합계는 두 경우에서 같아요. 이동일도 바꿔 볼 때는 양쪽의 인정 일수와 비용을 다시 계산해야 해요."
+        },
+        {
+          "t": "h",
+          "text": "청구가 예상보다 많으면 날짜를 맞춰 봐요"
+        },
+        {
+          "t": "p",
+          "text": "이전 회선의 마지막 명세서에서 총액과 데이터 초과요금을 먼저 나눠 읽으세요. 기본료나 이전 달 미청구 금액까지 한꺼번에 보면 파일을 받은 비용이 얼마인지 읽기 어려워요. 번호이동 확인 문자와 명세서의 기간을 함께 찾으면 문의할 범위가 좁아져요."
+        },
+        {
+          "t": "p",
+          "text": "고객센터에 문의할 때는 “이 날짜까지의 인정 데이터가 몇 MB였고, 실제 사용량과의 차이가 얼마였나요?”라고 물어보세요. 새 회선에서 청구를 받았어도 사용이 일어난 회선의 상세 내역을 확인해야 두 숫자를 같은 기준으로 비교할 수 있어요."
+        }
+      ]
+    }
+  ],
+  "reader_access": {
+    "quick_summary": [
+      "알뜰폰 번호이동 달에는 두 회선의 데이터 한도를 각각 확인하세요.",
+      "같은 400MB를 받아도 가상 비교에서 새 회선의 데이터 한도를 넘으면 6,759원이 추가됐어요.",
+      "월말 두 회선 모두 데이터 한도가 부족하거나 확인되지 않으면 와이파이에서 받으세요."
+    ],
+    "glossary": [
+      {
+        "term": "일할 계산",
+        "meaning": "한 달치 요금이나 데이터를 사용한 날 수에 비례해 나누는 방법이에요."
+      },
+      {
+        "term": "데이터 초과요금",
+        "meaning": "회선의 기본 제공량을 넘어 쓴 데이터에 붙을 수 있는 별도 금액이에요."
+      }
+    ]
+  },
+  "related_posts": [
+    {
+      "title": "1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해",
+      "url": "https://won0322.tistory.com/241",
+      "role": "foundation",
+      "reason": "다운로드 파일의 용량 표기가 기기와 요금제에서 다르게 보일 때 같은 단위로 비교하는 출발점이에요."
+    },
+    {
+      "title": "와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리",
+      "url": "https://won0322.tistory.com/242",
+      "role": "next_step",
+      "reason": "와이파이로 받기로 했는데 연결 표시만 뜨고 파일이 안 내려올 때 확인할 두 구간을 알려 줘요."
+    }
+  ],
+  "generation": {
+    "provider": "codex-agent",
+    "model": "gpt-6",
+    "revision": 8,
+    "image_provider": "mixed",
+    "image_policy": "webp-v2"
+  },
+  "images": {
+    "cover": {
+      "label": "알뜰폰 번호이동 직전의 다운로드 버튼",
+      "scene_label": [
+        "스마트폰",
+        "유심",
+        "다운로드 버튼"
+      ],
+      "steps": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요.",
+      "curiosity_hook": "번호이동 전과 후 중 언제 눌러야 할까요?",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "content_role": "hook",
+      "cover_kind": "editorial_scene",
+      "weekday_profile": "practical_diagnosis",
+      "weekday_role": "problem_scene",
+      "visual_claim": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요.",
+      "art_direction": "annotated_closeup",
+      "composition_type": "finger-hovering-on-phone",
+      "palette_family": "ink_navy_vermilion_ivory",
+      "render_family": "ink_drawing",
+      "editorial_treatment": "quiet_minimalism",
+      "focal_subject": "번호이동 직전 다운로드 버튼이 있는 스마트폰",
+      "texture_cue": "별색 잉크 아래 드러나는 종이 결",
+      "authenticity_cue": "작은 유심과 화면 위에 멈춘 손가락",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. 알뜰폰 번호이동, 다운로드 직전. Wide 1.91:1 single Korean magazine cover, ink drawing with thick navy contours and sparse colored hatching. A single upright smartphone on a cream desk, seen as a macro close-up just before an anonymous fingertip taps its one large embossed download arrow on a vermilion paper tab. One tiny SIM chip tucked near the foot of the phone, no other props. The phone silhouette and arrow fit in the central 50% width and 76% height. Long pine-blue shadow points lower right in morning light. No UI detail, typography, letters, numbers or logos. Use the provided sheet only as a reference for ink edges, paper and spot colors. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-12-21/번호이동-다운로드-버튼.webp",
+      "alt": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요. 스마트폰 다운로드 버튼 앞에 손가락이 멈춘 삽화.",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%EB%B2%84%ED%8A%BC.webp",
+      "width": 1200,
+      "height": 630,
+      "format": "webp",
+      "bytes": 171520,
+      "quality": 82,
+      "sha256": "f4cbd906d7a01b133c5a7094ede52f8f906fe23070c8dd4e30bae7aa5a5a7c74"
+    },
+    "visual_1": {
+      "label": "알뜰폰 번호이동 월에 데이터 한도를 나누는 달력",
+      "scene_label": [
+        "이전 회선",
+        "새 회선",
+        "번호이동"
+      ],
+      "steps": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요.",
+      "curiosity_hook": "번호이동 날짜를 기준으로 데이터 한도는 어떻게 나뉠까요?",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "flow",
+      "evidence_type": "diagram",
+      "teaching_role": "diagnosis_flow",
+      "teaching_claim": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. 알뜰폰 번호이동, 데이터 한도를 따로 세는 흐름. Landscape 3:2. One long strip of unnumbered paper calendar squares spanning the composition, interrupted by one vertical navy fold near the right edge. Above the left region put exactly '이전 회선', above the right region exactly '새 회선'. Below the central fold put exactly '번호이동'. Give the short right region wide enough label space, clean straight navy divider with vermilion dot. A single paper calendar silhouette, no phones, no UI, no numbers, no other words. High-contrast bold Korean type readable at 390px. Use the provided sheet only for material and colors. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "korean_labels": [
+        "이전 회선",
+        "새 회선",
+        "번호이동"
+      ],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-12-21/번호이동-두-회선-한도.webp",
+      "alt": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요. 달력에 번호이동 날짜를 표시해 두 회선을 구분한 그림.",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%91%90-%ED%9A%8C%EC%84%A0-%ED%95%9C%EB%8F%84.webp",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 101218,
+      "quality": 82,
+      "sha256": "1971f146a319dc4be2be29c41f626d92aaab920d03347ca5ae8006ee8900debf"
+    },
+    "visual_2": {
+      "label": "같은 파일이 데이터 한도를 넘는 경우",
+      "scene_label": [
+        "여유 있음",
+        "한도 초과"
+      ],
+      "steps": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요.",
+      "curiosity_hook": "같은 파일이 데이터 한도를 넘는 경우를 확인해 봐요.",
+      "content_role": "explanation",
+      "origin": "imagegen",
+      "logic_type": "comparison",
+      "evidence_type": "diagram",
+      "teaching_role": "recovery_boundary",
+      "teaching_claim": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요.",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: scientific-educational. 알뜰폰 번호이동, 같은 파일이 데이터 한도를 넘는 조건. Landscape 3:2. One flat, graphic folded paper gauge with two branches. The LEFT branch shows the same mint file tile fitting completely inside a long navy outlined space and has one large exact label '여유 있음'. The RIGHT shows an identical mint tile extending well beyond a short navy bracket, with the overflow tinted vermilion. Give it one large exact label '한도 초과'. No numbers or other lettering; crisp straight outlines, ample ivory negative space. One recognizable folded-paper gauge silhouette. Use the provided sheet as material and palette reference only. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients.",
+      "korean_labels": [
+        "여유 있음",
+        "한도 초과"
+      ],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "path": "docs/tistory/assets/2026-12-21/데이터-여유와-한도-초과.webp",
+      "alt": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요. 여유 있음과 한도 초과를 보여 주는 삽화.",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%97%AC%EC%9C%A0%EC%99%80-%ED%95%9C%EB%8F%84-%EC%B4%88%EA%B3%BC.webp",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 155558,
+      "quality": 82,
+      "sha256": "3010911a3339e27bda5c816c56085f77120eaabc87f2bd4c14bb1904516faaec"
+    },
+    "visual_3": {
+      "label": "번호이동 달의 데이터 한도를 설명한 공식 FAQ",
+      "scene_label": [
+        "번호이동",
+        "일할 계산",
+        "데이터 한도"
+      ],
+      "steps": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요.",
+      "curiosity_hook": "데이터 한도는 공식 FAQ 어디에 설명돼 있을까요?",
+      "content_role": "explanation",
+      "origin": "capture",
+      "evidence_type": "screenshot",
+      "logic_type": "evidence",
+      "teaching_role": "real_evidence",
+      "teaching_claim": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요.",
+      "source_url": "https://www.eyagi.co.kr/shop/cs/faqList.php",
+      "capture_target": "이야기모바일 FAQ의 알뜰폰 번호이동 제공량 문답",
+      "capture_tool": "playwright",
+      "capture_note": "로그인 없이 공개 FAQ 문답만 촬영했습니다. 화면의 10GB 예시는 사업자 설명이며 글의 3,000MB 가정과 별개입니다.",
+      "captured_at": "2026-12-21T09:10:21.582330+09:00",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      },
+      "alt": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요. 번호이동 중 일할 계산을 설명하는 공개 FAQ.",
+      "path": "docs/tistory/assets/2026-12-21/번호이동-일할계산-공식-FAQ.webp",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EC%9D%BC%ED%95%A0%EA%B3%84%EC%82%B0-%EA%B3%B5%EC%8B%9D-FAQ.webp",
+      "width": 1200,
+      "height": 489,
+      "format": "webp",
+      "bytes": 44648,
+      "quality": 82,
+      "sha256": "554a534c32b91531b2ca1e223533fe8db1ac2d7546d50f934d2985bf4edd7b6b",
+      "capture_sha256": "554a534c32b91531b2ca1e223533fe8db1ac2d7546d50f934d2985bf4edd7b6b"
+    }
+  }
+}
