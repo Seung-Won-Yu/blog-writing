@@ -89,13 +89,16 @@
       quick.removeAttribute("href");
       state.className = "";
       imagesReady = false;
-      const cover = selectCoverAsset(assets);
+      const cover = current.thumbnail || selectCoverAsset(assets);
       els.imageCard.hidden = !cover;
       if (!cover) {
         state.textContent = "이미지 정보 없음";
         return;
       }
-      const ordered = [cover, ...assets.filter(a => a !== cover)];
+      // The original lead can still occur in the article, even when marked as a cover.
+      const ordered = current.thumbnail
+        ? [cover, ...assets.map(asset => ({...asset, kind: "body"}))]
+        : [cover, ...assets.filter(a => a !== cover)];
       let active = -1;
       get("previousImage").disabled = get("nextImage").disabled = ordered.length < 2;
       get("previousImage").onclick = () => show((active + ordered.length - 1) % ordered.length);

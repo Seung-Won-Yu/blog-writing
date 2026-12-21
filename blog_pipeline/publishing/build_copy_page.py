@@ -6,6 +6,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, quote
 
+from .covers import load_covers
 from .draft_identity import editorial_lane_for_identity, resolve_draft_identity
 from .editorial_quality import PUBLISH_GATE_START
 from .export_tistory import TISTORY_ADFIT_MARKER, safe_http_url
@@ -989,6 +990,10 @@ def main():
         )
     revisions = ROOT / "data/integrated_posts/revisions.json"
     link_archived_drafts(drafts, json.loads(revisions.read_text(encoding="utf-8")))
+    _, covers = load_covers()
+    for draft in drafts:
+        if draft["draft_id"] in covers:
+            draft["thumbnail"] = covers[draft["draft_id"]]
     OUT_PATH.write_text(render(drafts), encoding="utf-8")
     print(f"built: {OUT_PATH}")
 

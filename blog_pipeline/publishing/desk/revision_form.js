@@ -27,11 +27,15 @@
     const post = catalog[picker.selectedIndex];
     field("liveArticle").href = "https://won0322.tistory.com/" + post.id;
     const art = field("revisionArt");
-    art.hidden = !post.illustration;
-    if (post.illustration) {
+    const preview = post.thumbnail || post.illustration;
+    art.hidden = !preview;
+    if (preview) {
+      field("revisionArtNote").textContent = post.thumbnail
+        ? "티스토리 발행 설정에서 대표 이미지로 선택하세요. 본문 사진은 그대로 유지됩니다."
+        : "도입 문단 뒤에 삽화를 한 번 넣습니다. 대표 이미지로도 쓰려면 저장한 파일을 티스토리에서 선택하세요.";
       const img = art.querySelector("img");
-      img.alt = post.illustration.alt;
-      img.src = field("revisionDownload").href = post.illustration.url;
+      img.alt = preview.alt;
+      img.src = field("revisionDownload").href = preview.preview_src || preview.url;
       field("revisionDownload").download = "haru-" + post.id + ".webp";
     }
     field("revisionCount").textContent = "교정한 문단 " + post.changes.length + "개 읽기";
