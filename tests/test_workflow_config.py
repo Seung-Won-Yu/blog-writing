@@ -129,7 +129,7 @@ class WorkflowConfigTests(unittest.TestCase):
         self.assertIn(
             "python3 -m blog_pipeline.publishing.build_integration_page", workflow
         )
-        self.assertIn("actions/upload-pages-artifact@v3", workflow)
+        self.assertIn("actions/upload-pages-artifact@v5", workflow)
         self.assertIn("actions/deploy-pages@v5", workflow)
         self.assertIn("blog_pipeline.publishing.pages_smoke", workflow)
         self.assertIn("steps.deployment.outputs.page_url", workflow)
@@ -154,7 +154,7 @@ class WorkflowConfigTests(unittest.TestCase):
         )
         self.assertIn(guard, workflow)
         self.assertLess(
-            workflow.index(guard), workflow.index("actions/upload-pages-artifact@v3")
+            workflow.index(guard), workflow.index("actions/upload-pages-artifact@v5")
         )
 
     def test_github_does_not_collect_or_write_articles(self):

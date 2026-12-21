@@ -21,10 +21,13 @@ class ArticleRevisionTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "requires Node.js")
     def test_only_known_paragraphs_change_and_repeat_is_safe(self):
-        script = desk_file("revisions.js") + """
+        script = desk_file("revisions.js") + r"""
 const assert = require('node:assert/strict');
 const posts = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-for (const post of posts) {
+assert.deepEqual(posts.filter(p => p.illustration).map(p => p.id).sort((a,b) => a-b),
+  [110,111,112,114,115,117,118,119,120,124,125,128,195]);
+for (const record of posts) {
+  const {illustration, ...post} = record;
   const ad = '<figure data-ad-vendor="adfit"></figure>';
   const body = side => '<article class="' + post.article + '">' +
     '[##_Image|example_##]'.repeat(post.images) + '<table></table>'.repeat(post.tables) +
@@ -34,6 +37,16 @@ for (const post of posts) {
     post.changes.map(pair => '<p class="lead">' + pair[side] + '</p>').join('') +
     '</article>';
   const original = body(0);
+  if (illustration) {
+    const updated = reviseArticle(original, record);
+    assert.equal(reviseArticle(updated,record),updated);
+    assert.equal(reviseArticle(body(1),record),updated);
+    assert.equal(updated.replace(/\n<figure style="margin:24px 0">.*?<\/figure>/,''),body(1));
+    assert.ok(updated.includes(post.changes[0][1] + '</p>\n<figure'));
+    assert.ok(updated.includes('src="' + illustration.url + '" alt="' + illustration.alt + '"'));
+    assert.throws(() => reviseArticle(updated.replace(illustration.url,'unrelated.webp'),record));
+    assert.throws(() => reviseArticle(updated + '<img src="' + illustration.url + '">',record));
+  }
   assert.equal(reviseArticle(original,post),body(1));
   const slot = '<div class="ad-slot">&nbsp;</div>';
   const empty = original.replace('<figure data-ad-vendor="adfit"></figure>', slot);

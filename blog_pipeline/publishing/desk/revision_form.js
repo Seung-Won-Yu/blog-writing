@@ -26,6 +26,14 @@
   function chooseRevision() {
     const post = catalog[picker.selectedIndex];
     field("liveArticle").href = "https://won0322.tistory.com/" + post.id;
+    const art = field("revisionArt");
+    art.hidden = !post.illustration;
+    if (post.illustration) {
+      const img = art.querySelector("img");
+      img.alt = post.illustration.alt;
+      img.src = field("revisionDownload").href = post.illustration.url;
+      field("revisionDownload").download = "haru-" + post.id + ".webp";
+    }
     field("revisionCount").textContent = "교정한 문단 " + post.changes.length + "개 읽기";
     field("revisionPreview").replaceChildren(...post.changes.map(([, text]) => {
       const item = document.createElement("li");
@@ -49,4 +57,5 @@
     field("revisions").open = true;
   }
   chooseRevision();
+  if (field("revisions").open) field("revisions").scrollIntoView();
 }

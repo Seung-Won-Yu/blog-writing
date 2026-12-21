@@ -115,7 +115,7 @@ summary:focus-visible {
   align-items: center;
 }
 
-#header h1 {
+#header :is(h1,.haru-brand-title) {
   grid-column: 1;
   grid-row: 1;
   margin: 0;
@@ -126,11 +126,11 @@ summary:focus-visible {
   letter-spacing: -0.035em;
 }
 
-#header h1 a {
+#header :is(h1,.haru-brand-title) a {
   color: var(--sw-ink);
 }
 
-#header h1 a::after {
+#header :is(h1,.haru-brand-title) a::after {
   display: none;
   content: none;
 }
@@ -1990,7 +1990,7 @@ body #content > .inner:has(> .post-item) > .post-item:nth-child(3n+1) {
     padding: 0;
   }
 
-  #header h1 {
+  #header :is(h1,.haru-brand-title) {
     position: relative;
     padding: 16px 64px 16px 18px;
     font-size: 1.05em;
@@ -2293,5 +2293,23 @@ body #content > .inner:has(> .post-item) > .post-item:nth-child(3n+1) {
   }
   #wrap #container #content #article-view:has(.daily-digest-post) > .revenue_unit_wrap:has(.adfit) {
     --gutter:76px;
+  }
+}
+
+/* Fit fixed desktop slots when a desktop window is narrower than the banner.
+   Only the placement wrapper scales. Native mobile slots and ad code stay intact. */
+@supports (zoom: min(1, tan(atan2(100cqi, 728px)))) and (container-type: inline-size) {
+  #wrap #container #content #article-view .revenue_unit_wrap:has(> .adfit [data-ad-width^="728"]) {
+    container-type:inline-size;
+    padding-inline:0!important;
+  }
+  #wrap #container #content #article-view .revenue_unit_wrap > .adfit:has([data-ad-width^="728"]) {
+    width:728px!important;
+    max-width:none!important;
+    margin-inline:auto!important;
+    zoom:min(1, tan(atan2(100cqi, 728px)));
+  }
+  #wrap #container #content #article-view .revenue_unit_wrap:has(> .adfit [data-ad-width^="728"])::before {
+    content:none;
   }
 }

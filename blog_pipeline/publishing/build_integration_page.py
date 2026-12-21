@@ -86,6 +86,15 @@ def load_revisions(path=CONTENT_DIR / "revisions.json"):
                 or post.get("ads", 1) not in (0, 1) or not post["changes"]):
             raise ValueError("기존 글 식별자 또는 교정 문단을 확인하세요.")
         ids.add(post["id"])
+        if "illustration_alt" in post:
+            alt = post["illustration_alt"]
+            asset = f"tistory/assets/haru-revisions/{post['id']}.webp"
+            if (post["images"] or post.get("externalImages") or not isinstance(alt, str)
+                    or not alt.strip() or not (ROOT / "docs" / asset).is_file()):
+                raise ValueError(f"교정 삽화와 원본 이미지 수를 확인하세요. {post['id']}")
+            post["illustration"] = {
+                "url": "https://seung-won-yu.github.io/blog-writing/" + asset, "alt": alt,
+            }
         # These posts have a verified inline AdFit slot that basic mode empties.
         post["slotMarkup"] = TISTORY_ADFIT_MARKER if post["id"] in {150, 155, 158, 159, 160, 161, 162, 163, 164, 168, 169, 170, 171} else None
         seen = set()
@@ -104,7 +113,8 @@ def load_revisions(path=CONTENT_DIR / "revisions.json"):
 def render(posts):
     revisions = load_revisions()
     options = "".join(
-        f'<option value="{post["id"]}">{post["id"]} · {esc(post["title"])}</option>'
+        f'<option value="{post["id"]}">{post["id"]} · {esc(post["title"])}'
+        f'{" · 삽화" if "illustration" in post else ""}</option>'
         for post in revisions
     )
     payload = json_for_script(posts)
@@ -446,6 +456,10 @@ def render(posts):
     .revisions .action-row {justify-content:space-between;align-items:center}
     .revisions a {color:var(--accent-dark)}
     .revisions [hidden] {display:none}
+    .revision-art {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0}
+    .revision-art img {width:min(100%,280px);height:auto;border-radius:6px}
+    .revision-art figcaption {flex:1 1 220px;line-height:1.6}
+    .revision-art a {display:block;font-weight:700;padding-block:8px}
   </style>
 </head>
 <body>

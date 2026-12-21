@@ -20,6 +20,18 @@ class TistorySkinTests(unittest.TestCase):
         self.assertEqual(full_css.count(LAYER_MARKER), 1)
         self.assertTrue(full_css.endswith(layer_css))
 
+    def test_brand_does_not_compete_with_the_page_heading(self):
+        template = SKIN_PATH.read_text()
+        header = template.split('<header id="header">', 1)[1].split('</header>', 1)[0]
+        self.assertNotIn("<h1", header)
+        self.assertIn('class="haru-brand-title"', header)
+        self.assertIn("<h1>[##_article_rep_title_##]</h1>", template)
+        self.assertIn("<h1><span>[##_list_conform_##]", template)
+        css = STYLE_PATH.read_text()
+        self.assertIn("#header :is(h1,.haru-brand-title)", css)
+        self.assertIn('.adfit:has([data-ad-width^="728"])', css)
+        self.assertIn('zoom:min(1, tan(atan2(100cqi, 728px)))', css)
+
     def test_mobile_layout_guards_are_present(self):
         layer_css = LAYER_PATH.read_text(encoding="utf-8")
 
