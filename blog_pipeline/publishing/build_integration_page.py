@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 
+from .export_tistory import TISTORY_ADFIT_MARKER
 from .build_copy_page import desk_file, desk_header, esc, json_for_script
 
 
@@ -84,6 +85,8 @@ def load_revisions(path=CONTENT_DIR / "revisions.json"):
                 or not re.fullmatch(r"[a-z0-9-]+", post["article"]) or not post["changes"]):
             raise ValueError("기존 글 식별자 또는 교정 문단을 확인하세요.")
         ids.add(post["id"])
+        # These posts have a verified inline AdFit slot that basic mode empties.
+        post["slotMarkup"] = TISTORY_ADFIT_MARKER if post["id"] in {150, 158, 160, 162, 171} else None
         seen = set()
         for pair in post["changes"]:
             if len(pair) != 2:

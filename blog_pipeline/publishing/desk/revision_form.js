@@ -11,8 +11,12 @@
     status.textContent = "";
     if (input.value.trim()) {
       try {
-        output.value = reviseArticle(input.value, catalog[picker.selectedIndex]);
+        const post = catalog[picker.selectedIndex];
+        output.value = reviseArticle(input.value, post);
         status.textContent = output.value === input.value ? "이미 교정된 원문입니다." : "원문 대조 완료";
+        if (post.slotMarkup && !input.value.includes('data-ad-vendor="adfit"')) {
+          status.textContent = "원문 대조 완료 · 기존 빈 광고 자리에 AdFit 태그를 복원했습니다.";
+        }
       } catch (error) {
         status.textContent = error.message;
       }

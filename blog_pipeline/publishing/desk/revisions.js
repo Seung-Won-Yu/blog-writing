@@ -1,7 +1,15 @@
 // Keep the original source, including Tistory image tokens and formatting, byte for byte
-// outside the matched paragraphs. Never render pasted HTML or store it on disk.
+// outside matched paragraphs and verified empty AdFit slots. Never render pasted HTML or store it on disk.
 function reviseArticle(source, post) {
   const count = pattern => (source.match(pattern) || []).length;
+  const blank = '<div class="ad-slot">&nbsp;</div>';
+  if (post.slotMarkup && source.includes(blank)) {
+    if (count(/<div class="ad-slot">/g) !== 1 || /data-ad-vendor|data-ke-type="revenue"|kakao_ad_area/.test(source) ||
+        source.indexOf(blank) < source.indexOf("<article ") || source.indexOf(blank) > source.indexOf("</article>")) {
+      throw new Error("광고가 중복되거나 위치가 다릅니다. 원문을 확인하세요.");
+    }
+    source = source.replace(blank, '<div class="ad-slot">' + post.slotMarkup + '</div>');
+  }
   if (!source.includes('<article class="' + post.article + '"') ||
       count(/<article\b/gi) !== 1 || count(/<\/article>/gi) !== 1 ||
       count(/\[##_Image\|[\s\S]*?_##\]/g) !== post.images ||

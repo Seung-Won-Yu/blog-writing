@@ -33,6 +33,18 @@ for (const post of posts) {
     '</article>';
   const original = body(0);
   assert.equal(reviseArticle(original,post),body(1));
+  const slot = '<div class="ad-slot">&nbsp;</div>';
+  const empty = original.replace('<figure data-ad-vendor="adfit"></figure>', slot);
+  if ([150,158,160,162,171].includes(post.id)) {
+    const restored = reviseArticle(empty,post);
+    assert.equal(restored,body(1).replace('<figure data-ad-vendor="adfit"></figure>',
+      '<div class="ad-slot">' + post.slotMarkup + '</div>'));
+    assert.equal(reviseArticle(restored,post),restored);
+    assert.throws(() => reviseArticle(empty.replace(slot,slot + slot),post));
+    assert.throws(() => reviseArticle(original.replace('</article>',slot + '</article>'),post));
+  } else {
+    assert.throws(() => reviseArticle(empty,post));
+  }
   const reopened = original.replaceAll('<strong>','<b>').replaceAll('</strong>','</b>')
     .replaceAll('<em>','<i>').replaceAll('</em>','</i>').replaceAll('·','&middot;');
   assert.equal(reviseArticle(reopened,post),body(1));
