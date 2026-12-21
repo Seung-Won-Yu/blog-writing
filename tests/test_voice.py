@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from blog_pipeline.publishing.voice import START, check_voice
+from blog_pipeline.publishing.voice import START, check_voice, greeting_notes
 from blog_pipeline.publishing.writing import editing_notes
 
 
@@ -23,6 +23,14 @@ class VoiceTest(unittest.TestCase):
                     old["editorial"] = dict(greeting="안녕하세요.", opening="다른 내용이에요.")
                 (folder / (day + ".json")).write_text(json.dumps(old))
             check_voice(root, START, current)
+            self.assertEqual(len(greeting_notes(root, START, current)), 1)
+            current["editorial"]["greeting"] = "안녕하세요. 오늘은 개발 이야기를 씁니다."
+            self.assertEqual(greeting_notes(root, START, current), [])
+            current["editorial"]["closing"] = "영수증 메일 한 건으로 돌아가 볼게요."
+            self.assertTrue(any("돌아가" in n for n in editing_notes(current)))
+            check_voice(root, START, current)
+            current["editorial"]["closing"] = "휴대폰 화면이 돌아가는 원리예요."
+            self.assertFalse(any("돌아가" in n for n in editing_notes(current)))
             current["editorial"]["closing"] = "처음 질문으로 돌아가 볼게요."
             check_voice(root, START - dt.timedelta(days=1), current)
             with self.assertRaisesRegex(ValueError, "맺음말"):

@@ -28,6 +28,8 @@ def voice_notes(source):
     for key, paragraph in passages(source):
         if not paragraph:
             continue
+        if key in ("closing", "action") and re.search(r"돌아가\s*(?:볼게요|보겠습니다)", paragraph):
+            notes.append(f"{key} ‘돌아가 볼게요’로 장면을 다시 소개할 필요가 있는지 살펴보세요. 실제 이동 안내라면 유지하세요.")
         phrase = FORMAL.search(paragraph)
         if phrase:
             notes.append(f"{key} ‘{phrase[0]}’에서 누가 무엇을 했는지 일상어로 풀어 보세요.")
@@ -44,13 +46,8 @@ def framing(source):
             for s in END.split(p or "") if len(re.sub(r"\s+", "", s)) >= 18}
 
 
-def check_voice(root, day, source):
-    """Only high-confidence template reuse stops a new handoff. Never read future drafts."""
-    if day < START:
-        return
-    if any(RETURN.search(source["editorial"].get(key) or "") for key in ("closing", "action")):
-        raise ValueError("맺음말의 ‘처음 상황으로 돌아가 볼게요’를 삭제하고 사례의 선택과 이유로 바로 끝내세요.")
-    current = framing(source)
+def recent_drafts(root, day, source):
+    """Both desks share the same audience. Skip the current file and future drafts."""
     paths = [p for folder in ("days", "automation_cases")
              for p in (Path(root) / "data" / folder).glob("????-??-??.json") if p.stem <= str(day)]
     checked = 0
@@ -58,9 +55,29 @@ def check_voice(root, day, source):
         old = json.loads(path.read_text())
         if old.get("draft_id") == source["draft_id"] or not old.get("editorial"):
             continue
-        repeated = current.intersection(framing(old))
-        if repeated:
-            raise ValueError(f"{old.get('draft_id', path.stem)}와 같아진 도입·결말을 이 글의 사례로 고쳐 주세요. ‘{min(repeated)[:32]}’")
+        yield old
         checked += 1
         if checked == 2:
             break
+
+
+def greeting_notes(root, day, source):
+    greeting = (source["editorial"].get("greeting") or "").strip()
+    if day >= START and greeting:
+        for old in recent_drafts(root, day, source):
+            if greeting == (old["editorial"].get("greeting") or "").strip():
+                return [f"{old.get('draft_id', '최근 글')}에서 쓴 인사입니다. 인사 뒤에 이 글만의 장면이 바로 이어지는지 읽어 보세요."]
+    return []
+
+
+def check_voice(root, day, source):
+    """Only high-confidence template reuse stops a new handoff. Never read future drafts."""
+    if day < START:
+        return
+    if any(RETURN.search(source["editorial"].get(key) or "") for key in ("closing", "action")):
+        raise ValueError("맺음말의 ‘처음 상황으로 돌아가 볼게요’를 삭제하고 사례의 선택과 이유로 바로 끝내세요.")
+    current = framing(source)
+    for old in recent_drafts(root, day, source):
+        repeated = current.intersection(framing(old))
+        if repeated:
+            raise ValueError(f"{old.get('draft_id', '최근 글')}에서 쓴 문장입니다. 이 글의 사례로 고쳐 주세요. ‘{min(repeated)[:32]}’")

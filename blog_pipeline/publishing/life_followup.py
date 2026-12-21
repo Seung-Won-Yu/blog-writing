@@ -13,7 +13,7 @@ from ..collection.collect_news import fetch_url, parse_feed
 from ..collection.search_demand import ROOT
 from .editorial_format import story_heading
 from .writing import check_copy, editing_notes
-from .voice import check_voice
+from .voice import check_voice, greeting_notes
 from ..editorial_assignment import check_assignment_copy
 from .market import TARGETS, IT_GROUP, LIFETIMES
 from ..collection.search_demand import LIFE_START
@@ -179,7 +179,8 @@ def main():
         draft = source["draft_id"]
         market = check_selected(ROOT, args.check_source, draft, args.group,
                                 json.loads(args.review.read_text()), source_only=True)
-        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft, edit_notes=editing_notes(source, market)), ensure_ascii=False))
+        notes = greeting_notes(ROOT, args.check_source, source) + editing_notes(source, market)
+        print(json.dumps(dict(status="SOURCE_CHECKED", draft_id=draft, edit_notes=notes), ensure_ascii=False))
         return
     path = ROOT / ".local-drafts/followup.json"
     records = json.loads(path.read_text()) if path.exists() else {}
