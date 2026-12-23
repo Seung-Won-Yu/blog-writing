@@ -330,7 +330,7 @@ class PictureTests(unittest.TestCase):
         plan = {"label": "비교", "unit": "Wh", "data_points": notes(3)["run"]["points"]}
         self.assertEqual(1200, pictures.chart(plan).width)
         with self.assertRaises(writer.WriterError):
-            pictures.chart({**plan, "unit": "아주 긴 단위 이름이 붙은 값의 표시 방법 설명"})
+            pictures.chart({**plan, "unit": "아주 긴 단위 이름 " * 12})
 
     def test_key_never_reaches_an_error_message(self):
         error = pictures.urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO(json.dumps({"error": {"message": "bad key sk-abc123DEF"}}).encode()))
