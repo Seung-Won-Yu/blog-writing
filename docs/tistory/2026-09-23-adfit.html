@@ -9,7 +9,7 @@
   <p class="digest-section-label">IT 트렌드 해설</p>
   <h2>30초 요약</h2>
   <ul class="digest-bullet-list"><li>Copilot CLI의 C++ WCI는 프로젝트 전체 심볼을 한 번 색인해 정의·참조·구현 찾기에 다시 쓴다.</li><li>첫 실행이 무거우면 <code>/lsp logs</code>, <code>compile_commands.json</code>, 인덱스 완료 뒤의 두 번째 탐색을 순서대로 확인한다.</li><li>WCI를 꺼도 언어 서버는 남지만 탐색은 다른 파싱 경로로 돌아가 느려질 수 있고, 설정은 프로젝트가 아닌 사용자 전역에 적용된다.</li></ul>
-  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>WCI</dt><dd>Whole Codebase Indexing의 약자로, 열지 않은 파일까지 포함해 프로젝트 전체 심볼 관계를 저장하는 방식이다.</dd></div><div><dt>심볼</dt><dd>함수·클래스·변수처럼 코드에서 이름으로 정의되고 참조되는 대상을 뜻한다.</dd></div><div><dt>compile_commands.json</dt><dd>각 C++ 파일을 어떤 옵션과 include 경로로 컴파일하는지 기록한 데이터다. 언어 서버가 타입과 헤더 관계를 이해하는 데 쓴다.</dd></div><div><dt>주문형 파싱</dt><dd>미리 만든 전체 인덱스 대신 요청이 들어온 파일과 주변 정보를 그때 분석하는 방식이다.</dd></div></dl></div>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><div><strong>WCI</strong> <span>Whole Codebase Indexing의 약자로, 열지 않은 파일까지 포함해 프로젝트 전체 심볼 관계를 저장하는 방식이다.</span></div><div><strong>심볼</strong> <span>함수·클래스·변수처럼 코드에서 이름으로 정의되고 참조되는 대상을 뜻한다.</span></div><div><strong>compile_commands.json</strong> <span>각 C++ 파일을 어떤 옵션과 include 경로로 컴파일하는지 기록한 데이터다. 언어 서버가 타입과 헤더 관계를 이해하는 데 쓴다.</span></div><div><strong>주문형 파싱</strong> <span>미리 만든 전체 인덱스 대신 요청이 들어온 파일과 주변 정보를 그때 분석하는 방식이다.</span></div></div>
 </section>
 
   <section id="digest-news-1" class="digest-news-card digest-lead-story">

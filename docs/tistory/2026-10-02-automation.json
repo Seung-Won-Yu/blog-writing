@@ -5,6 +5,7 @@
     "JSON 구조화 출력과 Pydantic 검사 경계: JSON을 읽을 수 있으면 내용도 맞을까?"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-10-02-automation",
   "publish_date": "2026-10-02",
   "content_type": "automation_case",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 구조화 출력은 어디까지 믿을까: JSON 스키마와 Pydantic 검증 선택 기준"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-10-02-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-02-automation-adfit.html",
   "source_sha256": "657640111ff0393fa4f6198af5f6c206eb64757e11a50e41f00694def4f3d257",
-  "html_sha256": "8a4ada9a60b02746c034b8ed210d6fac2cf6669778bc97537638911468c3883a",
-  "adfit_sha256": "4d3efb770e9db4685f43178950526387b6aa156666c32878968d08e23523ce14",
+  "html_sha256": "241effd5859ce78c4c3cb3dce626cadf115c3401e6bdbe5d4f4f2c752b1fa881",
+  "adfit_sha256": "a4e16fa839820f0a453a184153289e29e41d5d805f3c33e28321cc5e957916a2",
   "image_assets": [
     {
       "kind": "cover",

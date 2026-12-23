@@ -46,7 +46,7 @@
   <p class="digest-section-label">개발 가이드</p>
   <h2>30초 요약</h2>
   <ul class="digest-bullet-list"><li>OOMKilled 해결은 컨테이너 한도 초과와 노드 전체 메모리 부족을 먼저 구분하고, Evicted 상태도 따로 확인하는 데서 시작한다. 원인이 다르면 limit 증설의 효과도 달라진다.</li><li>종료 시각·컨테이너 설정·노드 기록을 모아 원인별 판단표에서 수정할 계층을 고른다.</li><li>현재 사용량이나 누적 OOM 계수 하나로 원인을 확정하지 않고 작은 변경을 같은 입력으로 검증한다.</li></ul>
-  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>OOMKilled</dt><dd>메모리 부족 처리로 컨테이너가 종료됐음을 나타내는 종료 사유다.</dd></div><div><dt>request·limit</dt><dd>배치 때 고려하는 자원량과 실행 중 적용하는 자원 상한이다.</dd></div><div><dt>Evicted</dt><dd>노드 자원 압박 등에 대응해 kubelet이 Pod를 퇴거한 상태다.</dd></div><div><dt>cgroup</dt><dd>Linux 커널이 프로세스를 묶어 자원을 관리하는 경계다.</dd></div></dl></div>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><div><strong>OOMKilled</strong> <span>메모리 부족 처리로 컨테이너가 종료됐음을 나타내는 종료 사유다.</span></div><div><strong>request·limit</strong> <span>배치 때 고려하는 자원량과 실행 중 적용하는 자원 상한이다.</span></div><div><strong>Evicted</strong> <span>노드 자원 압박 등에 대응해 kubelet이 Pod를 퇴거한 상태다.</span></div><div><strong>cgroup</strong> <span>Linux 커널이 프로세스를 묶어 자원을 관리하는 경계다.</span></div></div>
 </section>
 
   <section id="digest-news-1" class="digest-news-card digest-lead-story">

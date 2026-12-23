@@ -5,6 +5,7 @@
     "uv 실행 대상과 환경 선택: 같은 폴더에서 uv 실행 환경은 왜 달라질까?"
   ],
   "category": "AI·개발 도구",
+  "tistory_category": "실전 IT/AI·개발 도구",
   "draft_id": "2026-10-23-automation",
   "publish_date": "2026-10-23",
   "content_type": "automation_case",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 AI·개발 도구로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: uv run·uvx 차이: AI가 만든 파이썬 스크립트 실행 기준"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-10-23-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-10-23-automation-adfit.html",
   "source_sha256": "c4f7558aa3d4cee0e10861e9386f4bd2eb7912335c6bf6d941a423f879982da2",
-  "html_sha256": "e247f4dc91e478d90a7077ffc739d1bcc2bc43f32a39bb86640ec557df5c1729",
-  "adfit_sha256": "86a9d811aaa5e09269d2ffa83c06a1e720379b23ade39c2c1e4994a5a3acb7ef",
+  "html_sha256": "28340b5a68c06db36ea475400e690d2bd65bfbb6e3ad69a51485f6b16358fb37",
+  "adfit_sha256": "18281026b894125dca9ed9f9c4d6a3b8fa9a1d98f4d6afbcd97b79f845688c03",
   "image_assets": [
     {
       "kind": "cover",

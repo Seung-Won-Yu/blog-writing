@@ -5,6 +5,7 @@
     "수익률보다 먼저 세운 주식 앱의 실패 기준: 좋아 보이는 숫자를 왜 세 번이나 멈춰 세웠을까?"
   ],
   "category": "프로젝트·회고",
+  "tistory_category": "실전 IT/프로젝트·회고",
   "draft_id": "2026-09-05-project",
   "publish_date": "2026-09-05",
   "content_type": "project_log",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 프로젝트·회고로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/프로젝트·회고",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 주식 앱 실패 기준: 수익률보다 먼저 정한 이유"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-09-05-project-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-05-project-adfit.html",
   "source_sha256": "3225f7a860707463da699cb0ca4423dd657ee313fbd02efe95b32f8a50abaed2",
-  "html_sha256": "7e86f553216b8c62b6be8662f635f28d795c73acdface82633059d5bd525c8d2",
-  "adfit_sha256": "61c39da9ce85bedcda34db71c804214fe7cdef4aecd25f08ffafe5f3255fb97d",
+  "html_sha256": "2e04f5bcd1529e864f491d3367df63ed2d756bffee4a1f4fe0ad95106a551576",
+  "adfit_sha256": "20e76f883e558fc32c4685885cd27445abef8d5653855be9f3bff74c75d798ba",
   "image_assets": [
     {
       "kind": "cover",

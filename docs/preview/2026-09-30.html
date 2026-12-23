@@ -46,7 +46,7 @@
   <p class="digest-section-label">IT 트렌드 해설</p>
   <h2>30초 요약</h2>
   <ul class="digest-bullet-list"><li>이번 종료 대상은 JavaScript 액션을 실행하는 러너 내장 Node 20이다. 워크플로가 테스트에 쓰는 Node 버전과는 별개다.</li><li>GitHub Actions에서는 <code>uses:</code> 액션 버전과 <code>action.yml</code>, 셀프 호스티드 러너의 Node 24 내장 여부를 나눠 확인한다.</li><li>JavaScript 액션 런타임과 애플리케이션 테스트용 Node는 별도이므로 실패 근거 없이 함께 바꾸지 않는다.</li></ul>
-  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>JavaScript 액션</dt><dd>워크플로의 <code>uses:</code> 단계에서 실행되며 <code>action.yml</code>이 지정한 Node 런타임으로 동작하는 재사용 코드다.</dd></div><div><dt>액션 런타임</dt><dd>액션 코드를 실행하려고 GitHub Actions 러너가 자체적으로 포함한 Node 실행 환경이다. 애플리케이션 테스트용 Node와 별개다.</dd></div><div><dt>배포 번들</dt><dd>액션 저장소가 의존성을 함께 묶어 릴리스에 포함한 실행용 JavaScript 파일을 뜻한다.</dd></div><div><dt>ARC</dt><dd>Actions Runner Controller의 약자로, Kubernetes에서 셀프 호스티드 러너를 자동 확장하는 GitHub의 참조 구현이다.</dd></div></dl></div>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><div><strong>JavaScript 액션</strong> <span>워크플로의 <code>uses:</code> 단계에서 실행되며 <code>action.yml</code>이 지정한 Node 런타임으로 동작하는 재사용 코드다.</span></div><div><strong>액션 런타임</strong> <span>액션 코드를 실행하려고 GitHub Actions 러너가 자체적으로 포함한 Node 실행 환경이다. 애플리케이션 테스트용 Node와 별개다.</span></div><div><strong>배포 번들</strong> <span>액션 저장소가 의존성을 함께 묶어 릴리스에 포함한 실행용 JavaScript 파일을 뜻한다.</span></div><div><strong>ARC</strong> <span>Actions Runner Controller의 약자로, Kubernetes에서 셀프 호스티드 러너를 자동 확장하는 GitHub의 참조 구현이다.</span></div></div>
 </section>
 
   <section id="digest-news-1" class="digest-news-card digest-lead-story">

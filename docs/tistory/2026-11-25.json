@@ -5,6 +5,7 @@
     "의존성 경고의 실제 적용 조건: 같은 CVE 경고가 현재 코드에서도 성립할까?"
   ],
   "category": "IT 트렌드 해설",
+  "tistory_category": "실전 IT/IT 트렌드 해설",
   "draft_id": "2026-11-25",
   "publish_date": "2026-11-25",
   "content_type": "daily_news",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 IT 트렌드 해설로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/IT 트렌드 해설",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: Codex Security 0.11: CVE 경고가 내 코드에 적용되는지 확인하기"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-11-25-after-ad.html",
   "adfit_html": "docs/tistory/2026-11-25-adfit.html",
   "source_sha256": "2ad924c3d7fc257da3cfc0150d2799d2e43e0d771993d712bebc87d2e6a44293",
-  "html_sha256": "ca1ca854daf634627b0c3daf450418874a47dfd3d4227b8a5a40b8fcd4f2c0d0",
-  "adfit_sha256": "f0ea13d81e7c0e64a4f0f4e30842cd69373c5be3f1d26395520914b800318dba",
+  "html_sha256": "4b0c2124ce4c306150d91ef1a311144c23f02a022fe75d6a885dab605482a228",
+  "adfit_sha256": "cfa20ffcbddc3a504a7dc0f30a3f17bc8e9b6b54ee448a91ce794e6d7836c53b",
   "image_assets": [
     {
       "kind": "cover",

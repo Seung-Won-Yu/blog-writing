@@ -5,6 +5,7 @@
     "서로 다른 시계를 가진 세 주식 전략과 독립 모의계좌: 같은 계좌가 왜 세 전략의 공정한 비교를 방해했을까?"
   ],
   "category": "프로젝트·회고",
+  "tistory_category": "실전 IT/프로젝트·회고",
   "draft_id": "2026-09-12-project",
   "publish_date": "2026-09-12",
   "content_type": "project_log",
@@ -30,7 +31,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리를 프로젝트·회고로 지정하기",
+    "태그 입력 후 카테고리 지정하기 — 실전 IT/프로젝트·회고",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유"
   ],
@@ -49,8 +50,8 @@
   "after_ad_html": "docs/tistory/2026-09-12-project-after-ad.html",
   "adfit_html": "docs/tistory/2026-09-12-project-adfit.html",
   "source_sha256": "dc472d5bb1f174917a4c011a7a8ba95ab32563f9fba32e5f4ae0fef22009a7f1",
-  "html_sha256": "ec0e4cb6dadd99468b88da152b3dc1d341191613a7453888f1e70f7a7cf41918",
-  "adfit_sha256": "882cbb2fde4da56b38c349f9b211f4427dd992a6f59d26ffc35adc8e71d85d63",
+  "html_sha256": "24322ca79e10bc644dbb529095bc700c73812baf995702dac60342489315ad0e",
+  "adfit_sha256": "86089a901298f413ab754f331948e44895e69fb059adb0c1b68471cf010b692a",
   "image_assets": [
     {
       "kind": "cover",

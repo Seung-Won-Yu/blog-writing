@@ -46,7 +46,7 @@
   <p class="digest-section-label">개발 가이드</p>
   <h2>30초 요약</h2>
   <ul class="digest-bullet-list"><li>SaaS 장애 복구는 로그인 확인으로 끝나지 않으며 접수 기록·비동기 큐·처리 결과·다운스트림을 같은 작업 식별자로 맞춰야 한다.</li><li>재시도는 오류 종류에 따라 제한하고 실패가 이어지면 회로를 열어 작업을 대기열에 보존한 뒤 소수 시험 요청으로 재개한다.</li><li>작업 식별자가 없거나 중복·순서 역전의 업무 영향이 불명확하면 자동 재실행하지 말고 사람이 승인한 조정 절차로 전환한다.</li></ul>
-  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><dl><div><dt>멱등성 키</dt><dd>같은 업무 요청을 다시 보내도 한 번만 처리되도록 중복 여부를 구분하는 식별자다.</dd></div><div><dt>비동기 큐</dt><dd>요청을 즉시 끝내지 않고 대기열에 보관했다가 작업자가 나중에 처리하는 구조다.</dd></div><div><dt>서킷 브레이커</dt><dd>외부 서비스 실패가 이어질 때 호출을 잠시 멈춰 타임아웃과 부하가 번지는 일을 막는 장치다.</dd></div><div><dt>다운스트림</dt><dd>현재 시스템의 처리 결과를 받아 저장·계산·알림하는 다음 시스템을 뜻한다.</dd></div><div><dt>정적 안정성</dt><dd>장애가 난 뒤 새 자원 생성이나 설정 변경에 기대지 않아도 준비된 용량과 경로로 계속 동작하는 성질이다.</dd></div></dl></div>
+  <div class="digest-project-glossary"><h3>먼저 알아둘 말</h3><div><strong>멱등성 키</strong> <span>같은 업무 요청을 다시 보내도 한 번만 처리되도록 중복 여부를 구분하는 식별자다.</span></div><div><strong>비동기 큐</strong> <span>요청을 즉시 끝내지 않고 대기열에 보관했다가 작업자가 나중에 처리하는 구조다.</span></div><div><strong>서킷 브레이커</strong> <span>외부 서비스 실패가 이어질 때 호출을 잠시 멈춰 타임아웃과 부하가 번지는 일을 막는 장치다.</span></div><div><strong>다운스트림</strong> <span>현재 시스템의 처리 결과를 받아 저장·계산·알림하는 다음 시스템을 뜻한다.</span></div><div><strong>정적 안정성</strong> <span>장애가 난 뒤 새 자원 생성이나 설정 변경에 기대지 않아도 준비된 용량과 경로로 계속 동작하는 성질이다.</span></div></div>
 </section>
 
   <section id="digest-news-1" class="digest-news-card digest-lead-story">
