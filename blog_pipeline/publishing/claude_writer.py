@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from statistics import mean, pstdev
 
 from .draft_identity import resolve_draft_identity
 from .editorial_quality import depth_policy_for, editorial_length_rules, source_authoring_reasons
@@ -417,6 +418,37 @@ def problems(draft, source, proof, answer, strict=False):
     return found
 
 
+def sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) > 5]
+
+
+def voice(answer):
+    """Habits that make copy read as machine-written. The limits come from the public posts of December 2026."""
+    prose = [s for t in [answer["opening"], answer["bridge"], answer["blurb"],
+                         *(b["text"] for b in answer["content"] if b["t"] == "p"), answer["closing"]] for s in sentences(t)]
+    notes = []
+    orders = [s for s in prose if re.search(r"(세요|십시오)[^가-힣]*$", s)]
+    if len(orders) > 4 and len(orders) > len(prose) * 0.18:
+        notes.append(f"본문 문장 {len(prose)}개 가운데 {len(orders)}개가 '~하세요'로 끝납니다. 따라 할 순서는 목록에만 두고, "
+                     f"본문의 지시는 이유나 결과를 들려주는 문장으로 바꿔 주세요. 예: {orders[len(orders) // 2]}")
+    rows = prose + [x for b in answer["content"] for x in [*b["items"], *(c for r in b["rows"] for c in r)]]
+    rows = [x for x in rows if len(x) > 14 and re.search(r"(다|요|오)[.!?]?$", x)]  # names and values may repeat
+    parts = [{w[i:i + 3] for w in [re.sub(r"\W", "", x)] for i in range(len(w) - 2)} for x in rows]
+    twins = [(rows[i], rows[j]) for i in range(len(rows)) for j in range(i + 1, len(rows))
+             if len(parts[i] & parts[j]) > 0.65 * max(len(parts[i]), len(parts[j]), 1)]
+    if twins:
+        notes.append("거의 같은 말이 두 번 나옵니다. 한쪽을 지우거나 새 내용으로 바꿔 주세요: "
+                     + " / ".join(f"{a} = {b}" for a, b in twins[:3]))
+    sizes = [len(s) for s in prose]
+    if len(sizes) > 19 and pstdev(sizes) < 0.28 * mean(sizes):
+        notes.append("문장 길이가 거의 똑같아 기계처럼 읽힙니다. 짧게 끊을 말과 길게 이어 설명할 말을 섞어 주세요.")
+    heads = [answer["story_heading"], *(b["text"] for b in answer["content"] if b["t"] == "h")]
+    asked = [h for h in heads if re.search(r"(\?|까요?|나요|은가요?|는가)\s*$", h)]
+    if len(heads) > 2 and len(asked) > len(heads) / 2:
+        notes.append(f"소제목 {len(heads)}개 가운데 {len(asked)}개가 질문입니다. 알게 된 내용을 말해 주는 소제목을 섞어 주세요.")
+    return notes
+
+
 def readable(answer):
     """A plain copy for the person who reviews the article."""
     s = f"# {answer['headline']}\n\n{answer['opening']}\n\n{answer['greeting']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
@@ -463,9 +495,19 @@ def run(root, draft, note="", strict=False, **hooks):
     revise = lambda old, text: (f"{base}\n\n## 지난 원고\n{json.dumps(old, ensure_ascii=False)}\n\n## 검토 의견\n{text}\n"
                                 "의견과 관련된 곳만 고치고 나머지는 그대로 둡니다.")
     user = revise(read(last), note) if note else base
+    usable = None
     for attempt in range(2):
-        answer = request(root, draft, user, proof["track"], **hooks)
-        found = problems(draft, source, proof, answer, strict)
+        try:
+            answer = request(root, draft, user, proof["track"], **hooks)
+            found = problems(draft, source, proof, answer, strict)
+        except WriterError:
+            if not usable:
+                raise
+            answer, found = usable, []
+        if found and usable:  # the rewrite for tone broke a rule, so keep the copy that passed
+            answer, found = usable, []
+        elif not found and not attempt and not note:  # tone gets one more try but never costs the draft
+            found, usable = voice(answer), answer
         if not found:
             break
         print("다시 고칠 점: " + " / ".join(found))

@@ -681,10 +681,8 @@ def build_project_reader_aid(day):
         f"<li>{inline_markup(item)}</li>" for item in quick_summary if plain(item)
     )
     glossary_rows = "".join(
-        "<div>"
-        f"<dt>{esc(item.get('term'))}</dt>"
-        f"<dd>{inline_markup(item.get('meaning'))}</dd>"
-        "</div>"
+        # The Tistory editor drops dl, dt and dd, which glues the term to its meaning.
+        f"<div><strong>{esc(item.get('term'))}</strong> <span>{inline_markup(item.get('meaning'))}</span></div>"
         for item in glossary
         if isinstance(item, dict)
         and plain(item.get("term"))
@@ -707,7 +705,7 @@ def build_project_reader_aid(day):
     glossary_html = (
         '<div class="digest-project-glossary">'
         f'<h3>{glossary_title}</h3>'
-        f"<dl>{glossary_rows}</dl></div>"
+        f"{glossary_rows}</div>"
         if glossary_rows
         else ""
     )

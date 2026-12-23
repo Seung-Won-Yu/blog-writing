@@ -1,0 +1,128 @@
+/* 하루의 생활연구소 · 노란 색연필 (2026-12-23)
+   티스토리 관리자 → 꾸미기 → 스킨 편집 → CSS의 맨 끝에 붙인다. 되돌릴 때는 이 구역만 지운다.
+   노란 밑줄은 지금 읽는 곳, 눌러 볼 용어, 끝낸 할 일에만 쓴다. 광고 자리는 건드리지 않는다. */
+:root {
+  --hn-pencil:#ffc348; --hn-paper:#fbf7ea; --hn-rule:#ebe3cd;
+  --hn-out:cubic-bezier(.23,1,.32,1);
+  --hn-stroke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2C34 2.6 58 5.8 92 4.1s62-1.6 106 .7' fill='none' stroke='%23ffc348' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* 1. 문서 전체가 스크롤되게 하고, 화면이 밀리지 않게 자리를 먼저 잡는다.
+   전에는 html과 body 높이가 화면에 묶여 body 안쪽만 움직였다. */
+html {height:auto}
+body {height:auto; min-height:100vh; overflow:visible}
+#aside .category_list > li > .sub_category_list:not([id]) {display:none}
+#tt-body-page .post-cover:has(+ #article-view) > .inner:not(:has(.ed-reader))::after {content:""; display:block; height:50px}
+/* 그림을 못 불러와도 자리가 원래 폭으로 벌어지지 않게 한다. */
+#wrap #article-view .imageblock.alignCenter {width:100% !important; table-layout:fixed; text-align:center}
+#wrap #article-view .imageblock > span {max-width:100%}
+
+/* 2. 용어 풀이 */
+#wrap #article-view .hn-word,#wrap #article-view .digest-project-glossary > div > strong {display:block; color:var(--sw-ink); font-weight:700}
+#wrap #article-view .digest-project-glossary > div + div {margin-top:12px !important}
+#wrap #article-view a.hn-term {color:inherit !important; font-weight:inherit; text-decoration:none !important; cursor:pointer; border:0 !important;
+  background:var(--hn-stroke) 0 100%/100% 7px no-repeat; padding-bottom:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+#wrap #article-view a.hn-term[aria-expanded=true] {background-color:#fff3d1}
+.hn-card {position:fixed; z-index:300; box-sizing:border-box; width:max-content; max-width:min(340px,calc(100vw - 32px)); padding:16px 20px; border:1px solid var(--hn-rule); border-radius:8px;
+  background:var(--hn-paper); color:var(--sw-text); font:400 15px/1.65 var(--sw-font-body); word-break:keep-all; overflow-wrap:anywhere;
+  box-shadow:0 8px 24px rgba(23,27,24,.12); transition:opacity 160ms var(--hn-out),transform 160ms var(--hn-out)}
+.hn-card b {display:block; margin-bottom:4px; color:var(--sw-ink); font-weight:700}
+.hn-card p {margin:0}
+@starting-style {.hn-card:not([hidden]) {opacity:0; transform:scale(.97)}}
+
+/* 3. 따라 할 순서 */
+#wrap #article-view .hn-steps {list-style:none !important; margin-left:0 !important; padding-left:0 !important}
+#wrap #article-view .hn-steps > li {position:relative; cursor:pointer; list-style:none !important; margin:0 !important; padding:10px 0 10px 40px !important; border-bottom:1px solid var(--sw-line)}
+#wrap #article-view .hn-steps > li::before {content:none !important}
+#wrap #article-view .hn-steps > li::marker {content:""}
+#wrap #article-view .hn-check {position:absolute; left:-10px; top:2px; width:44px; height:44px; margin:0; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+#wrap #article-view .hn-check::before {content:""; position:absolute; inset:12px; border:1.5px solid var(--sw-line-strong); border-radius:5px; background:#fff; transition:background-color 140ms ease,border-color 140ms ease,transform 140ms var(--hn-out)}
+#wrap #article-view .hn-check::after {content:""; position:absolute; left:15px; top:12px; width:18px; height:16px; opacity:0; transform:scale(.9); transition:opacity 120ms ease,transform 140ms var(--hn-out);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M2 8.6l4.2 4.6L16 2' fill='none' stroke='%23171b18' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#wrap #article-view .hn-check:active::before {transform:scale(.92)}
+#wrap #article-view .hn-check[aria-checked=true]::before {background:var(--hn-pencil); border-color:#e0a21d}
+#wrap #article-view .hn-check[aria-checked=true]::after {opacity:1; transform:none}
+#wrap #article-view .hn-steps > .hn-done {color:var(--sw-muted)}
+#wrap #article-view .hn-count {display:flex; align-items:center; gap:12px; min-height:44px; margin:0 0 24px !important; color:var(--sw-muted) !important; font-size:14px !important; line-height:1.5 !important; font-variant-numeric:tabular-nums}
+#wrap #article-view .hn-again {min-height:44px; padding:0 4px; border:0; background:none; color:var(--sw-accent); font:600 14px/1.5 var(--sw-font-body); cursor:pointer}
+
+/* 4. 코드 복사 */
+#wrap #article-view .hn-copy {position:relative; height:0; z-index:1; margin:24px 0 0 !important}
+#wrap #article-view .hn-copy button {position:absolute; right:8px; top:8px; min-width:52px; height:32px; padding:0 12px; border:1px solid rgba(220,233,227,.24); border-radius:6px; background:#22352c; color:#dce9e3; font:600 13px/1 var(--sw-font-body); cursor:pointer;
+  transition:background-color 140ms ease,transform 140ms var(--hn-out)}
+#wrap #article-view .hn-copy button::after {content:""; position:absolute; inset:-6px}
+#wrap #article-view .hn-copy button:active {transform:scale(.97)}
+#wrap #article-view .hn-copy + pre {margin-top:0 !important; padding-top:52px !important}
+#wrap #article-view .hn-shell {margin:0 0 24px !important; padding:48px 20px 16px !important; border:1px solid var(--sw-line) !important; border-radius:6px !important; background:#f4f6f5 !important; overflow-x:auto}
+#wrap #article-view .hn-shell :is(pre,code) {margin:0 !important; padding:0 !important; border:0 !important; background:none !important; color:#24302a !important}
+#wrap #article-view .hn-one + .hn-shell {padding:12px 104px 12px 20px !important}
+#wrap #article-view .hn-one + pre {min-height:48px; box-sizing:border-box; padding:12px 104px 12px 20px !important}
+
+/* 5. 그림 크게 보기 */
+#wrap #article-view .digest-content-image[role=button] {cursor:zoom-in}
+.hn-zoom {width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#171b18; overflow:hidden; opacity:1; transition:opacity 200ms ease}
+@starting-style {.hn-zoom[open] {opacity:0}}
+.hn-zoom > div {display:flex; width:100%; height:100%; overflow:auto; overscroll-behavior:contain; cursor:zoom-out}
+.hn-zoom img {display:block; flex:none; width:min(1200px,100%); height:auto; margin:auto}
+.hn-zoom > button {position:absolute; right:calc(16px + env(safe-area-inset-right)); top:calc(16px + env(safe-area-inset-top)); touch-action:manipulation; transition:transform 140ms var(--hn-out); min-width:64px; height:44px; border:0; border-radius:8px; background:#fff; color:var(--sw-ink); font:600 15px/1 var(--sw-font-body); cursor:pointer}
+@media (max-width:767px) {.hn-zoom img {width:720px}}
+
+/* 6. 지금 읽는 곳 */
+.hn-rail,.hn-bar {display:none}
+@media (min-width:1081px) {
+  #tt-body-page .hn-rail {display:block; margin-top:32px}
+  .hn-rail > nav {position:sticky; top:72px; max-height:calc(100vh - 104px); overflow:auto; padding:16px 0 0; border-top:1px solid var(--sw-line)}
+  .hn-rail p {margin:0 0 8px; color:var(--sw-ink); font:700 15px/1.5 var(--sw-font-body)}
+}
+:is(.hn-rail,.hn-bar) nav a {display:block; padding:8px 0; color:var(--sw-text); font:400 14px/1.5 var(--sw-font-body); text-decoration:none; word-break:keep-all; overflow-wrap:anywhere; transition:color 140ms ease}
+:is(.hn-rail,.hn-bar) nav a.hn-past {color:var(--sw-muted)}
+:is(.hn-rail,.hn-bar) nav a[aria-current] {color:var(--sw-ink); font-weight:700}
+:is(.hn-rail,.hn-bar) nav a::after {content:""; display:block; height:6px; margin-top:1px; background:var(--hn-stroke) 0 0/100% 100% no-repeat; transform:scaleX(0); transform-origin:0 50%; transition:transform 240ms var(--hn-out)}
+:is(.hn-rail,.hn-bar) nav a[aria-current]::after {transform:scaleX(.72)}
+@media (max-width:1080px) {
+  #tt-body-page .hn-bar {display:block; position:fixed; z-index:200; inset:0 0 auto; padding-top:env(safe-area-inset-top); background:#fff; border-bottom:1px solid var(--sw-line); transform:translateY(-102%); visibility:hidden; transition:transform 200ms var(--hn-out),visibility 0s 200ms}
+  #tt-body-page .hn-bar[data-on] {transform:none; visibility:visible; transition:transform 200ms var(--hn-out),visibility 0s}
+  .mobile-menu .hn-bar {display:none !important}
+  .hn-bar summary {display:flex; align-items:center; gap:8px; height:48px; padding:0 20px; color:var(--sw-ink); font:600 14px/1.4 var(--sw-font-body); list-style:none; cursor:pointer}
+  .hn-bar summary::-webkit-details-marker {display:none}
+  .hn-bar summary span {flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+  .hn-bar summary::after {content:""; width:7px; height:7px; margin:-4px 4px 0 0; border:solid var(--sw-muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg)}
+  .hn-bar details[open] summary::after {margin-top:4px; transform:rotate(225deg)}
+  .hn-bar nav {max-height:60vh; overflow:auto; overscroll-behavior:contain; padding:4px 20px 16px; border-top:1px solid var(--sw-line)}
+  .hn-bar nav a {padding:10px 0 6px; font-size:15px}
+  .hn-bar i {position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--hn-pencil); transform:scaleX(0); transform-origin:0 50%}
+}
+
+/* 7. 글 끝의 하루 메모지 */
+#wrap #article-view .daily-digest-post .digest-closing {position:relative; margin:48px 0 !important; padding:56px 28px 24px !important; border:1px solid var(--hn-rule) !important; border-radius:4px;
+  background:repeating-linear-gradient(transparent 0 31px,var(--hn-rule) 31px 32px) 0 54px/100% 100% no-repeat var(--hn-paper) !important}
+#wrap #article-view .daily-digest-post .digest-closing::before {content:"하루가 남기는 말"; position:absolute; left:28px; top:16px; padding-left:36px; color:var(--sw-ink); font:700 15px/28px var(--sw-font-body);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cg stroke='%23171b18' stroke-width='2.8' stroke-linecap='round' fill='none'%3E%3Cpath d='M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1'/%3E%3Cpath d='M8 33a16 16 0 1 1 32 0' fill='%23ffc348' stroke='none'/%3E%3Cpath d='M3 33h42M12 40h24M18 23v2m12-2v2'/%3E%3Cpath d='M21 28q3 3 6 0' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 0 50%/28px auto no-repeat}
+#wrap #article-view .daily-digest-post .digest-closing-copy {font-size:17px !important; font-weight:400 !important; line-height:32px !important}
+
+/* 가운데로 몰리던 인용 문장을 본문과 같은 글꼴로 왼쪽에 맞춘다. */
+#wrap #article-view .daily-digest-post blockquote.digest-evidence-quote,#wrap #article-view .digest-evidence-quote p {text-align:left !important; font-family:var(--sw-font-body) !important; background-image:none !important}
+#wrap #article-view .daily-digest-post .digest-evidence-quote {margin:28px 0 !important; padding:4px 0 4px 20px !important; border-left:3px solid var(--sw-line-strong) !important; font-size:18px !important; font-weight:600 !important; line-height:1.7 !important; color:var(--sw-ink) !important; word-break:keep-all}
+
+/* 8. 홈 */
+#haru.hn-live .hr-hero img {transition:opacity 240ms var(--hn-out)}
+@starting-style {#haru.hn-live .hr-hero img {opacity:0}}
+#haru .hn-more:empty {display:none}
+#haru .hn-more p {margin:16px 0 4px; color:var(--sw-muted,#6f7672); font-size:14px}
+#haru .hn-more a {display:block; padding:12px 0; border-bottom:1px solid #e4e7e5; color:inherit; font-size:16px; line-height:1.5; text-decoration:none; word-break:keep-all}
+
+.hn-check,.hn-again,.hn-copy button,.hn-bar summary {touch-action:manipulation}
+.hn-zoom > button:active {transform:scale(.97)}
+@media (hover:hover) and (pointer:fine) {
+  #wrap #article-view .hn-again:hover {text-decoration:underline; text-underline-offset:4px}
+  .hn-zoom > button:hover {background:var(--hn-paper)}
+  #wrap #article-view a.hn-term:hover {background-color:#fff3d1}
+  #wrap #article-view .hn-check:hover::before {border-color:var(--sw-ink)}
+  #wrap #article-view .hn-copy button:hover {background:#2f473c}
+  :is(.hn-rail,.hn-bar) nav a:hover,#haru .hn-more a:hover {color:var(--sw-accent)}
+}
+:is(.hn-term,.hn-check,.hn-again,.hn-copy button,.hn-zoom button,.hn-rail a,.hn-bar a,.hn-bar summary,.digest-content-image[role=button]):focus-visible {outline:2px solid var(--sw-accent) !important; outline-offset:2px}
+@media (prefers-reduced-motion:reduce) {
+  .hn-card,.hn-zoom,#haru.hn-live .hr-hero img,:is(.hn-rail,.hn-bar) nav a::after,#tt-body-page .hn-bar,#wrap #article-view .hn-check::before,#wrap #article-view .hn-check::after {transition-duration:1ms !important}
+}
+@media print {.hn-rail,.hn-bar,.hn-copy,.hn-count {display:none !important}}

@@ -80,7 +80,7 @@ class ClaudeWriterTests(unittest.TestCase):
 
     def run_writer(self, *args, replies=()):
         out = io.StringIO()
-        with mock.patch.object(writer, "request", side_effect=copy.deepcopy(list(replies))) as request, \
+        with mock.patch.object(writer, "request", side_effect=[r if isinstance(r, Exception) else copy.deepcopy(r) for r in replies]) as request, \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             code = writer.main([*args, "--root", str(self.root)])
         return code, out.getvalue(), request
@@ -115,6 +115,36 @@ class ClaudeWriterTests(unittest.TestCase):
         self.assertEqual((code, request.call_count), (5, 2))
         self.assertIn("COPY_REJECTED", output)
         self.assertEqual(self.source.read_bytes(), before)
+
+    def test_voice_names_orders_twins_even_sentences_and_question_headings(self):
+        self.assertEqual(writer.voice(self.good), [])
+        stiff = copy.deepcopy(self.good)
+        stiff["content"] += [block("p", text=f"{name} 칸에 적힌 숫자를 하나씩 읽어 보세요.") for name in ("첫째", "둘째", "셋째", "넷째", "다섯째")]
+        stiff["content"].append(block("p", text="정격 용량에 전압을 곱하고 1,000으로 나눠요."))
+        stiff["content"] += [block("h", text="왜 다를까요?"), block("h", text="무엇을 볼까요?")]
+        notes = " ".join(writer.voice(stiff))
+        for word in ("하세요", "같은 말", "질문"):
+            self.assertIn(word, notes)
+        flat = copy.deepcopy(self.good)
+        flat["content"] = [block("p", text=f"{n}번 전지는 {n * 7}칸 옆 자리에 놓여 있어요.") for n in range(10, 40)]
+        self.assertIn("문장 길이", " ".join(writer.voice(flat)))
+
+    def test_repeated_names_and_values_are_not_twins(self):
+        self.good["content"].append(block("table", caption="값", headers=["도구", "값"], rows=[["TypeScript 7 컴파일러", "2026-10-26T00:00:00"]] * 2))
+        self.assertEqual(writer.voice(self.good), [])
+
+    def test_tone_gets_one_rewrite_and_never_costs_the_draft(self):
+        stiff, broken = copy.deepcopy(self.good), copy.deepcopy(self.good)
+        stiff["content"].append(block("p", text="정격 용량에 전압을 곱하고 1,000으로 나눠요."))
+        stiff["closing"] = "말투를 고치기 전 원고예요."
+        broken["quotes"]["after"] = "본문에 없는 문장입니다"
+        for second, closing in ((self.good, self.good["closing"]), (stiff, stiff["closing"]), (broken, stiff["closing"]),
+                                (writer.WriterError(4, "API_FAILED"), stiff["closing"])):
+            code, output, request = self.run_writer("run", DAY, replies=[stiff, second])
+            self.assertEqual((code, request.call_count), (0, 2), output)
+            self.assertIn("같은 말", request.call_args_list[1].args[2])
+            self.assertEqual(writer.read(self.source)["editorial"]["closing"], closing)
+            self.assertEqual(self.run_writer("restore", DAY)[0], 0)
 
     def test_missing_images_and_long_intro_are_reported_together(self):
         self.good["greeting"] = "가" * 61
