@@ -11,14 +11,14 @@
   "url": "https://won0322.tistory.com/117",
   "title": "AI 모델, 비싼 것만 쓰면 될까? 작업별 선택 기준 3가지",
   "published": "2026-07-10T09:13:44+09:00",
-  "modified": "2026-12-23T09:53:05+09:00"
+  "modified": "2026-12-23T19:05:48+09:00"
  },
  {
   "id": 118,
   "url": "https://won0322.tistory.com/118",
   "title": "Codex 모델 선택: 재시도까지 포함한 작업 완료 비용 비교법",
   "published": "2026-07-10T17:41:24+09:00",
-  "modified": "2026-12-21T13:44:38+09:00"
+  "modified": "2026-12-23T19:06:10+09:00"
  },
  {
   "id": 119,
@@ -53,7 +53,7 @@
   "url": "https://won0322.tistory.com/128",
   "title": "GitHub Actions 대기 중: queued·pending·승인 대기 구분하기",
   "published": "2026-07-16T09:11:59+09:00",
-  "modified": "2026-12-21T13:45:04+09:00"
+  "modified": "2026-12-23T19:05:58+09:00"
  },
  {
   "id": 133,
@@ -123,7 +123,7 @@
   "url": "https://won0322.tistory.com/146",
   "title": "AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험",
   "published": "2026-07-25T19:35:44+09:00",
-  "modified": "2026-12-21T14:22:34+09:00"
+  "modified": "2026-12-23T19:05:58+09:00"
  },
  {
   "id": 147,
@@ -158,14 +158,14 @@
   "url": "https://won0322.tistory.com/155",
   "title": "ADsP 시험 핵심 개념 정리: 통계 검정·회귀·데이터마이닝까지",
   "published": "2026-07-28T12:20:58+09:00",
-  "modified": "2026-12-21T14:24:21+09:00"
+  "modified": "2026-12-23T19:33:41+09:00"
  },
  {
   "id": 156,
   "url": "https://won0322.tistory.com/156",
   "title": "SQLD 1과목 데이터 모델링 완전정리: 엔터티·관계·식별자·정규화",
   "published": "2026-07-28T14:01:20+09:00",
-  "modified": "2026-12-21T14:23:27+09:00"
+  "modified": "2026-12-23T19:33:56+09:00"
  },
  {
   "id": 158,
@@ -186,21 +186,21 @@
   "url": "https://won0322.tistory.com/162",
   "title": "TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것",
   "published": "2026-07-31T15:55:16+09:00",
-  "modified": "2026-12-21T14:17:08+09:00"
+  "modified": "2026-12-23T19:30:42+09:00"
  },
  {
   "id": 166,
   "url": "https://won0322.tistory.com/166",
   "title": "AI 산업안전 관제 프로젝트 설계 회고: YOLO·FastAPI·개인정보 보호까지",
   "published": "2026-08-03T16:35:30+09:00",
-  "modified": "2026-12-21T14:23:31+09:00"
+  "modified": "2026-12-23T19:31:27+09:00"
  },
  {
   "id": 168,
   "url": "https://won0322.tistory.com/168",
   "title": "딥러닝 학습 원리: 순전파·역전파·옵티마이저·L1/L2 규제",
   "published": "2026-07-31T18:31:09+09:00",
-  "modified": "2026-12-23T15:03:01+09:00"
+  "modified": "2026-12-23T19:34:12+09:00"
  },
  {
   "id": 170,
@@ -214,7 +214,7 @@
   "url": "https://won0322.tistory.com/171",
   "title": "멍글멍글 프로젝트 회고: YOLO·EfficientNet·RAG로 만든 유기견 입양 매칭",
   "published": "2026-08-01T10:26:00+09:00",
-  "modified": "2026-12-21T14:19:34+09:00"
+  "modified": "2026-12-23T19:34:27+09:00"
  },
  {
   "id": 172,
@@ -256,7 +256,7 @@
   "url": "https://won0322.tistory.com/186",
   "title": "React로 브라우저 OS를 만들었다: PocketDesk OS 창 관리자·파일 시스템 개발기",
   "published": "2026-07-31T15:21:51+09:00",
-  "modified": "2026-12-21T14:13:52+09:00"
+  "modified": "2026-12-23T19:34:42+09:00"
  },
  {
   "id": 188,
@@ -305,7 +305,7 @@
   "url": "https://won0322.tistory.com/199",
   "title": "GitHub Copilot 대화 관리: 최소화·이어보기·토큰 사용량 확인",
   "published": "2026-08-11T09:44:08+09:00",
-  "modified": "2026-12-23T11:13:23+09:00"
+  "modified": "2026-12-23T19:32:15+09:00"
  },
  {
   "id": 202,
@@ -424,7 +424,7 @@
   "url": "https://won0322.tistory.com/224",
   "title": "Python 멀티프로세싱 오류: fork·spawn·forkserver 진단 순서",
   "published": "2026-09-07T14:38:33+09:00",
-  "modified": "2026-12-21T14:25:18+09:00"
+  "modified": "2026-12-23T19:05:53+09:00"
  },
  {
   "id": 225,
@@ -466,7 +466,7 @@
   "url": "https://won0322.tistory.com/230",
   "title": "App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건",
   "published": "2026-09-14T09:32:28+09:00",
-  "modified": "2026-12-23T09:49:56+09:00"
+  "modified": "2026-12-23T19:32:30+09:00"
  },
  {
   "id": 231,
@@ -634,7 +634,7 @@
   "url": "https://won0322.tistory.com/255",
   "title": "TypeScript 7 ESLint 전환: 방치한 Promise를 CI에서 확인하는 법",
   "published": "2026-11-13T09:41:15+09:00",
-  "modified": "2026-12-23T14:43:55+09:00"
+  "modified": "2026-12-23T19:05:53+09:00"
  },
  {
   "id": 256,
@@ -683,7 +683,7 @@
   "url": "https://won0322.tistory.com/262",
   "title": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
   "published": "2026-12-17T12:48:59+09:00",
-  "modified": "2026-12-21T11:58:47+09:00"
+  "modified": "2026-12-23T19:32:00+09:00"
  },
  {
   "id": 263,
