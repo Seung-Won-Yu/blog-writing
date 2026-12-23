@@ -437,3 +437,18 @@ html .dk-post #wrap #article-view .daily-digest-post .dk-bye {position:relative;
 .dk-post #wrap #content .tt-comment-cont .tt-inner-g:focus-within {border-color:#14664e}
 @media(max-width:767px){.dk-post #wrap #content .tt-comments-wrap {padding-inline:0}}
 .dk-post #wrap #content .related-articles h2 {margin-bottom:18px}
+/* 그림이 없는 분류는 띠를 낮춰 첫 글이 빨리 보이게 */
+.dk-shelf #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]) {--h:148px; --cut:100%}
+.dk-shelf #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]):has(.haru-intent) {--h:204px}
+.dk-shelf #wrap #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]) #content .post-header {grid-template-rows:auto auto; align-content:center}
+.dk-shelf #wrap #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]) #content .post-header h1 {margin:0}
+@media(min-width:900px){.dk-shelf #wrap #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]) {padding-top:calc(var(--h) + 40px)}}
+@media(max-width:899px){
+  .dk-shelf #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]) {--h:124px}
+  .dk-shelf #container:not([data-shelf="디지털 생활"],[data-shelf="똑똑한 소비"]):has(.haru-intent) {--h:184px}
+  .dk-shelf #container[data-shelf*="/"]:not([data-shelf="디지털 생활"]):has(.haru-intent) {--h:212px}
+  .dk-shelf #wrap #container[data-shelf*="/"] #content .post-header h1 {font-size:28px}
+}
+/* 홈 목록 아래 줄: 바닥글의 위로 가기와 겹치는 링크는 빼고 왼쪽에 맞춘다 */
+#wrap #haru .hr-shortcuts > a[href="#haru-start"], #wrap #content .hr-shortcuts > a[href="#haru-start"] {display:none}
+#wrap #haru .hr-shortcuts, #wrap #content .hr-shortcuts {justify-content:flex-start; gap:4px 28px}
