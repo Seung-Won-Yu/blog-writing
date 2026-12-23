@@ -1,0 +1,27 @@
+[
+ [
+  "  <meta charset=\"UTF-8\">",
+  "  <meta charset=\"UTF-8\">\n  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n  <link rel=\"expect\" href=\"#footer\" blocking=\"render\">",
+  1
+ ],
+ [
+  "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\">",
+  "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\"><link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@5/700.css\"><link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@fontsource/nanum-pen-script@5/400.css\">",
+  1
+ ],
+ [
+  "<!-- HARU-STYLE:end -->",
+  "<!-- HARU-STYLE:end -->\n<link rel=\"stylesheet\" href=\"./images/haru-desk.css\">",
+  1
+ ],
+ [
+  "        const img = plate.cloneNode();\n        img.loading = 'lazy';",
+  "        const img = plate.cloneNode();\n        img.sizes = '(max-width:767px) 100vw, 372px';\n        img.loading = 'lazy';",
+  1
+ ],
+ [
+  "      </section>\n      <hr>\n      <footer id=\"footer\">",
+  "      </section>\n      <script src=\"./images/haru-desk-posts.js\"></script>\n      <script src=\"./images/haru-desk.js\"></script>\n      <hr>\n      <footer id=\"footer\">",
+  1
+ ]
+]
