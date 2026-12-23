@@ -161,6 +161,8 @@ python3 -m blog_pipeline.collection.audit_tistory_content
 python3 -m blog_pipeline.collection.sync_tistory_posts --allow-shrink
 ```
 
+삭제한 글은 `config/tistory_removed_posts.json`에 주소·제목·삭제일을 추가합니다. 삭제일보다 먼저 발행한 원고의 관련 글 링크만 예외로 인정하고, 새 원고가 삭제한 글을 추천하면 계속 실패합니다.
+
 평상시 수집 작업은 이 옵션을 쓰지 않습니다. 예상하지 못한 대량 누락은 계속 실패해야 합니다.
 
 ## 재검토 요청 전 최종 게이트

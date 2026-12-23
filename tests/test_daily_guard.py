@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -1323,6 +1324,33 @@ class DailyGuardTests(unittest.TestCase):
         }
 
         self.assertIn("related_posts", _lead_source_reasons(source))
+
+    def test_removed_post_links_stay_valid_only_for_earlier_drafts(self):
+        from blog_pipeline.publishing.daily_guard import _lead_source_reasons
+
+        links = [
+            {"id": 1, "title": "공개 글", "url": "https://won0322.tistory.com/1"},
+            {"id": 2, "title": "삭제한 글", "url": "https://won0322.tistory.com/2"},
+        ]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.write_json(
+                root / "config" / "tistory_public_posts.json", {"posts": links[:1]}
+            )
+            self.write_json(
+                root / "config" / "tistory_removed_posts.json",
+                {"posts": [{**links[1], "removed_on": "2026-12-23"}]},
+            )
+            for publish_date, rejected in (
+                (date(2026, 12, 22), False),
+                (date(2026, 12, 23), True),
+                (None, True),
+            ):
+                with self.subTest(publish_date=publish_date):
+                    reasons = _lead_source_reasons(
+                        {"related_posts": links}, root=root, publish_date=publish_date
+                    )
+                    self.assertEqual("related_posts" in reasons, rejected)
 
     def test_new_deep_story_requires_visual_logic_and_product_ui_evidence(self):
         source = {

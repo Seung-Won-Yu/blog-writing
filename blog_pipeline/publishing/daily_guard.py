@@ -255,6 +255,20 @@ def _public_tistory_posts(root=ROOT):
     }
 
 
+def _tistory_posts_removed_after(publish_date, root=ROOT):
+    """Posts deleted on purpose after this draft went out; its links were valid then."""
+    data = _read_json(Path(root) / "config" / "tistory_removed_posts.json")
+    posts = data.get("posts") if isinstance(data, dict) else None
+    if publish_date is None or not isinstance(posts, list):
+        return {}
+    return {
+        str(post.get("url") or "").rstrip("/"): str(post.get("title") or "")
+        for post in posts
+        if isinstance(post, dict)
+        and publish_date.isoformat() < str(post.get("removed_on") or "")
+    }
+
+
 def _read_json(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -457,7 +471,12 @@ def _automation_visual_quality_reasons(source):
 
 
 def _lead_source_reasons(
-    source, *, min_visuals=2, require_visual_evidence=False, root=ROOT
+    source,
+    *,
+    min_visuals=2,
+    require_visual_evidence=False,
+    root=ROOT,
+    publish_date=None,
 ):
     reasons = []
     news = source.get("news") if isinstance(source.get("news"), list) else []
@@ -514,7 +533,10 @@ def _lead_source_reasons(
             reasons.append("lead_ad_break_position")
 
     related = source.get("related_posts") if isinstance(source.get("related_posts"), list) else []
-    public_posts = _public_tistory_posts(root)
+    public_posts = {
+        **_tistory_posts_removed_after(publish_date, root),
+        **_public_tistory_posts(root),
+    }
     valid_related = [
         post
         for post in related
@@ -978,6 +1000,7 @@ def _inspect_draft_state(draft_id, *, root=ROOT, window_days=14):
                     date.fromisoformat(identity.publish_date) >= date(2026, 7, 18)
                 ),
                 root=root,
+                publish_date=date.fromisoformat(identity.publish_date),
             )
         )
         if (
