@@ -1,70 +1,75 @@
-# 하루의 생활연구소 · 콘텐츠 제작과 검수 자동화
+# 하루의 생활연구소 · 글감 찾기부터 발행 준비까지
 
 <a href="https://won0322.tistory.com/242"><img align="right" width="34%" src="design/haru/wifi-cover.webp" alt="공유기 위에 잠든 고양이와 빠진 인터넷 케이블"></a>
 
-**수요일 아침, 글감 수집이 실패했는데 월요일 파일은 그대로 남아 있다면?**
+**AI가 쓴 초안에, 열어 본 적 없는 페이지의 숫자가 들어 있다면?**
 
-이 프로젝트는 파일이 있다는 이유만으로 새 초안을 만들지 않습니다. 수집 상태와 후보의 날짜를 대조하고, 원고가 준비되면 휴대폰에서 표와 이미지가 어떻게 보이는지 확인합니다. 마지막 발행은 편집자가 결정합니다.
+이 프로젝트는 티스토리 블로그 [하루의 생활연구소](https://won0322.tistory.com/)의 글을 준비합니다. Claude가 조사하고 쓰고, OpenAI가 그림을 그립니다. 그 사이마다 코드가 실제로 연 페이지인지, 숫자가 실행 결과에 있는지, 이미 쓴 글과 겹치는지 대조합니다. 어긋난 곳은 다시 쓰게 하고, 끝내 통과하지 못하면 멈춥니다. 블로그에 올릴지는 사람이 읽고 정합니다.
 
 개인 프로젝트 · 2026년 7월부터<br>
-Python · Playwright · GitHub Actions · JavaScript · CSS
+Python · GitHub Actions · Claude API · OpenAI Images · JavaScript · CSS
 
-[운영 중인 블로그](https://won0322.tistory.com/) · [발행 준비 도구](https://seung-won-yu.github.io/blog-writing/) · [포트폴리오](https://seung-won-yu.github.io/portfolio/cases/blog/)
+[운영 중인 블로그](https://won0322.tistory.com/) · [발행 도우미](https://seung-won-yu.github.io/blog-writing/) · [포트폴리오](https://seung-won-yu.github.io/portfolio/cases/blog/)
 
 <br clear="right">
 
-## 한 번 실행해 보기
+## 글 한 편이 만들어지는 순서
 
-Python 3.12와 시간대 데이터가 있는 환경에서 저장소 루트에서 실행합니다. 외부 요청이나 계정 없이 임시 폴더에서 두 날짜의 후보 파일과 초안 상태를 재현합니다.
+2026년 12월 24일부터 화요일과 목요일 글을 GitHub Actions가 이 순서로 준비합니다.
+
+| 단계 | 하는 일 | 코드와 기준 |
+| --- | --- | --- |
+| 1. 글감 | 구글 자동완성에서 오늘의 후보를 모읍니다. 전화번호나 업체처럼 설명으로 답할 수 없는 말과 이미 쓴 글은 뺍니다. | [자동완성 수집](blog_pipeline/collection/google_discovery.py) |
+| 2. 조사 | Claude가 하나를 골라 자료를 읽습니다. 코드가 출처와 측정값을 대조하고 어긋난 칸만 다시 받습니다. | [조사 기준](agent/CLOUD_RESEARCH.md) · [대조](blog_pipeline/publishing/cloud_draft.py) |
+| 3. 본문 | 답에서 시작해 한 상황으로 끝까지 이어 씁니다. 규칙에 걸리면 고칠 문단만 다시 받습니다. | [글쓰기 기준](agent/CLAUDE_STYLE.md) · [집필](blog_pipeline/publishing/claude_writer.py) |
+| 4. 사실 검토 | 완성된 글을 조사 자료와 다시 맞춰 봅니다. 자료만으로 판단하지 못한 곳은 사람이 볼 메모로 남깁니다. | [검토 기준](agent/CLOUD_REVIEW.md) |
+| 5. 그림 | OpenAI가 그리고 Claude가 한 장씩 확인합니다. 숫자를 비교하는 도표는 코드가 그립니다. | [그림 제작](blog_pipeline/publishing/cloud_images.py) |
+| 6. 배포 | 전체 시험과 그림 검사를 통과하면 발행 도우미에 올립니다. | [배포 작업](.github/workflows/publish-drafts.yml) |
+| 7. 게시 | 사람이 도우미에서 글과 메모를 읽고 티스토리에 직접 올립니다. | [발행 도우미](https://seung-won-yu.github.io/blog-writing/) |
+
+중간에 멈춰도 조사 결과와 그림은 남아서 다음 실행이 이어받습니다. 한 편에 쓸 수 있는 금액에도 상한이 있습니다. 실행 시각과 멈췄을 때 보는 법은 [GitHub 제작 안내](agent/CLOUD_DRAFT.md)에 있습니다.
+
+## 직접 돌려 보기
+
+Python 3.12 이상이면 저장소 루트에서 바로 됩니다. 계정, API 키, 추가 설치가 필요 없습니다.
+
+```bash
+python3 -m unittest tests.test_claude_writer
+```
+
+원고가 규칙에 걸렸을 때 무엇을 돌려보내고 무엇을 코드가 고치는지 확인하는 시험입니다.
 
 ```bash
 python3 -m examples.editorial_handoff
 ```
 
-| 재현한 상황 | 실제 판정 | 다음 동작 |
-| --- | --- | --- |
-| 수요일 수집 실패, 월요일 후보만 남음 | `RECOLLECT_REQUIRED` | 기존 파일을 보존하고 다시 수집 |
-| 수요일 후보가 도착하고 수집 상태도 정상 | `READY` | 편집 단계로 전달 |
-| 주제 선정과 텍스트 저장까지만 완료 | `CONTINUE_REQUIRED` | 이미지와 화면 검수 등 남은 작업 계속 |
+수집이 실패했는데 지난 파일이 남아 있는 날을 재현합니다. 파일이 있다는 이유로 진행하지 않고 `RECOLLECT_REQUIRED`를 냅니다. [예제 코드](examples/editorial_handoff.py)는 실제 검사 함수를 그대로 부릅니다.
 
-[예제 코드](examples/editorial_handoff.py)에서 호출하는 두 함수는 운영에서도 사용하는 [inspect_inbox](blog_pipeline/collection/inbox_guard.py)와 [check_run](blog_pipeline/publishing/run_exit_check.py)입니다.
+## 읽는 화면도 직접 만들었습니다
 
-## 글 한 편이 독자에게 가기까지
+[와이파이 연결 문제 글](https://won0322.tistory.com/242)에서 **글 순서**를 펼치면 필요한 문단으로 바로 갈 수 있습니다. 용어를 누르면 풀이가 나오고, 따라 할 순서는 하나씩 체크할 수 있습니다. 저장한 글은 같은 브라우저의 홈에서 다시 열립니다.
 
-| 단계 | 구현에서 내린 결정 | 코드와 검증 |
-| --- | --- | --- |
-| 주제 선정 | [생활 주제 수집기](blog_pipeline/collection/collect_life.py)와 [구글 한국어 자동완성](blog_pipeline/collection/google_discovery.py)으로 직접 비교해 볼 질문을 찾고 [검색 수요와 경쟁 글의 공백](agent/SEARCH_DEMAND.md)을 비교합니다. 금요일은 [IT 수집기](blog_pipeline/collection/collect_it.py)로 최근 질문과 과거 사례를 대조하고 재현합니다. 구글 상위 문서와 AI 개요에 빠진 조건, 직접 확인한 결과를 중시합니다. 네이버 검색량과 자사 유입을 채점하지 않습니다. 새 글을 우선하고 서로 다른 질문 세 개 이상이 탈락하면 기존 글의 빈틈을 검토합니다. | [검토 목록](blog_pipeline/publishing/selection_worklist.py) · [테스트](tests/test_selection_worklist.py) |
-| 원고 제작 | AI가 조사와 초안 작성을 돕습니다. 입력한 원고와 저장한 원본의 일치 여부를 확인하고 티스토리용 HTML을 만듭니다. | [HTML 변환](blog_pipeline/publishing/export_tistory.py) · [원본 검사](blog_pipeline/publishing/daily_guard.py) |
-| 화면 검수 | 전용 Chromium에서 1280×900과 390×844로 글을 엽니다. 표 너비, 코드 스크롤, 이미지와 캡션을 확인하고 사람이 캡처를 검토합니다. | [화면 검사](blog_pipeline/publishing/browser_qa.py) · [실제 브라우저 테스트](tests/test_browser_qa_live.py) |
-| 배포와 발행 | GitHub Actions가 테스트와 이미지 검사를 거쳐 Pages에 발행 준비 도구를 배포합니다. 편집자가 티스토리 공개 여부를 결정합니다. | [배포 워크플로](.github/workflows/publish-drafts.yml) · [공개 파일 대조](blog_pipeline/publishing/pages_smoke.py) |
+[스킨 구성과 만든 이유](design/haru/) · [글에 나온 실험을 해 보는 자료실](https://seung-won-yu.github.io/blog-writing/lab/)
 
-**자동화 범위** · 이 저장소에 수집기, 검증 코드, 변환기와 배포 절차가 있습니다. AI 편집과 이미지 생성에는 별도의 작업 환경이 필요합니다. 위 예제는 수집 결과의 인계와 완료 판정을 재현합니다.
+## 폴더 안내
 
-## 실제로 확인한 두 장면
+| 위치 | 내용 |
+| --- | --- |
+| [blog_pipeline/](blog_pipeline) | 수집, 조사 대조, 집필, 그림, 티스토리용 HTML, 검사 |
+| [agent/](agent) | AI에게 주는 지시문과 제작 기준 |
+| [config/](config) | 글감 씨앗말, 출처, 공개 글 목록 |
+| [data/published/](data/published) | 지금 공개된 글의 본문. 글을 고칠 때 기준으로 씁니다 |
+| [data/days/](data/days) | 제작한 원고 |
+| [design/](design) | 블로그 스킨 소스 |
+| [docs/](docs) | 발행 도우미와 실험 자료실(GitHub Pages) |
+| [reports/](reports) | 글 선정과 보완 기록 |
+| [tests/](tests) | 회귀 시험 |
 
-### 편집자에게는 표가 깨지는 이유가 보여야 합니다
+설치와 화면 검수, 성과 점검은 [운영 안내](OPERATIONS.md)를 봅니다.
 
-[CSV를 Excel로 전달하는 글](https://won0322.tistory.com/259)은 명령어를 읽을 수 있어도 모바일에서 표와 코드가 잘리면 따라 하기 어렵습니다. PC에서 700px, 모바일에서 350px로 표의 머리와 본문 너비가 일치하는지 확인하고 긴 코드는 블록 안에서 가로로 스크롤했습니다.
+## 공개하지 않는 것
 
-[11월 23일분 검수 기록](reports/editorial-runs/2026-11-23.md) · 2026년 11월 26일 복구 실행에서 Chromium 검사 2개를 포함한 테스트 599개 통과, 이미지 94묶음 검사 실패 0건. 해당 실행의 기록이며 방문자 수나 검색 성과를 나타내지 않습니다.
-
-### 독자는 필요한 문단으로 바로 이동할 수 있어야 합니다
-
-[와이파이 연결 문제 글](https://won0322.tistory.com/242)에서 **글 순서**를 펼치고 세 번째 항목을 선택해 보세요. 원래 소제목을 그대로 사용해 이동하며, 저장한 글은 같은 브라우저에서 홈의 책갈피로 다시 열 수 있습니다.
-
-[본문 목차와 저장 기능](design/haru/reader.js) · [반응형 스타일](design/haru/reader.css) · [구현 배경과 확인 방법](design/haru/)
-
-## 테스트와 운영
-
-```bash
-python3 -m unittest tests.test_inbox_guard tests.test_run_exit_check
-```
-
-전체 검사에는 Pillow가 필요합니다. 전용 브라우저 검사는 별도 설치 후 선택해 실행합니다. [환경 설정과 운영 안내](OPERATIONS.md)에서 준비 방법을 확인할 수 있습니다.
-
-- [검색 근거 관리](agent/SEARCH_DEMAND.md) · 새 검색 통계 원본은 로컬에 보관하고 공개 검증에는 선택한 검색어의 관측 여부와 해시를 사용합니다.
-- [공개 범위 검사](blog_pipeline/collection/search_demand.py) · [원시 통계 차단 테스트](tests/test_import_search_demand.py)
-- [화면 검수 기준](agent/BROWSER_QA.md) · [편집 완료 조건](agent/RUN_COMPLETION.md) · [저장소 동기화](agent/REPOSITORY_SYNC.md)
+검색 통계 원본, API 키, 로그인 정보는 저장소에 넣지 않습니다. 통계가 섞여 들어오면 [시험이 막습니다](tests/test_import_search_demand.py).
 
 ## 이용 안내
 
