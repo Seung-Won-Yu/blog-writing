@@ -1,151 +1,82 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">Hive를 바꾸고 나서 밤마다 돌던 Spark 작업만 멈췄다. 관리 화면에서 테이블 이름을 검색하면 분명히 나온다. 그렇다면 배치도 같은 곳을 보고 있을까? 테이블을 다시 만들기 전에 두 화면에서 사용하는 메타스토어 주소와 클라이언트 버전부터 대조해 보자.</p>
+<p class="digest-lead" data-ke-size="size16">같은 테이블을 한쪽은 읽고 한쪽은 못 읽는다면, 테이블이 아니라 두 프로그램이 접속하는 방식부터 비교해야 합니다. 전화에 빗대면 어느 번호로 걸었는지, 어떤 전화기인지, 무슨 부탁을 하다가 끊겼는지예요. 이 세 곳을 보기 전에 버전을 바꾸면 고칠 곳을 놓칩니다.</p>
+<p class="digest-bridge" data-ke-size="size16">Hive를 새 버전으로 올린 다음 날, 밤마다 돌던 Spark 작업만 멈췄습니다. 관리 화면에서 테이블 이름을 검색하면 분명히 나와요. 다른 사람들도 잘 쓰고 있고요. 그러면 Spark가 문제일까요, 테이블을 다시 만들어야 할까요?</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-19/Spark-Hive-요청불일치-대표.webp" alt="Spark Hive 연결 오류는 요청과 서버의 계약이 다를 때도 생긴다 &mdash; Spark Hive 연결 오류에서 왜 같은 테이블을 한쪽만 읽지 못할까?" width="1200" height="630" /></figure>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">개발 가이드</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>Spark Hive 연결 오류는 메타스토어 주소와 실제 클라이언트, 실패 요청을 함께 확인해야 수정할 곳을 찾을 수 있다.</li>
-<li>실패한 실행의 기록을 모은 뒤 오류 계층에 맞는 변경 하나를 검증 환경에서 시험한다.</li>
-<li>설정 숫자만으로 호환성을 보장하지 않으며 실제 클러스터 재현 결과를 제시하는 글은 아니다.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">먼저 알아둘 말</h3>
-<div>메타스토어테이블의 열과 형식, 데이터 저장 위치 같은 정보를 제공하는 서비스다.</div>
-<div>클라이언트 JARSpark 안에서 Hive와 통신할 때 로드하는 Java 라이브러리 파일이다.</div>
-<div>RPC다른 서버에 특정 기능을 실행해 달라고 이름과 인자를 보내는 호출이다.</div>
-</div>
-</section>
+<h2 class="digest-news-heading" data-ke-size="size26">테이블이 보인다는 말의 뜻</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-source" data-ke-size="size16">실전 가이드 &middot; Apache Spark Docs &middot; NAVER D2 &middot; 2026. 9. 21</p>
-<h3 data-ke-size="size23">Spark와 Hive의 연결 실패를 요청&middot;클라이언트&middot;대상으로 나누는 기준</h3>
-<p class="digest-blurb" data-ke-size="size16">공식 지원표와 실제 운영 사례를 비교해 업그레이드 뒤 Spark만 실패하는 상황의 수집 근거와 검증 경계를 정리한다.</p>
+<p class="digest-source" data-ke-size="size16">Apache Spark·Hive 공식 문서와 네이버 D2의 운영 사례를 비교해 정리했습니다. 직접 클러스터에서 재현한 결과는 아닙니다.</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">서버를 바꾸기 전에 실패한 요청을 보존한다</h4>
-<p data-ke-size="size16">Spark Hive 연결 오류는 서버 버전 하나로 판단하지 않는다. 연결한 메타스토어 주소, Spark가 로드한 Hive 클라이언트, 오류가 발생한 요청을 함께 확인한 뒤 수정할 곳을 정한다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>실패한 Spark 애플리케이션의 오류 전문&middot;실행 시각&middot;배포 버전을 보존한다.</li>
-<li>실제로 연결한 메타스토어 주소와 로드한 Hive 클라이언트 설정을 확인한다.</li>
-<li>통신 실패&middot;메서드 불일치&middot;테이블 조회 실패 중 어디에서 멈췄는지 나눈다.</li>
-<li>지원 범위 안의 변경 하나를 검증 환경에 적용하고 메타데이터와 대표 조회를 따로 확인한다.</li>
-</ul>
-<p data-ke-size="size16">대상은 기존 Hive 테이블을 읽던 Spark 배치를 관리하는 개발자다. 새 데이터 플랫폼을 고르거나 Hive 서버를 직접 패치하는 절차는 다루지 않는다. 우선 실패한 애플리케이션 하나와 이전에 성공한 배포본 하나를 비교 단위로 잡는다.</p>
-<p data-ke-size="size16">주소&middot;클라이언트&middot;실패 요청을 한 묶음으로 기록하면 연결 대상을 잘못 고른 문제와 서버가 요청을 지원하지 않는 문제를 분리할 수 있다.</p>
-<p data-ke-size="size16">원격 서버의 주소는 내부 운영 기록에 남기고 공개 문의에는 가린다. 오류 전문에서도 토큰&middot;접속 문자열&middot;테이블의 민감한 이름을 제거한다. 필요한 것은 접속 비밀이 아니라 어느 실행이 어느 대상에 어떤 요청을 보냈는지 확인할 단서다.</p>
+<p data-ke-size="size16">큰 데이터를 쌓아 두는 곳에는 보통 안내 데스크가 하나 있습니다. 어떤 테이블이 있고, 열은 무엇이고, 실제 파일은 어디 있는지 알려 주는 곳이에요. Hive에서는 이 안내 데스크를 메타스토어라고 부릅니다. 데이터 자체는 다른 창고에 있고요.</p>
+<p data-ke-size="size16">관리 화면에서 테이블이 보였다는 것은 그 화면이 안내 데스크와 이야기하는 데 성공했다는 뜻입니다. Spark도 같은 데스크에, 같은 방법으로, 같은 부탁을 했는지는 아직 몰라요. 그러니 밤에 실패한 작업의 기록을 먼저 잘 보관해 둡니다. 오류 전문과 시각, 그때 쓴 배포 버전이면 됩니다. 다시 돌려서 덮어쓰면 비교할 것이 없어져요.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-19/Spark-Hive-진단분기.webp" alt="Spark Hive 연결 오류는 주소&middot;클라이언트&middot;실패 요청을 따로 확인해야 한다" width="1200" height="630" />
-<figcaption>Spark Hive 연결 오류는 주소&middot;클라이언트&middot;실패 요청을 따로 확인해야 한다. 문서 기반 진단 도식이며 실제 네트워크 추적 결과가 아니다.</figcaption>
+<figcaption>주소, 전화기, 부탁한 말. 셋 중 어디가 달랐는지에 따라 고칠 사람도 달라집니다.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">연결 성공과 테이블 조회 성공은 다른 확인이다</h4>
-<p data-ke-size="size16">메타스토어는 데이터 파일 자체를 보내는 곳이 아니다. Spark는 먼저 테이블의 구조와 저장 위치를 확인하고, 그 정보를 바탕으로 데이터를 읽는다. 그래서 메타데이터 요청이 성공해도 파일 접근 단계에서 다른 오류가 날 수 있다.</p>
-<p data-ke-size="size16">다음 표는 원인을 확정하는 오류 사전이 아니라 조사 방향을 정하는 편집자의 분류다. 가장 바깥쪽 예외 이름만 보지 말고 안쪽 원인과 실패 시각을 함께 읽는다. 여러 계층의 오류가 겹치면 앞에서 막힌 것부터 확인한다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="Spark Hive 연결 오류를 처음 나눌 때의 판단표">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>Spark Hive 연결 오류를 처음 나눌 때의 판단표</caption>
+<h4 class="digest-subheading" data-ke-size="size20">첫째, 같은 데스크에 물어봤을까</h4>
+<p data-ke-size="size16">가장 싱거운 원인부터 봅니다. 관리 화면은 운영 쪽 메타스토어를 보고 있는데 Spark는 시험용을 보고 있을 수 있어요. 테이블 이름이 같으면 겉으로는 티가 나지 않습니다.</p>
+<p data-ke-size="size16">더 헷갈리는 경우도 있습니다. <a href="https://spark.apache.org/docs/4.0.1/sql-data-sources-hive-tables.html" target="_blank" rel="noopener">Spark 문서</a>에 따르면 Hive 설정을 찾지 못한 Spark는 멈추지 않고 자기 폴더에 작은 메타스토어를 새로 만들 수 있어요. <code>metastore_db</code>와 <code>spark-warehouse</code>라는 폴더가 못 보던 자리에 생겼다면 이쪽을 의심할 만합니다. 그 안에서 테이블을 찾으면 당연히 아무것도 없겠죠. 빈 목록은 테이블이 지워졌다는 뜻이 아니라 빈 건물에 들어갔다는 뜻입니다.</p>
+<p data-ke-size="size16">어디서 끊겼는지는 오류 문구가 방향을 알려 줍니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="오류 문구로 방향 잡기">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>오류 문구로 방향 잡기</caption>
 <thead>
 <tr>
-<th scope="col">남은 단서</th>
-<th scope="col">먼저 볼 곳</th>
-<th scope="col">아직 단정할 수 없는 것</th>
+<th style="white-space: nowrap !important;" scope="col">남은 문구</th>
+<th style="white-space: nowrap !important;" scope="col">먼저 볼 곳</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>timeout&middot;connection refused</td>
-<td>접속 대상&middot;경로&middot;서버 상태</td>
-<td>클라이언트 버전 불일치</td>
+<td>connection refused, timeout</td>
+<td style="white-space: nowrap !important;">주소와 길</td>
 </tr>
 <tr>
 <td>Invalid method name</td>
-<td>요청 이름&middot;서버 인터페이스</td>
-<td>테이블 삭제 또는 데이터 손상</td>
+<td style="white-space: nowrap !important;">부탁한 말</td>
 </tr>
 <tr>
-<td>테이블 없음&middot;접근 거절</td>
-<td>카탈로그&middot;이름&middot;실행 계정</td>
-<td>서버 전체 장애</td>
+<td>테이블 없음, 접근 거절</td>
+<td>어느 데스크인지, 계정</td>
 </tr>
 <tr>
-<td>메타데이터 조회 뒤 파일 오류</td>
-<td>저장 위치&middot;파일 접근&middot;형식</td>
-<td>메타스토어 연결 실패</td>
+<td>목록은 되고 파일에서 실패</td>
+<td>창고 쪽 권한과 위치</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">관리 도구와 배치가 같은 주소&middot;계정&middot;카탈로그를 사용하는지부터 맞춘다. 다른 환경의 동명 테이블을 본 성공은 비교 근거가 되지 않는다. 특히 도구에 표시된 서버 이름만 같고 실제 접속 경로가 다르면 담당자에게 연결 대상을 확인한다.</p>
-<p data-ke-size="size16">공식 Spark 문서는 Hive 설정이 없을 때 로컬 metastore_db와 spark-warehouse를 만들 수 있다고 설명한다. 기대하던 테이블이 보이지 않는다면 새 로컬 환경을 원격 Hive로 착각했는지 확인한다. 이때 빈 목록은 테이블 삭제의 증거가 아니다.</p>
-<p data-ke-size="size16">버전 설정과 라이브러리 공급 방식은 한 쌍이다. spark.sql.hive.metastore.version은 통신에 쓸 Hive 클라이언트를 선택하는 데 관여하며 원격 서버를 업그레이드하지 않는다. spark.sql.hive.metastore.jars가 어디서 어떤 파일을 가져오는지도 함께 확인한다.</p>
+<p data-ke-size="size16">오류는 여러 겹으로 감싸여 나오니 맨 위 한 줄만 읽지 말고 안쪽에 적힌 원인까지 내려가 봅니다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">지원 버전과 실제로 로드한 라이브러리를 같이 본다</h4>
-<p data-ke-size="size16">Spark 3.5.7 문서에서 기본 Hive 클라이언트는 2.3.9이고 지원 목록은 3.1.3까지다. Spark 4.0.1 문서는 기본값 2.3.10과 Hive 4.0.0~4.0.1 지원을 별도로 적는다. 두 문서의 숫자는 해당 Spark 버전의 기준이며 모든 배포본에 적용할 공통 정답이 아니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">둘째, 어떤 전화기로 걸었을까</h4>
+<p data-ke-size="size16">Spark 안에는 Hive와 이야기하는 프로그램이 들어 있습니다. 전화기라고 해 볼게요. Hive 서버를 새로 바꿔도 Spark가 들고 있는 전화기는 그대로입니다.</p>
+<p data-ke-size="size16"><a href="https://spark.apache.org/docs/3.5.7/sql-data-sources-hive-tables.html" target="_blank" rel="noopener">Spark 3.5.7</a>이 기본으로 들고 있는 것은 Hive 2.3.9용이고, 바꿔 쓸 수 있는 것은 3.1.3용까지입니다. Spark 4.0.1은 기본이 2.3.10용이고 Hive 4.0.0과 4.0.1용도 쓸 수 있어요. 서버만 4로 올렸다면 여기서 벌써 어긋날 수 있다는 것이 보입니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-19/Spark-Hive-공식지원설정.webp" alt="Spark Hive 연결 오류 점검에는 버전과 JAR 공급 설정을 함께 읽는다 &mdash; Spark Hive 연결 오류의 버전과 JAR 설정은 어떻게 연결되는가?" width="1200" height="630" />
-<figcaption>Spark Hive 연결 오류 점검에는 버전과 JAR 공급 설정을 함께 읽는다. 출처: Apache Spark 4.0.1 공식 문서의 실제 캡처이며 실행 환경의 설정 화면은 아니다.</figcaption>
+<figcaption>공식 문서의 설정 표예요. 버전 숫자와 파일을 가져올 곳을 함께 정하게 되어 있습니다.</figcaption>
 </figure>
-<p data-ke-size="size16">builtin을 쓰면서 임의의 다른 버전 숫자만 지정하면 라이브러리가 자동으로 그 버전으로 교체된다고 생각하기 쉽다. 공식 문서에서 builtin은 함께 묶인 Hive 버전과 맞아야 한다. path를 쓸 때도 지정 파일과 version의 일치를 확인해야 한다.</p>
-<p data-ke-size="size16">Maven 다운로드로 빠르게 시험할 수 있다는 사실과 운영 공급 방식으로 적절하다는 판단은 다르다. 공식 문서는 이 방식을 운영에 일반적으로 권장하지 않는다. 플랫폼에서 고정한 의존성 묶음이 있다면 임의 JAR 추가 전에 배포 담당자와 그 묶음을 확인한다.</p>
-<p data-ke-size="size16">실행 기록은 Spark UI의 Environment 탭과 제출 설정을 대조한다. 이 탭에는 명시적으로 지정한 Spark 속성이 표시되므로 항목이 없다는 것만으로 기능이 꺼졌다고 단정하지 않는다. 기본값은 실행한 버전의 문서에서 따로 확인한다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">get_table이 없다는 응답이면 요청 계약을 확인한다</h4>
-<p data-ke-size="size16">NAVER D2가 2026년 9월 21일 공개한 운영 사례에서는 Hive 4.2 기반 사내 포크 전환 뒤 Spark 3.5.5의 구형 클라이언트가 get_table을 호출해 실패했다. 당시 서버 전체가 멈춘 것이 아니라 특정 클라이언트의 요청 경로가 끊긴 상황이었다.</p>
-<p data-ke-size="size16">그 사례에서 서버는 신형 조회 경로를 지원했지만 구형 요청 이름은 받지 못했다. 관리 도구가 성공해도 Spark의 다른 클라이언트가 성공한다는 보장이 없었던 이유다. Apache의 HIVE-26537도 메타스토어 구형 API 정리를 다루며 수정 버전에 4.0.1과 4.1.0을 기록한다.</p>
-<p data-ke-size="size16">RPC 요청 계약은 같은 기능을 한다는 설명보다 구체적이다. 클라이언트가 보내는 이름과 인자, 서버가 돌려주는 구조가 맞아야 한다. get_table과 get_table_req를 단순 문자열 치환으로 바꿔도 된다고 읽으면 안 된다. 입력&middot;반환 형태가 다른 요청일 수 있기 때문이다.</p>
-<p data-ke-size="size16">이 사례를 근거로 모든 Hive 4 계열 연결 실패를 같은 원인으로 확정하지 않는다. 사내 포크&middot;제품 배포판에는 수정이 들어갔을 수 있다. 설치한 서버가 실제로 받는 인터페이스와 실패한 실행이 보낸 요청을 운영 담당자와 대조해야 한다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>스택에 기록된 요청 이름과 클라이언트 배포본을 함께 남긴다.</li>
-<li>서버 담당자에게 해당 배포본의 지원 인터페이스와 호환 조합을 확인한다.</li>
-<li>애플리케이션 교체와 공용 서버 변경 중 영향을 더 작게 제한할 수 있는 경로부터 검증한다.</li>
-</ul>
-<h4 class="digest-subheading" data-ke-size="size20">검증은 메타데이터에서 시작해 대표 조회로 넓힌다</h4>
-<p data-ke-size="size16">다음은 독자가 자기 검증 환경에 맞춰 사용하는 SQL 예시다. analytics와 sample_table은 설명용 이름으로, 허가된 테스트 테이블로 바꾼다. 실행 결과를 제시하는 예제가 아니며 운영 데이터를 생성&middot;삭제하는 명령도 포함하지 않는다.</p>
-<pre class="digest-code-block language-sql"><code>DESCRIBE TABLE EXTENDED analytics.sample_table;
--- 메타데이터 확인 뒤, 허가된 테스트 테이블에서 실행
-SELECT * FROM analytics.sample_table LIMIT 1;</code></pre>
-<p data-ke-size="size16">DESCRIBE TABLE은 열 이름&middot;형식 같은 메타데이터를 반환하며 EXTENDED는 추가 정보를 보여 준다. 먼저 예상한 열 구조와 저장 위치가 맞는지 기존 정상 기록과 비교한다. 출력이 나왔다는 사실만으로 올바른 환경에 연결했다고 결론내리지 않는다.</p>
-<p data-ke-size="size16">뒤의 SELECT는 파일을 읽는 대표 경로를 확인하기 위한 작은 시작점이다. LIMIT 1은 비용 상한이나 전체 파일&middot;파티션 검사의 보장이 아니다. 민감한 행이 출력될 수 있으므로 공개 자료가 들어 있는 테스트 테이블에서만 확인하고 출력 공유도 제한한다.</p>
-<p data-ke-size="size16">실무 검증에는 실제 사용하는 형식과 파티션, 권한 조건이 포함돼야 한다. 한 테이블 한 행의 성공으로 모든 배치를 검증했다고 보고하지 않는다. 변경한 클라이언트가 다른 작업에 미치는 영향을 확인할 목록은 운영 범위에 맞춰 추가한다.</p>
+<p data-ke-size="size16">설정에는 <code>spark.sql.hive.metastore.version</code>이라는 항목이 있습니다. 이름만 보면 서버 버전을 적는 칸 같지만, Spark가 어떤 전화기를 쓸지 고르는 칸이에요. 여기 숫자를 바꾼다고 서버가 바뀌지도 않고, 숫자만 바꾼다고 전화기가 저절로 생기지도 않습니다. 그 버전의 파일을 어디서 가져올지 적는 <code>spark.sql.hive.metastore.jars</code>와 짝이 맞아야 해요. 기본값인 <code>builtin</code>은 함께 들어 있는 것을 쓴다는 뜻이라, 버전 숫자만 다르게 적으면 둘이 어긋납니다.</p>
+<p data-ke-size="size16">실제로 무엇이 적용됐는지는 작업을 실행한 뒤 Spark 화면의 Environment 탭에서 봅니다. 직접 지정한 값만 나오기 때문에 항목이 없다고 꺼진 것은 아니에요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">셋째, 어떤 부탁을 하다가 끊겼을까</h4>
+<p data-ke-size="size16">주소도 맞고 전화도 연결됐는데 대화가 안 되는 경우가 있습니다. <a href="https://d2.naver.com/helloworld/7314597" target="_blank" rel="noopener">네이버 D2의 사례</a>가 딱 그랬어요.</p>
+<p data-ke-size="size16">사내에서 쓰던 Hive를 4.2 기반으로 바꾼 뒤, Spark 3.5.5만 실패했습니다. Spark가 들고 있던 예전 전화기는 <code>get_table</code>이라는 말로 테이블 정보를 부탁하는데, 새 서버는 그 말을 더 이상 알아듣지 못했어요. 새 표현인 <code>get_table_req</code>로 물었다면 대답했을 겁니다. 새 전화기를 쓰는 관리 화면이 멀쩡했던 이유도 이것이었고요.</p>
+<p data-ke-size="size16">그러면 말만 바꿔 주면 될 것 같지만, 두 부탁은 건네는 것도 돌려받는 것도 모양이 다를 수 있습니다. 이름만 바꿔 치기할 일이 아니에요. 그리고 모든 Hive 4에서 같은 일이 생긴다고 볼 수도 없습니다. 회사나 제품에 따라 예전 말도 알아듣게 고쳐 둔 경우가 있으니까요. 오류에 적힌 이름을 그대로 들고 서버 담당자에게 “우리 서버가 이 요청을 받나요?”라고 물어보는 것이 가장 빠릅니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">하나만 바꾸고, 작은 것부터 읽어 봅니다</h4>
+<p data-ke-size="size16">원인이 좁혀졌으면 시험 환경에서 한 가지만 바꿉니다. 버전과 파일과 계정을 한꺼번에 바꾸면, 고쳐져도 무엇 덕분인지 알 수 없어요. 확인은 안내 데스크에 먼저 묻고, 창고는 그다음입니다.</p>
+<pre class="digest-code-block language-sql"><code>DESCRIBE TABLE EXTENDED
+  analytics.sample_table;
+SELECT * FROM analytics.sample_table
+  LIMIT 1;</code></pre>
+<p data-ke-size="size16">첫 줄은 열 이름과 저장 위치를 보여 줍니다. 결과가 나왔다는 데서 멈추지 말고 저장 위치가 예전과 같은지 봐야 해요. 다른 데스크에 연결됐어도 결과는 나오니까요. 둘째 줄은 실제 파일을 한 줄 읽어 봅니다. 이름은 자기 시험용 테이블로 바꾸고, 개인정보가 든 테이블은 피합니다. <code>LIMIT 1</code>을 붙였다고 항상 가벼운 것은 아니라서 큰 테이블보다 작은 것이 좋습니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-19/Spark-Hive-검증과복구.webp" alt="Spark Hive 연결 오류 복구는 검증한 조합만 확대하고 조회가 달라지면 이전 배포본으로 돌아갈 조건을 남긴다" width="1200" height="630" />
-<figcaption>Spark Hive 연결 오류 복구는 검증한 조합만 확대하고 조회가 달라지면 이전 배포본으로 돌아갈 조건을 남긴다. 문서 비교를 바탕으로 제안한 복구 경계다.</figcaption>
+<figcaption>시험에서 맞은 조합만 넓히고, 결과가 달라지면 예전 배포본으로 돌아갑니다.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">조회가 달라지면 확대를 멈추고 이전 조합을 보존한다</h4>
-<p data-ke-size="size16">새 애플리케이션에서 같은 호출을 해도 다른 예외가 나거나 열&middot;저장 위치가 달라졌다면 배포 확대를 멈춘다. 오류 이름이 바뀐 것을 해결로 세지 말고 다음 실패 계층의 근거로 기록한다. 기존 배포본과 설정 묶음은 비교할 수 있게 보존한다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="변경 범위와 중단 조건을 기록하는 예시">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>변경 범위와 중단 조건을 기록하는 예시</caption>
-<thead>
-<tr>
-<th scope="col">선택</th>
-<th scope="col">먼저 갖출 근거</th>
-<th scope="col">확대를 멈출 조건</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>클라이언트 설정 수정</td>
-<td>지원 범위와 실제 로드 파일 일치</td>
-<td>같은 설정인데 로드 파일이 다름</td>
-</tr>
-<tr>
-<td>지원 조합으로 전환</td>
-<td>대표 테이블&middot;조회&middot;권한 검증</td>
-<td>스키마나 조회 결과가 달라짐</td>
-</tr>
-<tr>
-<td>서버 호환 경로 검토</td>
-<td>플랫폼 소유자의 지원&middot;테스트 계획</td>
-<td>기존 사용자의 회귀 범위 불명확</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p data-ke-size="size16">공용 서버를 이전 버전으로 되돌리는 것은 애플리케이션 롤백보다 범위가 크다. 서버 스키마나 다른 사용자의 변경까지 얽힐 수 있으므로 이 표를 서버 다운그레이드 명령으로 해석하지 않는다. 애플리케이션 복구와 플랫폼 복구의 담당&middot;절차를 분리한다.</p>
-<p data-ke-size="size16">이 글은 공개 문서와 운영 사례를 비교한 진단 가이드다. 실제 Spark&middot;Hive 클러스터에서 오류를 재현하거나 특정 조합의 호환성을 검증하지 않았다.</p>
+<p data-ke-size="size16">오류 문구가 달라졌다고 해결된 것은 아닙니다. 더 넓게 적용하지 말고, 바뀐 문구를 적어 둔 뒤 어디서 막혔는지 처음부터 셋을 다시 봅니다. 예전 배포본과 설정은 지우지 말고 묶어서 보관해 두세요. 공용 서버를 예전으로 되돌리는 일은 다른 팀까지 끌고 들어가니, 되돌릴 수 있다면 우리 작업 쪽부터입니다.</p>
 </div>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
@@ -164,10 +95,11 @@ SELECT * FROM analytics.sample_table LIMIT 1;</code></pre>
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/235"><b>배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</b><span>호환성 검증과 되돌리기 조건을 실제 배포 승인 항목으로 옮긴다.</span></a></li>
+<li><a href="https://won0322.tistory.com/252"><b>Workers Builds npm 버전 고정: engines 대신 확인할 설정과 잠금 파일</b><span>적어 둔 버전과 실제로 쓰인 버전이 다를 때, 빌드 쪽에서 같은 문제를 풀어 본 글입니다.</span></a></li>
+<li><a href="https://won0322.tistory.com/235"><b>배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</b><span>서버를 올리기 전에 이 질문이 먼저 나오게 하려면 이렇게 남겨 둘 수 있어요.</span></a></li>
 </ul>
 </section>
 <section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">테이블 목록에 이름이 다시 나타났다면 그 테이블이 가리키는 저장 위치까지 확인해 보자. 익숙한 날짜의 데이터 몇 줄을 읽어 예전 결과와 맞춰 보는 것도 좋다. 여러 작업이 함께 쓰는 메타스토어라면 한 배치가 성공한 뒤에도 나머지 작업의 확인이 남는다. 검증 환경에서 의도한 메타스토어의 스키마&middot;저장 위치와 대표 조회 결과가 맞고, 적용 설정과 되돌릴 배포본이 기록돼 있다면 운영 반영을 판단할 준비가 됐다.</p>
+<p class="digest-closing-copy" data-ke-size="size16">관리 화면에서 테이블이 보였던 것도, Spark가 못 읽은 것도 둘 다 사실이었습니다. 다른 번호로 걸었는지, 전화기가 달랐는지, 부탁한 말이 달랐는지를 아직 몰랐을 뿐이에요. 밤 작업이 다시 돌기 시작하면 익숙한 날짜의 데이터를 몇 줄 읽어 예전 결과와 맞춰 보는 것까지가 확인입니다. 그리고 같은 메타스토어를 쓰는 다른 작업은 없는지, 하나쯤은 물어보고 닫는 게 좋겠습니다.</p>
 </section>
 </article>

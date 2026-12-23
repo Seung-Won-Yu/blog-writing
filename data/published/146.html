@@ -1,136 +1,136 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<div class="digest-author">
-<p class="digest-greeting" data-ke-size="size16">안녕하세요. 하루의 생활연구소예요.</p>
-</div>
-<p class="digest-lead" data-ke-size="size16">&ldquo;공지 여는 버튼 하나만 추가해 줘.&rdquo; AI가 보내 온 화면에는 버튼도 있고 문구도 맞아요. 그런데 링크를 받은 동료가 다시 묻습니다. &ldquo;그래서 금요일 회의가 몇 시죠?&rdquo;</p>
-<p class="digest-bridge" data-ke-size="size16">금요일 회의를 안내하는 페이지를 두 개 준비했어요. 나란히 놓고 봐도 똑같아 보이지만 &lsquo;공지 열기&rsquo;를 눌러 보면 왜 동료가 시간을 다시 물었는지 알 수 있습니다.</p>
+<p class="digest-lead" data-ke-size="size16">AI가 고친 버튼은 보이는지가 아니라 눌렀을 때 약속한 내용이 나오는지로 확인해야 합니다. 누르기 전 화면과 누른 뒤 화면을 한 문장씩 적어 두고, 그 문장을 그대로 브라우저 테스트로 옮기면 돼요. 이 글에서는 일부러 고장 낸 버튼 하나로 처음부터 끝까지 해 봅니다.</p>
+<p class="digest-bridge" data-ke-size="size16">“공지 여는 버튼 하나만 추가해 줘.” AI가 돌려준 화면에는 버튼도 있고 글씨도 맞습니다. 그래서 링크를 보냈더니 동료가 되묻습니다. “그래서 금요일 회의가 몇 시죠?” 버튼은 있었는데, 눌러도 아무 일이 없었던 거예요.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-25-automation/AI-수정-버튼-검증-대표.webp" alt="AI 수정으로 멈춘 공지 버튼을 확인하고 작은 Git 복구 커밋으로 정상 동작을 되찾는 대표 일러스트" width="1200" height="630" /></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">동료가 링크를 열고 처음 할 일</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">버튼을 누르는 순간에만 드러나는 오류를 작은 HTML 파일과 브라우저 테스트로 재현해 봅니다.</p>
+<p class="digest-source" data-ke-size="size16">HTML 파일 하나와 Playwright로 직접 재현하고 고친 기록</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">검토할 때 맨 먼저 적은 건 회의 시간이었어요</h4>
-<p data-ke-size="size16">금요일에 문서 검토를 하기로 했는데 몇 시인지 모르는 동료에게 링크를 보낸다고 해 볼게요. 동료는 &lsquo;공지 열기&rsquo;를 누르고 시간을 확인한 뒤 달력에 일정을 넣겠죠. 이 사람이 확인하고 싶은 건 버튼의 색도, 함수의 이름도 아닙니다. 금요일 16시라는 정보예요.</p>
-<p data-ke-size="size16">그래서 파일을 고치기 전에 통과 조건을 한 문장으로 썼습니다. 처음엔 &lsquo;아직 공지를 열지 않았습니다.&rsquo;가 보이고, &lsquo;공지 열기&rsquo;를 한 번 누르면 같은 자리에 &lsquo;공지: 금요일 16시에 문서 검토를 시작합니다.&rsquo;가 보여야 한다고요.</p>
-<p data-ke-size="size16">처음 상태까지 굳이 적은 데에는 이유가 있어요. 안내문을 처음부터 펼쳐 두면 마지막 문구만 검사하는 테스트는 통과합니다. 그래도 여전히 버튼은 고장 난 채일 수 있거든요. 시작과 끝을 둘 다 고정해 두면 그 차이를 잡을 수 있습니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">똑같이 고장 나는 파일부터 만들어요</h4>
-<p data-ke-size="size16">아무 작업도 없는 새 폴더를 하나 열어 주세요. 아래 내용을 index.html로 저장하고 파일을 브라우저에서 열면 됩니다. 여기엔 의도적으로 함수가 하나 빠져 있습니다. 먼저 고장 난 상태 그대로 한 번 눌러 보세요.</p>
-<pre class="digest-code-block language-html xml"><code>&lt;!doctype html&gt;
+<p data-ke-size="size16">화면만 보고는 이 고장을 알 수 없습니다. 멀쩡한 버튼과 고장 난 버튼은 누르기 전까지 똑같이 생겼으니까요. 그래서 고치기 전에 동료가 할 일을 따라가 봤습니다. 링크를 열고, ‘공지 열기’를 누르고, 시간을 보고, 달력에 적겠죠. 필요한 것은 버튼이 아니라 금요일 16시라는 정보입니다.</p>
+<p data-ke-size="size16">이것을 확인할 수 있는 문장으로 바꾸면 이렇게 됩니다. 처음에는 ‘아직 공지를 열지 않았습니다.’가 보인다. ‘공지 열기’를 한 번 누르면 그 자리가 ‘공지: 금요일 16시에 문서 검토를 시작합니다.’로 바뀐다.</p>
+<p data-ke-size="size16">처음 상태까지 적는 데는 이유가 있어요. 누가 급하게 고치면서 공지를 처음부터 펼쳐 놓을 수도 있습니다. 끝 문장만 확인하면 그것도 합격이 돼요. 버튼은 여전히 고장인데 말이죠.</p>
+<h4 class="digest-subheading" data-ke-size="size20">똑같이 고장 난 페이지부터 만듭니다</h4>
+<p data-ke-size="size16">빈 폴더에 아래 내용을 <code>index.html</code>로 저장하고 브라우저로 엽니다. 버튼이 부르는 <code>showNotice</code>라는 함수를 일부러 빼 두었어요.</p>
+<pre class="digest-code-block language-html"><code>&lt;!doctype html&gt;
 &lt;html lang="ko"&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;title&gt;팀 공지&lt;/title&gt;
 &lt;button onclick="showNotice()"&gt;공지 열기&lt;/button&gt;
 &lt;p id="notice"&gt;아직 공지를 열지 않았습니다.&lt;/p&gt;
 &lt;/html&gt;</code></pre>
-<p data-ke-size="size16">처음 화면엔 버튼도 보이고 안내문도 있습니다. 이제 브라우저 개발자 도구에서 콘솔 탭을 열고 &lsquo;공지 열기&rsquo;를 누르세요. 화면은 가만히 있는데 콘솔에는 Uncaught ReferenceError: showNotice is not defined라는 오류가 찍힙니다.</p>
+<p data-ke-size="size16">버튼을 누르면 화면은 가만히 있습니다. 대신 개발자 도구의 콘솔 탭에 <code>Uncaught ReferenceError: showNotice is not defined</code>라는 줄이 찍혀요. “showNotice라는 이름을 찾을 수 없다”는 뜻입니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-25-automation/버튼-오류-실제-캡처.webp" alt="로컬 공지 페이지에서 버튼을 클릭했지만 안내문이 바뀌지 않은 실제 Playwright 캡처" width="1200" height="630" />
-<figcaption>최초 실험에서 &lsquo;공지 열기&rsquo;를 누른 직후입니다. 버튼 아래 문구는 누르기 전과 똑같아요.</figcaption>
+<figcaption>‘공지 열기’를 누른 직후예요. 아래 문장이 누르기 전과 똑같습니다.</figcaption>
 </figure>
-<p data-ke-size="size16">처음 기록을 남길 때는 macOS에서 Python의 로컬 서버로 페이지를 열었습니다. 아래 재현용 테스트에서는 파일 내용을 곧바로 브라우저에 넣어요. 한 파일에 버튼과 함수를 모두 담았기 때문에 별도 서버 없이 같은 호출 오류를 확인할 수 있습니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">AI에게 넘길 단서는 콘솔 첫 줄에 있어요</h4>
-<p data-ke-size="size16">버튼을 누르기 전에는 오류가 없었죠. onclick에 적힌 이름을 브라우저가 찾는 시점이 바로 클릭할 때이기 때문입니다. 문서 안에서 showNotice를 검색해 보세요. 이 파일에는 호출하는 곳이 한 군데 있고 함수를 정의한 곳은 없습니다.</p>
-<p data-ke-size="size16">실무라면 여기서 한 번 더 확인할 게 있어요. 원래 다른 파일에 있던 함수를 못 불러온 경우에도 같은 오류가 납니다. 개발자 도구의 네트워크 탭에서 자바스크립트 파일이 제대로 도착했는지, 함수 이름의 대소문자가 맞는지 먼저 보세요. 똑같은 함수를 두 군데 만들어 두면 다음에 시간을 바꿀 때 한쪽만 바꾸기 쉽습니다.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">공지 열기를 클릭하면 showNotice is not defined가 납니다. index.html에서 누락된 함수를 찾아 주세요. 처음 안내문은 유지하고 클릭한 뒤에만 #notice에 금요일 16시 공지를 표시해 주세요. 다른 문구와 스타일은 그대로 둬 주세요.</blockquote>
-<p data-ke-size="size16">이렇게 요청하면 답변을 받은 뒤 확인할 범위도 작아집니다. 수정안에서 바뀐 줄이 정말 안내문을 그리는 부분인지, 달력 링크나 참석자 이름처럼 요청하지 않은 정보가 추가되지는 않았는지 비교할 수 있어요.</p>
+<p data-ke-size="size16">누르기 전에는 콘솔이 깨끗했다는 점이 중요합니다. 브라우저는 <code>onclick</code>에 적힌 이름을 누르는 순간에야 찾기 때문에, 페이지를 열어 보기만 해서는 오류가 나지 않아요. AI가 “오류 없이 열립니다”라고 보고했어도 거짓말은 아닌 거죠.</p>
+<h4 class="digest-subheading" data-ke-size="size20">AI에게는 증상과 범위를 함께 넘깁니다</h4>
+<p data-ke-size="size16">“버튼이 안 돼요”라고만 하면 AI는 버튼을 새로 만들거나 스타일까지 손댈 수 있습니다. 콘솔에 찍힌 문장과 바꾸면 안 되는 것을 같이 적어 주면 고칠 자리가 좁아져요.</p>
+<pre class="digest-code-block language-text"><code>‘공지 열기’를 클릭하면
+showNotice is not defined가 납니다.
+index.html에서 빠진 함수를 찾아 주세요.
+처음 안내문은 그대로 두고,
+클릭한 뒤에만 #notice에
+금요일 16시 공지를 표시해 주세요.
+다른 문구와 스타일은 바꾸지 마세요.</code></pre>
+<p data-ke-size="size16">실제 서비스였다면 함수를 새로 만들기 전에 볼 것이 하나 더 있습니다. 원래 다른 파일에 있던 함수를 못 불러온 경우에도 똑같은 오류가 나거든요. 개발자 도구의 네트워크 탭에서 자바스크립트 파일이 제대로 왔는지 보면 됩니다. 그걸 모르고 같은 함수를 하나 더 만들면, 나중에 회의 시간을 바꿀 때 한쪽만 고치게 돼요.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">고치기 전과 후에 똑같은 시험을 치르게 합니다</h4>
-<p data-ke-size="size16">Node.js와 npm이 준비돼 있다면 index.html을 둔 새 폴더에서 아래 명령을 실행하세요. Git은 고장 난 원본을 비교 대상으로 남기는 용도예요. 이미 작업하던 저장소에서는 실습용 초기화나 커밋을 할 필요가 없습니다. Git 사용자 정보가 설정되지 않았다면 앞의 세 줄을 건너뛰고 파일 복사본만 따로 보관해도 돼요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">적어 둔 문장을 테스트로 옮깁니다</h4>
+<p data-ke-size="size16">매번 손으로 눌러 볼 수도 있지만, 고칠 때마다 되풀이하려면 테스트로 만들어 두는 편이 편합니다. Node.js가 있다면 같은 폴더에서 아래를 실행해요. 앞의 세 줄은 고장 난 원본을 Git에 남겨 두는 것인데, 이미 쓰고 있는 저장소라면 건너뜁니다.</p>
 <pre class="digest-code-block language-bash"><code>git init
 git add index.html
 git commit -m "공지 버튼 오류 재현"
 npm init -y
-npm install -D @playwright/test@1.61.1
+npm install -D \
+  @playwright/test@1.61.1
 npx playwright install chromium</code></pre>
-<p data-ke-size="size16">이제 같은 위치에 notice.spec.js를 만드세요. 오류를 수집하는 줄을 클릭보다 앞에 둡니다. 순서를 반대로 쓰면 클릭하는 바로 그 순간에 발생하는 오류를 놓칠 수 있어요.</p>
-<pre class="digest-code-block language-javascript"><code>const { test, expect } = require('@playwright/test');
-const { readFileSync } = require('node:fs');
-test('공지를 열어 검토 시간 확인', async ({ page }) =&gt; {
+<p data-ke-size="size16">이어서 <code>notice.spec.js</code>를 만듭니다. 앞에서 적은 두 문장이 코드 안에 그대로 들어 있어요.</p>
+<pre class="digest-code-block language-javascript"><code>const { test, expect } =
+  require('@playwright/test');
+const { readFileSync } =
+  require('node:fs');
+test('공지를 열어 시간 확인', async ({ page }) =&gt; {
   const errors = [];
-  page.on('pageerror', e =&gt; errors.push(e.message));
-  await page.setContent(readFileSync('index.html', 'utf8'));
+  page.on('pageerror',
+    e =&gt; errors.push(e.message));
+  await page.setContent(
+    readFileSync('index.html', 'utf8'));
   const notice = page.locator('#notice');
-  await expect(notice).toHaveText('아직 공지를 열지 않았습니다.');
-  await page.getByRole('button', { name: '공지 열기', exact: true }).click();
+  await expect(notice).toHaveText(
+    '아직 공지를 열지 않았습니다.');
+  await page.getByRole('button',
+    { name: '공지 열기', exact: true }).click();
   await expect(notice).toHaveText(
     '공지: 금요일 16시에 문서 검토를 시작합니다.',
     { timeout: 2000 }
   ).catch(e =&gt; { console.log(errors); throw e; });
   expect(errors).toEqual([]);
 });</code></pre>
-<pre class="digest-code-block language-bash"><code>npx playwright test notice.spec.js --workers=1</code></pre>
-<p data-ke-size="size16">여기서 한 번 실패해야 정상이에요. 받은 값에는 여전히 &lsquo;아직 공지를 열지 않았습니다.&rsquo;가 남아 있고 오류 목록에 함수 이름이 찍힙니다. 처음부터 통과했다면 저장해 둔 파일이 맞는지, 터미널과 편집기에서 연 폴더가 같은지 살펴보세요.</p>
-<p data-ke-size="size16">이제 index.html 맨 아래의 닫는 html 태그 바로 앞에 다음 부분만 끼워 넣습니다. 브라우저로 직접 확인하는 경우에는 파일을 저장한 뒤 열어 둔 페이지를 새로고침해야 합니다. 터미널에서는 방금 실행한 명령을 그대로 한 번 더 실행하세요.</p>
-<pre class="digest-code-block language-html xml"><code>&lt;script&gt;
+<p data-ke-size="size16">오류를 모으는 <code>page.on</code> 줄이 클릭보다 위에 있어야 합니다. 이 고장은 누르는 순간에 나는 것이라, 순서가 바뀌면 바로 그 오류를 놓쳐요.</p>
+<pre class="digest-code-block language-bash"><code>npx playwright test \
+  notice.spec.js --workers=1</code></pre>
+<p data-ke-size="size16">첫 실행은 실패해야 맞습니다. 바뀌지 않은 안내문과 함께 <code>showNotice</code> 오류가 찍히면 고장을 제대로 재현한 거예요. 여기서 통과해 버리면 다른 파일을 읽고 있을 가능성이 크니 폴더부터 확인합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">함수 하나를 넣고 같은 시험을 다시</h4>
+<p data-ke-size="size16">이제 <code>&lt;/html&gt;</code> 바로 앞에 빠졌던 함수를 넣고, 방금 그 명령을 똑같이 한 번 더 돌립니다.</p>
+<pre class="digest-code-block language-html"><code>&lt;script&gt;
   function showNotice() {
-    document.querySelector('#notice').textContent =
+    document.querySelector('#notice')
+      .textContent =
       '공지: 금요일 16시에 문서 검토를 시작합니다.';
   }
 &lt;/script&gt;</code></pre>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-25-automation/버튼-복구-실제-캡처.webp" alt="누락된 함수를 복구한 뒤 공지 문구가 표시된 실제 Playwright 캡처" width="1200" height="630" />
-<figcaption>수정 후 같은 버튼을 다시 누른 화면입니다. 이제 이 화면만 보고도 일정을 달력에 적을 수 있어요.</figcaption>
+<figcaption>같은 버튼을 다시 누른 화면입니다. 이제는 이것만 보고도 달력에 적을 수 있어요.</figcaption>
 </figure>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="두 번의 실행에서 확인한 차이">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>두 번의 실행에서 확인한 차이</caption>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="함수를 넣기 전과 후">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>함수를 넣기 전과 후</caption>
 <thead>
 <tr>
-<th scope="col">확인 위치</th>
-<th scope="col">함수 추가 전 &rarr; 추가 후</th>
+<th style="white-space: nowrap !important;" scope="col">확인한 것</th>
+<th style="white-space: nowrap !important;" scope="col">넣기 전</th>
+<th style="white-space: nowrap !important;" scope="col">넣은 뒤</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>클릭 전 안내문</td>
-<td>두 번 모두 아직 열지 않은 상태</td>
+<td style="white-space: nowrap !important;">누르기 전 문장</td>
+<td style="white-space: nowrap !important;">아직 안 열림</td>
+<td style="white-space: nowrap !important;">아직 안 열림</td>
 </tr>
 <tr>
-<td>클릭 후 안내문</td>
-<td>처음 문구 그대로 &rarr; 금요일 16시 공지</td>
+<td style="white-space: nowrap !important;">누른 뒤 문장</td>
+<td style="white-space: nowrap !important;">그대로</td>
+<td style="white-space: nowrap !important;">금요일 16시</td>
 </tr>
 <tr>
-<td>브라우저 예외</td>
-<td>showNotice를 찾지 못함 &rarr; 수집된 예외 없음</td>
-</tr>
-<tr>
-<td>테스트 결과</td>
-<td>1 failed &rarr; 1 passed</td>
+<td style="white-space: nowrap !important;">테스트</td>
+<td style="white-space: nowrap !important;">1 failed</td>
+<td style="white-space: nowrap !important;">1 passed</td>
 </tr>
 </tbody>
 </table>
 </div>
-<h4 class="digest-subheading" data-ke-size="size20">테스트가 통과해도 Git에서 한 번 더 보는 이유</h4>
-<p data-ke-size="size16">가령 AI가 안내문만 잘 고치고 그 아래에 있던 신청 링크를 지웠다면 어떨까요? 방금 만든 테스트에는 신청 링크가 한 번도 등장하지 않습니다. 그래서 테스트는 통과해요. 처음에 원본을 남겼다면 아래 세 명령으로 수정한 줄과 새로 생긴 파일을 구분해 볼 수 있습니다.</p>
+<p data-ke-size="size16">한 번 실패했던 시험이 같은 조건에서 통과했으니, 이 테스트는 이 고장을 알아볼 줄 안다고 믿어도 됩니다. 처음부터 초록불만 본 테스트에는 그런 믿음을 주기 어려워요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">테스트가 통과해도 바뀐 줄은 읽어 봅니다</h4>
+<p data-ke-size="size16">AI가 공지를 고치면서 그 아래 있던 신청 링크를 지웠다면 어떻게 될까요? 우리 테스트에는 신청 링크 이야기가 없으니 그대로 통과합니다. 테스트는 물어본 것에만 답하거든요. 물어보지 않은 변화는 <a href="https://git-scm.com/docs/git-diff" target="_blank" rel="noopener">git diff</a>로 봐야 보입니다.</p>
 <pre class="digest-code-block language-bash"><code>git status --short
-git diff -- index.html
-git diff --check</code></pre>
-<p data-ke-size="size16">status에서 index.html 옆에 M이 보이고 npm을 설치하면서 생긴 파일이 따로 보일 겁니다. diff에서는 방금 추가한 script 부분이 보이는지 확인하세요. 이미 git add를 했다면 일반 diff에 나오지 않으니 git diff --cached -- index.html로 살펴보세요.</p>
-<p data-ke-size="size16">마지막 명령은 공백 오류나 충돌 표시가 남았는지 확인하는 용도예요. 아무것도 출력되지 않아도 회의 시간이 정확한지는 알 수 없습니다. 거꾸로 버튼이 잘 눌려도 작업과 무관한 파일이 섞인 건 알 수 없죠. 저는 그래서 두 결과를 나란히 놓고 봅니다.</p>
+git diff -- index.html</code></pre>
+<p data-ke-size="size16">바뀐 부분이 방금 넣은 <code>script</code> 몇 줄뿐이면 됩니다. 이미 <code>git add</code>를 했다면 아무것도 안 나올 수 있는데, 그때는 <code>git diff --cached</code>로 봅니다. 앞에서 원본을 커밋해 두지 않았어도 견줄 것이 없으니 아무것도 나오지 않아요.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-25-automation/버튼-오류-복구-흐름.webp" alt="버튼 클릭과 오류 로그, 작은 복구를 연결한 한국어 설명 도식" width="1200" height="630" />
-<figcaption>처음 오류를 확인한 지점부터 수정 범위와 재실행 결과를 대조하기까지의 순서입니다.</figcaption>
+<figcaption>고장을 확인하고, 고치고, 같은 시험을 다시 치르고, 바뀐 줄을 읽는 순서예요.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">내 페이지에서 결과가 다를 때</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>버튼을 못 찾는다면 화면에 보이는 이름과 테스트의 &lsquo;공지 열기&rsquo;가 같은지 확인하세요.</li>
-<li>오류가 없는데 시간이 안 보이면 #notice가 실제로 변경되는 요소인지 살펴보세요.</li>
-<li>로컬 파일만 통과하면 배포 미리보기 주소에서 외부 스크립트 경로와 로드 오류도 확인하세요.</li>
-</ul>
-<p data-ke-size="size16">실제 페이지에서 파일 경로가 중요하다면 setContent를 미리보기 주소로 이동하는 page.goto 호출로 바꿉니다. 이 예제의 2초는 즉시 바뀌는 문구를 연습할 때 기다릴 시간이에요. 서버 응답을 기다리는 서비스에 그 숫자를 그대로 적용하면 느린 날에는 정상 동작도 실패로 기록할 수 있습니다.</p>
-<p data-ke-size="size16">마지막으로 실험 범위를 기억해 두세요. 여기서는 정적 HTML 한 장과 클릭 한 번을 확인했습니다. 로그인한 사람마다 보이는 공지가 다르거나 버튼이 진짜 메일을 보내는 경우라면 발송을 막아 둔 테스트 환경에서 수신 대상과 권한도 따로 확인해야 합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">내 페이지에 옮겨 쓸 때</h4>
+<p data-ke-size="size16">이 예제는 파일 내용을 브라우저에 바로 넣었습니다. 파일이 여러 개인 실제 페이지라면 <code>setContent</code> 대신 <code>page.goto</code>로 미리보기 주소를 열어야, 배포한 뒤에만 나는 경로 오류까지 잡을 수 있어요.</p>
+<p data-ke-size="size16">기다리는 시간 2초도 그대로 옮기지 마세요. 글자만 바꾸는 예제라 넉넉했던 것이고, 서버에 다녀오는 버튼이라면 느린 날 멀쩡한 버튼이 불합격할 수 있습니다. 눌렀을 때 진짜 메일이 나가거나 결제가 되는 버튼이라면 발송을 막아 둔 시험 환경에서만 돌려야 하고요.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">동료가 궁금했던 건 버튼이 생겼는지가 아니라 회의 시간이었어요. 다음에 AI에게 수정을 맡길 때는 &ldquo;공지를 열면 금요일 16시가 보인다&rdquo;까지 적어 두세요. 그 한 줄을 그대로 테스트에 옮기면 버튼만 남고 내용이 비었을 때도 알아챌 수 있습니다. 방금 고친 예제에서 16시를 17시로 바꿔 보세요. 함수가 있어도 시험이 실패하는 이유가 눈에 들어옵니다.</p>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
@@ -141,12 +141,17 @@ git diff --check</code></pre>
 <li><a href="https://playwright.dev/docs/api/class-page#page-event-page-error" target="_blank" rel="noopener">Playwright &middot; pageerror</a><span>공식</span></li>
 </ul>
 </section>
+</div>
+</section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/135"><b>Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록</b><span>클릭하기도 전에 멈췄다면 버튼 이름을 어떻게 찾는지부터 따라 해 보세요.</span></a></li>
-<li><a href="https://won0322.tistory.com/228"><b>AI 코딩 에이전트 검증: &lsquo;테스트 통과&rsquo; 뒤 완료를 가르는 기준</b><span>수정 범위가 여러 파일이라면 에이전트가 보고한 테스트 결과와 완료 조건을 대조해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/135"><b>Playwright로 반복 점검 등록 자동화하기: 버튼 이름 오류를 실제 실행으로 고친 기록</b><span>테스트가 버튼을 아예 못 찾고 멈춘다면, 이름을 어떻게 찾는지부터 다룬 이 글이 맞습니다.</span></a></li>
+<li><a href="https://won0322.tistory.com/228"><b>AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준</b><span>고친 파일이 여러 개로 늘어나면 어디까지 확인해야 끝났다고 할 수 있는지 이어집니다.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">동료가 궁금했던 것은 회의 시간이었습니다. 다음에 AI에게 버튼을 부탁할 때 “누르면 금요일 16시가 보인다”까지 적어 두면, 그 한 줄이 부탁이자 합격 기준이 됩니다. 방금 만든 예제에서 16시를 17시로 바꾸고 테스트를 돌려 보면, 함수가 멀쩡해도 시험이 떨어지는 이유를 바로 볼 수 있어요.</p>
 </section>
 </article>

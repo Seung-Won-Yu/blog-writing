@@ -1,110 +1,82 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">화면 일부를 Next.js App Router로 옮겼더니, 손대지 않은 기존 페이지끼리 이동할 때 404가 났다. 토스뱅크가 전환 과정에서 겪고 기술 블로그에 공개한 일이다. 옮기지도 않은 주소가 왜 깨졌을까? Pages와 App Router를 함께 쓸 때는 두 화면 사이를 오가는 길도 시험해야 한다.</p>
+<p class="digest-lead" data-ke-size="size16">새로 옮긴 화면이 잘 뜨는지보다, 손대지 않은 화면이 예전처럼 움직이는지를 먼저 봐야 합니다. App Router로 옮길지 말지는 주소 이동, 실제 기기에서 처음 보이는 시간, 서버와 브라우저의 경계, 운영 기록 네 가지로 가를 수 있어요.</p>
+<p class="digest-bridge" data-ke-size="size16">Next.js로 만든 사내 안내 사이트가 있고, 주소는 모두 <code>/docs</code>로 시작한다고 해 볼게요. 화면 스무 개 가운데 공지 목록 하나만 새 방식인 App Router로 옮겼습니다. 새 화면은 잘 떠요. 그런데 건드리지도 않은 예전 화면에서 예전 화면으로 넘어가는 링크가 404를 띄웁니다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-14/Next-js-App-Router-경로중복-대표.webp" alt="Pages Router와 App Router를 섞는 동안 basePath와 경로 패턴이 기존 운영을 깨뜨릴 수 있다 종이 경로 표찰에 접두부가 두 번 붙어 404 문 앞에서 멈춰 있다." width="1200" height="630" /></figure>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">개발 가이드</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>App Router로 일부 화면만 옮겨도 기존 Pages 화면의 주소 이동이 깨질 수 있다.</li>
-<li>경로, 실기기 첫 표시, 서버 경계, 운영 로그 네 조건을 작은 화면에서 함께 시험한다.</li>
-<li>토스뱅크의 실패와 수치는 특정 구성의 사례이므로 서비스별로 다시 재야 한다.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">먼저 알아둘 말</h3>
-<div>Pages RouterNext.js에서 pages 폴더의 파일로 주소와 화면을 연결하는 기존 방식.</div>
-<div>App Routerapp 폴더에서 화면과 공통 배치, 서버 컴포넌트를 구성하는 새 라우팅 방식.</div>
-<div>basePath서비스 주소 앞에 자동으로 붙는 공통 경로 접두부.</div>
-<div>웹뷰모바일 앱 안에서 웹페이지를 표시하는 브라우저 영역.</div>
-</div>
-</section>
+<h2 class="digest-news-heading" data-ke-size="size26">옮기지도 않은 화면이 왜 깨졌을까</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-source" data-ke-size="size16">실전 가이드 &middot; 토스뱅크 기술 블로그 &middot; 2026. 9. 9</p>
-<h3 data-ke-size="size23">App Router 전환 기준: Pages Router를 유지할지 가르는 4가지 조건</h3>
-<p class="digest-blurb" data-ke-size="size16">토스뱅크의 점진 전환 실패 조건을 출발점으로 Next.js 공식 문서와 비교해 경로&middot;화면&middot;서버 경계&middot;로그 네 항목의 전환 판단표를 만들었다.</p>
+<p class="digest-source" data-ke-size="size16">토스뱅크 기술 블로그의 전환 사례와 Next.js 공식 문서를 비교해 정리했습니다.</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">기존 화면이 먼저 깨지는지 작은 경로부터 본다</h4>
-<p data-ke-size="size16">App Router를 일부 화면에만 적용하면 기존 Pages 화면은 그대로일 것 같지만, 두 라우터가 공존하는 동안의 이동도 시험해야 한다. 토스뱅크 사례에서는 <code>basePath</code>가 있는 서비스에서 Pages 화면끼리 이동하던 주소에 접두부가 두 번 붙어 404가 났다. 이 현상은 모든 Next.js 앱의 결함이라는 뜻이 아니라, 그 팀이 사용한 경로 구성에서 확인된 실패다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>현재 Next.js 버전과 <code>basePath</code>, 동적 경로를 기록하고 대표 Pages 화면 하나를 고른다.</li>
-<li>Pages&rarr;Pages, Pages&rarr;App, App&rarr;Pages 이동을 각각 직접 주소 입력&middot;링크 클릭&middot;뒤로 가기로 나눠 확인한다.</li>
-<li>첫 화면 표시와 레이아웃 이동을 실제 사용자 브라우저&middot;웹뷰에서 비교한다.</li>
-<li>서버 전용 코드와 경로별 로깅이 기존과 같은 의미로 동작하는지 확인한다.</li>
-</ul>
-<p data-ke-size="size16">최소 재현 경로를 먼저 만들면 새 기능의 장점과 기존 운영의 손실을 같은 범위에서 비교할 수 있다. 토스뱅크는 App Router의 동적 경로가 기존 주소 앞부분과 겹치는 조건에서 중복 접두부를 추적했다. 우리 서비스는 라우트 표가 다르므로 해당 조건을 그대로 일반화하면 안 된다.</p>
+<p data-ke-size="size16">Next.js에는 주소와 화면을 잇는 방법이 두 가지 있습니다. <code>pages</code> 폴더에 파일을 두면 그대로 주소가 되는 예전 방식이 Pages Router이고, <code>app</code> 폴더에서 화면과 공통 배치를 함께 짜는 새 방식이 App Router예요. 둘을 한 프로젝트에 같이 둘 수 있어서, 화면을 하나씩 옮기는 것이 공식 문서도 안내하는 길입니다.</p>
+<p data-ke-size="size16">같이 둘 수 있다는 말과, 같이 두어도 아무 일이 없다는 말은 다릅니다. <a href="https://toss.tech/article/52999" target="_blank" rel="noopener">토스뱅크가 공개한 전환 기록</a>에 바로 그 일이 나와요. 일부 화면만 옮겼는데, 옮기지 않은 화면끼리 이동할 때 주소 앞부분이 두 번 붙어 404가 났습니다.</p>
+<p data-ke-size="size16">우리 안내 사이트로 바꿔 보면 이런 모양입니다. 원래는 <code>/docs/guide</code>로 가야 할 링크가 <code>/docs/docs/guide</code>로 갔다는 거예요. <code>/docs</code>처럼 모든 주소 앞에 자동으로 붙는 부분을 basePath라고 하는데, 이 값이 있는 서비스에서, 새로 만든 화면의 동적 경로(<code>[id]</code>처럼 값이 바뀌는 주소)가 기존 주소의 앞부분과 겹쳤을 때 생긴 일이었습니다.</p>
+<p data-ke-size="size16">모든 Next.js 서비스가 이렇게 되는 것은 아니에요. 그 팀의 주소 구성에서 확인된 문제입니다. 다만 새 화면만 시험했다면 끝까지 몰랐을 종류의 문제라는 점은 어느 서비스나 같습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">첫째, 세 방향으로 오가 봅니다</h4>
+<p data-ke-size="size16">그래서 공지 목록을 옮긴 날 해 볼 일은 공지 목록을 열어 보는 것이 아니라 오가 보는 것입니다. 예전 화면에서 예전 화면으로, 예전 화면에서 새 화면으로, 새 화면에서 예전 화면으로 세 방향이에요.</p>
+<p data-ke-size="size16">방법도 섞어야 합니다. 링크를 누를 때는 멀쩡한데 주소를 직접 치고 들어가면 깨지기도 하고, 뒤로 가기에서만 어긋나기도 하니까요. 화면이 떴는지만 보지 말고 주소창에 <code>/docs</code>가 한 번만 있는지도 같이 봅니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-14/Next-js-App-Router-전환진단-흐름.webp" alt="Next.js App Router 전환 전에 경로 이동, 화면 표시, 서버 경계, 로깅을 순서대로 확인하는 흐름" width="1200" height="630" />
-<figcaption>Next.js App Router 전환은 경로 이동, 화면 표시, 서버 경계, 로깅을 한 화면에서 차례로 검증한다. 404나 웹뷰 지연은 해당 조건에서만 분기로 확인한다.</figcaption>
+<figcaption>네 가지를 한 화면에서 차례로 보고, 어긋난 자리가 나오면 거기서 멈춥니다.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">두 라우터의 공존은 이동 방식까지 보장하지 않는다</h4>
-<p data-ke-size="size16">Next.js 공식 가이드는 <code>pages</code>와 <code>app</code> 디렉터리를 동시에 두고 페이지별로 옮기는 방식을 지원한다. 동시에 두 라우터 사이를 이동할 때는 hard navigation이 일어나고 자동 링크 미리 가져오기도 이어지지 않는다고 설명한다. 공존 지원과 기존 탐색 경험의 동일성은 다른 약속이다.</p>
-<p data-ke-size="size16"><code>basePath</code>는 링크에 자동 적용된다. 따라서 호출 코드가 이미 접두부를 붙이는지, 라우터 전환 과정에서 다시 붙는지 실제 생성 URL을 봐야 한다. 예를 들어 <code>/docs</code>가 설정된 앱에서 <code>router.push("/guide")</code>의 기대 주소는 <code>/docs/guide</code>다. <code>/docs/docs/guide</code>나 404가 보이면 링크 작성과 라우터 혼용 조건을 분리해 재현한다.</p>
-<p data-ke-size="size16">기존 Pages의 <code>router.pathname</code>은 <code>/post/[id]</code> 같은 패턴을 제공했지만, App의 <code>usePathname()</code>은 <code>/post/42</code> 같은 현재 주소를 반환한다. 화면별 집계가 패턴에 의존한다면, 단순 함수 교체로 로그 의미를 보존할 수 없다. 새 패턴 매핑을 만들거나 분석 기준을 바꾸는 비용도 전환 비용에 넣어야 한다.</p>
+<p data-ke-size="size16">하나 더 알아 둘 것이 있어요. <a href="https://nextjs.org/docs/pages/guides/migrating/app-router-migration" target="_blank" rel="noopener">Next.js 안내</a>에 따르면 두 방식 사이를 넘어갈 때는 페이지를 통째로 새로 불러옵니다. 같은 방식 안에서 움직일 때처럼 부드럽게 바뀌지 않고, 링크를 미리 받아 두는 기능도 이어지지 않아요. 고장은 아니지만 사용자는 “여기만 느리네”라고 느낄 수 있습니다. 자주 오가는 두 화면이라면 같이 옮기는 편이 낫겠죠.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-14/Next-js-Pages-App-전환보류-경계.webp" alt="Next.js App Router와 Pages Router 혼용에서 기존 경로가 정상 이동하면 확장하고 basePath 중복이면 보류하는 분기" width="1200" height="630" />
-<figcaption>Next.js App Router와 Pages Router 혼용에서는 기존 이동이 정상일 때만 다음 화면을 옮기고, basePath 중복이면 전환을 보류한다. 토스뱅크 사례는 이 중 경로 중복 분기를 보여 준다.</figcaption>
+<figcaption>기존 이동이 멀쩡할 때만 다음 화면으로 넘어가고, 주소가 겹치면 거기서 멈추는 갈림길이에요.</figcaption>
 </figure>
-<p data-ke-size="size16">공식 문서에는 Pages와 App의 혼용, 라우팅 훅 변경, 라우터 간 이동의 제약이 각각 적혀 있다. 토스뱅크의 중복 <code>basePath</code>는 별도 실서비스 사례다. 둘을 혼동해 공식 문서가 같은 버그를 보증한다고 읽어서는 안 된다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">빠른 첫 화면은 사용자 환경에서 다시 재야 한다</h4>
-<p data-ke-size="size16">App Router는 컴포넌트별 데이터 가져오기와 <code>Suspense</code>로 준비된 영역부터 보이는 구성을 허용한다. 다만 빠르게 전송된 HTML이 빨리 그려지는지는 브라우저 엔진과 화면 배치에 달렸다. 한 줄로 쌓인 모바일 화면에서는 위쪽 스켈레톤이 실제 콘텐츠로 바뀌며 아래 내용을 밀 수도 있다.</p>
-<p data-ke-size="size16">토스뱅크가 공개한 세 구역 지연 실험에서 첫 콘텐츠 표시 시점은 Chromium 64ms, WebKit 5,065ms였다. 눈에 보이지 않는 SVG로 WebKit 표시를 앞당긴 경우 103ms였지만, 이는 그 웹뷰와 테스트 구성의 측정이지 일반적인 WebKit 성능 수치가 아니다. 그 팀은 스켈레톤 높이를 맞춰 레이아웃 이동값을 0.138에서 0.036으로 줄였다고 보고했다.</p>
-<p data-ke-size="size16">우리 앱에서 같은 숫자를 기대하는 대신, 현재 Pages 화면과 App 시험 화면을 같은 데이터&middot;기기&middot;네트워크에서 비교해야 한다. 첫 표시 시점뿐 아니라 콘텐츠가 바뀔 때의 흔들림, 뒤로 가기, 오류 후 복귀까지 기록한다. 테스트 환경에서만 빠르고 실제 웹뷰에서 느리면 전환의 이득이 뒤집힐 수 있다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">서버 컴포넌트가 줄여 준 코드와 새 경계를 함께 센다</h4>
-<p data-ke-size="size16">App Router에서는 서버 컴포넌트가 기본이며, 서버에서 필요한 코드를 브라우저 묶음에 보내지 않을 수 있다. 반면 클릭&middot;입력&middot;앱 브리지처럼 브라우저에서 실행할 동작은 클라이언트 컴포넌트 경계를 분명히 해야 한다. 서버 전용 <code>headers()</code>를 클라이언트 코드와 한 파일에서 조건문으로만 나누는 설계는 성립하지 않는다.</p>
-<p data-ke-size="size16">토스뱅크는 서버와 클라이언트용 HTTP 구현을 패키지의 조건부 export로 분리해 호출부를 간단히 했다. 이는 그 팀의 해결책이지 App Router 전환에 필수인 공식 설정은 아니다. 비슷한 공통 패키지가 있다면 먼저 서버 실행 시 앱 브리지 호출이 조용히 빠지지 않는지, 사용자별 캐시 키에 사용자 구분이 들어가는지 확인한다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="기대 이득과 기존 동작의 손실을 같은 시험에서 보는 기준">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>기대 이득과 기존 동작의 손실을 같은 시험에서 보는 기준</caption>
+<h4 class="digest-subheading" data-ke-size="size20">둘째, 진짜 손에 들고 재 봅니다</h4>
+<p data-ke-size="size16">App Router로 옮기는 이유 가운데 하나는 속도입니다. 데이터가 준비된 구역부터 먼저 보여 줄 수 있거든요. 그런데 서버가 빨리 보낸 것과 화면에 빨리 그려지는 것은 또 다른 이야기입니다.</p>
+<p data-ke-size="size16">토스뱅크의 실험이 이 차이를 잘 보여 줍니다. 세 구역이 차례로 늦게 도착하는 시험 화면을 만들었더니, 첫 내용이 보이기까지 크로미움에서는 0.064초, 아이폰 쪽 브라우저 엔진인 WebKit에서는 5초가 넘게 걸렸어요. 이 시험 화면만 놓고 보면, 개발자의 컴퓨터에서는 번쩍 뜨는데 앱 안에서는 흰 화면이 5초 이어지는 셈입니다. 그 팀은 눈에 보이지 않는 그림을 하나 넣어 0.1초 정도로 앞당겼습니다.</p>
+<p data-ke-size="size16">이 숫자는 그 앱과 그 시험 화면의 것이라 우리 사이트에 그대로 옮길 수는 없습니다. 옮길 것은 재는 방법이에요. 같은 공지 목록을 예전 방식과 새 방식으로 각각 띄워 놓고, 직원들이 실제로 쓰는 휴대폰에서 처음 글자가 보일 때까지를 견줍니다.</p>
+<p data-ke-size="size16">보이고 난 다음도 봐야 해요. 회색 자리표시가 진짜 내용으로 바뀌면서 아래 글이 밀려 내려가면, 누르려던 공지 대신 엉뚱한 것을 누르게 됩니다. 토스뱅크는 자리표시의 높이를 실제 내용과 맞춰 이 흔들림을 0.138에서 0.036으로 줄였다고 적었습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">셋째, 어디서 실행되는 코드인지 따집니다</h4>
+<p data-ke-size="size16">App Router의 화면은 따로 말하지 않으면 서버에서 만들어집니다. 덕분에 브라우저로 보내는 코드를 줄일 수 있지만, 클릭이나 입력처럼 브라우저에서만 되는 일은 “이건 브라우저 몫”이라고 표시해 줘야 해요.</p>
+<p data-ke-size="size16">문제는 양쪽에서 함께 쓰던 코드입니다. 휴대폰 앱에 말을 거는 기능이 공통 모듈에 들어 있었다면, 서버에서 실행될 때는 말을 걸 앱이 없습니다. 오류라도 나면 다행인데 조용히 건너뛰면 한참 뒤에야 알게 되죠. 사용자마다 다른 내용을 서버가 저장해 두고 돌려 쓴다면, 저장할 때 누구 것인지 구분이 들어가는지도 살펴야 합니다. 김 대리에게 보일 내용이 이 과장에게 가면 안 되니까요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">넷째, 어제와 같은 단위로 기록되는지 봅니다</h4>
+<p data-ke-size="size16">가장 늦게 들키는 것이 기록입니다. 예전 방식에서는 화면 이름을 <code>/post/[id]</code>처럼 틀로 알려 줬어요. 글이 천 개여도 한 화면으로 세어집니다. 그런데 <a href="https://nextjs.org/docs/app/api-reference/functions/use-pathname" target="_blank" rel="noopener">새 방식의 함수</a>는 <code>/post/42</code>처럼 지금 열린 주소를 그대로 돌려줍니다.</p>
+<p data-ke-size="size16">함수 이름만 바꿔 끼우면 코드는 잘 돌아갑니다. 화면별 통계나 알림이 이 틀에 기대고 있었다면, 글 상세 화면 하나가 천 줄로 쪼개지고 오류 알림이 울리지 않을 수도 있어요. 옮기는 비용에는 이 틀을 다시 만들어 주는 일까지 넣어야 합니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="다음 화면으로 넘어가도 되는 때">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>다음 화면으로 넘어가도 되는 때</caption>
 <thead>
 <tr>
-<th scope="col">검증 항목</th>
-<th scope="col">기대 이득</th>
-<th scope="col">실패 신호</th>
-<th scope="col">판정</th>
+<th style="white-space: nowrap !important;" scope="col">볼 것</th>
+<th style="white-space: nowrap !important;" scope="col">괜찮은 상태</th>
+<th style="white-space: nowrap !important;" scope="col">멈출 신호</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>경로 이동</td>
-<td>화면별 점진 전환</td>
-<td>중복 basePath&middot;404&middot;뒤로 가기 오류</td>
-<td>기존 이동이 깨지면 보류</td>
+<td style="white-space: nowrap !important;">주소 이동</td>
+<td>세 방향 모두 정상</td>
+<td>주소가 두 번, 404</td>
 </tr>
 <tr>
-<td>화면 표시</td>
-<td>부분 렌더링&middot;빠른 첫 표시</td>
-<td>웹뷰 첫 표시 지연&middot;화면 흔들림</td>
-<td>실기기 측정 후 판단</td>
+<td style="white-space: nowrap !important;">첫 화면</td>
+<td>실기기에서 비슷하거나 빠름</td>
+<td style="white-space: nowrap !important;">흰 화면, 밀림</td>
 </tr>
 <tr>
-<td>서버 경계</td>
-<td>브라우저 코드 감소&middot;데이터 코드 정리</td>
-<td>앱 브리지 누락&middot;사용자별 캐시 혼선</td>
-<td>핵심 기능 시험 후 판단</td>
+<td style="white-space: nowrap !important;">서버·브라우저</td>
+<td style="white-space: nowrap !important;">기능이 그대로</td>
+<td style="white-space: nowrap !important;">앱 연결 누락</td>
 </tr>
 <tr>
-<td>운영 로깅</td>
-<td>새 라우터 기능 활용</td>
-<td>경로 패턴 집계&middot;이벤트 의미 변화</td>
-<td>대체 로그 확인 후 판단</td>
+<td style="white-space: nowrap !important;">기록</td>
+<td>어제와 같은 단위</td>
+<td>화면별 집계 깨짐</td>
 </tr>
 </tbody>
 </table>
 </div>
-<h4 class="digest-subheading" data-ke-size="size20">어떤 조건이면 옮기고, 언제 멈출까</h4>
-<p data-ke-size="size16">새 화면 하나에서 서버 데이터 코드가 실제로 줄고, 핵심 사용자 경로가 모두 정상이며, 실기기 표시와 운영 로그가 기준을 지키면 다음 화면을 옮길 수 있다. 반대로 <code>basePath</code>가 중복되거나 패턴별 장애 집계가 사라졌다면 새 화면을 더 넓히기 전에 그 경계를 고쳐야 한다.</p>
-<p data-ke-size="size16">Pages Router는 현재 Next.js 문서에서 계속 지원된다고 명시된다. 공식 문서는 새 기능을 위해 App Router로의 전환을 권장하지만, 지원 중인 Pages Router를 쓰는 서비스가 모든 화면을 즉시 옮겨야 한다는 뜻은 아니다. 버전의 지원 상태와 실제 서비스의 전환 비용을 함께 본다.</p>
-<p data-ke-size="size16">되돌림은 &ldquo;모든 코드를 예전 방식으로 재작성&rdquo;만을 뜻하지 않는다. 시험 라우트를 Pages에 남겨 두고, 이동&middot;성능&middot;로그 기준이 통과한 화면만 App으로 넓히면 범위를 통제할 수 있다. 다만 두 라우터 공존 자체에서 문제가 나는 경로는 이 방식이 안전망이 되지 않으므로, 해당 경로를 먼저 격리하거나 전환을 보류한다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">결정의 끝은 새 구조가 아니라 정상 동작의 증거다</h4>
-<p data-ke-size="size16">서버 컴포넌트가 작동한다는 사실만으로 전환을 마쳤다고 볼 수 없다. 사용자가 기존 주소로 이동할 수 있고, 화면이 실제 기기에서 빠르게 보이며, 운영 로그가 같은 기준으로 남는지까지 묶어 확인한다. 이 네 항목을 충족하지 못하면 Pages Router 유지가 합리적인 선택일 수 있다.</p>
-<p data-ke-size="size16">시범 경로에서 네 신호를 한 번에 기록하면 다음 화면으로 넓힐 이유와 멈춰야 할 이유가 분명해진다. 기존 사용자가 주소를 잃지 않고, 첫 화면이 기준 안에 표시되며, 필요한 로그가 같은 단위로 남는지를 완료 조건으로 삼는다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">꼭 지금 옮겨야 하는 것도 아닙니다</h4>
+<p data-ke-size="size16">Pages Router는 <a href="https://nextjs.org/docs/pages" target="_blank" rel="noopener">공식 문서</a>에서 여전히 지원한다고 적고 있습니다. 새 기능 때문에 App Router를 권하기는 하지만, 잘 돌아가는 화면 스무 개를 서둘러 모두 옮기라는 뜻은 아니에요.</p>
+<p data-ke-size="size16">공지 목록 하나를 옮겨 봤더니 네 가지가 그대로였고 서버 쪽 코드도 눈에 띄게 줄었다면, 다음 화면으로 갈 이유가 생긴 것입니다. 하나라도 어긋나면 다음 화면으로 넓히지 말고 원인부터 찾습니다. 다만 두 방식을 함께 둔 것 자체가 원인이라면 화면 하나를 되돌려도 풀리지 않을 수 있으니, 그 주소를 따로 떼어 놓거나 전환을 미루는 편이 낫습니다. 이 글은 공개된 사례와 문서를 견줘 쓴 것이고, 직접 서비스를 옮겨 잰 결과는 아닙니다.</p>
 </div>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
@@ -122,10 +94,11 @@
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>전환 후 화면이 깨질 때 라우팅 오류와 오래된 브라우저 자산을 구분하는 다음 점검으로 이어진다.</span></a></li>
+<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>옮긴 뒤 어떤 사람에게만 화면이 깨져 보인다면, 주소가 아니라 예전에 받아 둔 파일 때문일 수 있어요.</span></a></li>
+<li><a href="https://won0322.tistory.com/235"><b>배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</b><span>이번에 찾은 어긋난 자리를 다음 화면을 옮길 때도 잊지 않게 남기는 방법입니다.</span></a></li>
 </ul>
 </section>
 <section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">첫 화면을 옮기고 나면 이전 목록에서 들어오고, 새 화면에서 나가고, 저장해 둔 주소로 곧장 접속해 보자. 사용자가 어디서 출발했는지에 따라 결과가 달라진다면 지금 더 급한 일은 다음 페이지를 옮기는 게 아니라 끊긴 길을 잇는 일이다. 작은 경로에서 네 신호를 기록하고, 기존 사용자가 주소를 잃지 않으며 화면과 로그가 기준을 지킬 때만 다음 화면으로 확장한다.</p>
+<p class="digest-closing-copy" data-ke-size="size16">처음의 안내 사이트로 돌아가면, 404가 난 링크는 새 화면이 아니라 두 방식을 함께 둔 틈에서 나왔습니다. 그러니 다음 화면을 옮기기 전에 할 일은 정해져 있어요. 예전 목록에서 들어와 보고, 새 화면에서 나가 보고, 즐겨찾기에 넣어 둔 주소로 바로 열어 보는 것입니다. 어디서 출발하느냐에 따라 결과가 달라진다면 아직 넘어갈 때가 아닙니다.</p>
 </section>
 </article>

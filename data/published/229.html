@@ -1,112 +1,75 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">두 전략이 같은 날 같은 현금을 쓰려고 한다. 먼저 주문한 쪽이 돈을 다 썼다면, 남은 전략의 수익률이 낮은 건 종목을 잘못 골랐기 때문일까?</p>
+<p class="digest-lead" data-ke-size="size16">투자하는 기간이 다른 전략을 한 계좌에서 겨루게 하면, 실력에 더해 누가 먼저 돈을 썼는지까지 함께 재게 됩니다. 그래서 제 앱은 개별주, ETF, 월간 전략에 각각 다른 모의계좌를 줬어요. 비용을 빼고 판정하는 규칙은 똑같이 쓰고, 돈과 기록만 나눈 것입니다.</p>
+<p class="digest-bridge" data-ke-size="size16">두 전략이 같은 날 같은 현금을 쓰려고 합니다. 먼저 주문한 쪽이 돈을 다 써 버려서 나머지는 거의 사지 못했다고 해 볼게요. 나중에 두 번째 전략의 수익률이 낮게 나왔다면, 종목을 잘못 골랐기 때문일까요?</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-12-project/전략-분리-대표.webp" alt="주식 전략 분리 장면에서 서로 다른 시계의 주식 전략을 한 계좌에 섞지 않고 독립된 세 장부로 분리한다. 엉킨 공용 시계와 나란히 놓인 세 전략 장부" width="1200" height="630" /></figure>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">모의투자부터 시작한 주식 앱 제작기 &middot; 4편</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>주식 전략 분리는 보유기간이 다른 개별주 스윙&middot;상장지수펀드 추세&middot;월간 전략을 한 모의계좌에 섞지 않는 문제였다.</li>
-<li>개별주 스윙&middot;상장지수펀드 추세&middot;월간 전략에 보유 시계와 전략별 모의계좌를 주는 설계를 채택했다.</li>
-<li>주식 전략 분리에 쓴 40거래일&middot;20거래일&middot;월 1회는 현재 앱의 운영 경계이며 미래 수익이나 전략의 우열을 뜻하지 않는다.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">먼저 알아둘 말</h3>
-<div>개별주펀드가 아니라 한 회사의 지분을 나타내는 주식 한 종목을 뜻한다.</div>
-<div>상장지수펀드여러 자산을 묶어 거래소에서 주식처럼 사고팔 수 있게 만든 펀드다.</div>
-<div>스윙하루 안에 끝내지 않고 며칠 이상 가격 흐름을 따라가는 매매 방식을 뜻한다.</div>
-<div>리밸런싱정해 둔 주기에 맞춰 보유 종목과 비중을 다시 맞추는 작업이다.</div>
-<div>모의계좌실제 주문 없이 정해진 체결 규칙과 자금 한도로 성과를 따로 기록하는 시험 장부다.</div>
-</div>
-</section>
-<h2 class="digest-news-heading" data-ke-size="size26">실제 구현과 확인 결과</h2>
-<section id="digest-news-1" class="digest-news-card digest-lead-story digest-project-story">
+<h2 class="digest-news-heading" data-ke-size="size26">같은 계좌가 오히려 불공정했던 이유</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
+<p class="digest-source" data-ke-size="size16">모의투자부터 시작한 주식 앱 제작기 · 4편 · 실제 주문 기능이 없는 앱의 구현 기록</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">같은 계좌가 오히려 불공정했던 이유</h4>
-<p data-ke-size="size16">지난 편에서 실험을 멈출 조건을 정했다. 그때만 해도 같은 계좌에서 같은 돈으로 겨루는 게 가장 공평하다고 생각했다.</p>
-<p data-ke-size="size16">하지만 전략마다 기다리는 시간이 달랐다. 며칠 이상 보유하는 개별주와 더 짧게 추세를 보는 펀드, 한 달에 한 번만 종목을 바꾸는 포트폴리오가 같은 현금을 다투면 기회 자체가 같지 않았다.</p>
-<p data-ke-size="size16">신호 주기와 자본을 묶는 시간이 다른 전략을 한 계좌에 넣으면 기회와 성과가 서로 섞이므로, 공통 규칙은 공유하되 시계와 장부는 분리해야 했다.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">개별주&middot;ETF&middot;월간 전략은 왜 같은 계좌에서 경쟁시키지 않고 따로 설계해야 할까?</blockquote>
-<h4 class="digest-subheading" data-ke-size="size20">세 전략이 보는 시간부터 달랐다</h4>
-<p data-ke-size="size16">첫 번째 전략은 유동성이 충분한 개별주에서 가격선의 정렬과 눌림을 본다. 현재 구현은 자리가 살아 있으면 최대 40거래일까지 기다리되 구조가 무너지면 먼저 끝낸다.</p>
-<p data-ke-size="size16">두 번째 전략은 상장지수펀드(ETF)의 추세가 새로 만들어진 순간을 본다. 이미 오래 이어진 정렬은 새 신호로 보지 않고 최대 보유 경계는 20거래일이다.</p>
-<p data-ke-size="size16">세 번째 전략은 하루의 진입 신호가 아니라 월간 포트폴리오다. 과거 여러 달의 흐름과 변동성을 함께 보고 월 1회 종목과 비중을 다시 맞추는 리밸런싱을 한다. 중간의 일중 청산 경로도 이 계좌를 건드리지 않는다.</p>
+<p data-ke-size="size16">지난 편에서 언제 실험을 멈출지 정할 때만 해도, 같은 계좌에서 같은 돈으로 겨루는 것이 가장 공평하다고 생각했습니다. 출발선이 같으니까요.</p>
+<p data-ke-size="size16">하지만 전략마다 기다리는 시간이 달랐습니다. 한쪽은 종목을 사면 두 달 가까이 들고 있을 수 있고, 다른 쪽은 한 달에 한 번만 움직여요. 먼저 산 전략이 돈을 묶어 두면 다른 전략은 좋은 자리가 와도 구경만 해야 합니다. 출발선은 같은데 한 사람이 트랙을 막고 서 있는 달리기였던 거죠.</p>
+<h4 class="digest-subheading" data-ke-size="size20">세 전략은 서로 다른 시계를 봅니다</h4>
+<p data-ke-size="size16">첫 번째는 개별주 전략입니다. 한 회사의 주가가 가지런히 오르다가 잠시 쉬어 갈 때를 봐요. 자리가 살아 있으면 최대 40거래일, 그러니까 두 달 가까이 기다리고, 모양이 무너지면 그 전에 끝냅니다.</p>
+<p data-ke-size="size16">두 번째는 ETF 전략이에요. ETF는 여러 자산을 묶어 주식처럼 거래하게 만든 펀드입니다. 여기서는 오르는 흐름이 막 시작된 순간만 봅니다. 이미 오래 올라온 것은 새 신호로 치지 않고, 길어도 20거래일이면 끝내요.</p>
+<p data-ke-size="size16">세 번째는 사고파는 순간을 노리는 전략이 아닙니다. 한 달에 한 번, 여러 종목의 지난 몇 달 흐름과 출렁임을 견줘 무엇을 얼마나 담을지 다시 맞춰요. 이렇게 정해진 때에 비중을 고치는 일을 리밸런싱이라고 합니다. 그사이에는 주가가 움직여도 건드리지 않고요.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-12-project/세-전략-보유-시계.webp" alt="개별주 스윙 40거래일, ETF 추세 20거래일, 월간 전략 월 1회로 나뉜 세 전략의 보유 시계" width="1200" height="630" />
-<figcaption>개별주 스윙은 40거래일, ETF 추세는 20거래일, 월간 전략은 월 1회라는 서로 다른 보유 시계를 구현한다. 비공개 코드는 노출하지 않고 테스트로 확인한 시간 경계만 다시 그렸다.</figcaption>
+<figcaption>개별주는 최대 40거래일, ETF는 최대 20거래일, 월간 전략은 한 달에 한 번. 세 전략의 시계가 이만큼 다릅니다.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">같은 추세라는 말이 같은 전략은 아니다</h4>
-<p data-ke-size="size16">세 전략은 모두 과거 가격을 참고하지만 질문이 다르다. 개별주 전략은 한 종목의 현재 구조와 되돌림을 보고, 펀드 전략은 자신의 추세가 막 생겼는지 본다. 월간 전략은 여러 종목의 상대적인 흐름과 흔들림을 함께 순위로 만든다.</p>
-<p data-ke-size="size16">Brock&middot;Lakonishok&middot;LeBaron은 이동평균 규칙을 오래된 지수 자료에서 시험했다. Jegadeesh&middot;Titman은 과거 3~12개월 성과를 이용한 상대강도 전략을 연구했다. Moskowitz&middot;Ooi&middot;Pedersen은 한 자산 자신의 1~12개월 흐름을 보는 시계열 모멘텀을 다뤘다.</p>
-<p data-ke-size="size16">이 연구들이 현재 앱의 40일&middot;20일&middot;월 1회를 정해 준 것은 아니다. 서로 다른 신호 정의와 지평이 존재한다는 배경일 뿐이다. 앱의 숫자는 내부 리플레이와 경계 테스트에서 따로 정했고 이번 회차에서는 그 결과를 우열표로 쓰지 않는다.</p>
+<p data-ke-size="size16">셋 다 과거 가격을 본다는 점은 같아서 비슷한 전략처럼 보입니다. 그런데 하나는 한 종목의 지금 모양을, 하나는 흐름이 막 바뀐 순간을, 하나는 여러 종목 사이의 순서를 묻고 있었어요. 같은 자료를 보고 서로 다른 질문을 하는 셈입니다.</p>
+<p data-ke-size="size16">참고한 연구들도 그랬습니다. <a href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x" target="_blank" rel="noopener">Jegadeesh와 Titman</a>은 여러 종목을 서로 견주는 방법을, <a href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank" rel="noopener">Moskowitz와 Ooi, Pedersen</a>은 한 자산이 걸어온 길만 보는 방법을 다뤄요. 다만 40일, 20일, 월 1회라는 숫자는 논문에 나온 것이 아니라 제 앱에서 과거 데이터를 돌려 보며 따로 정한 값입니다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">한 계좌에서 실제로 섞이는 세 가지</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>기회: 오래 보유한 전략이 현금을 묶으면 다른 전략은 자리가 와도 시험하지 못한다.</li>
-<li>위험: 한 전략의 열린 손실과 노출이 다른 전략의 배분 한도를 줄인다.</li>
-<li>성과: 같은 장부에 체결이 섞이면 어떤 규칙의 선택이 결과를 만들었는지 설명하기 어려워진다.</li>
-</ul>
-<p data-ke-size="size16">처음에는 한 계좌가 더 엄격한 경쟁이라고 생각했다. 예상 밖 결과는 반대였다. 보유 시계가 다르면 같은 계좌는 전략 실력뿐 아니라 먼저 자본을 차지한 순서까지 함께 재는 장치가 된다.</p>
-<p data-ke-size="size16">ETF는 여러 자산을 묶은 펀드이고 거래소에서 장중 시장가격으로 거래된다. Investor.gov도 펀드의 구조와 시장가격이 개별주와 같지 않으며, 좁은 분야의 ETF는 그 자체로 충분히 분산됐다고 볼 수 없다고 설명한다.</p>
-<p data-ke-size="size16">따라서 종목의 껍데기만 다르게 부르는 것으로는 부족했다. 고르는 대상, 신호가 생기는 순간, 자본을 쓰는 시간, 끝내는 조건까지 하나의 전략 책임으로 묶어야 했다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">공통층은 남기고 장부만 나눴다</h4>
-<p data-ke-size="size16">계좌를 분리했다고 모든 것을 복제하지는 않았다. 거래비용 계산, 손익비 관문, 보수적인 모의체결, 실제 주문 금지, 최소 표본과 통계 심사는 같은 공통층을 지난다.</p>
-<p data-ke-size="size16">달라지는 것은 자본과 기록의 소유자다. 각 전략은 독립된 모의계좌에서 현금, 보유, 손익을 끝까지 책임진다. 체결 결과에 붙은 전략 이름이 모르는 계좌를 가리키면 시스템은 추정하지 않고 거절한다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">한 계좌 안에서 뒤섞이는 것들</h4>
+<p data-ke-size="size16">돈만 섞이는 것이 아니었습니다. 처음의 예로 돌아가 보면, 두 번째 전략의 성적표가 나쁜 이유를 설명할 수 없다는 점이 더 큰 문제였어요.</p>
+<p data-ke-size="size16">현금을 빼앗겨 살 기회가 없었을 수도 있습니다. 다른 전략이 크게 물려 있어서, 계좌 전체의 위험 한도가 줄어드는 바람에 적게 샀을 수도 있고요. 아니면 정말로 종목을 잘못 골랐을 수도 있죠. 한 장부에 모두 적혀 있으면 이 셋이 똑같이 ‘낮은 수익률’로만 보입니다.</p>
+<p data-ke-size="size16">한 계좌가 더 엄격한 시험이라고 믿었는데, 따져 보니 반대였습니다. 전략의 실력에 누가 먼저 돈을 차지했는지까지 섞어서 재게 되는 구조였어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">나눈 것은 장부뿐입니다</h4>
+<p data-ke-size="size16">계좌를 나눈다고 모든 것을 세 벌씩 만들지는 않았습니다. 비용을 계산하는 방법, 모의로 체결하는 규칙, 30건 전에는 판정하지 않는다는 약속, 실제 주문을 막는 장치는 셋이 함께 씁니다. 잣대까지 따로 만들면 나중에 서로 견줄 수가 없으니까요.</p>
+<p data-ke-size="size16">대신 현금과 보유 종목, 손익은 전략마다 자기 계좌에서 끝까지 책임집니다. 체결 기록에 모르는 전략 이름이 적혀 있으면 앱은 비슷한 계좌를 찾아 넣지 않고 거절해요. 짐작해서 넣는 순간 장부를 나눈 의미가 사라집니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-12-project/전략별-계좌-분리.webp" alt="한 계좌에서 자본과 성과가 뒤섞이는 구조를 버리고 전략별 모의계좌로 나눠 같은 기준에서 비교하는 판정 지도" width="1200" height="630" />
-<figcaption>한 계좌에서 자본과 성과가 뒤섞이는 구조를 버리고 전략별 모의계좌로 나눠 같은 기준에서 비교하는 설계를 채택했다. 분리는 성과를 좋게 만드는 장치가 아니라 귀속을 선명하게 만드는 장치다.</figcaption>
+<figcaption>규칙은 함께 쓰고 돈과 기록만 나누면, 성적이 나쁠 때 어디를 봐야 할지 분명해져요.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">테스트가 확인한 것과 아직 모르는 것</h4>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="4편의 전략 분리 근거와 한계">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>4편의 전략 분리 근거와 한계</caption>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="전략마다 따로 재는 것">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>전략마다 따로 재는 것</caption>
 <thead>
 <tr>
-<th scope="col">전략</th>
-<th scope="col">확인한 시계</th>
-<th scope="col">계좌 목적</th>
-<th scope="col">아직 말할 수 없는 것</th>
+<th style="white-space: nowrap !important;" scope="col">전략</th>
+<th style="white-space: nowrap !important;" scope="col">들고 있는 기간</th>
+<th style="white-space: nowrap !important;" scope="col">아직 모르는 것</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>개별주 스윙</td>
-<td>최대 40거래일</td>
-<td>개별 종목의 구조 실험</td>
-<td>미래 수익</td>
+<td style="white-space: nowrap !important;">개별주</td>
+<td style="white-space: nowrap !important;">최대 40거래일</td>
+<td style="white-space: nowrap !important;">앞으로의 수익</td>
 </tr>
 <tr>
-<td>ETF 추세</td>
-<td>최대 20거래일</td>
-<td>펀드 추세 신호 실험</td>
-<td>개별주보다 우월한지</td>
+<td style="white-space: nowrap !important;">ETF</td>
+<td style="white-space: nowrap !important;">최대 20거래일</td>
+<td>개별주보다 나은지</td>
 </tr>
 <tr>
-<td>월간 전략</td>
-<td>월 1회 교체</td>
-<td>포트폴리오 비중 실험</td>
-<td>짧은 표본의 우열</td>
+<td style="white-space: nowrap !important;">월간</td>
+<td>한 달에 한 번 교체</td>
+<td>짧은 기간의 우열</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">이번 집중 테스트 99개는 두 일간 전략의 보유 경계, 월간 후보와 비중 계산, 전략별 계좌 라우팅, 공통 심사 연결을 확인했다. 테스트 통과는 설계가 코드에서 유지된다는 증거이지 수익성의 증거가 아니다.</p>
-<p data-ke-size="size16">현재 운영 기록도 느린 전략은 같은 거래 건수 기준으로 빨리 판정할 수 없다는 한계를 보여 준다. 특히 월간 전략은 관찰 기회 자체가 적다. 그래서 계좌를 나눈 뒤에도 짧은 기간의 숫자로 승자를 선언하지 않는다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">내 프로젝트에 옮길 분리 기준 세 줄</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>시계 기준: 신호 주기와 최대 대기 시간이 다르면 실행 상태를 나눈다.</li>
-<li>자본 기준: 한 규칙의 보유가 다른 규칙의 기회를 막으면 예산과 한도를 나눈다.</li>
-<li>귀속 기준: 결과를 어느 규칙의 선택으로 설명할지 불명확하면 장부를 나눈다.</li>
-</ul>
-<p data-ke-size="size16">판정은 채택이다. 개별주&middot;ETF&middot;월간 전략은 같은 비용&middot;체결&middot;심사 원칙을 쓰되 각자 보유 시계와 독립 모의계좌를 유지한다. 계좌 분리는 위험을 없애거나 수익을 보장하지 않지만 비교가 다른 전략의 자본 점유에 오염되는 일은 막는다.</p>
-<p data-ke-size="size16">세 전략의 장부를 따로 보려는 이유가 여기 있다. 주문이 없던 날, 신호가 없었는지 현금이 모자랐는지 아니면 아직 종목을 바꿀 날이 아니었는지부터 구분하고 싶었다.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">이 글은 실주문 경로가 없는 미국주식 모의투자 소프트웨어의 제작 기록이며 투자 자문이나 종목 추천이 아니다. 모의투자와 테스트 결과는 실제 투자 성과를 보장하지 않는다.</blockquote>
+<p data-ke-size="size16">보유 기간이 지켜지는지, 체결이 맞는 계좌로 가는지 테스트 99개로 확인했습니다. 지난 편과 마찬가지로 설계가 코드에서 지켜진다는 증거일 뿐, 수익이 난다는 증거는 아니에요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">나눠도 남는 문제</h4>
+<p data-ke-size="size16">장부를 나눠도 느린 전략의 한계는 그대로 남습니다. 한 달에 한 번 움직이는 전략은 거래가 좀처럼 쌓이지 않아요. 지난 편에서 정한 30건이라는 기준을 똑같이 대면 언제 판정할 수 있을지 까마득합니다.</p>
+<p data-ke-size="size16">그렇다고 월간 전략에만 기준을 낮춰 주면 성급하게 이겼다고 말하게 되겠죠. 지금은 짧은 기간의 숫자로 승자를 정하지 않는다는 데까지만 정해 뒀습니다. 계좌를 나눈 것은 성적을 올리려는 장치가 아니라, 성적이 나온 이유를 알아보려는 장치니까요.</p>
+<p data-ke-size="size16">이 글은 모의투자 소프트웨어를 만든 기록이며, 투자 자문이나 종목 추천이 아닙니다. 모의투자와 테스트 결과는 실제 투자 성과를 보장하지 않습니다.</p>
 </div>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
@@ -125,7 +88,11 @@
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/213"><b>좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유</b><span>후보를 모은 이유와 실주문 금지 경계를 소개한 1편에서 세 전략의 분리 설계로 이어진다.</span></a></li>
+<li><a href="https://won0322.tistory.com/223"><b>주식 앱 실패 기준: 수익률보다 먼저 정한 이유</b><span>30건 전에는 판정하지 않기로 한 이유와 비용을 빼는 방법은 앞 편에 있습니다.</span></a></li>
+<li><a href="https://won0322.tistory.com/213"><b>좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유</b><span>이 앱이 종목을 어떻게 모으는지 처음부터 보고 싶다면 1편부터 읽어 보세요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">이제 주문이 하나도 없던 날에도 이유를 물어볼 수 있습니다. 신호가 없었는지, 현금이 모자랐는지, 아니면 아직 종목을 바꿀 날이 아니었는지요. 여러 가지를 한꺼번에 시험하고 있다면, 누가 이겼는지 세기 전에 서로의 기회를 빼앗고 있지는 않은지부터 볼 만합니다.</p>
 </section>
 </article>

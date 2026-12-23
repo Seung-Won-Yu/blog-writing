@@ -1,132 +1,121 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">TypeScript 7의 타입 검사는 await를 빠뜨린 호출을 그대로 통과시켰어요. 방치한 Promise를 CI에서 잡으려면 ESLint의 no-floating-promises 규칙을 따로 돌려야 합니다.</p>
-<p class="digest-bridge" data-ke-size="size16">영수증 메일을 보내는 함수 앞에서 <code>await</code>를 지웠습니다. 발송이 끝나기 전에 주문 완료 화면이 뜰 수도 있는데 TypeScript 검사는 그대로 통과했어요.</p>
-<p class="digest-bridge" data-ke-size="size16">컴파일러를 바꾸고 나면 통과하던 코드가 여전히 통과하는지부터 보게 되죠. 이번에는 실패해야 하는 코드도 한 줄 만들어 봤습니다.</p>
+<p class="digest-lead" data-ke-size="size16">TypeScript 7로 바꿔도 await를 빠뜨린 호출은 타입 검사를 그대로 통과합니다. 이 실수를 병합 전에 잡으려면 ESLint의 no-floating-promises 규칙을 따로 돌려야 해요. 컴파일러가 빨라진 것과 이 검사가 살아 있는 것은 다른 이야기입니다.</p>
+<p class="digest-bridge" data-ke-size="size16">쇼핑몰에서 결제를 마치면 영수증 메일을 보내고 나서 ‘주문 완료’ 화면을 띄운다고 해 볼게요. 메일 보내는 줄에서 <code>await</code> 한 단어를 지웠더니, 메일이 아직 나가는 중인데 완료 화면이 먼저 뜰 수 있는 코드가 됐습니다. 그런데 새로 바꾼 TypeScript 7은 아무 말이 없었어요.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/TypeScript-7-ESLint-검토-표시.webp" alt="TypeScript 7 전환에서는 타입 검사와 ESLint가 찾는 결함을 따로 확인한다" width="1200" height="630" /></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">영수증을 보내기도 전에 일이 끝났다고 한다면</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">같은 파일을 TypeScript 7과 ESLint에 각각 넣었어요. 한쪽은 통과하고 다른 쪽은 문제를 짚어 냈습니다. 둘이 어떤 약속을 검사했는지부터 볼까요?</p>
+<p class="digest-source" data-ke-size="size16">TypeScript 7.0.2와 ESLint 10.17.0을 빈 폴더에 설치해 직접 돌린 결과</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">주문 완료와 메일 발송 사이에 있는 한 줄</h4>
-<p data-ke-size="size16">영수증 발송 요청이 끝나야 다음 화면으로 넘어가기로 했습니다. 호출하는 쪽에서는 <code>await finish()</code>까지 썼으니 기다렸다고 생각하겠죠. 그런데 finish 안에서 발송 함수만 호출하고 그 결과를 버리면 메일 요청이 아직 진행 중이어도 finish는 끝날 수 있어요.</p>
-<p data-ke-size="size16">sendReceipt가 Promise를 반환한다는 사실은 타입 검사기도 압니다. 그렇다고 그 결과를 기다려야 한다는 업무 약속까지 알고 있지는 않아요. 팀에서 이런 호출을 걸러내려고 켜 둔 타입 기반 린트 규칙이 @typescript-eslint/no-floating-promises입니다.</p>
-<p data-ke-size="size16">그래서 전환을 앞둔 팀이라면 두 검사를 따로 돌려 보길 권합니다. 실패한 쪽에 우리가 기대한 규칙 이름이 찍혔는지도 중요해요. 설정 파일을 못 읽어도 검사는 실패하니까요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>발송 요청을 기다리는 파일로 두 검사를 실행해요.</li>
-<li>같은 파일에서 await만 빼고 다시 검사해요.</li>
-<li>위반한 쪽에서 파일 이름과 규칙 ID, 종료 코드를 대조해요.</li>
-</ul>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 파일에서 남길 검사 기록">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>같은 파일에서 남길 검사 기록</caption>
+<p data-ke-size="size16">컴파일러를 새 버전으로 바꾼 날에는 보통 잘 돌던 코드가 여전히 잘 도는지부터 봅니다. 초록불이 켜지면 안심하고요. 그런데 이날 확인해야 할 것이 하나 더 있습니다. 걸려야 할 코드가 여전히 걸리는지예요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">타입 검사는 왜 이 실수를 지나칠까요?</h4>
+<p data-ke-size="size16">메일을 보내는 함수는 Promise를 돌려줍니다. “지금 시작했고, 끝나면 알려 줄게”라는 접수증 같은 값이에요. <code>await</code>는 그 접수증을 들고 끝날 때까지 기다리겠다는 뜻이고요.</p>
+<p data-ke-size="size16"><code>await</code>를 지우면 접수증을 받자마자 버린 셈이 됩니다. TypeScript는 이 함수가 접수증을 준다는 것까지는 알아요. 하지만 받은 접수증을 들고 기다려야 하는지, 버려도 되는지는 우리 사이의 약속이라 알 수가 없습니다. 문법도 타입도 틀린 데가 없으니 통과시키는 거죠.</p>
+<p data-ke-size="size16">그 약속을 대신 지켜 주는 것이 <a href="https://typescript-eslint.io/rules/no-floating-promises/" target="_blank" rel="noopener">no-floating-promises</a>입니다. 아무도 챙기지 않은 Promise를 찾아 알려 주는 ESLint 규칙이에요. 타입 정보를 읽어야 Promise인지 알 수 있어서, 글자 모양만 보는 규칙보다 준비할 것이 조금 더 있습니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/TypeScript-7-ESLint-CI-판정.webp" alt="TypeScript 검사와 타입 기반 ESLint에는 각각 다른 합격 신호가 있다." width="1200" height="629" />
+<figcaption>한쪽이 통과했다고 다른 쪽도 통과한 것은 아닙니다. 두 검사는 찾는 것이 달라요.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">TypeScript를 두 버전 설치하는 이유</h4>
+<p data-ke-size="size16">여기서 한 가지 걸림돌이 있습니다. ESLint 쪽 도구는 TypeScript를 부품처럼 가져다 쓰는데, 아직 예전 버전의 API에 기대고 있을 수 있어요. Microsoft도 <a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/" target="_blank" rel="noopener">7.0을 발표하면서</a> 이런 도구가 있으면 두 버전을 나란히 두는 구성을 안내했습니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/TypeScript-7-공식-병행-안내.webp" alt="Microsoft는 TypeScript 7.0 CLI와 기존 API가 필요한 도구를 병행하는 구성을 안내한다." width="1200" height="494" />
+<figcaption>새 컴파일러와 예전 API가 필요한 도구를 함께 쓰는 구성을 Microsoft가 직접 안내하고 있어요.</figcaption>
+</figure>
+<p data-ke-size="size16">그래서 린트가 읽을 5.9.3은 원래 이름인 <code>typescript</code>로 두고, 7.0.2는 <code>ts7</code>이라는 별명으로 설치합니다. 빈 폴더에서 이렇게 하면 돼요. 저는 Node.js 20.20.2에서 돌렸습니다.</p>
+<pre class="digest-code-block language-bash"><code>npm init -y
+npm install -D \
+  typescript@5.9.3 \
+  ts7@npm:typescript@7.0.2 \
+  eslint@10.17.0 \
+  typescript-eslint@8.76.0
+node node_modules/ts7/bin/tsc --version</code></pre>
+<p data-ke-size="size16">마지막 줄에서 7.0.2가 나오는지 꼭 봅니다. 두 버전 모두 <code>tsc</code>라는 명령을 가지고 있어서, 새 버전을 돌렸다고 믿었는데 옛 버전이 돌고 있는 일이 생기거든요.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">파일 세 개면 확인할 수 있습니다</h4>
+<p data-ke-size="size16">첫 번째는 검사할 범위를 정하는 <code>tsconfig.json</code>입니다. <code>include</code>에 적힌 파일만 타입 정보를 얻으니, 나중에 파일 이름을 바꾸면 여기도 같이 바꿔야 해요.</p>
+<pre class="digest-code-block language-json"><code>{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["receipt.ts"]
+}</code></pre>
+<p data-ke-size="size16">두 번째는 규칙 하나만 켠 <code>eslint.config.mjs</code>예요. <code>projectService</code>를 켜면 ESLint가 위의 설정 파일을 찾아 타입 정보를 읽습니다.</p>
+<pre class="digest-code-block language-javascript"><code>import tseslint
+  from 'typescript-eslint';
+export default [{
+  files: ['**/*.ts'],
+  languageOptions: {
+    parser: tseslint.parser,
+    parserOptions: {
+      projectService: true,
+      tsconfigRootDir: import.meta.dirname
+    }
+  },
+  plugins: {
+    '@typescript-eslint': tseslint.plugin
+  },
+  rules: {
+    '@typescript-eslint/no-floating-promises':
+      'error'
+  }
+}];</code></pre>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/ESLint-프로젝트-서비스-공식-안내.webp" alt="typescript-eslint의 프로젝트 서비스는 린트 규칙에 필요한 타입 정보를 읽는다." width="1200" height="480" />
+<figcaption>타입을 읽는 린트가 왜 프로젝트 설정을 필요로 하는지 공식 문서에 설명돼 있습니다.</figcaption>
+</figure>
+<p data-ke-size="size16">세 번째가 영수증 코드 <code>receipt.ts</code>입니다. <code>declare</code>로 함수의 모양만 적어 둔 것이라 실제로 메일이 나가지는 않아요.</p>
+<pre class="digest-code-block language-typescript"><code>declare function sendReceipt()
+  : Promise&lt;void&gt;;
+export async function finish() {
+  await sendReceipt();
+}</code></pre>
+<h4 class="digest-subheading" data-ke-size="size20">await를 지우고 한 번 더</h4>
+<p data-ke-size="size16">이 상태로 두 검사를 돌리고, <code>await</code>만 지운 다음 똑같이 다시 돌립니다. <code>echo $?</code>는 방금 끝난 명령의 종료 코드를 보여 주는데, 0이면 통과이고 0이 아니면 걸린 것이에요.</p>
+<pre class="digest-code-block language-bash"><code>node node_modules/ts7/bin/tsc \
+  -p tsconfig.json --noEmit
+echo $?
+npx eslint receipt.ts
+echo $?</code></pre>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 파일, 두 검사의 종료 코드">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>같은 파일, 두 검사의 종료 코드</caption>
 <thead>
 <tr>
-<th scope="col">작업</th>
-<th scope="col">확인할 결과</th>
+<th style="white-space: nowrap !important;" scope="col">검사</th>
+<th style="white-space: nowrap !important;" scope="col">await 있음</th>
+<th style="white-space: nowrap !important;" scope="col">await 없음</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>TypeScript 7</td>
-<td>정상본과 await 제거본의 종료 코드</td>
+<td style="white-space: nowrap !important;">0</td>
+<td style="white-space: nowrap !important;">0</td>
 </tr>
 <tr>
-<td>ESLint 정상본</td>
-<td>종료 코드 0, 지정한 규칙 위반 없음</td>
-</tr>
-<tr>
-<td>ESLint 제거본</td>
-<td>종료 코드 1, 해당 파일에서 no-floating-promises 검출</td>
+<td style="white-space: nowrap !important;">ESLint</td>
+<td style="white-space: nowrap !important;">0</td>
+<td style="white-space: nowrap !important;">1</td>
 </tr>
 </tbody>
 </table>
 </div>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/TypeScript-7-ESLint-CI-판정.webp" alt="TypeScript 검사와 타입 기반 ESLint에는 각각 다른 합격 신호가 있다." width="1200" height="629" />
-<figcaption>TypeScript 검사와 타입 기반 ESLint에는 각각 다른 합격 신호가 있다. 설명용 생성 도식이다.</figcaption>
-</figure>
-<h4 class="digest-subheading" data-ke-size="size20">같은 프로젝트에서 TypeScript를 두 버전 쓰는 이유</h4>
-<p data-ke-size="size16">기존 타입스크립트 API를 사용하는 도구가 남아 있으면 컴파일러부터 따로 바꿔 볼 수 있습니다. 아래에서는 린트가 읽을 패키지는 typescript라는 이름으로 두고 7.0.2를 ts7이라는 npm 별칭으로 설치해요. 린트가 7의 API와 호환되는지를 증명하는 실험과는 범위가 다릅니다.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/TypeScript-7-공식-병행-안내.webp" alt="Microsoft는 TypeScript 7.0 CLI와 기존 API가 필요한 도구를 병행하는 구성을 안내한다." width="1200" height="494" />
-<figcaption>Microsoft는 TypeScript 7.0 CLI와 기존 API가 필요한 도구를 병행하는 구성을 안내한다. Microsoft 공식 문서의 병행 구성 안내를 캡처했다.</figcaption>
-</figure>
-<p data-ke-size="size16">실습은 Node.js 20.20.2와 npm을 쓰는 빈 폴더에서 진행합니다. 같은 이름의 tsc 실행 파일이 겹칠 수 있어요. 명령 끝의 버전 출력이 7.0.2인지 확인해 주세요.</p>
-<pre class="digest-code-block language-bash"><code>npm init -y
-npm install -D typescript@5.9.3 ts7@npm:typescript@7.0.2 eslint@10.17.0 typescript-eslint@8.76.0
-node node_modules/ts7/bin/tsc --version</code></pre>
-<p data-ke-size="size16">프로젝트 파일은 세 개입니다. tsconfig.json으로 검사할 파일을 정하고, eslint.config.mjs에 규칙 하나를 켜고, receipt.ts에서 기다릴지 말지를 바꿉니다. 다른 팀 설정을 상속받지 않도록 기존 저장소 밖에서 시작하면 원인을 좁히기 쉽습니다.</p>
+<p data-ke-size="size16">타입 검사는 두 번 다 0이었고, ESLint만 <code>await</code>를 지운 파일에서 1로 끝났습니다. 숫자만 보고 넘어가지는 마세요. 설정 파일을 못 읽어도 실패로 끝나기 때문에, 화면에 <code>@typescript-eslint/no-floating-promises</code>라는 규칙 이름과 <code>receipt.ts</code>의 줄 번호가 함께 찍혔는지 봐야 우리가 기대한 이유로 걸린 것입니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">빨간불을 끄는 쉬운 방법이 하나 있는데</h4>
+<p data-ke-size="size16">이 규칙에 걸렸을 때 검색하면 앞에 <code>void</code>를 붙이라는 답이 나옵니다. <code>void sendReceipt()</code>라고 쓰면 기본 설정에서는 정말로 조용해져요. 하지만 이 말은 접수증을 일부러 버린다는 표시일 뿐입니다. 메일이 끝날 때까지 기다려 주지도 않고, 보내다가 실패했을 때 대신 처리해 주지도 않아요.</p>
+<p data-ke-size="size16">영수증 예에서는 메일 요청이 끝나야 완료 화면으로 넘어가기로 했으니 <code>await</code>를 되살리는 것이 맞습니다. 그러고 나면 메일이 실패했을 때 손님에게 무엇을 보여 줄지도 정해야 하고요. 반대로 메일을 대기열에 넣고 나중에 보내는 서비스라면, 접수가 됐는지와 실제로 보냈는지를 나눠서 확인해야 합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">팀의 CI로 옮길 때 빠지기 쉬운 함정</h4>
+<p data-ke-size="size16">위의 <code>echo</code>는 사람이 눈으로 보려고 붙인 것입니다. 그대로 CI 한 단계에 복사하면 마지막 <code>echo</code>가 성공으로 끝나면서 앞의 실패를 덮어 버릴 수 있어요. 타입 검사와 린트는 각각 다른 단계로 두고, 둘 다 통과해야 병합되게 해 둡니다.</p>
+<p data-ke-size="size16">옮긴 뒤에 <code>await</code>를 지운 파일로 돌렸는데도 두 검사가 모두 통과한다면 이상하게 여길 만합니다. 린트가 그 파일을 아예 읽지 않았을 수도 있으니까요. <code>npx eslint --print-config receipt.ts</code>를 돌리면 그 파일에 실제로 켜진 규칙이 나옵니다. 거꾸로 멀쩡한 파일까지 파싱 오류로 걸린다면 <code>include</code>에 적은 이름과 파일 위치부터 맞춰 보세요.</p>
+<p data-ke-size="size16">이번에는 파일 하나로 내 컴퓨터에서만 확인했습니다. 큰 저장소에서 걸리는 시간이나 다른 ESLint 플러그인과의 호환은 시험하지 않았어요.</p>
 </div>
-</div>
-</section>
-<!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
-<section class="digest-lead-continuation">
-<div class="digest-news-copy">
-<div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">파일 세 개로 검사 범위를 고정해요</h4>
-<p data-ke-size="size16">먼저 tsconfig.json입니다. include에 적힌 파일 이름에 주목해 주세요. 같은 코드를 다른 폴더에 복사하면 프로젝트에 포함되지 않아 애초에 타입 정보를 얻지 못할 수 있습니다.</p>
-<pre class="digest-code-block language-json"><code>{"compilerOptions":{"target":"ES2022","strict":true,"noEmit":true},"include":["receipt.ts"]}</code></pre>
-<p data-ke-size="size16">다음은 eslint.config.mjs입니다. projectService를 켜면 해당 파일에 맞는 TypeScript 프로젝트에서 타입 정보를 구합니다. 마지막의 error는 위반을 발견했을 때 경고만 남기고 넘어가지 않도록 하는 설정이에요.</p>
-<pre class="digest-code-block language-javascript"><code>import tseslint from 'typescript-eslint';
-export default [{
-  files: ['**/*.ts'],
-  languageOptions: {
-    parser: tseslint.parser,
-    parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname }
-  },
-  plugins: { '@typescript-eslint': tseslint.plugin },
-  rules: { '@typescript-eslint/no-floating-promises': 'error' }
-}];</code></pre>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-11-13-automation/ESLint-프로젝트-서비스-공식-안내.webp" alt="typescript-eslint의 프로젝트 서비스는 린트 규칙에 필요한 타입 정보를 읽는다." width="1200" height="480" />
-<figcaption>typescript-eslint의 프로젝트 서비스는 린트 규칙에 필요한 타입 정보를 읽는다. typescript-eslint 공식 문서에서 projectService가 하는 일을 확인할 수 있다.</figcaption>
-</figure>
-<p data-ke-size="size16">마지막으로 receipt.ts를 아래처럼 저장합니다. declare는 발송 함수의 타입만 알려 줍니다. 실제 메일을 보낼 구현은 없어요. 이 파일은 컴파일러와 린트에만 넣고 실행하지 않습니다.</p>
-<pre class="digest-code-block language-typescript"><code>declare function sendReceipt(): Promise&lt;void&gt;;
-export async function finish() {
-  await sendReceipt();
-}</code></pre>
-<h4 class="digest-subheading" data-ke-size="size20">정상본으로 한 번, await만 지우고 한 번</h4>
-<p data-ke-size="size16">다음 두 명령을 차례로 실행합니다. macOS나 Linux 셸에서 각 명령 바로 뒤의 echo가 방금 끝난 프로그램의 종료 코드를 출력해요. 첫 번째 결과를 기록한 뒤 receipt.ts에서 await 한 단어만 지우고 똑같이 실행하세요.</p>
-<pre class="digest-code-block language-bash"><code>node node_modules/ts7/bin/tsc -p tsconfig.json --noEmit
-echo $?
-npx eslint receipt.ts -f json
-echo $?</code></pre>
-<p data-ke-size="size16">JSON에서 먼저 filePath가 receipt.ts로 끝나는지 봅니다. 이어서 messages 배열을 펼쳐 보세요. 정상본은 비어 있고 위반본에는 ruleId가 @typescript-eslint/no-floating-promises인 항목이 있어야 해요. 같은 줄의 severity가 2라면 오류로 처리된 겁니다.</p>
-<p data-ke-size="size16">위 환경에서 두 입력 모두 타입 검사는 0으로 끝났습니다. ESLint는 await가 있는 쪽이 0, 지운 쪽이 1이었고 차이는 4번째 줄에서 나왔어요. 빨간불을 기대한 곳에서 정확히 한 번 본 셈입니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">실패 메시지가 달라지면 해석도 달라져요</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>둘 다 통과했다면 npx eslint --print-config receipt.ts로 실제 적용된 규칙과 심각도를 먼저 봅니다.</li>
-<li>두 파일 모두 파싱 오류라면 tsconfig의 include와 파일 위치를 맞추고 정상본부터 다시 돌립니다.</li>
-<li>터미널에는 위반이 찍히는데 병합이 된다면 CI에서 실패를 무시하는 옵션과 필수 검사 목록을 확인합니다.</li>
-</ul>
-<p data-ke-size="size16">자주 나오는 질문이 하나 있어요. &lsquo;앞에 void만 붙이면 해결되나요?&rsquo; 기본 설정에서 void sendReceipt()는 이 규칙을 통과할 수 있습니다. 하지만 반환값을 쓰지 않겠다는 표시만 생겨요. 메일 요청이 끝날 때까지 기다려 주지도, 거절된 Promise를 처리해 주지도 않습니다.</p>
-<p data-ke-size="size16">우리 예시의 완료 조건은 발송 요청이 끝나는 것이었죠. 그래서 여기서는 await를 되살리고, 실패하면 호출자가 어떤 안내를 할지도 결정해야 해요. 반대로 발송을 별도 작업으로 넘기는 서비스라면 작업 등록 성공과 실제 발송 성공을 구분해 테스트해야 합니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">팀 CI에 가져갈 건 작은 대조 실험입니다</h4>
-<p data-ke-size="size16">위 셸 예제의 echo는 사람이 상태를 읽으려고 붙였습니다. 그대로 한 단계에 복사해 두면 마지막 echo의 성공이 앞선 실패를 가릴 수 있어요. CI에서는 타입 검사와 린트를 각각 독립된 필수 단계로 두고 명령의 종료 상태를 그대로 전달하세요.</p>
-<p data-ke-size="size16">실제 저장소에서는 같은 커밋의 임시 복사본으로 실험하세요. 모노레포라면 린트를 실행하는 패키지 안에서 파일 하나를 고르고 실제 CI 명령에도 포함되는지 확인합니다. 의도적으로 실패시키는 입력은 검증이 끝나면 제거하고 정상본으로 두 단계가 모두 통과하는지 확인하세요.</p>
-<p data-ke-size="size16">처음에는 공식 문서 다섯 곳을 대조했고, 이번에는 파일 하나로 로컬 검사까지 해 봤어요. 실제 CI 소요 시간과 다른 플러그인의 호환성은 확인하지 않았습니다.</p>
-</div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">저는 정상 파일의 초록색 표시보다 <code>await</code>를 뺀 파일 옆에 뜬 규칙 이름이 더 반가웠습니다. 실수로 한 줄을 빠뜨렸을 때 리뷰하는 사람이 어느 파일을 열어야 하는지까지 알려 줬으니까요. 팀에서 꼭 막고 싶은 실수 하나로 정상본과 위반본을 만들어 두세요. 다음 전환 때는 두 파일의 종료 코드와 진단 위치, 규칙 이름만 비교해도 달라진 점이 보입니다.</p>
-</section>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">개발&middot;AI 인사이트</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>TypeScript 7 타입 검사와 ESLint 규칙 검사의 합격 기준을 분리한다.</li>
-<li>Promise를 처리한 입력과 방치한 입력을 같은 린트 설정에서 비교한다.</li>
-<li>위반 입력에서 규칙 ID와 CI 실패를 확인한 뒤 전환 범위를 정한다.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">용어 풀이</h3>
-<div>타입 기반 린트변수나 함수 반환값의 타입을 읽어 코드 규칙을 검사하는 린트 방식이다.</div>
-<div>규칙 IDESLint 결과에서 어느 검사 규칙이 위반을 보고했는지 식별하는 이름이다.</div>
-<div>npm 별칭설치할 패키지를 의존성 목록의 다른 이름에 연결하는 npm 기능이다.</div>
-</div>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
@@ -137,12 +126,17 @@ echo $?</code></pre>
 <li><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/" target="_blank" rel="noopener">Microsoft TypeScript 7.1 베타 API 설명</a><span>공식</span></li>
 </ul>
 </section>
+</div>
+</section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/162"><b>TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것</b><span>두 버전의 컴파일러를 병행할 때 프로젝트 전체에서 먼저 확인할 항목을 정리했습니다.</span></a></li>
-<li><a href="https://won0322.tistory.com/146"><b>AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git&middot;Playwright 직접 실험</b><span>타입을 통과한 코드의 화면 동작까지 확인하려면 클릭 전후를 비교해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/162"><b>TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것</b><span>두 버전을 나란히 두기로 했다면, 프로젝트 전체에서 무엇부터 볼지 정리한 이 글이 앞 단계예요.</span></a></li>
+<li><a href="https://won0322.tistory.com/146"><b>AI가 고친 웹페이지 버튼, 보내기 전에 확인하는 법: Git·Playwright 직접 실험</b><span>타입도 린트도 통과했는데 화면에서는 안 되는 경우를 잡는 방법입니다.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">초록불 두 개보다 제가 더 믿게 된 것은 <code>await</code>를 지운 파일 옆에 뜬 규칙 이름이었습니다. 실수를 실제로 잡아 본 검사니까요. 팀에서 꼭 막고 싶은 실수가 있다면 그 실수를 담은 파일을 하나 만들어 두고, 도구를 바꾸는 날마다 여전히 걸리는지 먼저 돌려 보면 됩니다.</p>
 </section>
 </article>
