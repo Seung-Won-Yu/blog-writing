@@ -139,6 +139,10 @@ def overlaps(phrase, known):
     return any(daily_guard._primary_queries_overlap(phrase, other) for other in known)
 
 
+# A phone number, a place, a shop or a review answers these, not an explanation.
+ERRAND = re.compile(r"전화(?:번호)?$|고객센터|예약(?:센터)?$|후기|업체|동사무소|주민센터|사다리차|영어로|뜻$|할인|측정기|고소|발급기 (?:위치|시간)|['\"]")
+
+
 def candidates(root, day, limit=30):
     """Phrases that Google completes today, two follow-up themes first."""
     found = google.run("life", dt.date.fromisoformat(day), root)
@@ -148,7 +152,7 @@ def candidates(root, day, limit=30):
     for row in found.get("candidates", []):
         term = row["keyword"]
         if (2 <= len(term) <= 24 and not google.NOISE.search(term) and not google.LIST_ONLY.search(term)
-                and not google.TOOL_INTENT.search(term) and not overlaps(term, known)):
+                and not google.TOOL_INTENT.search(term) and not ERRAND.search(term) and not overlaps(term, known)):
             rows.append(dict(keyword=term, topic=row["topic"], followup=row["topic"] in first, condition=row["condition"]))
     rows.sort(key=lambda r: (not r["followup"], not r["condition"]))
     return rows[:limit]
@@ -610,7 +614,6 @@ def assemble(root, day, found):
             blocks.append({"t": "ul", "items": steps})
         if waiting:
             blocks.append(picture(waiting.pop(0)))
-    blocks += [{"t": "p", "text": f"{f['text']} (출처 {f['url']})"} for f in found["facts"]]
     blocks += [picture(k) for k in waiting]
     question = found["reader_question"]
     source = {
@@ -656,7 +659,8 @@ def assemble(root, day, found):
     }
     proof = {"draft_id": day, "track": slot(when)["track"], "keyword": found["keyword"], "deliverable": table["title"],
              **{k: found[k] for k in ("input", "variable", "before", "after", "limits", "success", "fallback")},
-             "decision": found["answer"], "reader_check": found["action"], "steps": steps[:2]}
+             "decision": found["answer"], "reader_check": found["action"], "steps": steps[:2],
+             "facts": found["facts"], "source_dates": {r["url"]: r["published_on"] for r in found["references"]}}
     if executed:
         proof.update(environment="클로드 코드 실행 도구(리눅스 컨테이너)", command=run["method"], output=run["output"])
     return source, proof

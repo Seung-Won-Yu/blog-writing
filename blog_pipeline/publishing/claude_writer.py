@@ -24,7 +24,8 @@ from pathlib import Path
 from statistics import mean, pstdev
 
 from .draft_identity import resolve_draft_identity
-from .editorial_quality import depth_policy_for, editorial_length_rules, reader_access_scores, source_authoring_reasons, stock_phrases
+from .editorial_quality import (READ_PER_MINUTE, ad_position_ok, article_length, depth_policy_for, editorial_length_rules, reader_access_scores,
+                                source_authoring_reasons, stock_phrases)
 from .writing import check_copy, compact, excerpt_pattern
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,12 +47,12 @@ QUOTES = {
     "fallback": "안 될 때의 대안", "evidence": "content의 문단·목록·표에서 첫 비교나 증거가 보이는 구절",
 }
 IT_QUOTES = {"metric": "무엇을 쟀고 값이 얼마인지", "scope": "비교한 대상과 규모", "artifact": "독자가 가져다 쓸 자료를 설명한 구절"}
+RECORD = {"environment": "환경", "command": "한 일", "output": "나온 결과", "failure": "막힌 일", "recovery": "푼 방법"}
 PROOF_KEYS = ("input", "variable", "before", "after", "decision", "limits", "success", "fallback")
 LEVELS = {"general": "전문가가 아닌 일반 독자", "practitioner": "그 프로그램이나 서비스를 쓰는 사람. 개발자는 아님",
           "developer": "현업 개발자. 기본 용어는 풀이 없이 써도 됨", "mixed": "개발자와 일반 독자가 섞여 있음"}
 LIMITS = {"opening": (35, 110), "bridge": (1, 130)}
 HINTS = {
-    "quality_depth": "소제목 수, 본문 길이, 목록과 표가 자료 묶음의 '분량'과 맞아야 합니다.",
     "quality_reader_path": "따라 할 순서는 12~140자 항목 2~5개짜리 목록 하나로 모으고, 다 됐는지 확인하는 문장은 글의 마지막 3분의 1이나 closing에 둡니다.",
     "quality_search_conversion": "headline은 자료의 '검색어'로 시작해야 합니다.",
     "quality_search_metadata": "headline에 검색어와 함께 방법, 이유, 차이, 기준, 확인, 왜, 어떻게 가운데 하나를 넣어 주세요.",
@@ -65,7 +66,7 @@ TEXT = {"type": "string"}
 KEEP = {"h": ("text",), "p": ("text",), "ul": ("items",), "table": ("caption", "headers", "rows"),
         "code": ("language", "text"), "visual": ("image",), "ad_break": ()}
 PARAGRAPH = 220  # longest paragraph the reading rules accept, spaces included
-MEASURED = {"quality_editorial", "quality_readability", "quality_reader_access"}  # reported with the exact place and size
+MEASURED = {"quality_editorial", "quality_readability", "quality_reader_access", "quality_depth"}  # reported with the exact place and size
 COPY = ("headline", "meta_description", "opening", "bridge", "story_heading", "closing")
 CORRECT = """## 돌려줄 것
 글 전체를 다시 쓰지 않고 의견과 관련된 곳만 돌려줍니다. 돌려주지 않은 곳은 지난 원고가 그대로 남습니다.
@@ -172,10 +173,18 @@ def pack(root, draft):
     s += line("독자의 상황", e.get("audience_problem")) + line("다른 글에 없는 것", value.get("source_gap"))
     s += line("이 글이 주는 것", value.get("contribution")) + line("한계", value.get("limits"))
     s += line("독자가 가져갈 자료", f"'{proof['deliverable']}' ({kind}). 이 이름을 글자 그대로 붙인다") + line("분류", d.get("category"))
-    s += line("분량", f"content의 소제목 {size['minimum_headings']}~{size['maximum_headings']}개, 본문 공백 포함 {size['minimum_minutes'] * 360:,}~{size['minimum_minutes'] * 600:,}자, {need} 필수")
+    s += line("분량", f"content의 소제목 {size['minimum_headings']}~{size['maximum_headings']}개, 본문 공백 포함 {size['minimum_minutes'] * 360:,}~{size['minimum_minutes'] * 600:,}자, {need} 필수. 소제목·그림·목록·표 없이 이어지는 문단은 네 개까지")
     s += line("칸 길이", ", ".join(f"{k} {a}~{b}자" for k, (a, b) in editorial_length_rules(d).items() if k in COPY))
-    s += "\n## 출처\n" + bullets(f"[{r['kind']}] {r['title']} {r['url']}" for r in n["references"])
-    record = "".join(line(k, proof.get(k)) for k in ("environment", "command", "output", "failure", "recovery"))
+    dates = proof.get("source_dates", {})
+    number = {r["url"]: i for i, r in enumerate(n["references"], 1)}
+    s += "\n## 출처\n" + line("자료를 확인한 날", e.get("search_demand", {}).get("checked_on"))
+    for r in n["references"]:
+        about = " · ".join(filter(None, [r.get("publisher"), dates and (f"페이지 날짜 {dates[r['url']]}" if dates.get(r["url"]) else "페이지에 날짜 없음")]))
+        s += f"{number[r['url']]}. [{r['kind']}] {r['title']}{f' ({about})' if about else ''} {r['url']}\n"
+    if proof.get("facts"):
+        s += "\n## 확인한 사실(괄호는 출처 번호)\n" + bullets(f"{f['text']} ({number.get(f['url'], f['url'])})" for f in proof["facts"])
+    s += "\n## 비교와 판단\n" + "".join(line(QUOTES[k], proof.get(k)) for k in ("input", "variable", "before", "after", "success", "fallback"))
+    record = "".join(line(name, proof.get(k)) for k, name in RECORD.items())
     verified = "".join(line(k, d.get("verification", {}).get(k)) for k in ("mode", "scope", "method", "limitations"))
     s += "\n## 실행 기록\n" + (record or "없음. 직접 해 봤다고 쓰지 않는다.\n")
     s += "\n## 검증 방식\n" + verified if verified else ""
@@ -184,7 +193,7 @@ def pack(root, draft):
         f"{k}: {d['images'].get(k, {}).get('steps') or d['images'].get(k, {}).get('teaching_claim') or d['images'].get(k, {}).get('alt') or b.get('caption')}"
         + (f" (그림 속 말풍선 '{said[k]}')" if said[k] else "") + (f" 그림 아래 설명: {b['caption']}" if b.get("caption") else "") for k, b in visuals(d).items())
     s += "\n## 용어\n" + bullets(f"{g['term']}: {g['meaning']}" for g in d.get("reader_access", {}).get("glossary", []))
-    s += "\n## 코덱스 초안(사실 확인용, 문장 재사용 금지)\n" + "\n".join(filter(None, [e["opening"], e.get("bridge"), n.get("blurb_kr")])) + "\n"
+    s += "\n## 초안 메모(사실 확인용, 문장 재사용 금지)\n" + "\n".join(filter(None, [e["opening"], e.get("bridge"), n.get("blurb_kr")])) + "\n"
     for b in n["content"]:
         if b["t"] == "h":
             s += f"\n### {b['text']}\n"
@@ -436,6 +445,31 @@ def merge(source, proof, answer):
     return d, proof
 
 
+def depth_gaps(source, identity):
+    """Which part of the 분량 line is off, and by how much."""
+    content = source["news"][0]["content"]
+    size = depth_policy_for(identity, source["editorial"].get("article_shape", ""))
+    kinds = [b["t"] for b in content]
+    heads, length = kinds.count("h"), article_length(source)
+    low, high = size["minimum_headings"], size["maximum_headings"]
+    found = []
+    if not low <= heads <= high:
+        found.append(f"content의 소제목은 {low}~{high}개여야 합니다. 지금 {heads}개입니다.")
+    short, over = (size["minimum_minutes"] - 1) * READ_PER_MINUTE + 1 - length, length - size["maximum_minutes"] * READ_PER_MINUTE
+    if short > 0:
+        found.append(f"글 전체가 {short:,}자 모자랍니다. 이유나 이어지는 예를 {short + 200:,}자쯤 더 써 주세요.")
+    if over > 0:
+        found.append(f"글 전체가 {over:,}자 넘칩니다. 되풀이한 설명부터 {over + 200:,}자쯤 줄여 주세요.")
+    found += [f"content에 {name}가 하나 있어야 합니다." for kind, name in (("ul", "목록(ul)"), ("table", "표(table)"))
+              if kind in size["required_block_types"] and kind not in kinds]
+    if len(kinds) < size["minimum_blocks"]:
+        found.append(f"content의 문단·소제목·목록·그림을 합쳐 {size['minimum_blocks']}개 이상이어야 합니다. 지금 {len(kinds)}개입니다.")
+    spot = kinds.index("ad_break") / max(1, len(kinds) - 1) if "ad_break" in kinds else 0
+    if not found and not ad_position_ok(source, spot):
+        found.append("글의 가운데쯤에 소제목이 없습니다. 긴 부분을 소제목 하나로 나누거나 소제목의 자리를 옮겨 주세요.")
+    return found
+
+
 def measured(source, identity):
     """Length and layout rules, each with the place and the size, so one rewrite is enough."""
     e, content = source["editorial"], source["news"][0]["content"]
@@ -446,6 +480,7 @@ def measured(source, identity):
             found.append(f"{key}는 공백 포함 {low}~{high}자여야 합니다. 지금 {size}자입니다.")
     if not 30 <= len(e.get("action") or "") <= 500:
         found.append("closing의 마지막 한두 문장이 너무 짧습니다. 합쳐서 30자가 넘게 이어 써 주세요.")
+    found += depth_gaps(source, identity)
     for b in content:
         if b["t"] == "p" and len(" ".join(b["text"].split())) > PARAGRAPH:
             found.append(f"‘{b['text'][:24]}…’ 문단이 {len(b['text'])}자입니다. 내용은 줄이지 말고 {PARAGRAPH}자 안에서 문장을 끝내 두 문단으로 나눠 주세요.")
@@ -507,8 +542,9 @@ def problems(draft, source, proof, answer, strict=False):
         found.append(str(error))
     found += sizes + [HINTS.get(code, f"편집 규칙 {code}") for code in codes if code not in MEASURED]
     if MEASURED & set(codes) and not found:  # the way in for a general reader, not a size
-        found.append("quick_summary 세 문장마다 검색어나 소제목에 나온 낱말을 넣고, 핵심 용어는 처음 나올 때 풀어 주세요."
-                     if "quality_reader_access" in codes else "편집 규칙 quality_editorial")
+        found.append("quick_summary 세 문장마다 검색어나 소제목에 나온 낱말을 넣고, 핵심 용어는 처음 나올 때 풀어 주세요." if "quality_reader_access" in codes
+                     else "content의 소제목 수, 길이, 목록과 표를 자료 묶음의 '분량'에 맞춰 주세요." if "quality_depth" in codes
+                     else "편집 규칙 quality_editorial")
     stock = [x for x in stock_phrases(d) if strict or x not in stock_phrases(source)]
     if stock:
         found.append(f"이 말을 다른 말로 바꾸거나 빼 주세요: {', '.join(stock)}")

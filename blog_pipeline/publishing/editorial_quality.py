@@ -722,9 +722,15 @@ def _text_values(day):
     return values
 
 
+READ_PER_MINUTE = 450
+
+
+def article_length(day):
+    return sum(len(plain(value)) for value in _text_values(day))
+
+
 def estimate_read_minutes(day):
-    length = sum(len(plain(value)) for value in _text_values(day))
-    return max(2, (length + 449) // 450)
+    return max(2, (article_length(day) + READ_PER_MINUTE - 1) // READ_PER_MINUTE)
 
 
 def _has_complete_qa(value):
@@ -1846,7 +1852,7 @@ def story_first(source):
 
 
 def ad_position_ok(source, position):
-    low, high = (0.30, 0.55) if story_first(source) else (0.35, 0.45)
+    low, high = (0.25, 0.65) if story_first(source) else (0.35, 0.45)
     return low <= position <= high
 
 

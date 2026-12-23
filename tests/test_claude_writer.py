@@ -291,9 +291,25 @@ class ClaudeWriterTests(unittest.TestCase):
     def test_new_editorial_gaps_become_plain_requests(self):
         draft = writer.read(self.source)
         self.editorial.side_effect = lambda source, _: (
-            ["quality_tags"] if source == draft else ["quality_tags", "quality_depth"])
+            ["quality_tags"] if source == draft else ["quality_tags", "quality_repetition"])
         found = writer.problems(DAY, draft, writer.read(self.proof), self.good)
-        self.assertEqual(found, [writer.HINTS["quality_depth"]])
+        self.assertEqual(found, [writer.HINTS["quality_repetition"]])
+
+    def test_a_length_or_layout_gap_is_reported_with_its_size(self):
+        source = writer.read(self.source)
+        identity = writer.resolve_draft_identity(DAY, source)
+        size = writer.depth_policy_for(identity, "")
+        p, h = {"t": "p", "text": "가" * 200}, {"t": "h", "text": "소제목입니다"}
+        content = source["news"][0]["content"] = [p, p, h, p, p, {"t": "ad_break"}, h, p, p, h, p, h, p, {"t": "ul", "items": ["하나", "둘"]}]
+        with mock.patch.object(writer, "depth_policy_for", return_value={**size, "minimum_headings": 4, "maximum_headings": 6, "minimum_blocks": 11,
+                                                                         "minimum_minutes": 2, "maximum_minutes": 10, "required_block_types": {"ul"}}):
+            self.assertEqual([], writer.depth_gaps(source, identity))
+            content += [p] * 30
+            over = writer.article_length(source) - 10 * writer.READ_PER_MINUTE
+            self.assertIn(f"{over:,}자 넘칩니다", writer.depth_gaps(source, identity)[0])
+            del content[7:]
+            found = " ".join(writer.depth_gaps(source, identity))
+            self.assertTrue("지금 2개" in found and "목록(ul)" in found and "11개" in found, found)
 
     def test_steps_are_taken_from_one_list(self):
         self.good["content"][-4]["items"].append("두 값을 나란히 적어 큰 쪽을 골라요.")
@@ -354,6 +370,18 @@ class ClaudeWriterTests(unittest.TestCase):
         text = writer.pack(self.root, DAY).read_text(encoding="utf-8")
         self.assertNotIn(str(Path.home()), text)
         self.assertIn(self.title, text)
+
+    def test_pack_numbers_the_sources_and_dates_the_checked_facts(self):
+        source, proof = writer.read(self.source), writer.read(self.proof)
+        first, *others = source["news"][0]["references"]
+        self.assertNotIn("확인한 사실", writer.pack(self.root, DAY).read_text(encoding="utf-8"))  # a draft without a fact list
+        proof.update(facts=[{"text": "값은 4KB이다", "url": first["url"]}], source_dates={first["url"]: "2026-03-26"}, fallback="묶어서 옮긴다")
+        writer.save(self.proof, proof)
+        text = writer.pack(self.root, DAY).read_text(encoding="utf-8")
+        self.assertIn("페이지 날짜 2026-03-26", text)
+        self.assertEqual(len(others), text.count("페이지에 날짜 없음"))
+        self.assertIn("- 값은 4KB이다 (1)", text)
+        self.assertIn("- 안 될 때의 대안: 묶어서 옮긴다", text)
 
     def test_story_first_layout_applies_only_to_claude_copy(self):
         self.assertTrue(ad_position_ok({"generation": {"provider": "claude-api"}}, 0.52))

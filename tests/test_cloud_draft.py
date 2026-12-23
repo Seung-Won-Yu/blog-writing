@@ -207,6 +207,14 @@ class SpendingTests(unittest.TestCase):
         with patch.object(cloud.google, "run", return_value=found), patch.object(cloud, "past_queries", return_value=[]):
             self.assertEqual(["전자레인지 뚜껑 덮는 이유"], [r["keyword"] for r in cloud.candidates(ROOT, TUE)])
 
+    def test_a_phone_number_or_a_place_is_not_a_topic(self):
+        words = ["도시가스 이사 정산 전화번호", "폐가전 수거 예약", "무인민원발급기 위치", "부분 반품 뜻", "사진 텍스트 추출'",
+                 "사진 위치 정보 삭제", "메일 예약 발송 취소", "스팸 전화 차단 안됨", "보조배터리 충전 시간 차이", "도시가스 이사 정산 방법"]
+        found = {"candidates": [{"keyword": k, "topic": "life", "condition": True} for k in words]}
+        with patch.object(cloud.google, "run", return_value=found), patch.object(cloud, "past_queries", return_value=[]), \
+                patch.object(cloud, "public_posts", return_value=[]), patch.object(cloud, "removed_titles", return_value=[]):
+            self.assertEqual(words[5:], [r["keyword"] for r in cloud.candidates(ROOT, TUE)])
+
     def test_no_candidates_and_a_skipped_day_cost_nothing(self):
         with patch.object(cloud, "ask") as paid, patch.object(cloud, "candidates", return_value=[]):
             with self.assertRaises(writer.WriterError) as stop:
