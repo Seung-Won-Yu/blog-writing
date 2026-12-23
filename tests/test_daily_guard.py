@@ -1318,7 +1318,7 @@ class DailyGuardTests(unittest.TestCase):
             "news": [{"references": [{"title": "공식", "url": "https://example.com", "kind": "official"}], "content": [{"t": "h"}] * 4 + [{"t": "visual", "image": "visual_1"}, {"t": "visual", "image": "visual_2"}, {"t": "ad_break"}]}],
             "images": {"visual_1": {}, "visual_2": {}},
             "related_posts": [
-                {"title": "실제 공개 글", "url": "https://won0322.tistory.com/132"},
+                {"title": "실제 공개 글", "url": "https://won0322.tistory.com/174"},
                 {"title": "존재하지 않는 글", "url": "https://won0322.tistory.com/999999"},
             ],
         }

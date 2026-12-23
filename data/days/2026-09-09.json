@@ -501,7 +501,7 @@
   },
   "related_posts": [
     {
-      "title": "Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 그룹 설정법",
+      "title": "Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 법: 그룹과 3일 쿨다운 설정",
       "url": "https://won0322.tistory.com/174",
       "reason": "비공개 패키지 인증을 정리한 뒤 일반 업데이트와 보안 업데이트의 검토 속도를 나누는 기본 운영으로 이어진다.",
       "role": "foundation"

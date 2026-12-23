@@ -32,6 +32,16 @@
       "removed_on": "2026-12-23"
     },
     {
+      "url": "https://won0322.tistory.com/127",
+      "title": "Java 메서드와 객체지향: 클래스·생성자·상속 한 번에 정리",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/132",
+      "title": "Dependabot 3일 쿨다운: 일반 업데이트와 보안 업데이트 차이, 설정법까지",
+      "removed_on": "2026-12-23"
+    },
+    {
       "url": "https://won0322.tistory.com/136",
       "title": "Hugging Face 보안 공지 뒤 해야 할 일: 토큰 회전과 최소 권한 점검 순서",
       "removed_on": "2026-12-23"
@@ -47,6 +57,11 @@
       "removed_on": "2026-12-23"
     },
     {
+      "url": "https://won0322.tistory.com/145",
+      "title": "GitHub Copilot 한도 설정: 팀별 AI 크레딧 예산 나누는 법",
+      "removed_on": "2026-12-23"
+    },
+    {
       "url": "https://won0322.tistory.com/151",
       "title": "AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치",
       "removed_on": "2026-12-23"
@@ -54,6 +69,46 @@
     {
       "url": "https://won0322.tistory.com/161",
       "title": "개발팀 기술 논쟁 줄이는 법: 코드 리뷰·ADR·작은 실험으로 결정하기",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/176",
+      "title": "Java 메서드 예제 3가지: 계산기·가운데 글자·거듭제곱 구현",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/177",
+      "title": "Java 배열 문제 풀이: 조건 필터링·배수·정렬·가장 가까운 두 수",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/178",
+      "title": "Java while문 실전: 목표 달성·덧셈 게임·종료 조건",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/179",
+      "title": "Java 반복문 누적 계산: 교대 합·수열·팩토리얼 풀이",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/180",
+      "title": "Java 숫자 계산 예제: 거스름돈·반올림·구구단·세 자리 곱셈",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/181",
+      "title": "Java 자릿수와 진법 변환: 숫자 합·10진수·2진수 원리",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/182",
+      "title": "Java 문자열 집계 문제: 알파벳 빈도·OX 점수·숫자 대시 개수",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/183",
+      "title": "Java 배열 집계와 랜덤: 최댓값·학점 빈도·중복 없는 로또",
       "removed_on": "2026-12-23"
     },
     {
@@ -74,6 +129,11 @@
     {
       "url": "https://won0322.tistory.com/191",
       "title": "GPT-5.6 가격 인하 기록: 7월 발표와 현재 요금 구분하기",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/193",
+      "title": "GitHub Copilot 비용을 줄이는 예산 설정 기준, 미리보기 앱 종료 뒤",
       "removed_on": "2026-12-23"
     },
     {
