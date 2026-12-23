@@ -2701,10 +2701,11 @@ def _visual_reasons(source, identity):
 
     if "imagegen" not in origins:
         reasons.append("quality_visual_provenance")
-    expected_provider = (
-        "mixed" if any(origin != "imagegen" for origin in origins) else "codex-imagegen"
+    expected_providers = (
+        {"mixed"} if any(origin != "imagegen" for origin in origins)
+        else {"codex-imagegen", "openai-image-api"}
     )
-    if provider != expected_provider:
+    if provider not in expected_providers:
         reasons.append("quality_visual_provenance")
     if identity.content_type == "automation_case":
         required_evidence_origins = (

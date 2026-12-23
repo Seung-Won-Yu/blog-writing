@@ -22,6 +22,31 @@ KST = ZoneInfo("Asia/Seoul")
 CONDITION = re.compile(r"압축|화질|원본|복원|줄이기|잘림|손실|왜|환급|취소|안됨|안될|차이|오류|계산|경우|사라|실패|초과|없이|중복|기준|불가|부분|복구|한개|1개|깨짐|변경|때|이유|전후|환불|비교|적용|안되|안돼|안되는|다른")
 
 
+EVIDENCE_START = dt.date(2026, 12, 24)
+
+
+def proven_topics(root):
+    """Posts that readers already found. Public titles and seeds only, never the counts."""
+    try:
+        return json.loads((Path(root) / "config/proven_topics.json").read_text(encoding="utf-8"))["topics"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def followup_seeds(root, day):
+    """Two follow-up seeds on Tuesday and Thursday, rotating through every proven post."""
+    topics = proven_topics(root)
+    if day < EVIDENCE_START or day.weekday() not in (1, 3) or not topics:
+        return []
+    turn = 2 * (2 * ((day - EVIDENCE_START).days // 7) + (day.weekday() == 1))
+    picks = [divmod(n, len(topics)) for n in (turn, turn + 1)]
+    return [(topics[i]["topic"], topics[i]["seeds"][lap % len(topics[i]["seeds"])]) for lap, i in picks]
+
+
+def followup_topics(root, day, lane):
+    return [topic for topic, _ in followup_seeds(root, day)] if lane == "life" else []
+
+
 def discovery_seeds(root, day, lane):
     # Only versioned public topic phrases may leave the machine.
     catalog = json.loads((root / "config/google_discovery.json").read_text())
@@ -40,6 +65,8 @@ def discovery_seeds(root, day, lane):
         fortnight, offset = divmod((day - LIFE_START).days, 14)
         index = 3 * fortnight + (0 if offset == 0 else 1 if offset == 6 else 2)
         seeds.insert(0, ("생활 실험", catalog["lab"][index % len(catalog["lab"])]))
+    if lane == "life":
+        seeds = followup_seeds(root, day) + seeds
     assignment = assignment_for(day, lane)
     if assignment:
         seeds = [(assignment["family"], assignment["seed"])] + [
@@ -58,7 +85,7 @@ TOOL_INTENT = re.compile(r"무료|어플|앱$|프로그램|계산기|변환기|�
 CONCRETE = re.compile(r"\d+\s*(?:kb|mb|gb|wh|mah|원|개|장|분)|정격|안됨|오류|실패|차이|깨짐|초과", re.I)
 
 
-def review_groups(rows, brief, day=None):
+def review_groups(rows, brief, day=None, first=()):
     """Keep the raw observations separate from question-first editorial ordering."""
     families = {}
     for row in rows:
@@ -78,6 +105,7 @@ def review_groups(rows, brief, day=None):
         }.get(day.weekday(), [])
     if brief and brief["track"] == "it" and day:
         order = [FOCUS_ORDER[focus(day)]]
+    order = [*first, *order]
 
     def priority(row):
         term = row["keyword"]
@@ -231,11 +259,42 @@ def read_inbox(root, day, lane):
                         for r in data["candidates"])
                 and isinstance(data["sources"], dict) and all(isinstance(v, dict) for v in data["sources"].values())):
             data["status"] = "REVIEW_REQUIRED" if data["candidates"] else "DIRECT_RESEARCH_REQUIRED"
-            data["review_groups"] = review_groups(data["candidates"], slot(day), day)
+            data["review_groups"] = review_groups(data["candidates"], slot(day), day, followup_topics(root, day, lane))
             return data
     except (OSError, ValueError, TypeError, KeyError):
         pass
     return dict(status="DIRECT_RESEARCH_REQUIRED", candidates=[])
+
+
+def checks_path(root, day):
+    return Path(root) / ".local-drafts/google-inbox" / f"{day}-checks.json"
+
+
+def read_checks(root, day):
+    """Phrases that were looked up directly today and really appear in Korean autocomplete."""
+    try:
+        rows = json.loads(checks_path(root, day).read_text(encoding="utf-8"))
+        return [k for k, seen in rows.items() if seen is True]
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def check(phrase, day, root=ROOT, fetch=fetch_url):
+    """Does Google complete this phrase as typed? Presence only, not search volume."""
+    term = " ".join(phrase.split())
+    url = "https://suggestqueries.google.com/complete/search?" + urlencode(dict(client="firefox", hl="ko", gl="kr", q=term))
+    data = json.loads(fetch(url, timeout=5, max_attempts=1))
+    if not isinstance(data, list) or len(data) < 2 or not isinstance(data[1], list):
+        raise ValueError("unexpected_autocomplete_response")
+    related = [r for r in data[1] if isinstance(r, str) and normalize_term(r).startswith(normalize_term(term))]
+    path = checks_path(root, day)
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rows = {}
+    rows[term] = bool(related)
+    save(path, rows)
+    return dict(keyword=term, observed=bool(related), related=related[:10])
 
 
 def run(lane, day, root=ROOT):
@@ -259,7 +318,7 @@ def run(lane, day, root=ROOT):
     existing = [r for r in current["candidates"] if r["topic"] in health and active[r["topic"]] == r.get("seed")]
     seen = {normalize_term(r["keyword"]) for r in existing}
     result["candidates"] = existing + [r for r in result["candidates"] if normalize_term(r["keyword"]) not in seen]
-    result["review_groups"] = review_groups(result["candidates"], result["brief"], day)
+    result["review_groups"] = review_groups(result["candidates"], result["brief"], day, followup_topics(root, day, lane))
     result["status"] = "REVIEW_REQUIRED" if result["candidates"] else "DIRECT_RESEARCH_REQUIRED"
     save(target, result)
     return result
@@ -267,6 +326,9 @@ def run(lane, day, root=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lane", choices=("life", "it"), required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--lane", choices=("life", "it"))
+    action.add_argument("--check", metavar="검색어", help="이 문구가 오늘 구글 자동완성에 나오는지 확인")
     opts = parser.parse_args()
-    print(json.dumps(run(opts.lane, dt.datetime.now(KST).date()), ensure_ascii=False, indent=2))
+    today = dt.datetime.now(KST).date()
+    print(json.dumps(check(opts.check, today) if opts.check else run(opts.lane, today), ensure_ascii=False, indent=2))

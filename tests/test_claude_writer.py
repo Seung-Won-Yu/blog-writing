@@ -5,6 +5,7 @@ import json
 import shutil
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
 
@@ -163,6 +164,25 @@ class ClaudeWriterTests(unittest.TestCase):
             writer.request(self.root, DAY, "x", "practical")
         self.assertIn("CALL_LIMIT", str(caught.exception))
         client.assert_not_called()
+
+    @unittest.skipUnless(find_spec("anthropic"), "The publishing job runs without the Claude SDK.")
+    def test_broken_answers_are_paid_for_and_reported(self):
+        import anthropic
+        half = mock.Mock(model="m", stop_reason=None, usage=mock.Mock(input_tokens=1000, output_tokens=0, cache_read_input_tokens=0,
+                                                                     cache_creation_input_tokens=0, server_tool_use=None, iterations=None))
+        (self.root / writer.STYLE).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / writer.STYLE).write_text("글투", encoding="utf-8")
+        api, guard, paid = mock.MagicMock(), mock.Mock(), mock.Mock()
+        stream = api.beta.messages.stream.return_value.__enter__.return_value
+        stream.get_final_message.side_effect = anthropic.APIConnectionError(request=mock.Mock())
+        stream.current_message_snapshot = half
+        with mock.patch.object(writer, "client", return_value=api), contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaises(writer.WriterError) as caught:
+            writer.request(self.root, DAY, "x", "practical", guard, paid)
+        self.assertIn("API_ERROR", str(caught.exception))
+        guard.assert_called_once()
+        self.assertAlmostEqual(0.004, paid.call_args.args[0])
+        self.assertEqual(1, writer.calls(self.root, DAY))
 
     def test_pack_hides_the_local_account_and_names_the_take_away(self):
         text = writer.pack(self.root, DAY).read_text(encoding="utf-8")

@@ -1,0 +1,343 @@
+import contextlib
+import io
+import json
+import tempfile
+import unittest
+from importlib.util import find_spec
+from pathlib import Path
+from types import SimpleNamespace
+import unittest.mock
+from unittest.mock import patch
+
+from PIL import Image
+
+from blog_pipeline.publishing import claude_writer as writer
+from blog_pipeline.publishing import cloud_draft as cloud
+from blog_pipeline.publishing import cloud_images as pictures
+from blog_pipeline.publishing import editorial_quality as rules
+
+ROOT = Path(__file__).resolve().parents[1]
+URLS = ["https://maker.example.com/spec", "https://lab.example.org/test", "https://news.example.net/power"]
+ASK = "https://community.example.kr/q/1"
+
+
+def fit(limits):
+    """Text that contains the subject and sits inside every limit."""
+    return {k: ("보조배터리 " + "가나다라 " * 200)[: (low + high) // 2].strip() + "요" for k, (low, high, _) in limits.items()}
+
+
+def notes(weekday):
+    lane = rules.SELECTION_EVALUATION_POLICIES[cloud.lane_of(weekday)]
+    toon = weekday == 1
+    labels = ["앞면을 보는 손", "속을 가른 단면", "뒷면을 읽는 책상", "무선으로 옮긴 자리"]
+    found = {
+        "verdict": "write", "skip_reason": "", "keyword": "보조배터리 정격 용량", "topic_key": "power-bank", "market_group": "디지털 생활",
+        **fit(cloud.BOUNDS), "scores": dict(lane["criteria"]),
+        "references": [{"kind": k, "title": k, "publisher": k, "url": u, "published_on": "2026-01-02"}
+                       for k, u in zip(("official", "independent", "research"), URLS)],
+        "official_url": URLS[0], "question_url": ASK, "facts": [{"text": "사실", "url": URLS[0]}] * 6,
+        "entities": ["보조배터리", "정격 용량"], "tags": ["하나", "둘", "셋", "넷"], "subject_terms": ["보조배터리", "정격 용량"],
+        "update_triggers": ["사양 변경", "표기 변경"], "glossary": [{"term": "정격 용량", "meaning": "제조사가 정한 출력 조건에서 쓸 수 있는 양이에요."}] * 2,
+        "steps": ["제품을 뒤집어 정격 용량을 찾아 적으세요."] * 3, "outline": [{"heading": "제목", "points": ["내용"]}] * 5,
+        "table": {"title": "뒷면 1분 판별표", "headers": ["표시", "할 일"], "rows": [["가", "나"]] * 3},
+        "run": {"did_run": not toon, "title": "같은 조건의 에너지", "claim": "보조배터리 두 대가 내보내는 양은 2.5Wh 달라요.",
+                "method": "정격 용량에 5V를 곱하고 1,000으로 나눴다.", "output": "가 27.5\n나 30\n다 37", "unit": "Wh",
+                "points": [{"label": n, "value": v} for n, v in (("가", 27.5), ("나", 30), ("다", 37))]},
+        "related": [{"url": u, "reason": "같은 문제를 다른 조건에서 확인할 수 있는 앞선 글이에요."} for u, _ in cloud.public_posts(ROOT)[:2]],
+        "cover": {**fit(cloud.COVER), "label": "두 대를 뒤집는 장면"},
+        "panels": [{**fit(cloud.PANEL), "label": label, "texts": ["괄호부터 봐요."] if toon else ["저장한 양", "꺼낸 양"]}
+                   for label in labels[: 4 if toon else 2]],
+    }
+    return found
+
+
+PROOF = {"seen": [*URLS, ASK], "opened": URLS, "output": ["가 27.5\n나 30\n다 37\n"]}
+ROWS = [{"keyword": "보조배터리 정격 용량"}]
+TUE, THU = "2026-12-29", "2026-12-31"
+
+
+class ResearchTests(unittest.TestCase):
+    def problems(self, day, change=None, proof=PROOF):
+        found = notes(cloud.dt.date.fromisoformat(day).weekday())
+        if change:
+            change(found)
+        with patch.object(cloud, "recent_entities", return_value={"시크릿 모드"}):  # not the repository's own recent posts
+            return cloud.research_problems(ROOT, day, found, proof, ROWS)
+
+    def test_recent_topics_are_not_repeated(self):
+        self.assertTrue(any("최근 사흘" in b for b in self.problems(TUE, lambda f: f.update(entities=["시크릿 모드", "브라우저"]))))
+
+    def test_complete_notes_have_no_problem(self):
+        self.assertEqual([], self.problems(TUE))
+        self.assertEqual([], self.problems(THU))
+
+    def test_unread_or_invented_sources_are_rejected(self):
+        self.assertTrue(any("열어서 읽지 않은" in b for b in self.problems(TUE, proof={**PROOF, "opened": URLS[:2]})))
+        self.assertTrue(any("question_url" in b for b in self.problems(TUE, lambda f: f.update(question_url="https://made.example.up/1"))))
+        self.assertTrue(any("후보 검색어" in b for b in self.problems(TUE, lambda f: f.update(keyword="아무도 찾지 않는 말"))))
+
+    def test_measured_values_must_come_from_the_program_output(self):
+        self.assertTrue(any("같은 줄" in b for b in self.problems(THU, lambda f: f["run"]["points"][0].update(value=99))))
+        self.assertTrue(any("run.output" in b for b in self.problems(THU, lambda f: f["run"].update(output="가 28"))))
+        # Part of a number, another row's number and an invented tail are not measurements.
+        self.assertTrue(any("같은 줄" in b for b in self.problems(THU, lambda f: f["run"]["points"][0].update(value=7))))
+        self.assertTrue(any("같은 줄" in b for b in self.problems(THU, lambda f: f["run"]["points"][0].update(value=30))))
+        long = "\n".join(f"줄 {i}" for i in range(100))
+        self.assertTrue(any("run.output" in b for b in self.problems(
+            THU, lambda f: f["run"].update(output=long + "\n가 27.5\n나 30\n다 37\n지어낸 줄"), {**PROOF, "output": [long + "\n가 27.5\n나 30\n다 37\n"]})))
+
+    def test_house_rules_go_back_as_advice_and_others_stop_the_spending(self):
+        found = notes(1)
+        source, _ = cloud.assemble(ROOT, TUE, found)
+        twin = lambda reason: patch.object(cloud.daily_guard, "find_recent_draft_duplicates", return_value=[{"reason": reason}])
+        with twin("same_topic_key"):
+            self.assertTrue(any("same_topic_key" in b for b in cloud.rule_problems(ROOT, TUE, source)))
+        with twin("recent_render_family"), self.assertRaises(writer.WriterError):
+            cloud.rule_problems(ROOT, TUE, source)
+
+    def test_notes_are_corrected_without_tools_until_they_pass(self):
+        root, bad = Path(tempfile.mkdtemp()), notes(1)
+        bad["steps"] = ["짧음"]
+        answers, seen = [bad, bad, notes(1)], []
+
+        def ask(root, day, step, **options):
+            seen.append((step, bool(options.get("tools"))))
+            return answers.pop(0), []
+
+        with patch.object(cloud, "ask", ask), patch.object(cloud, "candidates", return_value=ROWS * 3), \
+                patch.object(cloud, "evidence", return_value=PROOF), patch.object(cloud, "brief", return_value=""), \
+                patch.object(cloud, "public_posts", return_value=cloud.public_posts(ROOT)), patch.object(cloud, "rule_problems", return_value=[]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            (root / cloud.GUIDE).parent.mkdir(parents=True)
+            (root / cloud.GUIDE).write_text("지침", encoding="utf-8")
+            found = cloud.research(root, TUE)
+            self.assertEqual(found, cloud.research(root, TUE))
+        self.assertEqual([("조사", True), ("조사 고치기", False), ("조사 고치기", False)], seen)
+        self.assertEqual(3, len(found["steps"]))
+
+    def test_tool_blocks_become_evidence(self):
+        blocks = [
+            {"type": "server_tool_use", "id": "t1", "input": {"url": URLS[0]}},
+            {"type": "web_fetch_tool_result", "tool_use_id": "t1", "content": {"type": "web_fetch_result", "url": URLS[0] + "/ko"}},
+            {"type": "web_fetch_tool_result", "tool_use_id": "t2", "content": {"type": "web_fetch_tool_result_error", "error_code": "x"}},
+            {"type": "web_search_tool_result", "content": [{"url": ASK}]},
+            {"type": "bash_code_execution_tool_result", "content": {"stdout": "1\n", "return_code": 0}},
+            {"type": "bash_code_execution_tool_result", "content": {"stdout": "실패", "return_code": 1}},
+        ]
+        self.assertEqual({"seen": sorted([URLS[0], URLS[0] + "/ko", ASK]), "opened": [URLS[0], URLS[0] + "/ko"], "output": ["1\n"]},
+                         cloud.evidence(blocks))
+
+
+class SpendingTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+
+    def test_no_candidates_and_a_skipped_day_cost_nothing(self):
+        with patch.object(cloud, "ask") as paid, patch.object(cloud, "candidates", return_value=[]):
+            with self.assertRaises(writer.WriterError) as stop:
+                cloud.research(self.root, TUE)
+            self.assertEqual(0, stop.exception.code)
+            cloud.say(self.root / cloud.WORK / TUE / "skipped.json", "SKIPPED")
+            with self.assertRaises(writer.WriterError):
+                cloud.research(self.root, TUE)
+        paid.assert_not_called()
+
+    def test_cost_limit_stops_before_the_next_call(self):
+        cloud.spend(self.root, TUE, "그림", cloud.MAX_USD)
+        with patch.object(writer, "client") as client, self.assertRaises(writer.WriterError) as stop:
+            cloud.ask(self.root, TUE, "그림 검수", system="", content="", schema={})
+        client.assert_not_called()
+        self.assertIn("COST_LIMIT", str(stop.exception))
+
+    def test_cost_counts_cache_and_searches(self):
+        self.assertAlmostEqual(6, writer.price(SimpleNamespace(input_tokens=1, output_tokens=1, iterations=[
+            SimpleNamespace(input_tokens=1_000_000, output_tokens=0), SimpleNamespace(input_tokens=0, output_tokens=100_000)]))[0])
+        usage = SimpleNamespace(input_tokens=1_000_000, output_tokens=100_000, cache_read_input_tokens=1_000_000,
+                                cache_creation_input_tokens=100_000, server_tool_use=SimpleNamespace(web_search_requests=5))
+        cost, searches = writer.price(usage)
+        self.assertEqual(5, searches)
+        self.assertAlmostEqual(4 + 2 + 0.2 + 0.5 + 0.05, cost)
+
+    def reply(self, text='{"a": 1}', stop="end_turn", usd=1_000_000):
+        usage = SimpleNamespace(input_tokens=usd, output_tokens=0)  # four dollars
+        return SimpleNamespace(content=[SimpleNamespace(type="text", text=text, model_dump=lambda **k: {"type": "text", "text": text})],
+                               stop_reason=stop, usage=usage, model="m", container=None)
+
+    def client(self, *replies):
+        """A stand-in for the SDK that streams these replies in order."""
+        api, left = unittest.mock.MagicMock(), list(replies)
+        api.beta.messages.stream.return_value.__enter__.return_value.get_final_message.side_effect = lambda: left.pop(0)
+        return api
+
+    def ask(self, api, **options):
+        with patch.object(writer, "client", return_value=api):
+            return cloud.ask(self.root, TUE, "조사", system="", content="", schema={}, **options)
+
+    @unittest.skipUnless(find_spec("anthropic"), "The publishing job runs without the Claude SDK.")
+    def test_cost_limit_also_stops_paused_turns(self):
+        api = self.client(*[self.reply(stop="pause_turn")] * 6)
+        with self.assertRaises(writer.WriterError) as stop:
+            self.ask(api, tools=[{}])
+        self.assertIn("COST_LIMIT", str(stop.exception))
+        self.assertEqual(2, api.beta.messages.stream.call_count)
+
+    @unittest.skipUnless(find_spec("anthropic"), "The publishing job runs without the Claude SDK.")
+    def test_a_malformed_answer_is_asked_once_more(self):
+        small = dict(usd=1000)
+        api = self.client(self.reply("{", **small), self.reply(**small))
+        self.assertEqual({"a": 1}, self.ask(api)[0])
+        api = self.client(self.reply(stop="schema_enforcement_failed", **small), self.reply("{", **small))
+        with self.assertRaises(writer.BadForm):
+            self.ask(api)
+        self.assertEqual(4, len(writer.read(self.root / cloud.WORK / TUE / "cost.json")))
+
+    def test_paid_search_is_not_bought_again(self):
+        found = {"notes": True}
+        kept = self.root / cloud.WORK / TUE / "research.blocks.json"
+        page = lambda u: {"type": "web_fetch_tool_result", "content": {
+            "type": "web_fetch_result", "url": u, "content": {"source": {"type": "text", "data": "읽은 내용"}}}}
+        asked = []
+
+        def ask(root, day, step, **options):
+            asked.append((step, options["content"]))
+            if step == "조사":
+                cloud.say(kept, [page(u) for u in URLS])
+            if len(asked) < 3:
+                raise writer.WriterError(4, "API_ERROR 529")
+            return found, []
+
+        with patch.object(cloud, "ask", ask), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(writer.WriterError):
+                cloud.gather(self.root, TUE, "자료", {}, "")
+            notes_, proof = cloud.gather(self.root, TUE, "자료", {}, "")
+        self.assertEqual(["조사", "조사 정리", "조사 정리"], [step for step, _ in asked])
+        self.assertIn("읽은 내용", asked[2][1])
+        self.assertEqual((found, sorted(URLS)), (notes_, proof["opened"]))
+
+    def test_new_work_starts_only_on_its_own_day(self):
+        with patch.object(cloud, "today", return_value="2026-12-24"), patch.object(cloud, "write") as write, \
+                self.assertRaises(writer.WriterError) as stop:
+            cloud.run(self.root, TUE)
+        write.assert_not_called()
+        self.assertIn("당일", str(stop.exception))
+
+    def test_starting_over_keeps_the_cost_and_the_old_work(self):
+        folder = self.root / cloud.WORK / TUE
+        cloud.spend(self.root, TUE, "조사", 1)
+        for name in ("research.json", "pictures.json"):
+            cloud.say(folder / name, {})
+        (folder / "cover-1.png").write_bytes(b"x")
+        cloud.restart(self.root, TUE, "pictures")
+        self.assertEqual({"cost.json", "research.json", "previous-1"}, {p.name for p in folder.iterdir()})
+        cloud.restart(self.root, TUE, "all")
+        self.assertEqual({"cost.json", "previous-1", "previous-2"}, {p.name for p in folder.iterdir()})
+        self.assertTrue((folder / "previous-1/cover-1.png").exists())
+
+    def test_another_draft_for_the_day_is_left_alone(self):
+        cloud.say(self.root / "data/days" / f"{TUE}.json", {"generation": {"provider": "claude-api"}})
+        with patch.object(cloud, "write") as write, self.assertRaises(writer.WriterError) as stop:
+            cloud.run(self.root, TUE)
+        write.assert_not_called()
+        self.assertEqual(0, stop.exception.code)
+
+
+class PictureTests(unittest.TestCase):
+    def png(self):
+        out = io.BytesIO()
+        Image.new("RGB", (1216, 640), "#ccbb99").save(out, "PNG")
+        return out.getvalue()
+
+    def seen(self, **change):
+        flags = (*pictures.QA, "haru_present", "haru_match", "print_match", "object_first", "crops_clear", "anatomy_ok", "brand_free")
+        return {**{k: True for k in flags}, "large_text": ["괄호부터 봐요."], "phone_text": ["괄호부터 봐요."], "fix": "", **change}
+
+    def look(self, answer, kind="visual_1", wanted=("괄호부터 봐요.",)):
+        return pictures.look(ROOT, TUE, lambda *a, **k: (answer, []), self.png(), kind,
+                             {"teaching_claim": "설명", "korean_labels": list(wanted)}, "주제")
+
+    def test_wrong_lettering_is_drawn_again(self):
+        self.assertEqual([], self.look(self.seen())[1])
+        self.assertIn("text", self.look(self.seen(large_text=["괄호부더 봐요."]))[1])
+        self.assertIn("text", self.look(self.seen(), "cover", ())[1])
+        self.assertIn("haru_match", self.look(self.seen(haru_match=False))[1])
+        # Two lines on a large picture and one on a phone are the same lettering.
+        self.assertEqual([], self.look(self.seen(large_text=["지금", "바로 봐요"], phone_text=["지금 바로 봐요"]), wanted=("지금 바로 봐요",))[1])
+
+    def test_a_comic_panel_needs_haru_himself(self):
+        record = {"teaching_claim": "설명", "korean_labels": ["괄호부터 봐요."], "character_id": "haru"}
+        found = pictures.look(ROOT, TUE, lambda *a, **k: (self.seen(haru_present=False), []), self.png(), "visual_1", record, "주제")[1]
+        self.assertEqual(["haru_present"], found)
+
+    def test_the_chart_is_read_against_its_own_words(self):
+        plan = {"origin": "measured_chart", "teaching_claim": "설명", "label": "같은 조건", "unit": "Wh", "data_points": notes(3)["run"]["points"]}
+        asked = []
+
+        def ask(*a, **options):
+            asked.append(options["content"][2]["text"])
+            return self.seen(large_text=["같은 조건", "가 27.5Wh", "나 30Wh", "다 37Wh", "직접 계산한 값 3개"], phone_text=[]), []
+
+        self.assertEqual([], pictures.look(ROOT, TUE, ask, self.png(), "visual_3", plan, "주제")[1])
+        self.assertIn("27.5Wh", asked[0])
+        plan["data_points"][0]["value"] = 99
+        self.assertEqual(["text"], pictures.look(ROOT, TUE, ask, self.png(), "visual_3", plan, "주제")[1])
+
+    def test_a_rejected_picture_is_never_saved_as_final(self):
+        found = notes(1)
+        identity = cloud.resolve_draft_identity(TUE)
+        visual, images = pictures.briefs(TUE, found, identity, rules.WEEKLY_VISUAL_PROFILES["curiosity_mechanism"], cloud.PANELS[1], "ink_drawing")
+        root = Path(tempfile.mkdtemp())
+        path = root / "data/days" / f"{TUE}.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps({"visual": visual, "images": images, "editorial": {"reader_question": "주제"}}), encoding="utf-8")
+        (root / ".local-drafts/cloud" / TUE).mkdir(parents=True)
+        tries = []
+        paint = lambda prompt, refs, quality: (tries.append((prompt, quality)), (self.png(), 0.05, ""))[1]
+        ask = lambda *a, **k: (self.seen(topic_match=False, large_text=[], fix="Show the label side."), [])
+        with patch.object(pictures, "paint", paint), patch.object(pictures.haru_print, "pixel_reasons", return_value=[]):
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(writer.WriterError):
+                pictures.draw(root, TUE, ask, lambda *a: None, lambda: None)
+            with self.assertRaises(writer.WriterError):  # the next run does not buy three more
+                pictures.draw(root, TUE, ask, lambda *a: None, lambda: None)
+        self.assertEqual([pictures.QUALITY] + [pictures.RETRY_QUALITY] * (pictures.TRIES - 1), [q for _, q in tries])
+        self.assertIn("Show the label side.", tries[1][0])
+        self.assertFalse((root / images["cover"]["path"]).exists())
+
+    def test_a_paid_drawing_survives_a_failed_review(self):
+        root, bought = Path(tempfile.mkdtemp()), []
+        plan, record = {"generation_prompt": "x"}, {"teaching_claim": "설명", "korean_labels": ["괄호부터 봐요."]}
+        paint = lambda *a: (bought.append(a), (self.png(), 0.05, ""))[1]
+        broken = unittest.mock.Mock(side_effect=writer.WriterError(4, "API_ERROR 529"))
+        make = lambda ask, guard=lambda: None: pictures.drawn(root, TUE, ask, lambda *a: None, guard, "visual_1", plan, record, [], "주제")
+        with patch.object(pictures, "paint", paint):
+            with self.assertRaises(writer.WriterError):
+                make(broken)
+            self.assertEqual(self.png(), make(lambda *a, **k: (self.seen(), []))[0])
+        self.assertEqual(1, len(bought))
+
+    def test_a_lost_answer_is_counted_and_not_sent_twice(self):
+        root, costs = Path(tempfile.mkdtemp()), []
+        with patch.dict(pictures.os.environ, {"OPENAI_API_KEY": "x"}), patch.object(pictures.time, "sleep"), \
+                patch.object(pictures.urllib.request, "urlopen", side_effect=TimeoutError()) as sent:
+            with self.assertRaises(pictures.LostAnswer):
+                pictures.drawn(root, TUE, None, lambda *a: costs.append(a[3]), lambda: None, "cover", {"generation_prompt": "x"}, {}, [], "주제")
+            self.assertEqual(1, sent.call_count)
+            sent.side_effect = pictures.urllib.error.URLError(ConnectionRefusedError())
+            with self.assertRaises(writer.WriterError):
+                pictures.send("request")
+        self.assertEqual((4, [pictures.LOST_USD]), (sent.call_count, costs))
+
+    def test_chart_refuses_labels_that_do_not_fit(self):
+        plan = {"label": "비교", "unit": "Wh", "data_points": notes(3)["run"]["points"]}
+        self.assertEqual(1200, pictures.chart(plan).width)
+        with self.assertRaises(writer.WriterError):
+            pictures.chart({**plan, "unit": "아주 긴 단위 이름이 붙은 값의 표시 방법 설명"})
+
+    def test_key_never_reaches_an_error_message(self):
+        error = pictures.urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO(json.dumps({"error": {"message": "bad key sk-abc123DEF"}}).encode()))
+        with patch.object(pictures.urllib.request, "urlopen", side_effect=error), self.assertRaises(writer.WriterError) as stop:
+            pictures.send("request")
+        self.assertNotIn("abc123", str(stop.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

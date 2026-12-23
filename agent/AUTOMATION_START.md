@@ -4,6 +4,8 @@
 
 2026-12-24부터 평일 새 글의 본문은 [클로드 본문 쓰기](CLAUDE_WRITER.md)를 따른다. 코덱스는 사실 초안까지 쓰고, 문장은 claude_writer가 쓴다.
 
+화·목 글은 [GitHub 예약](CLOUD_DRAFT.md)이 자정 이후 먼저 준비한다. 동기화한 main에 같은 날짜 원고가 있으면 새로 쓰지 않는다. 검사 결과와 화면만 확인하고 보고한다.
+
 2026-12-17부터 평일은 [생활연구소 실험](LAB_MONTH.md)과 SEARCH_DEMAND 기준을 적용한다.
 신규는 외부 질문만으로 선정한다. RSS 동기화 뒤 trial_report로 고정 기간을 점검하고, 새 글은 실제 비교 자료와 최종 본문을 life_followup으로 대조한 뒤 커밋한다.
 
@@ -72,7 +74,7 @@
    아래 후보를 검사할 때 SEARCH_DEMAND의 solves_task·counter_search.kind와 도구 대조 기록을 적용한다.
    market.collection.research_queue에서 서로 다른 과제를 고른다. case_query로 실제 제약을, competitor_query로 더 넓은 대체 검색어의 강한 경쟁 글을 찾는다.
    신규 후보마다 market.reader_case와 market.counter_search를 기록한다. held는 근거를 보강하거나 다른 후보로 교체한다. 점수만으로 채택하지 않는다.
-   SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 신규 선정에서 자사 통계를 제외한다. 금요일은 실제 에이전트 과제와 독립 평가를 읽고 연구 해설과 직접 실행을 구분한다. 검수 후 신규는 SEARCH_DEMAND의 `life_followup --prepare`에 선정 파일을 `--review`로 전달한다. 수집이 비면 직접 조사한다.
+   SEARCH_DEMAND의 market·external_demand 형식을 적용한다. 신규 선정에는 자사 통계 수치를 쓰지 않는다. 2026-12-24부터 화·목은 `config/proven_topics.json`의 후속 질문을 먼저 조사하고, 검색어는 `google_discovery --check`로 자동완성에 있는지 확인한다. 금요일은 실제 에이전트 과제와 독립 평가를 읽고 연구 해설과 직접 실행을 구분한다. 검수 후 신규는 SEARCH_DEMAND의 `life_followup --prepare`에 선정 파일을 `--review`로 전달한다. 수집이 비면 직접 조사한다.
    기존 글 보완이나 소진 판단 전에는 rejected_new에 서로 다른 탈락 근거 세 건 이상을 남긴다.
    어휘 힌트는 URL 매핑이나 유입 통계가 아니다. 공개 읽기 실패에는 public_article의
    숫자 URL 조회를 쓰며 실제 보안 거절은 우회하지 않는다. ready_for_review는 재작성하지

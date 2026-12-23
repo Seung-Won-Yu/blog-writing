@@ -42,7 +42,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.growth_plan --today
 ## 수집과 선정
 
 다음 예약부터 `agent/SEARCH_DEMAND.md`를 읽고 `search_demand --today`를 실행한다.
-월~목은 `collect_life`, 금요일은 `collect_it`로 외부 질문을 조사한다. 자사 유입을 신규 선정에서 제외한다. 편집 가설만으로
+월~목은 `collect_life`, 금요일은 `collect_it`로 외부 질문을 조사한다. 자사 유입은 반응 글의 후속 질문(`config/proven_topics.json`)을 고를 때만 쓴다. 편집 가설만으로
 신규 주제를 확정하지 않는다. 아래의 가설 허용 문구보다 이 규칙이 우선한다.
 새 질문이 없으면 해당 실행은 기존 글의 확인된 공백을 개선하며 새 글 개수를 채우지 않는다.
 

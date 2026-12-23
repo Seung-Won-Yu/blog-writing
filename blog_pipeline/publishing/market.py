@@ -8,7 +8,7 @@ from urllib.parse import parse_qsl, urlsplit
 from ..collection.search_demand import evidence_host
 from ..trial import slot, LIFE_START, REVIEW
 from ..editorial_assignment import assignment_for
-from ..collection.google_discovery import read_inbox
+from ..collection.google_discovery import EVIDENCE_START, proven_topics, read_checks, read_inbox
 from ..collection.inbox_io import previous
 from ..collection.agent_research import FIELDS, focus
 from ..collection.collect_life import recurring_leads
@@ -98,6 +98,7 @@ def market_report(root, day, *, manual_it=False):
     data = observations(base, day)
     return {"assignment": assignment_for(day, "it" if developer_edition else "life"),
             "collection": collection, "google": read_inbox(root, day, "it" if developer_edition else "life"),
+            "proven": [] if developer_edition else proven_topics(root), "checked_phrases": read_checks(root, day),
             "technical_research": research, "trends": trends(base, day), "weights": weights.copy(), "trial": brief,
             "lane": "developer_insight" if developer_edition else "life",
             "recurring": [] if developer_edition else recurring_leads(data), "observations": data,
@@ -120,6 +121,24 @@ def source_key(url):
     if host == "github.com" and re.fullmatch(r"/[^/]+/[^/]+/issues/[0-9]+/?", parts.path):
         return (host, parts.path.rstrip("/").casefold())
     return (host, parts.path.rstrip("/"), query)
+
+
+def follows_proven(market, report):
+    """A next question for a post that already earned search visits, named by its public URL."""
+    words = set(re.findall(r"[가-힣a-z0-9]{2,}", str(market.get("keyword")).casefold()))
+    return any(row["url"] == market.get("proven_url")
+               and words & {w for seed in row["seeds"] for w in re.findall(r"[가-힣a-z0-9]{2,}", seed.casefold())}
+               for row in report["market"].get("proven", []))
+
+
+def demand_cap(market, report, day, suggested):
+    """Points a phrase may keep without a yearly Google Trends series."""
+    if suggested:
+        return 17
+    if day < EVIDENCE_START or market["group"] == IT_GROUP:
+        return 12
+    # Below the minimum of 8 on purpose: no trace of real searches means another topic.
+    return 14 if follows_proven(market, report) else 5
 
 
 def score(item, report):
@@ -175,6 +194,7 @@ def score(item, report):
     annual = facts.get("google_annual", {})
     suggested = any(normalize_term(row["keyword"]) == normalize_term(term)
                     for row in report["market"].get("google", {}).get("candidates", []))
+    suggested = suggested or normalize_term(term) in map(normalize_term, report["market"].get("checked_phrases", []))
     points = totals.copy()
     if not annual.get("peak"):
         support = market.get("support_url")
@@ -183,7 +203,7 @@ def score(item, report):
                                               evidence_host(competitor), evidence_host(second)}
                 or not explanation(market.get("limitations"))):
             raise ValueError("additional_demand_evidence_required")
-        points["demand"] = min(points["demand"], 17 if suggested else 12)
+        points["demand"] = min(points["demand"], demand_cap(market, report, day, suggested))
     persistent = annual.get("months_at_half_peak", 0) >= 8
     if lifetime == "evergreen" and not developer_edition and annual.get("peak") and not persistent:
         raise ValueError("check_seasonality")

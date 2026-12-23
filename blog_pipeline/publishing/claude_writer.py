@@ -32,6 +32,7 @@ USAGE = Path(".local-drafts/claude-writer/usage.csv")
 KEYCHAIN = "blog-writing-claude"
 PROVIDER = "claude-api"
 MODEL, IN_USD, OUT_USD = "claude-opus-5-6", 4.0, 20.0  # USD per million tokens
+CACHE_READ, CACHE_WRITE, SEARCH = 0.2, 5.0, 0.01  # USD: per million tokens, per million tokens, per search
 MAX_CALLS = 6  # paid calls per draft ID, revisions included
 
 QUOTES = {
@@ -57,6 +58,8 @@ HINTS = {
     "quality_editorial": "headline, meta_description, closing, story_heading의 길이를 자료의 '칸 길이'에 맞춰 주세요.",
     "quality_repetition": "같은 문장이 되풀이됩니다. 한 번만 남겨 주세요.",
     "quality_natural_voice": "보고서 같은 소제목과 '이번 글은' 식의 시작, 한 문장으로 끊긴 구성을 피해 주세요.",
+    "quality_toon_contract": "그림은 visual_1부터 번호 순서대로 한 번씩 둡니다.",
+    "quality_reader_hook": "opening에 검색어와 독자가 겪는 일을 넣어 주세요.",
     "quality_revisit_value": "독자가 가져갈 자료 하나에만 reusable을 true로 해 주세요.",
 }
 TEXT = {"type": "string"}
@@ -69,6 +72,10 @@ class WriterError(Exception):
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
+
+
+class BadForm(WriterError):
+    """A paid answer that does not follow the requested form. Asking once more can succeed."""
 
 
 def obj(props):
@@ -202,38 +209,79 @@ def calls(root, draft):
     return sum(row.split(",")[1] == draft for row in path.read_text(encoding="utf-8").splitlines()[1:]) if path.exists() else 0
 
 
-def request(root, draft, user, track):
-    """One paid call. Record what it cost before looking at the answer."""
-    if calls(root, draft) >= MAX_CALLS:
-        raise WriterError(4, f"CALL_LIMIT {draft}에 이미 {MAX_CALLS}번 호출했습니다. 사용자에게 확인하세요.")
-    api = client()
+def price(usage):
+    """Estimated dollars and searches for one response.
+
+    A first attempt that was declined appears only under `iterations`, so take the larger of the two totals."""
+    def tokens(row):
+        get = lambda name: getattr(row, name, None) or 0
+        return (get("input_tokens") * IN_USD + get("output_tokens") * OUT_USD
+                + get("cache_read_input_tokens") * CACHE_READ + get("cache_creation_input_tokens") * CACHE_WRITE) / 1e6
+
+    searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
+    return max(tokens(usage), sum(map(tokens, getattr(usage, "iterations", None) or []))) + searches * SEARCH, searches
+
+
+def send(api, paid, **options):
+    """One streamed request. `paid(usd, response, note)` also hears about an answer that broke off halfway."""
     import anthropic
+    import httpx2  # the SDK's own transport; it does not wrap errors that come in the middle of a stream
+    stream = None
     try:
-        with api.beta.messages.stream(
-            model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema(track)}},
-            system=(root / STYLE).read_text(encoding="utf-8"),
-            messages=[{"role": "user", "content": user}],
-        ) as stream:
+        with api.beta.messages.stream(model=MODEL, thinking={"type": "adaptive"}, betas=["server-side-fallback-2026-07-01"],
+                                      fallbacks="default", **options) as stream:
             r = stream.get_final_message()
-    except anthropic.APIStatusError as error:
-        raise WriterError(4, f"API_ERROR {error.status_code} {type(error).__name__}: {error.message}") from None
-    except (anthropic.APIConnectionError, ValueError) as error:
-        raise WriterError(4, f"API_ERROR {type(error).__name__}") from None
-    cost = (r.usage.input_tokens * IN_USD + r.usage.output_tokens * OUT_USD) / 1e6
-    path = root / USAGE
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists():
-        path.write_text("at,draft,model,input,output,usd_estimate,stop\n", encoding="utf-8")
-    with path.open("a", encoding="utf-8") as log:
-        log.write(f"{dt.datetime.now().isoformat(timespec='seconds')},{draft},{r.model},{r.usage.input_tokens},{r.usage.output_tokens},{cost:.3f},{r.stop_reason}\n")
-    print(f"{r.model} 입력 {r.usage.input_tokens} 출력 {r.usage.output_tokens} 약 ${cost:.2f}")
+    except (anthropic.APIError, httpx2.HTTPError, ValueError) as error:
+        try:
+            half = stream.current_message_snapshot
+        except (AssertionError, AttributeError):  # nothing had arrived yet
+            half = None
+        if half is not None:
+            paid(price(half.usage)[0], half, "응답이 끊김, 출력 비용은 일부만 계산")
+        detail = f"{error.status_code} {type(error).__name__}: {error.message}" if isinstance(error, anthropic.APIStatusError) else type(error).__name__
+        raise WriterError(4, f"API_ERROR {detail}") from None
+    paid(price(r.usage)[0], r, "")
+    return r
+
+
+def parsed(r, code):
+    """The JSON answer, or a plain reason why there is none."""
+    if r.stop_reason == "schema_enforcement_failed":
+        raise BadForm(4, f"{code}: {r.stop_reason}")
     if r.stop_reason != "end_turn":
-        raise WriterError(4, f"NO_COPY 원고를 받지 못했습니다: {r.stop_reason}")
-    answer = json.loads(next(b.text for b in reversed(r.content) if b.type == "text"))
-    answer["model"] = r.model
-    return answer
+        raise WriterError(4, f"{code}: {r.stop_reason}")
+    try:
+        return json.loads(next(b.text for b in reversed(r.content) if b.type == "text"))
+    except (StopIteration, ValueError):
+        raise BadForm(4, f"{code}: 답이 정해진 형식이 아닙니다.") from None
+
+
+def request(root, draft, user, track, guard=None, paid=None):
+    """One written answer. Record what each call cost before looking at it, and ask once more when only the form is wrong."""
+    def log(usd, r, note):
+        path = root / USAGE
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            path.write_text("at,draft,model,input,output,usd_estimate,stop\n", encoding="utf-8")
+        with path.open("a", encoding="utf-8") as rows:
+            rows.write(f"{dt.datetime.now().isoformat(timespec='seconds')},{draft},{r.model},{r.usage.input_tokens},{r.usage.output_tokens},{usd:.3f},{r.stop_reason or 'broken'}\n")
+        detail = f"{r.model} 입력 {r.usage.input_tokens} 출력 {r.usage.output_tokens} {note}".strip()
+        print(f"{detail} 약 ${usd:.2f}")
+        if paid:
+            paid(usd, detail)
+
+    for last in (False, True):
+        if calls(root, draft) >= MAX_CALLS:
+            raise WriterError(4, f"CALL_LIMIT {draft}에 이미 {MAX_CALLS}번 호출했습니다. 사용자에게 확인하세요.")
+        if guard:
+            guard()
+        r = send(client(), log, max_tokens=32000, system=(root / STYLE).read_text(encoding="utf-8"), messages=[{"role": "user", "content": user}],
+                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema(track)}})
+        try:
+            return {**parsed(r, "NO_COPY 원고를 받지 못했습니다"), "model": r.model}
+        except BadForm:
+            if last:
+                raise
 
 
 def sentence(answer, quote):
@@ -303,6 +351,8 @@ def merge(source, proof, answer):
                   if len(s) >= 12 and any(s in x for x in prose)), q["evidence"])
     for row in e.get("value_review", {}).get("contributions", []):
         row.update(excerpt=shown, limit_excerpt=sentence(answer, q["limits"]))
+    if "reader_hook" in e:
+        e["reader_hook"]["scene"] = answer["opening"]
     if "revisit" in e:
         e["revisit"]["quick_answer"] = answer["opening"]
     if e.get("action"):
@@ -315,8 +365,11 @@ def merge(source, proof, answer):
     return d, proof
 
 
-def problems(draft, source, proof, answer):
-    """Reasons that Claude can act on. An empty list means the copy can be applied."""
+def problems(draft, source, proof, answer, strict=False):
+    """Reasons that Claude can act on. An empty list means the copy can be applied.
+
+    Strict also reports rules that the notes already missed, because no editor follows on GitHub.
+    """
     from .export_tistory import render_post
     found = []
     for key, (low, high) in LIMITS.items():
@@ -359,7 +412,7 @@ def problems(draft, source, proof, answer):
                    require_plan="story_plan" in proof, intro=d["editorial"])
     except ValueError as error:
         found.append(str(error))
-    known = source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
+    known = [] if strict else source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
     found += [HINTS.get(code, f"편집 규칙 {code}") for code in source_authoring_reasons(d, identity) if code not in known]
     return found
 
@@ -396,7 +449,8 @@ def apply(root, draft):
     save(proof_path, proof)
 
 
-def run(root, draft, note=""):
+def run(root, draft, note="", strict=False, **hooks):
+    """`hooks` are the guard and paid callbacks of `request`."""
     source_path, proof_path = paths(root, draft)
     source, proof = read(source_path), read(proof_path)
     packed, last = root / OUT / f"{draft}.pack.md", root / OUT / f"{draft}.json"
@@ -410,8 +464,8 @@ def run(root, draft, note=""):
                                 "의견과 관련된 곳만 고치고 나머지는 그대로 둡니다.")
     user = revise(read(last), note) if note else base
     for attempt in range(2):
-        answer = request(root, draft, user, proof["track"])
-        found = problems(draft, source, proof, answer)
+        answer = request(root, draft, user, proof["track"], **hooks)
+        found = problems(draft, source, proof, answer, strict)
         if not found:
             break
         print("다시 고칠 점: " + " / ".join(found))
