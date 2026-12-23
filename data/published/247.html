@@ -1,0 +1,158 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<p class="digest-lead" data-ke-size="size16">한 사람이 동시에 열 수 있는 PR을 세 개로 정해 두었는데 같은 사람의 Draft가 열 개 넘게 쌓여 있다면, 설정이 고장 난 건 아니에요. 그동안 Draft는 이 숫자에 들어가지 않았거든요. 2026년 10월 8일부터는 저장소 설정에서 Draft도 함께 세도록 고를 수 있습니다.</p>
+<p class="digest-bridge" data-ke-size="size16">체크 하나면 끝날 것 같지만, 켜기 전에 생각할 게 조금 있어요. 초안부터 올려 두고 의견을 받던 기여자가 스팸보다 먼저 걸릴 수 있기 때문입니다. 숫자가 어떻게 달라지는지 계산해 보고, 누구를 예외로 둘지까지 이어서 정리해 볼게요.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-14/PR제한-Draft-접수함.webp" alt="GitHub PR 제한은 Draft를 같은 접수 상한에 포함할 수 있다 &mdash; GitHub PR 제한에서 Draft도 접수 공간을 쓰면 어떤 장면이 될까?" width="1200" height="630" /></figure>
+<section class="digest-project-aid" aria-label="먼저 알아둘 말">
+<div class="digest-project-glossary">
+<h3 data-ke-size="size23">먼저 알아둘 말</h3>
+<div><strong>PR</strong> 변경을 저장소에 반영해 달라고 제안하고 검토받는 단위예요.</div>
+<div><strong>Draft</strong> 아직 검토받을 준비가 끝나지 않았다고 표시한 PR이에요.</div>
+<div><strong>CI</strong> 변경이 들어올 때마다 테스트와 빌드를 자동으로 실행하는 과정이에요.</div>
+</div>
+</section>
+<h2 class="digest-news-heading" data-ke-size="size26">상한은 그대로인데 세는 방법이 달라졌어요</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 GitHub 공식 문서 기준</p>
+<div class="digest-full-content">
+<p data-ke-size="size16">PR 제한은 공개 저장소에서 쓰기 권한이 없는 사람에게 적용되는 설정입니다. 한 사람이 동시에 열어 둘 수 있는 PR 수를 정해 두면, 한도를 채운 사람은 기존 PR을 닫거나 병합한 뒤에야 새 PR을 열 수 있어요. 함께 일하는 팀원처럼 쓰기 권한이 있는 사람은 이 숫자와 상관이 없습니다.</p>
+<p data-ke-size="size16">그런데 여기에 빈틈이 하나 있었어요. 상한을 정해 두어도 Draft는 세지 않아서, 마음만 먹으면 Draft를 몇 개든 열 수 있었습니다. GitHub은 10월 8일 공지에서 이 빈틈을 막으려고 Draft도 한도에 넣는 선택지를 추가했다고 설명해요. 선택지를 켜지 않으면 예전처럼 일반 PR만 셉니다.</p>
+<p data-ke-size="size16">그래서 이제는 “우리 저장소는 세 개까지”라는 말만으로 규칙이 다 전해지지 않아요. 한 줄로 적어 두면 이렇습니다. 작성 중인 PR을 그 숫자에 포함했는지도 함께 봐야 한다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-14/PR제한-공식문서-Draft선택.webp" alt="GitHub PR 제한의 공식 문서는 Draft 포함을 선택 설정으로 설명한다 &mdash; GitHub PR 제한 공식 문서에는 Draft 포함 선택이 어떻게 기록됐나?" width="1200" height="630" />
+<figcaption>공식 문서에서 Draft를 한도에 포함하는 선택을 설명하는 부분이에요. 2026년 10월 14일 화면입니다.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">상한이 2일 때 자리를 세어 보면</h4>
+<p data-ke-size="size16">말로만 들으면 비슷해 보이니 상한을 2로 놓고 세어 볼게요. 차이를 보려고 만든 예시라 실제 저장소의 기록은 아닙니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="상한이 2일 때 일반 PR을 더 열 수 있을까">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>상한이 2일 때 일반 PR을 더 열 수 있을까</caption>
+<thead>
+<tr>
+<th scope="col">지금 열어 둔 PR</th>
+<th scope="col">Draft를 세지 않으면</th>
+<th scope="col">Draft를 세면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일반 1개, Draft 없음</td>
+<td>한 개 더 열 수 있음</td>
+<td>한 개 더 열 수 있음</td>
+</tr>
+<tr>
+<td>일반 1개, Draft 1개</td>
+<td>한 개 더 열 수 있음</td>
+<td>자리가 없음</td>
+</tr>
+<tr>
+<td>일반 없음, Draft 2개</td>
+<td>두 개 더 열 수 있음</td>
+<td>자리가 없음</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">둘째 줄을 보면 같은 사람이 같은 PR을 열어 두었는데 답이 갈립니다. 기여자가 보기에는 어제까지 되던 일이 오늘 갑자기 막힌 셈이에요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-14/PR제한-Draft-포함전후.webp" alt="GitHub PR 제한에서 Draft를 포함하면 일반 PR과 Draft가 같은 동시 상한을 사용한다 &mdash; GitHub PR 제한은 Draft 포함 전후에 무엇을 세나?" width="1200" height="630" />
+<figcaption>상한이 2일 때 Draft를 세기 전과 후를 비교한 그림이에요. 실제 저장소 기록이 아닌 예시입니다.</figcaption>
+</figure>
+<p data-ke-size="size16">셋째 줄은 더 조심해서 볼 필요가 있어요. 검토해 달라고 내놓은 PR은 하나도 없는데 Draft 두 개만으로 자리가 찼습니다. 큰 변경을 하기 전에 “이 방향이 맞을까요?”라고 물어보려고 초안을 올리는 사람이라면, 물어볼 자리부터 없어지는 거예요. 그러니 설정을 켤지 말지는 우리 저장소의 Draft가 어떤 용도로 쓰이는지에 달려 있습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">켜기 전에 Draft가 쌓인 이유부터</h4>
+<p data-ke-size="size16">열려 있는 Draft를 사람별로 묶어 보면 사정이 보입니다. 터미널에서 아래 명령을 돌리면 누가 Draft를 몇 개 갖고 있는지 나와요. <code>OWNER/REPO</code>는 저장소 주소로 바꿉니다.</p>
+<pre class="digest-code-block language-bash"><code>gh pr list -R OWNER/REPO --state open --draft --limit 200 --json author \
+  --jq 'group_by(.author.login)[] | [.[0].author.login, length] | @tsv'</code></pre>
+<p data-ke-size="size16">여러 사람이 한두 개씩 갖고 있고 커밋과 댓글이 이어진다면 대개 작업 중인 초안이에요. 이런 저장소에서 Draft를 세기 시작하면 성실한 기여자부터 불편해집니다. 반대로 한 사람이 비슷한 제목으로 열 개 넘게 열어 둔 채 며칠째 움직임이 없다면, 이번 설정이 겨냥한 모습에 가까워요.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">설정은 Moderation options 안에 있어요</h4>
+<p data-ke-size="size16">켜기로 했다면 저장소의 Settings에서 Moderation options를 열고 Interaction limits로 들어갑니다. 여기 Pull request limits에서 동시에 열 수 있는 최대 개수를 고르고, 그 아래의 <code>Count draft pull requests toward the limit</code>를 선택하면 Draft도 함께 세요. 한국어 문서에는 ‘초안 끌어오기 요청을 제한에 포함’이라고 옮겨져 있습니다.</p>
+<p data-ke-size="size16">조직에서도 같은 제한을 걸 수 있는데, 저장소에 따로 정한 값이 있으면 저장소 쪽이 우선이에요. 조직 전체에 적용했는데 한 저장소만 다르게 움직인다면 그 저장소의 설정을 먼저 열어 보면 됩니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">꾸준히 도와주던 사람은 어떻게 빼 줄까</h4>
+<p data-ke-size="size16">상한을 걸 때 가장 미안한 사람은 오래 함께한 기여자예요. GitHub은 이 사람들을 한도에서 빼 주는 방법을 세 가지 마련해 두었습니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="기여자를 한도에서 빼 주는 세 가지 방법">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>기여자를 한도에서 빼 주는 세 가지 방법</caption>
+<thead>
+<tr>
+<th scope="col">설정 이름</th>
+<th scope="col">기준</th>
+<th scope="col">어울리는 상황</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exempt users based on account age</td>
+<td>계정을 만든 지 며칠이 지났는지</td>
+<td>갓 만든 계정의 대량 PR만 막고 싶을 때</td>
+</tr>
+<tr>
+<td>Exempt users based on merged pull requests</td>
+<td>이 저장소에 병합된 PR 수</td>
+<td>실제로 기여한 사람을 자동으로 빼고 싶을 때</td>
+</tr>
+<tr>
+<td>Exemption list</td>
+<td>직접 고른 사용자, 최대 100명</td>
+<td>규칙으로 잡히지 않는 사람을 챙길 때</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">위의 두 규칙은 함께 켤 수 있고, 하나만 만족해도 예외가 됩니다. 여기서 한 번 더 생각해 볼 게 있어요. 계정 나이를 30일로 정하면 만든 지 한 달이 넘은 계정은 우리 저장소에 처음 왔더라도 한도를 받지 않습니다. 대량 PR을 막으려던 설정이 생각보다 헐거워질 수 있어요. 우리 저장소에서 실제로 일한 사람만 빼고 싶다면 병합된 PR 수가 의도에 더 가깝습니다.</p>
+<p data-ke-size="size16">규칙으로 잡히지 않는 사람은 목록에 직접 넣습니다. 이때 이름만 넣어 두면 몇 달 뒤에는 왜 넣었는지 기억하기 어려워요. 넣은 날짜와 이유를 팀 문서에 한 줄 남겨 두면 나중에 정리할 때 망설일 일이 줄어듭니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">한도 안에 들어왔다고 검토가 끝난 건 아니에요</h4>
+<p data-ke-size="size16">상한은 접수 창구의 자리 수를 정할 뿐, 들어온 PR이 좋은지는 알려 주지 않습니다. CI도 따로 움직여요. GitHub Actions의 <code>pull_request</code> 이벤트는 따로 정하지 않으면 PR을 열거나, 다시 열거나, 커밋을 더할 때 실행되고 Draft에서도 돕니다. 상한을 낮춰도 이미 열린 Draft에 커밋이 쌓이면 테스트는 계속 도는 거예요.</p>
+<p data-ke-size="size16">초안 단계에서 무거운 테스트를 미루고 싶다면 워크플로에 조건을 넣습니다. 검토 준비를 마쳤다는 신호(<code>ready_for_review</code>)에도 실행되게 해 두면, Draft를 벗어나는 순간 미뤄 둔 테스트가 돌아요.</p>
+<pre class="digest-code-block language-yaml"><code>on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+jobs:
+  full-test:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "여기에 무거운 테스트를 넣어요"</code></pre>
+<p data-ke-size="size16">리뷰 요청도 비슷하게 나뉩니다. Draft로 있는 동안에는 코드 담당자에게 리뷰 요청이 자동으로 가지 않고, 준비를 마쳤다고 바꿀 때 가요. 정리하면 상한은 접수, CI는 검사, 리뷰는 판단을 맡습니다. 코드 리뷰를 해 본 실무자 239명에게 물은 <a href="https://arxiv.org/abs/2610.11179" target="_blank" rel="noopener">10월의 연구</a>에서도, 응답자들은 AI를 썼는지 하나로 PR을 판단하기보다 변경의 범위와 질문에 답하는 태도, 병합한 뒤의 책임까지 함께 봤다고 해요. 개수 제한이 대신해 줄 수 없는 부분입니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">기여 안내는 이렇게 고쳐 적을 수 있어요</h4>
+<p data-ke-size="size16">설정을 바꿨다면 CONTRIBUTING 문서도 같은 날 고치는 게 좋습니다. 갑자기 막힌 사람이 이유를 찾으러 오는 곳이니까요. 앞의 표처럼 숫자만으로는 답이 갈리니, 무엇을 세는지와 막혔을 때 할 일을 함께 적어 둡니다.</p>
+<pre class="digest-code-block language-markdown"><code>- 한 사람이 동시에 열 수 있는 PR은 3개이고, Draft도 포함합니다.
+- 방향을 먼저 묻고 싶다면 PR 대신 이슈를 열어 주세요.
+- 한도에 걸리면 열어 둔 PR을 닫거나 병합한 뒤 새로 열 수 있습니다.
+- 이 저장소에 병합된 PR이 2개 이상이면 한도를 적용하지 않습니다.</code></pre>
+<p data-ke-size="size16">아직 문서에서 답을 찾지 못한 부분도 있어요. 이미 상한보다 많이 열어 둔 PR이 설정을 켠 뒤 어떻게 되는지, 닫았던 PR을 다시 열거나 Draft를 일반 PR로 바꿀 때 한도를 다시 따지는지는 공식 문서에 나와 있지 않습니다. 시험용 저장소에서 권한 없는 계정으로 먼저 확인해 보거나, Draft가 많은 기여자에게 바꾸는 날짜를 미리 알려 두면 서로 놀랄 일이 줄어요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-14/PR제한-설정-확인분기.webp" alt="GitHub PR 제한 점검은 현재 대기열을 읽은 뒤 포함 옵션과 예외를 확인하고 저장된 값을 다시 대조하는 순서다 &mdash; GitHub PR 제한에서 정상 기여자가 막히면 어디를 확인하나?" width="1200" height="630" />
+<figcaption>지금 열린 PR을 보고, 세는 방법과 예외를 정하고, 저장한 값을 다시 확인하는 순서예요. 꾸준히 기여하던 사람이 막히면 예외부터 다시 봅니다.</figcaption>
+</figure>
+<p data-ke-size="size16">켠 뒤 일주일쯤 지나면 한도에 걸린 사람들을 한 번 살펴봐 주세요. 그 안에 꾸준히 도와주던 이름이 있다면 상한을 올리기 전에 예외 기준부터 손보는 편이 낫습니다. 상한을 올리면 막으려던 사람의 자리도 함께 늘어나니까요.</p>
+<p data-ke-size="size16">이 글은 GitHub의 공지와 문서를 맞춰 보며 정리했고, 실제 저장소에 설정을 적용해 결과를 잰 기록은 아닙니다.</p>
+</div>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://github.blog/changelog/2026-10-08-draft-pull-requests-count-toward-pull-request-limits/" target="_blank" rel="noopener">GitHub: Draft를 PR 한도에 포함하는 10월 8일 변경</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository" target="_blank" rel="noopener">GitHub Docs: 외부 기여자의 동시 PR 제한</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request" target="_blank" rel="noopener">GitHub Docs: Draft와 검토 준비 상태 전환</a><span>공식</span></li>
+<li><a href="https://docs.github.com/ko/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository" target="_blank" rel="noopener">GitHub Docs 한국어판: 초안 PR을 한도에 포함하는 설정</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener">GitHub Docs: Actions 실행 이벤트</a><span>공식</span></li>
+<li><a href="https://arxiv.org/abs/2610.11179" target="_blank" rel="noopener">독립 연구: AI PR의 검토 비용과 책임성</a><span>독립 자료</span></li>
+</ul>
+</section>
+</div>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/205"><b>AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지</b><span>PR 개수가 늘어난 것과 일이 끝난 것을 구분하는 기준을 이어서 볼 수 있어요.</span></a></li>
+<li><a href="https://won0322.tistory.com/235"><b>배포 전 체크리스트: 장애 회고를 재발 방지 규칙으로 바꾸는 방법</b><span>받은 변경을 배포하기 전에 무엇을 확인할지 정하는 이야기로 이어져요.</span></a></li>
+</ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">기여자에게 “한 번에 세 개까지 열 수 있어요”라고만 말하면, Draft를 두 개 가진 사람은 하나를 더 열 수 있는지 세 개를 더 열 수 있는지 알 수 없어요. 그 문장 뒤에 ‘Draft 포함’ 한마디를 붙여 주는 일, 설정을 바꾼 날 가장 먼저 해 두면 좋겠습니다.</p>
+</section>
+</article>

@@ -1,0 +1,159 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<div class="digest-author">
+<p class="digest-greeting" data-ke-size="size16">안녕하세요. 하루의 생활연구소예요.</p>
+</div>
+<p class="digest-lead" data-ke-size="size16">친구가 보낸 예매 링크를 열었는데 제 화면에만 좌석 선택 버튼이 없어요. 같은 주소를 보고 있는데 친구는 벌써 좌석을 고르고 있습니다. 지금 캐시를 다 지워도 될까요?</p>
+<p class="digest-bridge" data-ke-size="size16">예매를 앞두고 로그인이 풀리면 더 난감하죠. 브라우저에 저장한 정보를 전부 지우기 전에 지금 보고 있는 페이지만 새로 받아 보겠습니다.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-01/브라우저-캐시-삭제-대표.webp" alt="브라우저 캐시의 이전 파일 층을 걷어 내자 깨진 웹페이지가 최신 화면으로 맞춰지는 장면" width="1200" height="630" /></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">로그인은 그대로 두고 화면만 다시 받으려면</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<p class="digest-blurb" data-ke-size="size16">예매 대기열에 들어가기 전, 공연 소개 페이지에서 겪는 상황으로 가정할게요. 대기 중이거나 결제를 진행하고 있다면 새로고침으로 순서를 잃거나 입력이 사라질 수 있어요. 그때는 사이트 안내를 먼저 따라 주세요.</p>
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">Chrome에서 이 페이지의 파일만 다시 받아 봐요</h4>
+<p data-ke-size="size16">우선 입력한 내용을 따로 저장하고 평소처럼 새로고침해 보세요. 그래도 그대로라면 Windows에서는 Ctrl + Shift + R, Mac에서는 Command + Shift + R을 눌러 보세요. Chrome에서 저장된 콘텐츠를 무시하고 페이지를 다시 읽는 강력 새로고침이에요.</p>
+<p data-ke-size="size16">이걸로 버튼이 보이기 시작했다면, 브라우저가 전에 받아 둔 파일을 다시 쓰면서 문제가 생겼을 가능성이 있어요. 어떤 파일이었을까요?</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-01/브라우저-캐시-재검증-흐름.webp" alt="같은 URL의 브라우저 캐시가 사용 기한과 ETag를 확인해 저장본 또는 새 파일을 고르는 흐름" width="1200" height="630" />
+<figcaption>ETag로 저장본을 확인하는 과정이에요. 304라면 기존 파일을 쓰고, 내용이 바뀌었다면 보통 200과 함께 새 파일을 받아요.</figcaption>
+</figure>
+<p data-ke-size="size16">예매 날짜와 버튼은 새 문서에서 왔지만, 버튼을 어디에 놓을지 정하는 스타일 파일은 어제 것일 수 있어요. 방금 연 한 화면도 여러 시점에 받은 파일로 조립될 수 있거든요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">오전 10시에 받은 파일을 10시 20분에도 쓴다면</h4>
+<p data-ke-size="size16">브라우저 캐시는 한 번 받은 응답을 보관해요. 브라우저는 보통 요청 방식과 주소를 보고 저장본을 찾고, 서버가 언어나 다른 조건에 따라 응답을 구분하라고 했다면 그 조건도 따져요. 그다음 볼 건 서버가 보낸 Cache-Control이에요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 버튼 파일에 서로 다른 Cache-Control을 붙이면">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>같은 버튼 파일에 서로 다른 Cache-Control을 붙이면</caption>
+<thead>
+<tr>
+<th scope="col">지시</th>
+<th scope="col">저장 여부</th>
+<th scope="col">다시 쓸 조건</th>
+<th scope="col">뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>max-age=3600</td>
+<td>저장 가능</td>
+<td>1시간 동안 바로 사용</td>
+<td>정한 시간 안에는 신선함</td>
+</tr>
+<tr>
+<td>no-cache</td>
+<td>저장 가능</td>
+<td>매번 서버 검증 뒤 사용</td>
+<td>저장 금지가 아님</td>
+</tr>
+<tr>
+<td>no-store</td>
+<td>저장하지 않음</td>
+<td>이 응답은 재사용하지 않음</td>
+<td>보관 자체를 금지</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">오전 10시에 새로 받은 파일에 max-age=3600이 적혀 있다면, 보통 한 시간은 다시 묻지 않고 쓸 수 있어요. 개발자가 10시 10분에 같은 주소의 파일을 바꿔도 10시 20분에 들어온 내 브라우저는 그 사실을 모를 수 있죠. 반면 no-cache라면 저장해도 다시 쓰기 전에 확인을 받아야 해요.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<p data-ke-size="size16">&nbsp;</p>
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">파일을 다시 받지 않고도 새 버전인지 아는 법</h4>
+<p data-ke-size="size16">서버가 처음에 버튼 파일과 함께 ETag라는 꼬리표를 줬다고 해 볼게요. 값은 "v1"이에요. 나중에 브라우저는 If-None-Match라는 요청 헤더에 그 값을 담아 보내요. &ldquo;제가 갖고 있는 게 아직 이 버전인가요?&rdquo; 하고 묻는 셈이죠.</p>
+<p data-ke-size="size16">그대로라면 서버는 보통 304 Not Modified로 답해요. 파일 본문을 다시 보내지 않아도 돼요. 바뀌었다면 보통 200 OK와 함께 새 파일을 보내죠. 그래서 새로고침을 했는데 전송량이 아주 작아도 정상일 수 있어요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-01/브라우저-저장공간-오류-경계.webp" alt="깨진 화면은 HTTP 캐시, 로그인 반복은 쿠키, 오프라인 앱은 사이트 데이터를 확인하는 비교도" width="1200" height="630" />
+<figcaption>화면이 깨질 때 살펴볼 HTTP 캐시와 로그인에 쓰는 쿠키, 오프라인 웹앱이 쓰는 저장소는 역할이 달라요.</figcaption>
+</figure>
+<p data-ke-size="size16">개발자 도구가 익숙하다면 Network 탭에서 CSS 파일 하나를 골라 보세요. 304가 보이면 어떤 ETag를 보냈는지, 200이라면 응답 내용에 새 스타일이 있는지 확인해요. 200만으로 최신 버전이라고 단정하기는 어려워요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">버튼이 가려진 경우와 로그인 화면이 반복되는 경우</h4>
+<p data-ke-size="size16">&lsquo;인터넷 사용 기록 삭제&rsquo; 화면에는 서로 다른 항목이 모여 있어요. 버튼 모양 하나 때문에 전부 선택하면 다른 사이트 로그인까지 풀릴 수 있어요. 증상에 맞춰 다음 확인을 골라 보세요.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>모양만 이상하면 강력 새로고침을 먼저 해 보고 같은 주소를 다른 브라우저에서 열어 봐요.</li>
+<li>로그인이 계속 풀리면 쿠키 차단 설정과 사이트의 로그인 안내부터 확인해요.</li>
+<li>오프라인에서도 열리는 웹앱이면 저장되지 않은 작업을 확인하고 앱 자체의 업데이트 안내를 찾아봐요.</li>
+</ul>
+<p data-ke-size="size16">Chrome의 &lsquo;캐시된 이미지 및 파일&rsquo;과 &lsquo;쿠키 및 기타 사이트 데이터&rsquo;는 별개예요. 특히 웹앱은 서비스 워커라는 프로그램이 별도 저장소에서 파일을 꺼내 줄 수도 있어요. 로컬에만 있는 작업이 있다면 사이트 데이터를 지우기 전에 백업하세요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">버튼 파일의 이름을 바꾸면 다음 배포가 편해져요</h4>
+<p data-ke-size="size16">새 문서도 어제 문서도 button.css를 부르면, 브라우저는 두 파일을 구분하기 어려워요. 내용에 따라 이름 끝을 바꿔서 새 문서가 button.b72.css를 부르게 만들면 어떨까요? 어제 받아 둔 button.a41.css는 이 주소와 일치하지 않아요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 문제가 반복될 때 개발자가 살펴볼 곳">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>같은 문제가 반복될 때 개발자가 살펴볼 곳</caption>
+<thead>
+<tr>
+<th scope="col">보이는 증상</th>
+<th scope="col">먼저 해볼 일</th>
+<th scope="col">개발자 확인</th>
+<th scope="col">예방</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예전 색&middot;버튼</td>
+<td>강력 새로고침</td>
+<td>CSS&middot;JS 응답과 Age</td>
+<td>파일명에 내용 해시</td>
+</tr>
+<tr>
+<td>일부 사용자만 오류</td>
+<td>다른 브라우저와 비교</td>
+<td>Cache-Control&middot;ETag</td>
+<td>HTML은 재검증</td>
+</tr>
+<tr>
+<td>모든 기기에서 오류</td>
+<td>다른 네트워크 비교</td>
+<td>CDN&middot;원본 배포</td>
+<td>저장본 갱신과 배포 순서</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">이 방법에도 순서가 있어요. 새 파일을 먼저 올리고 그 이름을 가리키는 문서를 배포해요. 문서는 다시 확인하게 하고, 내용이 바뀌면 주소도 바뀌는 파일은 오래 보관해도 돼요. 이전 문서를 보고 있는 사람을 위해 어제 파일도 당분간 남겨 둬요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">친구 화면과 비교할 때 한 가지 더</h4>
+<p data-ke-size="size16">휴대폰과 노트북은 화면 폭도 달라요. 새로고침으로도 안 고쳐진다면 창 너비를 살짝 바꿔 보세요. 특정 너비에서만 버튼이 가려진다면 배치 문제일 수도 있어요. 이 경우에는 창 크기와 개인정보를 가린 화면을 함께 보내면 도움이 돼요.</p>
+<blockquote class="digest-evidence-quote" data-ke-style="style1">같은 주소에서 어떤 조건을 바꿨을 때 버튼이 돌아왔는지, 그 한 줄이 가장 쓸모 있는 단서예요.</blockquote>
+</div>
+</div>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">강력 새로고침을 했더니 좌석 선택 버튼이 돌아왔다면 일단 예매부터 마치세요. 같은 일이 또 생기면 &lsquo;새로고침을 했다&rsquo;보다 &lsquo;일반 새로고침으로는 안 보였고 강력 새로고침을 해야 보였다&rsquo;고 알려 주세요. 두 화면의 차이가 원인을 찾는 단서가 됩니다. 다음에 화면이 깨지면 주소와 증상을 먼저 적어 두세요. 한 번에 한 가지만 바꿔야 무엇이 통했는지 알 수 있어요.</p>
+</section>
+<section class="digest-project-aid" aria-label="30초 요약">
+<p class="digest-section-label" data-ke-size="size16">디지털 생활</p>
+<h2 data-ke-size="size26">30초 요약</h2>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>브라우저 캐시가 의심되면 입력 내용을 보관하고 강력 새로고침부터 해 보세요.</li>
+<li>Cache-Control은 저장한 응답을 언제 다시 확인할지 정해요.</li>
+<li>ETag가 같아 서버가 304를 보내면 브라우저는 저장한 파일을 다시 써요.</li>
+</ul>
+<div class="digest-project-glossary">
+<h3 data-ke-size="size23">용어 풀이</h3>
+<div>브라우저 캐시전에 받은 응답을 다음에 다시 쓸 수 있도록 브라우저에 보관하는 공간이에요.</div>
+<div>Cache-Control응답을 저장하거나 재사용할 때 지킬 조건을 알려 주는 HTTP 헤더예요.</div>
+<div>ETag서버가 응답의 특정 버전에 붙이는 식별표예요.</div>
+<div>강력 새로고침브라우저에 저장된 콘텐츠를 무시하고 현재 페이지를 다시 불러오는 기능이에요.</div>
+</div>
+</section>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener">RFC 9111: HTTP Caching</a><span>공식</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" target="_blank" rel="noopener">HTTP caching - MDN Web Docs</a><span>공식 문서</span></li>
+<li><a href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener">Inspect network activity - Chrome DevTools</a><span>공식 문서</span></li>
+<li><a href="https://web.dev/articles/http-cache" target="_blank" rel="noopener">Prevent unnecessary network requests with the HTTP Cache</a><span>독립 자료</span></li>
+<li><a href="https://support.google.com/chrome/answer/2392709" target="_blank" rel="noopener">Delete browsing data in Chrome</a><span>공식 문서</span></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Cache" target="_blank" rel="noopener">Cache - Web APIs - MDN Web Docs</a><span>연구</span></li>
+</ul>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/242"><b>와이파이는 연결됐는데 왜 인터넷은 안 될까? 두 연결의 원리</b><span>다른 사이트도 열리지 않는다면 와이파이 연결과 인터넷 연결을 따로 확인해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/147"><b>Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법</b><span>브라우저 밖에도 사본이 있어요. 서버 앞에서 응답을 보관하는 Cloudflare의 규칙을 살펴봐요.</span></a></li>
+</ul>
+</section>
+</article>

@@ -1,0 +1,134 @@
+<div>
+<style>.sw-value-revision-20261130{max-width:860px;margin:0 auto;color:#202923;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.sw-value-revision-20261130 *{box-sizing:border-box}
+.sw-value-revision-20261130 p{margin:0 0 1.15em}
+.sw-value-revision-20261130 .rev-date{font-size:13px;color:#647168}
+.sw-value-revision-20261130 .rev-lead{font-size:20px;line-height:1.8}
+.sw-value-revision-20261130 h2{margin:2.2em 0 .85em;font-size:1.35em;line-height:1.45;border-bottom:1px solid #cdd7d1;padding-bottom:.5em;color:#183d30}
+.sw-value-revision-20261130 .rev-table{margin:1.5em 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sw-value-revision-20261130 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}
+.sw-value-revision-20261130 th,.sw-value-revision-20261130 td{padding:12px 13px;text-align:left;vertical-align:top;border:1px solid #d4ddd7;min-width:110px}
+.sw-value-revision-20261130 th{background:#eff5f1;color:#244536}
+.sw-value-revision-20261130 li{margin:.55em 0}
+.sw-value-revision-20261130 pre{white-space:pre-wrap;background:#f3f6f4;border-left:3px solid #2c7357;padding:18px;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.sw-value-revision-20261130 a{color:#1c654a;text-decoration:underline;text-underline-offset:3px}
+.sw-value-revision-20261130 .rev-refs{border-top:1px solid #cdd7d1;margin-top:2.5em;padding-top:.5em;font-size:16px}
+@media(max-width:600px){.sw-value-revision-20261130{font-size:17px;line-height:1.85}.sw-value-revision-20261130 .rev-lead{font-size:19px}.sw-value-revision-20261130 th,.sw-value-revision-20261130 td{min-width:100px;padding:10px}}
+.sw-value-revision-20261130 pre,.sw-value-revision-20261130 pre code{color:#202923!important}
+#article-view .sw-value-revision-20261130 pre,#article-view .sw-value-revision-20261130 pre code{color:#202923!important}</style>
+</div>
+<article class="sw-value-revision-20261130" data-revision-post="118">
+<p class="rev-date" data-ke-size="size16">2026. 11. 30 내용 확인&middot;개정 &middot; 원 발행일 유지</p>
+<p class="rev-lead" data-ke-size="size16">Codex가 첫 시도에 고친 버그와 세 번 만에 고친 버그. 결과가 같아도 사용 내역에는 실패한 두 번까지 남는다. 모델이나 추론 단계를 바꿀 생각이라면, 같은 버그를 끝까지 고치는 데 얼마가 들었는지부터 비교해 보자.</p>
+<figure style="margin: 24px 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/118.webp" alt="한 번 더 시도하려고 키보드 모양 투입구에 넣는 세 번째 동전" width="1200" height="630" /></figure>
+<section>
+<h2 data-ke-size="size26">7월 모델 표를 현재의 기본값으로 쓰지 않는다</h2>
+<p data-ke-size="size16">이 글의 이전 판은 2026년 7월 10일의 GPT-5.6 Sol&middot;Terra&middot;Luna 발표와 크레딧 비율을 설명했다. 11월 30일 확인한 공식 출시 페이지는 후속 GPT-6.2 안내로 연결되고, 현재 요금표도 플랜과 사용 기능을 나누어 표시한다. 따라서 옛 표의 순위나 비율을 오늘의 권장 모델로 그대로 쓰지 않도록 내용을 개정했다.</p>
+<p data-ke-size="size16">모델 선택 창에 보이는 이름, 추론 단계, 실행 속도 설정과 결제 플랜을 함께 적는다. 현재 요금은 자신의 계정에 적용되는 공식 요금표에서 확인한다. Chat의 메시지당 크레딧, Work&middot;Codex의 토큰 기반 크레딧, API의 달러 요금을 같은 숫자처럼 비교하지 않는다.</p>
+</section>
+<section>
+<h2 data-ke-size="size26">같은 과제와 통과 조건부터 고정한다</h2>
+<p data-ke-size="size16">비교 과제는 실제로 자주 맡기는 일 하나로 정한다. 예를 들어 테스트 하나를 통과시키는 작은 수정이라면 같은 시작 커밋, 요구사항, 허용 파일과 검사 명령을 고정한다. A에는 요구를 덜 주고 B에는 이전 답까지 보여 주면 모델 외의 조건도 바뀐다.</p>
+<p data-ke-size="size16">통과 여부는 답변의 자신감이 아니라 정한 결과로 판단한다. 코드 수정은 실행한 검사와 사용 동작을, 문서 작업은 빠진 항목과 근거를 확인한다. 다음 시도에 무엇을 추가로 알려 줬는지도 기록한다. 한 과제만으로 다른 작업까지 같은 결과가 날 것이라고 일반화하지 않는다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="같은 과제와 통과 조건부터 고정한다">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th scope="col">기록할 값</th>
+<th scope="col">의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>case_id / candidate</td>
+<td>같은 과제와 모델&middot;추론 설정의 이름</td>
+</tr>
+<tr>
+<td>attempt</td>
+<td>초기 요청과 수정 요청을 포함한 시도 번호</td>
+</tr>
+<tr>
+<td>cost / unit</td>
+<td>해당 시도에 귀속할 수 있는 사용 비용과 동일한 결제 단위</td>
+</tr>
+<tr>
+<td>seconds</td>
+<td>해당 시도에 걸린 시간. 병렬 작업의 전체 시간과 구분</td>
+</tr>
+<tr>
+<td>accepted</td>
+<td>동일한 통과 조건을 확인했으면 yes, 아니면 no</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- AD -->
+<section>
+<h2 data-ke-size="size26">1회 가격이 낮아도 완료 비용은 달라질 수 있다</h2>
+<p data-ke-size="size16">가상 과제 fictional-01에서 A는 비용 0.40과 12초로 한 번에 통과했다고 두었다. B는 한 번에 0.20과 7초가 들지만 앞선 두 번은 실패하고 세 번째에 통과한 것으로 적었다. 실제 제품이나 사용자의 기록을 측정한 값이 아니다.</p>
+<p data-ke-size="size16">표에서 B가 마지막에 성공한 행만 가려 뽑으면 앞선 두 번의 비용이 빠진다. 전부 더하면 A는 0.40, B는 0.60이다. 가상의 숫자이니 실제 사용 기록을 넣으면 순서가 바뀔 수 있다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="1회 가격이 낮아도 완료 비용은 달라질 수 있다">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th scope="col">가상 후보</th>
+<th scope="col">한 과제를 통과할 때까지의 합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model-A</td>
+<td>1회 &middot; 0.40 example-unit &middot; 시도 시간 합계 12초</td>
+</tr>
+<tr>
+<td>model-B</td>
+<td>3회 &middot; 0.60 example-unit &middot; 시도 시간 합계 21초</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 data-ke-size="size26">CSV 두 파일을 같은 폴더에서 실행한다</h2>
+<p data-ke-size="size16">아래 Python 파일과 가상 CSV를 같은 폴더에 저장하고 명령을 실행한다. Python 3의 기본 라이브러리만 사용하며 외부 서비스에 연결하지 않는다. API 키나 실제 청구서를 업로드할 필요도 없다.</p>
+<p data-ke-size="size16">배포한 CSV를 직접 실행해 A의 total_cost 0.40과 B의 0.60, 각 시도 수 1과 3, 시도 시간 합계 12와 21을 확인했다. 도구가 검증하는 것은 주어진 기록의 집계이며 모델 응답의 정확성은 아니다.</p>
+<pre class="routeros"><code>python3 completion_cost.py completion-cost-example.csv
+예제에서 확인할 값
+model-A: attempts=1, total_cost=0.40, sum_attempt_seconds=12
+model-B: attempts=3, total_cost=0.60, sum_attempt_seconds=21
+unit: example-unit (가상 단위)</code></pre>
+<p data-ke-size="size16">도구는 중복 시도, 음수&middot;NaN 같은 값, 서로 다른 결제 단위가 섞인 입력을 거부한다. 완료한 과제가 없으면 완료 건당 비용을 0으로 표시하지 않고 null로 남긴다. 두 후보가 서로 다른 과제를 받았다면 same_cases가 false이고 빠진 과제가 표시된다.</p>
+</section>
+<section>
+<h2 data-ke-size="size26">실제 기록을 넣을 때 모르는 비용을 0으로 채우지 않는다</h2>
+<p data-ke-size="size16">Codex 계정에서 사용량이 묶여 표시되어 한 시도에 비용을 귀속할 수 없다면 그 제한을 먼저 적는다. 확인하지 못한 비용을 0으로 채워 비교하지 않는다. 같은 크레딧이라는 이름이어도 서비스나 계약이 다르면 동일 단위라고 볼 수 없다.</p>
+<p data-ke-size="size16">seconds의 합은 시도별 소요 시간의 합이다. 여러 작업을 동시에 실행했다면 시작부터 끝까지의 실제 대기 시간과 다를 수 있다. 비교 조건이 같고 필요한 품질을 모두 통과하는 후보들 사이에서 기록을 읽는다. 이 도구는 순위를 매기거나 플랜을 추천하지 않는다.</p>
+</section>
+<section>
+<h2 data-ke-size="size26">다음 작업에서는 한 조건만 바꾼다</h2>
+<p data-ke-size="size16">지금 쓰는 모델을 그대로 두고 추론 단계만 한 칸 바꿔 보자. 그다음엔 단계를 고정하고 모델을 바꾼다. 쉬운 과제에서 차이가 없었다면 평소 여러 번 고쳐야 했던 작업도 하나 골라 보자.</p>
+<p data-ke-size="size16">다음에 요금이 바뀌면 표의 단가만 고치면 된다. 새 모델을 시험한다면 지난번에 쓴 과제와 통과 조건을 꺼내 새 행을 덧붙이면 된다.</p>
+</section>
+<section class="rev-refs">
+<h2 data-ke-size="size26">다시 쓸 자료</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://seung-won-yu.github.io/blog-writing/examples/2026-11-30/completion_cost.py" rel="noopener">완료 비용 집계 Python 파일</a></li>
+<li><a href="https://seung-won-yu.github.io/blog-writing/examples/2026-11-30/completion-cost-example.csv" rel="noopener">가상 시도 기록 CSV</a></li>
+</ul>
+</section>
+<section class="rev-refs">
+<h2 data-ke-size="size26">참고한 자료</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://openai.com/index/gpt-5-6/" rel="noopener">OpenAI &mdash; GPT-5.6 당시 발표와 후속 모델 안내</a></li>
+<li><a href="https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing" rel="noopener">OpenAI &mdash; 플랜&middot;기능별 현재 크레딧 요금표</a></li>
+</ul>
+</section>
+<section class="rev-refs">
+<h2 data-ke-size="size26">이어서 읽기</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/117" rel="noopener">모델 선택 전에 정할 검증 기준</a></li>
+<li><a href="https://won0322.tistory.com/125" rel="noopener">구매 크레딧과 사용량의 차이 확인하기</a></li>
+</ul>
+</section>
+</article>

@@ -1,0 +1,120 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<div class="digest-author">
+<p class="digest-greeting" data-ke-size="size16">안녕하세요. 개발자가 쓰는 하루의 생활연구소예요.</p>
+</div>
+<p class="digest-lead" data-ke-size="size16">밤새 주문이 밀려 당직자가 서버를 두 대에서 네 대로 늘렸어요. 아침에 CloudFormation을 열었더니 여전히 두 대라고 적혀 있습니다. 이대로 배포하면 어떻게 될까요?</p>
+<p class="digest-bridge" data-ke-size="size16">지금 두 대로 줄이면 주문이 다시 밀릴 수 있어요. 반대로 네 대라고 코드를 고치면 다음 주에도 그만큼 유지하게 될 수 있고요. 두 화면의 숫자가 언제부터 달라졌는지 먼저 찾아볼게요.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-24/CloudFormation-드리프트-대표.webp" alt="CloudFormation 설계도와 실제 서버 랙 사이에서 빨간 수동 레버 하나만 어긋난 장면" width="1200" height="630" /></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">두 대는 최소 수량일까요, 지금 원하는 수량일까요?</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<p class="digest-blurb" data-ke-size="size16">CloudFormation으로 관리하는 테스트 환경에 가상의 주문 처리 서버 그룹이 있다고 가정할게요.</p>
+<div class="digest-full-content">
+<p data-ke-size="size16">서버 수를 자동으로 조절하는 Auto Scaling 그룹에는 여러 숫자가 있어요. MinSize는 몇 대 아래로 줄어들지 않게 할지 정하는 하한이에요. DesiredCapacity는 지금 그룹이 맞추려는 용량이고요. 이 예에서는 서버 한 대가 용량 한 단위인 그룹을 씁니다.</p>
+<p data-ke-size="size16">템플릿에 MinSize가 2라고 적혀 있고 콘솔에 실행 중인 서버가 네 대라면 두 화면이 동시에 맞을 수 있어요. 최소 두 대인 그룹이 바쁜 시간에 네 대까지 늘어나는 건 자연스러워요. 같은 항목을 비교하기도 전에 수정할 필요는 없겠죠.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-24/AWS-CloudFormation-드리프트-공식문서.webp" alt="AWS CloudFormation 공식 문서의 템플릿 기대값과 실제 리소스 값 차이인 드리프트 설명" width="1200" height="630" />
+<figcaption>템플릿에 적은 속성 이름을 기준으로 기대값과 실제 값을 나란히 놓아 보세요.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">달라진 값이 정말 MinSize였다면</h4>
+<p data-ke-size="size16">이번에는 당직자가 작업 기록에 &lsquo;야간 주문 정리 중 최소 수량을 4로 올림&rsquo;이라고 남겼어요. 템플릿의 MinSize는 2, 실제 MinSize는 4예요. 이렇게 코드에 명시한 값과 실제 설정이 어긋나는 현상을 드리프트라고 해요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 네 대를 보고도 다음 행동이 달라지는 경우">
+<table class="digest-compact-table" data-ke-align="alignLeft"><caption>같은 네 대를 보고도 다음 행동이 달라지는 경우</caption>
+<thead>
+<tr>
+<th scope="col">확인한 값</th>
+<th scope="col">다음에 볼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실행 중인 서버 4대</td>
+<td>최소 수량과 현재 목표 용량 구분</td>
+</tr>
+<tr>
+<td>실제 MinSize가 4</td>
+<td>배포한 템플릿의 MinSize와 대조</td>
+</tr>
+<tr>
+<td>관리 목록 밖에 새 그룹이 있음</td>
+<td>생성 기록과 소유 팀 확인</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-24/템플릿-실제상태-드리프트-비교.webp" alt="CloudFormation 템플릿과 실제 상태의 값 변경 리소스 삭제 수동 추가 비교" width="1200" height="630" />
+<figcaption>기존 스택의 속성 변경과 스택 바깥에서 생긴 리소스는 찾는 방법이 달라요.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">먼저 감지만 요청하고 결과가 나올 때까지 기다려요</h4>
+<p data-ke-size="size16">AWS CLI를 설정한 환경에서 대상 계정과 리전, 스택 이름을 확인하세요. 아래 명령의 orders-demo는 연습용 이름이에요. 담당자가 조회를 허용한 테스트 스택으로 바꾸고 같은 터미널에서 순서대로 실행하세요. 이 명령은 감지 작업을 시작하고 상태를 읽습니다.</p>
+<pre class="digest-code-block language-bash"><code>STACK=orders-demo
+ID=$(aws cloudformation detect-stack-drift \
+  --stack-name "$STACK" \
+  --query StackDriftDetectionId --output text)
+aws cloudformation describe-stack-drift-detection-status \
+  --stack-drift-detection-id "$ID" \
+  --query '[DetectionStatus,StackDriftStatus]'</code></pre>
+<p data-ke-size="size16">첫 호출에서 작업 ID가 나오지 않으면 계정과 조회 권한, 이름을 확인하고 멈추세요. DETECTION_IN_PROGRESS가 보이면 마지막 조회 명령만 잠시 뒤 다시 실행해요. 감지 요청을 새로 보낼 필요는 없습니다.</p>
+<p data-ke-size="size16">DETECTION_FAILED라면 조회 옵션인 --query와 그 뒤의 대괄호 부분을 빼고 전체 응답의 DetectionStatusReason을 읽어 보세요. 일부 결과가 있더라도 실패한 항목까지 모두 검사했다고 볼 수 없어요.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<p data-ke-size="size16">&nbsp;</p>
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">감지 완료와 설정 일치는 서로 다른 칸에 표시돼요</h4>
+<p data-ke-size="size16">DETECTION_COMPLETE는 검사가 끝났다는 뜻이에요. 옆의 StackDriftStatus가 DRIFTED라면 차이가 발견됐어요. 다음 명령으로 리소스별 상태를 봅니다. 같은 스택에서 다른 사람이 검사를 다시 시작하지 않았는지도 확인하세요.</p>
+<pre class="digest-code-block language-bash"><code>aws cloudformation describe-stack-resource-drifts \
+  --stack-name "$STACK" \
+  --query 'StackResourceDrifts[].[
+    LogicalResourceId,
+    StackResourceDriftStatus
+  ]' \
+  --output table</code></pre>
+<p data-ke-size="size16">MODIFIED로 표시된 항목이 있으면 콘솔의 드리프트 상세 화면에서 속성 경로와 기대값, 실제 값을 대조해요. 예를 들어 주문 그룹의 /MinSize에서 2와 4가 보이면 당직자의 기록과 맞아요. DELETED라면 기존에 관리하던 리소스를 찾지 못한 경우예요. 같은 이름으로 새로 만드는 작업은 잠시 미뤄 두세요.</p>
+<p data-ke-size="size16">스택이 IN_SYNC여도 확인 범위가 남아요. 템플릿에 명시하지 않은 기본값이나 감지를 지원하지 않는 속성은 놓칠 수 있습니다. NOT_CHECKED로 표시된 리소스가 있는지 살피고, 중첩 스택은 해당 스택에서 따로 감지해야 해요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">오늘 배포 전에 팀이 답할 질문</h4>
+<p data-ke-size="size16">이제 운영 담당자에게 &ldquo;네 대가 맞나요?&rdquo; 대신 &ldquo;야간 주문이 끝나도 최소 네 대를 유지해야 하나요?&rdquo;라고 물어볼 수 있어요. 앞으로도 필요한 변경과 잠깐 필요한 변경을 나누는 질문이에요.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>임시 증설이라면 종료 시각과 대기열이 줄어드는 조건, 복구 담당자를 남깁니다. 복구 전에 처리 지연과 여유 용량을 확인해요.</li>
+<li>상시 증설이라면 템플릿 변경을 제안하고, 변경 세트에서 다른 리소스까지 영향을 받는지 검토해요.</li>
+<li>이유를 모른다면 작업 기록과 변경 주체를 확인해요. 의도와 영향이 드러나기 전에는 수량을 바꾸지 않습니다.</li>
+</ul>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-24/드리프트-대응-판단경로.webp" alt="CloudFormation 드리프트 감지 뒤 담당자가 템플릿 반영 또는 되돌림을 선택하는 판단 경로" width="1200" height="630" />
+<figcaption>담당자와 종료 조건을 정해 두면 임시 조치를 다음 배포에서 어떻게 다룰지 판단하기 쉬워요.</figcaption>
+</figure>
+<p data-ke-size="size16">일반 변경 세트는 주로 이전 템플릿과 새 템플릿을 비교해요. 기존 코드에 계속 2가 적혀 있다면 다른 부분을 배포하는 것만으로 실제 값이 2로 돌아간다고 가정하지 마세요. 드리프트 인식 변경 세트를 쓸 수 있다면 실제 값과 기존 선언, 새 선언을 함께 확인해요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">콘솔에서 아예 새 그룹을 만들었다면</h4>
+<p data-ke-size="size16">기존 스택 목록 어디에도 없는 그룹은 이번 비교표에 나타나지 않을 수 있어요. 클라우드 자산 목록과 생성 기록에서 소유 팀을 찾고, 이미 다른 스택이나 Terraform에서 관리하는지 확인하세요. 관리 주체가 둘이면 다음 배포에서 서로의 설정을 바꿀 수 있어요.</p>
+<p data-ke-size="size16">기존 리소스를 유지해야 한다면 해당 유형이 가져오기(import)를 지원하는지 확인해요. 새로 만드는 편이 적절하다면 트래픽을 옮기는 순서와 되돌릴 방법부터 준비하세요. 운영 중인 대상을 지웠다가 같은 이름으로 만들면 연결 관계까지 유지된다고 장담할 수 없어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">내일 아침에는 무엇이 남아 있어야 할까요?</h4>
+<p data-ke-size="size16">이 예시에서는 밀린 주문을 처리한 뒤 최소 수량을 원래대로 복구하기로 했다고 해 볼게요. 작업 기록에는 &lsquo;오전 10시 대기열 정상 확인 후 담당자 승인, MinSize 4에서 2로 복구, 다시 감지해 해당 속성 차이 해소 확인&rsquo;이라고 남길 수 있습니다.</p>
+<p data-ke-size="size16">복구 직후에도 실행 중인 서버는 네 대일 수 있어요. 하한을 내렸다고 해서 목표 용량까지 곧바로 줄어들어야 하는 건 아니니까요. 운영 화면에서는 대기열과 처리 시간을, 설정 화면에서는 MinSize를 확인하면 됩니다.</p>
+</div>
+</div>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">당직자에게 제가 처음 물을 건 &ldquo;어젯밤에 왜 네 대까지 늘렸어요?&rdquo;예요. 그때와 지금의 대기열을 비교해 보면 두 대로 돌릴지 네 대를 유지할지 판단할 수 있습니다. 숫자를 고칠 때 그 이유도 옆에 적어 두면 다음 당직자가 같은 고민을 덜겠죠. 최근 콘솔에서 임시로 고친 설정 하나에 속성 이름과 원래 값, 원상 복구 조건을 적어 두세요.</p>
+</section>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://aws.amazon.com/blogs/devops/from-clickops-to-governed-iac-cloudformation-drift-detection-in-practice/" target="_blank" rel="noopener">From clickops to governed IaC: CloudFormation drift detection in practice</a><span>공식</span></li>
+<li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html" target="_blank" rel="noopener">Detect unmanaged configuration changes to stacks and resources with drift detection</a><span>공식</span></li>
+<li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/detect-drift-stack.html" target="_blank" rel="noopener">Detect drift on an entire CloudFormation stack</a><span>공식</span></li>
+<li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/drift-aware-change-sets.html" target="_blank" rel="noopener">Create a drift-aware change set</a><span>공식</span></li>
+<li><a href="https://docs.hashicorp.com/terraform/tutorials/cloud/drift-detection" target="_blank" rel="noopener">Detect infrastructure configuration drift</a><span>독립 자료</span></li>
+<li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html" target="_blank" rel="noopener">Auto Scaling 그룹에서 최소 수량과 목표 용량의 차이</a><span>공식</span></li>
+</ul>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/147"><b>Cloudflare Cache Response Rules: 원본 응답 뒤 캐시를 고치는 법</b><span>서버 수가 충분해도 원본 요청이 몰린다면 캐시를 건너뛰는 응답부터 확인해 보세요.</span></a></li>
+</ul>
+</section>
+</article>

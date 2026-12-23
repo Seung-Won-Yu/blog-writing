@@ -1,0 +1,132 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<p class="digest-lead" data-ke-size="size16">미국 주식 후보를 모으는 앱을 며칠 돌렸다. 분명 매번 새로 조회하는데 목록에는 어제 본 이름이 또 보였다. 상승률 순위에 한 번도 들지 않은 종목은 내 앱에 들어올 기회가 있긴 했을까?</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-project/미국주식-선정알고리즘-대표.webp" alt="랭킹 80개와 순환 120개의 미국주식 후보가 합쳐져 200개 사전탐색 목록이 되는 선정 알고리즘" width="1200" height="630" /></figure>
+<section class="digest-project-aid" aria-label="30초 요약">
+<p class="digest-section-label" data-ke-size="size16">모의투자부터 시작한 주식 앱 제작기 &middot; 1편</p>
+<h2 data-ke-size="size26">30초 요약</h2>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>인기 순위만 보면 이미 크게 움직인 익숙한 종목만 반복해서 보게 됐다.</li>
+<li>시장 관심 종목 80개와 순위 밖 종목 120개를 섞어 탐색 범위를 넓혔다.</li>
+<li>모든 종목을 깊게 보는 대신, 먼저 200개를 훑고 44개만 자세히 확인한다.</li>
+</ul>
+<div class="digest-project-glossary">
+<h3 data-ke-size="size23">먼저 알아둘 말</h3>
+<div>랭킹거래대금이나 상승률처럼 한 기준으로 종목을 세운 순위다.</div>
+<div>종목 마스터거래 가능한 종목의 기본 정보를 모아 둔 전체 목록이다.</div>
+<div>정밀 조회가격만 훑는 것보다 많은 데이터를 사용해 호가와 과거 가격까지 확인하는 단계다.</div>
+<div>스프레드사려는 가격과 팔려는 가격 사이의 차이로, 실제 거래 비용에 영향을 준다.</div>
+<div>ETF여러 자산을 한 묶음으로 담아 주식처럼 거래하는 상품이다.</div>
+</div>
+</section>
+<h2 class="digest-news-heading" data-ke-size="size26">실제 구현과 확인 결과</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story digest-project-story">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">랭킹 1위가 매수 1순위는 아니었다</h4>
+<p data-ke-size="size16">첫 버전에서는 거래대금과 상승률 순위를 가져왔다. 시장의 관심이 어디로 쏠리는지 보기에는 편했다. 문제는 내가 순위 밖 종목을 살펴본 뒤 제외한 적이 한 번도 없다는 데 있었다.</p>
+<p data-ke-size="size16">모든 종목의 현재가와 호가, 과거 가격까지 매번 요청해 봐야 연결 한도부터 찬다. 다 읽고 나면 처음 받아 온 가격은 이미 오래된 값이다. 그래서 목록에 이름을 올리는 일과 자세히 조회하는 일을 나눴다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">첫 후보군은 랭킹 80개와 순환 120개다</h4>
+<p data-ke-size="size16">현재 수집기는 실시간 거래대금, 실시간 거래량, 하루 상승률, 하루 하락률, 토스 거래대금, 토스 거래량까지 여섯 랭킹 레인을 읽는다. 같은 종목이 여러 레인에 나오면 중복을 제거하고 최대 80개까지만 랭킹 후보로 남긴다. 이 80개는 &lsquo;지금 시장이 보고 있는 종목&rsquo;에 가깝다.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>순서 만들기 &mdash; 날짜와 종목 코드를 섞어 같은 날에는 같은 후보 순서를 다시 만들 수 있게 한다.</li>
+<li>후보 정리 &mdash; 랭킹에 이미 들어온 종목과 비활성 종목, ETF를 제외한다.</li>
+<li>120개 선택 &mdash; 남은 활성 보통주를 점수순으로 정렬해 앞의 120개를 사전탐색에 넣는다.</li>
+</ul>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-project/미국주식-후보수집-80-120.webp" alt="랭킹 80개와 종목 마스터 순환 120개를 합쳐 사전탐색 200개를 만드는 후보 수집 구조" width="1200" height="630" />
+<figcaption>시장 관심을 반영한 랭킹 80개와 날짜에 따라 바뀌는 종목 마스터 순환 120개를 합쳐, 한 번의 가격 일괄 조회에 맞는 사전탐색 200개를 만든다.</figcaption>
+</figure>
+<p data-ke-size="size16">나머지 120개는 활성 보통주 종목 마스터에서 고른다. 날짜 키와 종목 코드를 해시한 점수로 정렬하기 때문에 같은 날에는 같은 결과가 재현되고 날짜가 바뀌면 탐색 구간도 달라진다. 무작위처럼 보이지만 실행할 때마다 흔들리는 난수는 아니다. 나중에 왜 그 종목을 봤는지 다시 확인할 수 있는 결정적 순환이다.</p>
+<p data-ke-size="size16">두 목록을 섞은 이유는 역할이 다르기 때문이다. 랭킹만 쓰면 빠르지만 이미 주목받은 종목에 갇히고, 순환만 쓰면 시장의 당일 관심을 놓칠 수 있다. 랭킹 80개는 민감도를, 순환 120개는 발견 범위를 담당한다. 합계 200개는 현재 가격 일괄 조회 한 번에 넣을 수 있는 상한과도 맞는다.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<p data-ke-size="size16">&nbsp;</p>
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">가격만 아는 단계에서 유동성을 지어내지 않는다</h4>
+<p data-ke-size="size16">사전 탐색 200개에는 먼저 비교적 값싼 가격 조회만 쓴다. 개별주는 10달러 이상인지 확인하고, 순위 후보는 하루 거래대금이 2천만 달러 이상인 경우만 다음 단계에 올린다. 순위 밖에서 고른 후보는 아직 거래대금을 모른다. 그렇다고 0이나 평균값으로 지어내지 않고 &lsquo;아직 모르는 값&rsquo;으로 남긴 뒤, 자세한 조회가 끝나면 확인한다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="미국주식 후보 수집 단계별로 아는 것과 아직 모르는 것">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>미국주식 후보 수집 단계별로 아는 것과 아직 모르는 것</caption>
+<thead>
+<tr>
+<th scope="col">단계</th>
+<th scope="col">후보 수</th>
+<th scope="col">확인한 값</th>
+<th scope="col">아직 판단하지 않는 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>랭킹 수집</td>
+<td>최대 80</td>
+<td>레인&middot;순위&middot;실제 거래대금</td>
+<td>정밀 호가&middot;일봉 구조</td>
+</tr>
+<tr>
+<td>종목 마스터 순환</td>
+<td>최대 120</td>
+<td>활성 여부&middot;보통주 여부</td>
+<td>거래대금&middot;스프레드</td>
+</tr>
+<tr>
+<td>가격 사전탐색</td>
+<td>합계 최대 200</td>
+<td>현재 가격&middot;10달러 기준</td>
+<td>호가 스프레드&middot;호가 잔량</td>
+</tr>
+<tr>
+<td>정밀 조회</td>
+<td>주식 24 + ETF 20</td>
+<td>호가&middot;일봉&middot;실제 유동성</td>
+<td>최종 매수 판단</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">순위 밖 후보의 거래 가능성은 자세한 조회 뒤에 판단한다. 앱의 개별주 후보 규칙(S1)은 가격 10달러 이상, 매수&middot;매도 가격 차이 0.4%(40bp) 이하, 거래대금 2천만 달러 이상을 요구한다. 핵심은 아직 없는 값을 그럴듯한 숫자로 채우지 않는 것이다. 후보를 넓게 모으는 규칙과 거래 가능성을 확인하는 규칙을 나눠야 누락과 오판을 구분할 수 있다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">24개를 12+12로 나누는 이유가 있다</h4>
+<p data-ke-size="size16">가격 사전탐색을 통과한 개별주를 단순 점수순으로 24개만 고르면 랭킹 후보가 다시 앞자리를 독차지할 수 있다. 그래서 정밀 조회 자리도 랭킹 12개와 순환 12개로 따로 확보했다. 순환 후보가 랭킹 후보보다 점수가 조금 낮더라도 최소한 호가와 일봉을 확인할 기회를 보장하는 장치다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-project/미국주식-정밀요청-24-20.webp" alt="가격 사전필터 뒤 랭킹 주식 12개와 순환 주식 12개 및 ETF 20개만 정밀 조회하는 구조" width="1200" height="630" />
+<figcaption>가격 사전필터 뒤 개별주는 랭킹 12개와 순환 12개로 자리를 나누고, ETF 20개는 별도 레인으로 정밀 조회한다.</figcaption>
+</figure>
+<p data-ke-size="size16">개별주 24개와 ETF 20개, 합계 44개에는 체결 시세와 호가 두 종류를 구독한다. 44개에 두 토픽을 곱한 88개는 현재 100개 토픽 상한 안에 들어온다. 숫자 24와 20은 보기 좋은 비율이 아니라 실시간 데이터 예산을 넘지 않기 위해 역산한 결과다. 상한이 바뀌면 이 숫자도 다시 검토해야 한다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">ETF 20개는 랭킹 종속에서 뺀다</h4>
+<p data-ke-size="size16">ETF는 개별주 랭킹에서 우연히 잡히기를 기다리지 않는다. 전략이 관찰할 고정 ETF 풀에서 최대 20개를 별도로 골라 정밀 조회한다. 정밀 데이터가 들어오면 ETF 후보 규칙(S2)은 스프레드 15bp 이하와 거래대금 5천만 달러 이상 같은 더 엄격한 유동성 관문을 적용한다.</p>
+<p data-ke-size="size16">개별주와 ETF를 같은 후보 점수에 섞지 않은 이유도 같다. 개별주는 시장의 당일 관심과 랭킹 밖 발견을 함께 보지만, ETF는 미리 정한 시장&middot;섹터 묶음 안에서 상태 변화를 추적한다. 서로 다른 질문을 한 순위표로 합치면 어떤 규칙이 후보를 선택했는지 설명하기 어려워진다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">후보 수집과 매수 판단은 다른 단계다</h4>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>랭킹 80개는 거래대금&middot;거래량&middot;등락률 등 현재 시장의 관심을 빠르게 포착한다.</li>
+<li>순환 120개는 활성 보통주 전체를 날짜별로 나눠 보며 랭킹 편향을 줄인다.</li>
+<li>사전탐색 200개에는 싼 가격 조회를 먼저 써서 정밀 요청을 아낀다.</li>
+<li>정밀 조회 자리는 랭킹 주식 12개와 순환 주식 12개로 분리해 발견 기회를 보존한다.</li>
+<li>ETF 20개는 별도 레인에서 조회하며, 후보가 됐다는 사실만으로 매수 신호로 취급하지 않는다.</li>
+</ul>
+<p data-ke-size="size16">이 숫자를 논문에서 가져온 것은 아니다. Barber와 Odean은 눈에 띄는 종목에 매수가 쏠릴 수 있음을 보였다. Lee와 Swaminathan은 과거 거래량이 가격 흐름을 구분하는 정보가 된다고 설명했다. 그래서 순위는 버리지 않되 전체 후보라고 착각하지 않았다. 다른 유동성&middot;거래비용 연구도 거래대금과 매수&middot;매도 가격 차이를 따로 볼 질문을 줬다.</p>
+<p data-ke-size="size16">80&middot;120&middot;24&middot;20은 논문이 제시한 정답이 아니라 현재 데이터 요청과 실시간 연결 한도에 맞춰 시험 중인 값이다. 후보 경계를 확인하는 테스트 11개는 모두 통과했지만, 이것이 수익성을 증명하지는 않는다. 다음 편에서는 후보 200개에서 너무 싼 종목, 거래하기 어려운 종목, 당일 급등한 종목을 어떤 순서로 빼고 실제 분석 대상을 남기는지 이어간다.</p>
+<blockquote class="digest-evidence-quote" data-ke-style="style1">이 글은 미국주식 수집&middot;선정 소프트웨어의 구현 기록이며 투자 자문이나 종목 추천이 아니다. 모의투자 결과와 테스트는 실제 투자 성과를 보장하지 않는다.</blockquote>
+</div>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs" target="_blank" rel="noopener">Nasdaq Trader 종목 디렉터리 필드 정의</a><span>공식</span></li>
+<li><a href="https://docs.python.org/3/library/hashlib.html" target="_blank" rel="noopener">Python hashlib SHA-256 공식 문서</a><span>공식 문서</span></li>
+<li><a href="https://academic.oup.com/rfs/article-abstract/21/2/785/1607197" target="_blank" rel="noopener">관심 종목 편향 &mdash; Barber&middot;Odean (2008)</a><span>연구</span></li>
+<li><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00280" target="_blank" rel="noopener">거래량과 모멘텀 &mdash; Lee&middot;Swaminathan (2000)</a><span>연구</span></li>
+<li><a href="https://doi.org/10.1016/S1386-4181(01)00024-6" target="_blank" rel="noopener">주식 유동성과 가격 영향 &mdash; Amihud (2002)</a><span>연구</span></li>
+<li><a href="https://pages.stern.nyu.edu/~afrazzin/pdf/Trading%20Cost%20of%20Asset%20Pricing%20Anomalies%20-%20Frazzini,%20Israel%20and%20Moskowitz.pdf" target="_blank" rel="noopener">거래비용과 가격 충격 &mdash; Frazzini&middot;Israel&middot;Moskowitz</a><span>연구</span></li>
+</ul>
+</section>
+</div>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/188"><b>여러 CSV를 중복 없이 주간 보고서로 합치기: Python 직접 실험</b><span>종목별 자료를 여러 번 수집할 때 같은 행이 반복되는 문제를 작은 CSV 두 개로 확인해 보세요.</span></a></li>
+</ul>
+</section>
+</article>

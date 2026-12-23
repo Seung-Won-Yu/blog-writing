@@ -1,0 +1,136 @@
+<div>
+<style>
+.pocketdesk-devlog{font-size:17px;line-height:1.85;color:inherit;word-break:keep-all;overflow-wrap:anywhere}
+.pocketdesk-devlog *{box-sizing:border-box}
+.pocketdesk-devlog h2{margin:2.6em 0 .8em;line-height:1.4}
+.pocketdesk-devlog h3{margin:2em 0 .65em;line-height:1.45}
+.pocketdesk-devlog p{margin:0 0 1.15em}
+.pocketdesk-devlog ul,.pocketdesk-devlog ol{margin:0 0 1.3em;padding-left:1.35em}
+.pocketdesk-devlog li{margin:.35em 0}
+.pocketdesk-devlog .pd-lead{font-size:1.08em;line-height:1.9}
+.pocketdesk-devlog .pd-note{margin:1.6em 0;padding:1.05em 1.15em;border-left:4px solid #1580d8;background:#f3f8fc}
+.pocketdesk-devlog .pd-table{width:100%;overflow-x:auto;margin:1.4em 0 1.8em;-webkit-overflow-scrolling:touch}
+.pocketdesk-devlog table{width:100%;min-width:600px;border-collapse:collapse;font-size:.94em}
+.pocketdesk-devlog th,.pocketdesk-devlog td{padding:.8em .75em;border:1px solid #dce3e8;text-align:left;vertical-align:top}
+.pocketdesk-devlog th{background:#f4f7f9}
+.pocketdesk-devlog pre{max-width:100%;margin:1.35em 0 1.7em;padding:1em 1.05em;border-radius:8px;background:#17212b;color:#eef6ff;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.87em;line-height:1.65;white-space:pre}
+.pocketdesk-devlog code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.pocketdesk-devlog .pd-links{margin-top:2.4em;padding-top:1.2em;border-top:1px solid #dce3e8}
+.pocketdesk-devlog a{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .pocketdesk-devlog{font-size:16.5px;line-height:1.82;padding-left:1px;padding-right:1px}
+  .pocketdesk-devlog h2{font-size:1.42em}
+  .pocketdesk-devlog h3{font-size:1.16em}
+  .pocketdesk-devlog .pd-note{padding:.95em 1em}
+}
+</style>
+</div>
+<article class="pocketdesk-devlog">
+<p class="pd-lead" data-ke-size="size16">브라우저 안에서 메모장 창을 두 개 열었다. 하나를 최소화하고 작업 표시줄을 눌러 다시 띄우려는데, 둘 중 어떤 창을 앞으로 가져와야 할까? <b>PocketDesk OS</b>를 만들면서 익숙한 바탕화면 동작을 하나씩 다시 생각하게 됐다.</p>
+<figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="1번-PocketDesk-브라우저OS-개발기-대표.png" data-origin-width="1731" data-origin-height="909"><span data-url="https://blog.kakaocdn.net/dna/bJiPk1/dJMcajpuNuS/AAAAAAAAAAAAAAAAAAAAAK08jfEJwvxqZlIehNDb-OTEjTyJbRXA2wfUWDRQJsgU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=3MbpXM2jaGobrgDVUndng6QVTZ8%3D" data-phocus="https://blog.kakaocdn.net/dna/bJiPk1/dJMcajpuNuS/AAAAAAAAAAAAAAAAAAAAAK08jfEJwvxqZlIehNDb-OTEjTyJbRXA2wfUWDRQJsgU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=3MbpXM2jaGobrgDVUndng6QVTZ8%3D"><img src="https://blog.kakaocdn.net/dna/bJiPk1/dJMcajpuNuS/AAAAAAAAAAAAAAAAAAAAAK08jfEJwvxqZlIehNDb-OTEjTyJbRXA2wfUWDRQJsgU/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=3MbpXM2jaGobrgDVUndng6QVTZ8%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbJiPk1%2FdJMcajpuNuS%2FAAAAAAAAAAAAAAAAAAAAAK08jfEJwvxqZlIehNDb-OTEjTyJbRXA2wfUWDRQJsgU%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3D3MbpXM2jaGobrgDVUndng6QVTZ8%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" loading="lazy" width="1731" height="909" data-filename="1번-PocketDesk-브라우저OS-개발기-대표.png" data-origin-width="1731" data-origin-height="909"/></span></figure>
+<p data-ke-size="size16">현재 공개한 0.1.0 버전에는 시작 메뉴, 작업 표시줄, 다중 창, 파일 탐색기, 휴지통, 웹 브라우저, 메모장, 그림판, 계산기와 지뢰찾기가 들어 있다. PWA로 설치할 수 있고, 브라우저를 닫았다 다시 열어도 창과 설정, 파일이 남는다. 완성된 제품 회고가 아니라 <b>지금도 개발 중인 프로젝트의 첫 번째 기록</b>이다.</p>
+<div class="pd-note"><b>이번 글의 질문</b><br />화면을 Windows처럼 꾸미는 일을 넘어, 웹앱이 실제 데스크톱처럼 &ldquo;작동한다&rdquo;고 느끼게 만드는 요소는 무엇일까?</div>
+<h2 data-ke-size="size26">처음부터 OS를 만들 생각은 아니었다</h2>
+<p data-ke-size="size16">처음 목표는 작은 웹 데스크톱이었다. 바탕화면에 아이콘을 놓고 앱 창 몇 개를 띄우면 금방 끝날 것 같았다. 하지만 창 하나가 생기자 최소화와 최대화가 필요했고, 창이 둘이 되자 어느 창이 앞에 있어야 하는지 결정해야 했다. 파일 탐색기를 넣으니 메모장과 그림판이 같은 파일을 열어야 했고, 삭제 기능을 만들자 휴지통과 복원까지 연결됐다.</p>
+<p data-ke-size="size16">창을 하나 닫는 순간을 보자. 그 창이 작업 표시줄에서도 사라져야 하고, 뒤에 있던 창은 키보드 입력을 받을 수 있어야 한다. 메모장 하나를 더 만드는 일보다 이 동작들을 맞추는 데 고민이 많았다.</p>
+<figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="2번-PocketDesk-전체구조.png" data-origin-width="1575" data-origin-height="998"><span data-url="https://blog.kakaocdn.net/dna/L1INQ/dJMcajwpnwi/AAAAAAAAAAAAAAAAAAAAAJBn4S6su-gnUc3AFHzfKjyE4tUVRI_wgO_W-KB04uTR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=ofn%2FmkfjMwzYgs82vRu3YYPNcj0%3D" data-phocus="https://blog.kakaocdn.net/dna/L1INQ/dJMcajwpnwi/AAAAAAAAAAAAAAAAAAAAAJBn4S6su-gnUc3AFHzfKjyE4tUVRI_wgO_W-KB04uTR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=ofn%2FmkfjMwzYgs82vRu3YYPNcj0%3D"><img src="https://blog.kakaocdn.net/dna/L1INQ/dJMcajwpnwi/AAAAAAAAAAAAAAAAAAAAAJBn4S6su-gnUc3AFHzfKjyE4tUVRI_wgO_W-KB04uTR/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=ofn%2FmkfjMwzYgs82vRu3YYPNcj0%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FL1INQ%2FdJMcajwpnwi%2FAAAAAAAAAAAAAAAAAAAAAJBn4S6su-gnUc3AFHzfKjyE4tUVRI_wgO_W-KB04uTR%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3Dofn%252FmkfjMwzYgs82vRu3YYPNcj0%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" loading="lazy" width="1575" height="998" data-filename="2번-PocketDesk-전체구조.png" data-origin-width="1575" data-origin-height="998"/></span></figure>
+<h2 data-ke-size="size26">OS처럼 보이는 것과 작동하는 것은 달랐다</h2>
+<p data-ke-size="size16">배경화면과 아이콘을 비슷하게 배치하면 첫 화면은 그럴듯해 보인다. 하지만 사용자는 몇 초 안에 창을 움직이고, 작업 표시줄을 누르고, 파일을 더블클릭한다. 이때 예상한 동작과 조금만 다르면 화면이 아무리 정교해도 &ldquo;운영체제처럼 생긴 웹페이지&rdquo;로 느껴진다.</p>
+<div class="pd-table">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>보이는 요소</th>
+<th>실제로 필요한 상태</th>
+<th>놓치기 쉬운 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>여러 개의 앱 창</td>
+<td>위치, 크기, 최소화, 최대화, 활성 창, z-index</td>
+<td>뒤에 있던 창을 눌러도 앞으로 오지 않음</td>
+</tr>
+<tr>
+<td>작업 표시줄</td>
+<td>실행 중인 앱, 고정 앱, 현재 활성 앱</td>
+<td>버튼을 눌렀을 때 복원과 최소화가 뒤섞임</td>
+</tr>
+<tr>
+<td>파일 탐색기</td>
+<td>폴더 관계, 파일 형식, 연결 앱, 삭제 상태</td>
+<td>화면에서는 복사됐지만 새로고침하면 사라짐</td>
+</tr>
+<tr>
+<td>잠금 화면</td>
+<td>부팅, 잠금, 로그인, 해제 전환</td>
+<td>애니메이션 중 입력되어 화면 상태가 꼬임</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-ke-size="size26">가장 먼저 부딪힌 문제: 창 관리</h2>
+<p data-ke-size="size16">창은 단순한 사각형이 아니었다. 모든 창은 고유 ID와 앱 종류, 좌표, 크기, 최소화 여부, 최대화 여부, 앞뒤 순서를 가진다. 창을 클릭하면 z-index가 올라가고, 작업 표시줄의 활성 창을 다시 누르면 최소화된다. 화면 가장자리로 끌면 스냅 위치를 미리 보여준 뒤 크기와 좌표를 함께 바꾼다.</p>
+<pre class="properties"><code>type WindowInstance = {
+  id: string;
+  appId: AppId;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  z: number;
+  minimized: boolean;
+  maximized: boolean;
+};</code></pre>
+<p data-ke-size="size16">최근에는 닫기와 최소화 동작에 170ms 전환 상태를 추가했다. 상태를 즉시 삭제하면 창이 갑자기 사라지고, 애니메이션만 먼저 넣으면 사용자가 같은 창을 다시 열었을 때 이전 타이머가 새 상태를 지우는 문제가 생긴다. 그래서 창마다 실행 중인 타이머를 관리하고, 복원이나 재실행이 들어오면 기존 전환을 취소하도록 바꿨다.</p>
+<p data-ke-size="size16">사소해 보이는 움직임이지만 이런 부분이 누적되어 &ldquo;웹페이지 위 박스&rdquo;와 &ldquo;조작 가능한 데스크톱&rdquo;의 차이를 만든다. 대신 현재 창과 앱 상태가 한 파일에 너무 많이 모여 있다는 기술 부채도 분명해졌다.</p>
+<!-- AD -->
+<h2 data-ke-size="size26">설정과 파일은 같은 곳에 저장하지 않았다</h2>
+<p data-ke-size="size16">브라우저를 다시 열었을 때 상태를 복원하려면 저장소가 필요하다. PocketDesk OS에서는 데이터 성격에 따라 저장 위치를 나눴다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>localStorage:</b> 테마, 배경화면, 창 위치, 작업 표시줄 고정 앱처럼 작고 즉시 읽어야 하는 설정</li>
+<li><b>IndexedDB:</b> 파일, 폴더, 바로가기, 휴지통처럼 항목이 늘어나고 구조가 필요한 데이터</li>
+</ul>
+<p data-ke-size="size16">IndexedDB의 <code>entries</code> 저장소는 파일 ID를 키로 사용하고, <code>parentId</code>와 <code>kind</code> 인덱스를 둔다. 덕분에 같은 파일 데이터가 바탕화면, 파일 탐색기, 메모장, 그림판에서 연결된다.</p>
+<pre class="llvm"><code>const store = database.createObjectStore("entries", {
+  keyPath: "id",
+});
+store.createIndex("parentId", "parentId", { unique: false });
+store.createIndex("kind", "kind", { unique: false });</code></pre>
+<figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="3번-PocketDesk-파일탐색기-실제화면.png" data-origin-width="900" data-origin-height="600"><span data-url="https://blog.kakaocdn.net/dna/bUUmuo/dJMcajpuNuR/AAAAAAAAAAAAAAAAAAAAAEFJg8AzeUPVTv4sEMrU1h2T770OUVVzywAOzQy9sm1h/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=VMyrokuelae9inb5maHPlvU5TAU%3D" data-phocus="https://blog.kakaocdn.net/dna/bUUmuo/dJMcajpuNuR/AAAAAAAAAAAAAAAAAAAAAEFJg8AzeUPVTv4sEMrU1h2T770OUVVzywAOzQy9sm1h/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=VMyrokuelae9inb5maHPlvU5TAU%3D"><img src="https://blog.kakaocdn.net/dna/bUUmuo/dJMcajpuNuR/AAAAAAAAAAAAAAAAAAAAAEFJg8AzeUPVTv4sEMrU1h2T770OUVVzywAOzQy9sm1h/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=VMyrokuelae9inb5maHPlvU5TAU%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbUUmuo%2FdJMcajpuNuR%2FAAAAAAAAAAAAAAAAAAAAAEFJg8AzeUPVTv4sEMrU1h2T770OUVVzywAOzQy9sm1h%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DVMyrokuelae9inb5maHPlvU5TAU%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" loading="lazy" width="900" height="600" data-filename="3번-PocketDesk-파일탐색기-실제화면.png" data-origin-width="900" data-origin-height="600"/></span></figure>
+<p data-ke-size="size16">여기서 배운 점은 &ldquo;저장 버튼이 동작한다&rdquo;와 &ldquo;데이터가 일관되게 남는다&rdquo;가 다르다는 것이다. 파일 복사를 화면 배열에만 반영하면 당장은 성공처럼 보인다. 하지만 IndexedDB 쓰기까지 끝나지 않으면 새로고침 후 사라진다. 그래서 Playwright 테스트도 복사 직후 화면만 확인하지 않고 IndexedDB를 다시 열어 항목이 실제로 저장됐는지 검사한다.</p>
+<h2 data-ke-size="size26">브라우저 안의 브라우저는 생각보다 까다로웠다</h2>
+<p data-ke-size="size16">PocketDesk 안에는 Microsoft Edge라는 이름의 웹 브라우저 앱도 있다. 주소 입력, 검색 엔진 선택, 즐겨찾기, 방문 기록과 읽기 보기를 구현했다. 웹 보기 자체는 iframe을 사용하지만 모든 사이트가 iframe 안에서 열리는 것은 아니다. 대상 사이트가 <code>X-Frame-Options</code>나 CSP의 <code>frame-ancestors</code>로 삽입을 막으면 애플리케이션 코드만으로 우회할 수 없다.</p>
+<pre class="xml"><code>&lt;iframe
+  referrerPolicy="strict-origin-when-cross-origin"
+  sandbox="allow-downloads allow-forms allow-modals
+           allow-same-origin allow-scripts"
+  src={url}
+/&gt;</code></pre>
+<p data-ke-size="size16">따라서 새 탭 열기와 읽기 보기를 함께 제공하고, iframe이 가능한 페이지와 불가능한 페이지를 구분해야 한다. 이 기능을 만들면서 웹 브라우저는 주소창보다 <b>보안 경계와 실패 경험을 어떻게 설명하느냐</b>가 더 중요하다는 것을 체감했다.</p>
+<h2 data-ke-size="size26">GitHub Pages와 PWA에서 놓치기 쉬운 경로</h2>
+<p data-ke-size="size16">로컬에서는 앱이 <code>/</code>에서 실행되지만 GitHub Pages에서는 <code>/pocket-desk-os/</code> 아래에 배포된다. 자산과 서비스 워커 경로를 루트 기준으로 고정하면 로컬 빌드는 성공해도 배포 후 아이콘이나 PWA가 깨진다.</p>
+<p data-ke-size="size16">Vite의 base 경로를 환경 변수로 정규화하고, 서비스 워커도 <code>import.meta.env.BASE_URL</code>을 기준으로 등록했다. 별도의 Pages 검사 스크립트는 빌드 결과의 manifest, 서비스 워커, 공유 이미지와 자산 경로를 확인한다. 현재 main 브랜치의 CI와 GitHub Pages 배포는 모두 통과한 상태다.</p>
+<h2 data-ke-size="size26">테스트는 화면이 아니라 작업 흐름을 본다</h2>
+<p data-ke-size="size16">이 프로젝트의 smoke test는 &ldquo;버튼이 보인다&rdquo;에서 끝나지 않는다. 잠금 화면을 해제하고, 앱을 실행하고, 창을 스냅하고, 파일을 복사해 IndexedDB에 남았는지 확인하고, 휴지통에서 복원한다. 지뢰찾기와 계산기처럼 상태가 있는 앱도 실제 흐름을 따라간다.</p>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>사용자가 할 행동을 키보드와 마우스로 재현한다.</li>
+<li>창&middot;작업 표시줄&middot;파일 시스템의 상태가 함께 바뀌는지 확인한다.</li>
+<li>GitHub Pages 하위 경로에서도 같은 흐름이 유지되는지 검사한다.</li>
+</ol>
+<p data-ke-size="size16">UI가 운영체제처럼 복잡해질수록 컴포넌트 단위 확인만으로는 회귀를 찾기 어렵다. 한 기능을 고쳤는데 다른 앱의 창 순서나 파일 연결이 깨질 수 있기 때문이다.</p>
+<h2 data-ke-size="size26">지금 가장 큰 숙제는 9,000줄짜리 App.tsx다</h2>
+<p data-ke-size="size16">기능을 빠르게 연결하는 동안 <code>App.tsx</code>는 약 9,600줄, 스타일 파일은 약 6,000줄까지 커졌다. 프로토타입 단계에서는 한 파일 안에서 전체 흐름을 추적하기 쉬웠지만, 이제는 수정 범위가 넓어지고 앱별 테스트도 분리하기 어려워졌다.</p>
+<p data-ke-size="size16">다음 개발 단계에서는 창 관리자, 가상 파일 시스템, 작업 표시줄, 기본 앱을 모듈로 나누고 상태 경계를 정리할 예정이다. 겉모양을 더 만드는 것보다 지금 있는 기능을 안전하게 분리하는 일이 더 중요해졌다.</p>
+<div class="pd-note"><b>다음 개발 기록 후보</b><br />① 거대한 App.tsx를 기능별로 분리하는 과정<br />② IndexedDB 파일 시스템을 안전하게 리팩터링하는 방법<br />③ iframe이 막힌 사이트를 처리하는 브라우저 UX<br />④ PWA 오프라인 동작과 업데이트 전략</div>
+<h2 data-ke-size="size26">첫 번째 기록을 마치며</h2>
+<p data-ke-size="size16">처음에는 앱을 몇 개 더 만들어야 데스크톱처럼 보일지 생각했다. 지금은 파일 하나를 열고 고친 뒤 창을 닫았다가 다시 열어 본다. 그때 방금 쓴 내용이 남아 있고 내가 고른 창으로 돌아올 수 있어야 안심이 된다.</p>
+<p data-ke-size="size16">아직 완성 단계는 아니다. 오히려 지금부터 구조를 나누고 실패 경험을 다듬는 일이 시작이다. 다음 글에서는 기능을 더했다는 나열보다, 실제로 막힌 문제와 선택한 해결 방법, 바꾸고 나서 확인한 결과를 계속 기록하려 한다.</p>
+<div class="pd-links">
+<h3 data-ke-size="size23">직접 확인하기</h3>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://seung-won-yu.github.io/pocket-desk-os/" target="_blank" rel="noopener noreferrer">PocketDesk OS 실행하기</a></li>
+<li><a href="https://github.com/Seung-Won-Yu/pocket-desk-os" target="_blank" rel="noopener noreferrer">GitHub 저장소와 소스 코드 보기</a></li>
+</ul>
+</div>
+</article>

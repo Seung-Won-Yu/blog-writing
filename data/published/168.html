@@ -1,0 +1,303 @@
+<div>
+<style>
+.dl-train-post{max-width:860px;margin:0 auto;color:#27343c;font-size:17px;line-height:1.84;word-break:keep-all}
+.dl-train-post *{box-sizing:border-box}
+.dl-train-post h2{margin:2.75em 0 .75em;padding-bottom:.36em;border-bottom:2px solid #e2ded5;color:#183d50;font-size:1.5em;line-height:1.4}
+.dl-train-post h3{margin:1.9em 0 .55em;color:#16736e;font-size:1.16em}
+.dl-train-post p{margin:.85em 0}
+.dl-train-post ul,.dl-train-post ol{margin:.8em 0;padding-left:1.45em}
+.dl-train-post li{margin:.38em 0}
+.dl-train-post a{color:#096f78;text-decoration:underline;text-underline-offset:3px}
+.dl-train-post .lead{font-size:1.08em;color:#41525a}
+.dl-train-post .toc,.dl-train-post .note,.dl-train-post .summary{margin:1.5em 0;padding:20px;border:1px solid #d8e1de;border-radius:12px;background:#f7faf8}
+.dl-train-post .note{border-left:5px solid #1c978e;background:#eff9f7}
+.dl-train-post .warn{border-left-color:#ed7a31;background:#fff7ef}
+.dl-train-post .visual{margin:1.75em 0 2.1em}
+.dl-train-post .visual figure{margin:0!important}
+.dl-train-post .visual img{display:block;width:100%;height:auto;border-radius:11px}
+.dl-train-post .caption{margin:.6em 0 0;color:#66757c;font-size:.86em;text-align:center}
+.dl-train-post .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:1.2em 0}
+.dl-train-post .flow span{padding:10px 13px;border:1px solid #cedbd8;border-radius:999px;background:#f1f8f6;font-weight:800}
+.dl-train-post .flow b{color:#e66d27}
+.dl-train-post .table-wrap,.dl-train-post .code-wrap{max-width:100%;margin:1.1em 0 1.6em;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dl-train-post table{width:100%;min-width:700px;border-collapse:collapse;font-size:.92em}
+.dl-train-post th,.dl-train-post td{padding:12px;border:1px solid #d7dfdc;text-align:left;vertical-align:top}
+.dl-train-post th{background:#edf5f2;color:#22564f}
+.dl-train-post pre{min-width:max-content;margin:0;padding:18px 20px;border-radius:10px;background:#14242d;color:#edf7f5;font-size:.84em;line-height:1.65}
+.dl-train-post code:not(pre code){padding:.12em .35em;border-radius:4px;background:#eef2f2;color:#9a4528;font-size:.92em}
+.dl-train-post .ad-slot{margin:2.2em 0}
+.dl-train-post .sources{font-size:.93em;color:#53646b}
+@media(max-width:640px){
+  .dl-train-post{padding:0 19px;font-size:17px;line-height:1.79;word-break:normal}
+  .dl-train-post h2{font-size:1.36em}
+  .dl-train-post .toc,.dl-train-post .note,.dl-train-post .summary{padding:17px}
+  .dl-train-post pre{font-size:.79em}
+}
+</style>
+</div>
+<article class="dl-train-post">
+<p class="lead" data-ke-size="size16">고양이 사진을 보고 모델이 &lsquo;강아지&rsquo;라고 답했다. 정답을 보여 준 다음 같은 사진을 다시 넣으면 이번엔 고양이라고 할까? 두 번의 예측 사이에 가중치가 바뀌는 과정을 따라가 보자.</p>
+<div class="note"><b>먼저 결론</b>
+<p data-ke-size="size16">그 사진을 맞히게 됐다면 이번에는 다른 고양이 사진을 꺼내 보자. 처음 본 사진에서도 나아졌는지 확인하려고 훈련용과 검증용 데이터를 나눠 둔다.</p>
+</div>
+<div class="visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="1번-딥러닝-과적합-실험노트-대표이미지.png" data-origin-width="1536" data-origin-height="1024"><span data-url="https://blog.kakaocdn.net/dna/bB60sy/dJMcacjDYCT/AAAAAAAAAAAAAAAAAAAAADH8R-Q2ez12pmBgfbNJ_g5zOo1_grfQbAhvUrSCvgPi/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=%2FmbtI09wgqLXoXjZ3FEGs2djefQ%3D" data-phocus="https://blog.kakaocdn.net/dna/bB60sy/dJMcacjDYCT/AAAAAAAAAAAAAAAAAAAAADH8R-Q2ez12pmBgfbNJ_g5zOo1_grfQbAhvUrSCvgPi/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=%2FmbtI09wgqLXoXjZ3FEGs2djefQ%3D"><img src="https://blog.kakaocdn.net/dna/bB60sy/dJMcacjDYCT/AAAAAAAAAAAAAAAAAAAAADH8R-Q2ez12pmBgfbNJ_g5zOo1_grfQbAhvUrSCvgPi/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=%2FmbtI09wgqLXoXjZ3FEGs2djefQ%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbB60sy%2FdJMcacjDYCT%2FAAAAAAAAAAAAAAAAAAAAADH8R-Q2ez12pmBgfbNJ_g5zOo1_grfQbAhvUrSCvgPi%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3D%252FmbtI09wgqLXoXjZ3FEGs2djefQ%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" loading="lazy" width="1536" height="1024" data-filename="1번-딥러닝-과적합-실험노트-대표이미지.png" data-origin-width="1536" data-origin-height="1024"/></span></figure>
+<p class="caption" data-ke-size="size16">훈련 손실과 검증 손실이 갈라지는 순간부터 모델은 학습 데이터의 세부 패턴을 외우기 시작할 수 있다.</p>
+</div>
+<nav class="toc" aria-label="목차"><b>목차</b>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>한 번의 학습 스텝에서 바뀌는 것</li>
+<li>순전파&middot;손실&middot;역전파를 코드로 연결하기</li>
+<li>SGD&middot;Adam&middot;AdamW와 학습률 선택</li>
+<li>과적합을 훈련&middot;검증 곡선으로 찾기</li>
+<li>L1&middot;L2&middot;weight decay 차이</li>
+<li>재현 가능한 최소 학습 루프</li>
+<li>실수하기 쉬운 부분</li>
+</ol>
+</nav>
+<h2 data-ke-size="size26">1. 모델이 배우는 것은 가중치와 편향이다</h2>
+<p data-ke-size="size16">신경망의 층은 입력에 가중치를 곱하고 편향을 더한 뒤 활성화 함수를 통과시킨다. 순전파는 현재 가중치로 출력을 만드는 과정이다. 손실 함수는 출력과 정답의 차이를 하나의 값으로 계산한다. 역전파는 연쇄법칙을 이용해 손실을 각 매개변수로 미분하고, 옵티마이저가 그 기울기를 참고해 매개변수를 갱신한다.</p>
+<div class="flow" aria-label="딥러닝 학습 흐름"><span>미니배치 입력</span><b>&rarr;</b><span>순전파</span><b>&rarr;</b><span>손실 계산</span><b>&rarr;</b><span>역전파</span><b>&rarr;</b><span>가중치 갱신</span><b>↺</b></div>
+<p data-ke-size="size16">에포크는 전체 훈련 데이터를 한 번 훑는 단위이고, 스텝은 미니배치 하나로 가중치를 한 번 갱신하는 단위다. 데이터 1만 장을 배치 크기 100으로 학습하면 한 에포크에 약 100스텝이 생긴다. 에포크와 스텝을 섞어 기록하면 학습률 스케줄과 실험 시간을 비교하기 어렵다.</p>
+<div class="visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="2번-딥러닝-학습루프-L1-L2-비교.png" data-origin-width="1536" data-origin-height="1024"><span data-url="https://blog.kakaocdn.net/dna/ceQ1WC/dJMcaf8tDfw/AAAAAAAAAAAAAAAAAAAAAElDkkUP8FLlHj2hEkuzYYz1ATVGoHd0W_SmYRRBT_TQ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=qMOzwS%2FgjOog26UXP78z6%2Bn2eaA%3D" data-phocus="https://blog.kakaocdn.net/dna/ceQ1WC/dJMcaf8tDfw/AAAAAAAAAAAAAAAAAAAAAElDkkUP8FLlHj2hEkuzYYz1ATVGoHd0W_SmYRRBT_TQ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=qMOzwS%2FgjOog26UXP78z6%2Bn2eaA%3D"><img src="https://blog.kakaocdn.net/dna/ceQ1WC/dJMcaf8tDfw/AAAAAAAAAAAAAAAAAAAAAElDkkUP8FLlHj2hEkuzYYz1ATVGoHd0W_SmYRRBT_TQ/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=qMOzwS%2FgjOog26UXP78z6%2Bn2eaA%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FceQ1WC%2FdJMcaf8tDfw%2FAAAAAAAAAAAAAAAAAAAAAElDkkUP8FLlHj2hEkuzYYz1ATVGoHd0W_SmYRRBT_TQ%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DqMOzwS%252FgjOog26UXP78z6%252Bn2eaA%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" loading="lazy" width="1536" height="1024" data-filename="2번-딥러닝-학습루프-L1-L2-비교.png" data-origin-width="1536" data-origin-height="1024"/></span></figure>
+<p class="caption" data-ke-size="size16">학습 루프는 같은 구조를 반복한다. L1은 일부 가중치를 0으로, L2는 큰 가중치에 더 큰 부담을 주는 방향으로 작동한다.</p>
+</div>
+<h3 data-ke-size="size23">숫자 하나가 점수가 되기까지 손으로 계산하기</h3>
+<p data-ke-size="size16">공부 시간과 모의고사 점수로 점수 하나를 만드는 뉴런을 가정해 보자. 가중치는 0.4와 0.03, 편향은 &minus;3으로 임의로 정했다. 합격 자료를 학습한 모델이 아니라 계산 순서를 보여 주는 예다.</p>
+<div class="table-wrap">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>입력 [시간, 점수]</th>
+<th>가중합</th>
+<th>시그모이드 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[2, 60]</td>
+<td>2&times;0.4 + 60&times;0.03 &minus; 3 = &minus;0.4</td>
+<td>0.401</td>
+</tr>
+<tr>
+<td>[5, 75]</td>
+<td>5&times;0.4 + 75&times;0.03 &minus; 3 = 1.25</td>
+<td>0.777</td>
+</tr>
+<tr>
+<td>[8, 90]</td>
+<td>8&times;0.4 + 90&times;0.03 &minus; 3 = 2.9</td>
+<td>0.948</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">시그모이드는 가중합을 0과 1 사이의 값으로 옮긴다. 그렇다고 0.777을 합격 확률 77.7%로 읽을 수는 없다. 가중치를 실제 자료로 맞춘 적이 없기 때문이다. 여기까지가 순전파이고, 정답과 비교해 가중치를 고치는 과정이 다음 절의 손실과 역전파다.</p>
+<p data-ke-size="size16">사진 한 장에 태그를 여러 개 붙일 때는 태그마다 따로 계산하는 시그모이드가 맞다. 고양이, 개, 새 중 하나만 고를 때는 모든 점수의 합이 1이 되는 소프트맥스를 쓴다.</p>
+<h2 data-ke-size="size26">2. 순전파&middot;손실&middot;역전파를 코드로 연결한다</h2>
+<div class="code-wrap">
+<pre class="nix"><code>model.train()
+for images, labels in train_loader:
+    images = images.to(device)
+    labels = labels.to(device)
+    optimizer.zero_grad()
+    logits = model(images)          # 순전파
+    loss = loss_fn(logits, labels)  # 손실
+    loss.backward()                 # 기울기 계산
+    optimizer.step()                # 가중치 갱신</code></pre>
+</div>
+<p data-ke-size="size16">PyTorch의 <code>autograd</code>는 순전파 때 만들어진 계산 그래프를 따라 각 매개변수의 기울기를 계산한다. <code>loss.backward()</code>가 모델을 직접 고치는 것은 아니다. 기울기를 <code>.grad</code>에 저장하고, 실제 갱신은 <code>optimizer.step()</code>이 수행한다.</p>
+<div class="note warn"><b><code>zero_grad()</code>를 빼면 이전 기울기가 더해진다.</b>
+<p data-ke-size="size16">PyTorch 기울기는 기본적으로 누적된다. 의도적인 gradient accumulation이 아니라면 배치마다 초기화한다. 초기화 위치는 <code>backward()</code> 전에 두거나 공식 튜토리얼처럼 갱신 뒤 다음 반복 전에 둘 수 있지만, 한 스텝의 경계를 분명하게 유지해야 한다.</p>
+</div>
+<h3 data-ke-size="size23">손실 함수는 출력 문제와 맞아야 한다</h3>
+<div class="table-wrap">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>문제</th>
+<th>모델 출력</th>
+<th>대표 손실</th>
+<th>주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다중 클래스 분류</td>
+<td>클래스별 logit</td>
+<td><code>CrossEntropyLoss</code></td>
+<td>모델에서 softmax를 먼저 적용하지 않는다.</td>
+</tr>
+<tr>
+<td>이진 분류</td>
+<td>logit 1개</td>
+<td><code>BCEWithLogitsLoss</code></td>
+<td>sigmoid와 BCE를 따로 쓰는 것보다 수치적으로 안정적이다.</td>
+</tr>
+<tr>
+<td>회귀</td>
+<td>연속값</td>
+<td>MSE&middot;L1&middot;Huber</td>
+<td>이상치 비용과 단위에 맞춰 고른다.</td>
+</tr>
+<tr>
+<td>픽셀 분할</td>
+<td><code>N&times;C&times;H&times;W</code></td>
+<td>Cross Entropy&middot;Dice 계열</td>
+<td>클래스 불균형과 경계 품질을 함께 본다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-ke-size="size26">3. 옵티마이저보다 먼저 학습률을 비교한다</h2>
+<p data-ke-size="size16">SGD는 현재 기울기를 중심으로 움직여 기준선과 학습 동작을 관찰하기 좋다. Momentum은 이전 이동 방향을 누적해 진동을 줄인다. Adam은 기울기의 1차&middot;2차 모멘트를 이용해 매개변수마다 보폭을 조절한다. AdamW는 Adam의 적응적 갱신과 weight decay를 분리한다.</p>
+<div class="table-wrap">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>옵티마이저</th>
+<th>첫 실험에서 볼 것</th>
+<th>자주 생기는 오해</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGD + Momentum</td>
+<td>학습률과 momentum, 수렴 속도</td>
+<td>초반 손실이 천천히 내려간다고 항상 나쁜 모델은 아니다.</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td>빠른 기준선, 검증 성능, 학습률</td>
+<td>기본값이 모든 데이터에 최적이라는 보장은 없다.</td>
+</tr>
+<tr>
+<td>AdamW</td>
+<td>학습률과 weight decay를 따로 탐색</td>
+<td>Adam의 손실에 L2 항을 더한 것과 완전히 같지 않다.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-wrap">
+<pre class="routeros"><code>optimizer = torch.optim.AdamW(
+    model.parameters(),
+    lr=3e-4,
+    weight_decay=1e-2
+)</code></pre>
+</div>
+<p data-ke-size="size16">학습률이 너무 크면 최솟값 주변을 건너뛰며 손실이 진동하거나 발산한다. 너무 작으면 제한된 에포크 안에 충분히 이동하지 못한다. 옵티마이저 이름만 바꾸기 전에 동일한 데이터 분할과 시드에서 학습률 후보를 비교하고, 훈련&middot;검증 곡선과 소요 시간을 함께 저장한다.</p>
+<!-- AD -->
+<h2 data-ke-size="size26">4. 과적합은 검증 곡선이 알려 준다</h2>
+<p data-ke-size="size16">훈련 손실은 계속 감소하는데 검증 손실이 다시 증가하면 모델이 훈련 데이터의 세부 패턴을 외우기 시작했을 가능성이 있다. 하지만 한 번의 출렁임만 보고 과적합으로 단정하지 않는다. 여러 에포크의 추세, 검증 표본 수, 클래스별 지표를 함께 본다.</p>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>분할부터 고정한다.</b> 같은 사람&middot;제품&middot;연속 프레임이 훈련과 검증에 동시에 들어가지 않게 그룹 단위로 나눈다.</li>
+<li><b>작은 기준선을 만든다.</b> 층과 채널 수를 줄인 모델이 충분하면 더 큰 모델을 쓸 이유가 적다.</li>
+<li><b>데이터 증강은 라벨 의미를 보존한다.</b> 숫자 6&middot;9처럼 뒤집으면 의미가 바뀌는 데이터에는 무작정 회전을 적용하지 않는다.</li>
+<li><b>최고 검증 체크포인트를 저장한다.</b> 마지막 에포크가 가장 좋은 모델이라는 보장은 없다.</li>
+<li><b>테스트 세트는 마지막에 한 번 사용한다.</b> 반복 선택에 쓰면 사실상 검증 데이터가 된다.</li>
+</ol>
+<h2 data-ke-size="size26">5. L1&middot;L2&middot;weight decay는 목적과 구현을 구분한다</h2>
+<p data-ke-size="size16">L1 규제는 손실에 가중치 절댓값의 합을 더한다. 작은 가중치를 정확히 0으로 밀어 희소한 표현을 만들 가능성이 있다. L2 규제는 가중치 제곱합을 더해 큰 값에 더 큰 부담을 준다. 다만 적응적 옵티마이저에서는 손실에 L2 항을 더하는 방식과 매 스텝 가중치를 직접 줄이는 weight decay가 같은 동작이 아니다. AdamW가 둘을 분리한 이유다.</p>
+<div class="code-wrap">
+<pre class="fortran"><code># 명시적인 L1 패널티 예시
+l1_lambda = 1e-5
+l1_penalty = sum(
+    parameter.abs().sum()
+    for name, parameter in model.named_parameters()
+    if parameter.requires_grad and not name.endswith("bias")
+)
+loss = task_loss + l1_lambda * l1_penalty</code></pre>
+</div>
+<div class="table-wrap">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>방법</th>
+<th>기대 효과</th>
+<th>검증할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 패널티</td>
+<td>일부 가중치가 0에 가까워지는 희소성</td>
+<td>실제로 0이 된 비율과 성능 손실</td>
+</tr>
+<tr>
+<td>L2 패널티</td>
+<td>큰 가중치 억제</td>
+<td>옵티마이저와 결합 방식, 규제 계수</td>
+</tr>
+<tr>
+<td>AdamW weight decay</td>
+<td>적응적 갱신과 분리된 가중치 감쇠</td>
+<td>학습률과 decay를 독립적으로 탐색</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>훈련 중 일부 활성값을 무작위로 끔</td>
+<td><code>train()</code>&middot;<code>eval()</code> 모드 전환</td>
+</tr>
+<tr>
+<td>Early stopping</td>
+<td>검증 성능이 나빠지기 전 학습 중단</td>
+<td>patience와 최고 체크포인트 저장</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-ke-size="size26">6. 재현 가능한 최소 학습 루프</h2>
+<div class="code-wrap">
+<pre class="maxima"><code>best_val_loss = float("inf")
+for epoch in range(epochs):
+    model.train()
+    train_loss = 0.0
+    for images, labels in train_loader:
+        images, labels = images.to(device), labels.to(device)
+        optimizer.zero_grad()
+        loss = loss_fn(model(images), labels)
+        loss.backward()
+        optimizer.step()
+        train_loss += loss.item() * images.size(0)
+    model.eval()
+    val_loss = 0.0
+    with torch.inference_mode():
+        for images, labels in val_loader:
+            images, labels = images.to(device), labels.to(device)
+            val_loss += loss_fn(model(images), labels).item() * images.size(0)
+    train_loss /= len(train_loader.dataset)
+    val_loss /= len(val_loader.dataset)
+    print(epoch, train_loss, val_loss)
+    if val_loss &lt; best_val_loss:
+        best_val_loss = val_loss
+        torch.save(model.state_dict(), "best.pt")</code></pre>
+</div>
+<p data-ke-size="size16">내일 다시 돌렸을 때 곡선이 달라지면 어디부터 확인할까? 시드, 데이터 버전과 분할 ID, 전처리, 모델 설정, 라이브러리 버전과 장치를 함께 기록하자. 에포크마다 남긴 훈련 지표와 검증 지표를 나란히 놓으면 차이가 생긴 시점도 찾기 쉽다.</p>
+<h2 data-ke-size="size26">7. 실수하기 쉬운 부분</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li>훈련 정확도만 높으면 일반화도 잘된다고 판단한다.</li>
+<li><code>model.eval()</code>을 빼서 Dropout과 BatchNorm이 훈련 모드로 동작한다.</li>
+<li>검증 단계에서도 기울기를 계산해 메모리와 시간이 불필요하게 늘어난다.</li>
+<li><code>CrossEntropyLoss</code> 앞에서 softmax를 적용해 수치 안정성을 낮춘다.</li>
+<li>학습률과 weight decay를 동시에 크게 바꾸고 무엇이 영향을 줬는지 기록하지 않는다.</li>
+<li>L2 패널티와 AdamW의 weight decay를 완전히 같은 구현으로 설명한다.</li>
+<li>여러 시드를 비교하지 않고 좋은 실행 한 번만 대표 결과로 사용한다.</li>
+</ul>
+<div class="summary"><b>핵심 요약</b>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>순전파는 예측, 손실은 오차의 수치화, 역전파는 매개변수별 기울기 계산이다.</li>
+<li>옵티마이저는 기울기로 가중치를 갱신하며 학습률이 전체 보폭을 좌우한다.</li>
+<li>과적합은 훈련값 하나가 아니라 훈련&middot;검증 곡선의 차이로 찾는다.</li>
+<li>L1&middot;L2&middot;AdamW weight decay는 효과와 구현이 다르므로 같은 말처럼 쓰지 않는다.</li>
+<li>데이터 분할, 시드, 체크포인트와 실패 조건을 함께 기록해야 결과를 재현할 수 있다.</li>
+</ol>
+</div>
+<h2 data-ke-size="size26">참고한 1차 자료</h2>
+<ul class="sources" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/autograd_tutorial.html" target="_blank" rel="noopener">PyTorch: Automatic Differentiation with torch.autograd</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html" target="_blank" rel="noopener">PyTorch: Optimizing Model Parameters</a></li>
+<li><a href="https://docs.pytorch.org/docs/stable/optim" target="_blank" rel="noopener">PyTorch: torch.optim</a></li>
+<li><a href="https://docs.pytorch.org/docs/main/generated/torch.optim.AdamW.html" target="_blank" rel="noopener">PyTorch: AdamW</a></li>
+<li><a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">Loshchilov &amp; Hutter: Decoupled Weight Decay Regularization</a></li>
+</ul>
+</article>

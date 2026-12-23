@@ -1,0 +1,186 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<p class="digest-lead" data-ke-size="size16">1TB는 1,000GB예요. 그런데 Windows에 연결하면 약 931GB로 보여요. 제조사는 1000씩 묶어 세고 Windows는 1024씩 묶어 세는데, 화면에는 둘 다 GB라고 적기 때문이에요.</p>
+<p class="digest-bridge" data-ke-size="size16">사라진 69GB를 누가 쓴 게 아니니 포맷해도 1000으로 바뀌지 않아요. 다만 931은 ‘전체 용량’일 때의 숫자예요. ‘남은 공간’이 적다면 다른 이유를 찾아야 해요.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-01/1TB-용량-같은바이트.webp" alt="1TB 용량은 단위를 바꿔 작게 표시해도 같은 바이트를 가리킬 수 있다 — 한 저장장치의 1TB 용량과 931GiB 표시를 두 눈금으로 비교하는 설명용 정물" width="1200" height="630"></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">같은 SSD를 두 가지 단위로 재면</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<p class="digest-blurb" data-ke-size="size16">1 뒤에 0을 열두 개 붙이면 1조예요. 제조사가 1TB를 1조 바이트로 표기한 제품이라면 지금부터 이 숫자 하나만 가지고 두 화면을 만들어 볼 수 있어요.</p>
+<div class="digest-full-content"><h4 class="digest-subheading" data-ke-size="size20">내 저장장치는 몇 GB로 보일까요?</h4><div class="digest-table-wrap" tabindex="0" role="region" aria-label="상자에 적힌 용량과 화면에 보이는 숫자"><table class="digest-compact-table" data-ke-align="alignLeft"><caption>상자에 적힌 용량과 화면에 보이는 숫자</caption><thead><tr><th scope="col">상자에 적힌 용량</th><th scope="col">Mac에서 보이는 숫자</th><th scope="col">Windows에서 보이는 숫자</th></tr></thead><tbody><tr><td>128GB</td><td>약 128GB</td><td>약 119GB</td></tr><tr><td>256GB</td><td>약 256GB</td><td>약 238GB</td></tr><tr><td>500GB</td><td>약 500GB</td><td>약 466GB</td></tr><tr><td>512GB</td><td>약 512GB</td><td>약 477GB</td></tr><tr><td>1TB</td><td>약 1TB</td><td>약 931GB</td></tr><tr><td>2TB</td><td>약 2TB</td><td>약 1,863GB (1.8TB)</td></tr><tr><td>4TB</td><td>약 4TB</td><td>약 3,725GB (3.6TB)</td></tr></tbody></table></div><p data-ke-size="size16">상자의 용량을 바이트로 바꿔 계산한 값이에요. 시스템이나 복구용 구역이 따로 잡힌 PC에서는 C 드라이브가 이보다 작게 나올 수 있어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">같은 1조 바이트를 두 가지 방법으로 세면</h4>
+<p data-ke-size="size16">계산기에 1조, 그러니까 1,000,000,000,000을 넣고 1000으로 세 번 나누면 1000이 나와요. 같은 1조를 이번에는 1024로 세 번 나누면 931.3225…입니다.</p>
+<p data-ke-size="size16">두 번째 숫자가 탐색기에서 본 용량과 꽤 비슷하죠. 저장된 바이트 수는 그대로인데 한 묶음을 조금 크게 잡았더니 묶음 수가 줄어든 거예요.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>제품 사양에서 1TB가 몇 바이트인지 찾아보세요.</li>
+<li>드라이브 속성에 바이트 수가 보이면 ‘전체 용량’에 적힌 값을 읽어 보세요.</li>
+<li>그 숫자를 계산기에 넣고 1024로 세 번 나눈 결과가 화면의 전체 용량과 가까운지 보세요.</li>
+</ul>
+<p data-ke-size="size16">이미 쓰던 드라이브라면 이 계산과 비교할 때 ‘전체 용량’을 보세요. ‘남은 공간’에는 그동안 저장한 파일의 크기까지 반영돼요.</p>
+<p data-ke-size="size16">그럼 왜 상자에도 화면에도 같은 GB가 적혀 있을까요?</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-01/1TB-단위환산-공간사용.webp" alt="1TB 용량의 단위 환산과 포맷·파일 점유가 다른 질문임을 보여 주는 설명도" width="1200" height="630">
+<figcaption>1TB 용량의 단위 환산은 바이트를 줄이지 않지만 포맷과 파일은 사용 가능한 공간에 영향을 준다 — 생성한 설명도이며 실제 장치 측정 화면이 아니다.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">왜 하필 1024로 나눌까요?</h4>
+<p data-ke-size="size16">킬로미터의 ‘킬로’처럼 십진 단위는 1000씩 커져요. 컴퓨터에서는 2를 열 번 곱한 1024가 편한 경우가 많았어요. 두 수가 꽤 가까워서 한동안 둘 다 ‘킬로’라고 불렀고요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">작은 차이가 세 번 쌓이면</h4>
+<p data-ke-size="size16">1000바이트를 1024바이트씩 묶으면 한 묶음이 살짝 모자라요. 이 차이를 세 단계 거치고 나니 1000과 931처럼 눈에 띄게 벌어진 거예요.</p>
+<p data-ke-size="size16">미국 표준기술연구소가 소개한 1998년 국제전기기술위원회 표준에서는 두 묶음에 다른 이름을 붙였어요. 10억 바이트는 GB, 1,073,741,824바이트는 GiB예요. 아까 나온 두 답을 정확히 쓰면 1000GB와 약 931.32GiB예요.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<p data-ke-size="size16">&nbsp;</p>
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">전체가 931인데 남은 공간은 700이라면</h4>
+<p data-ke-size="size16">전체 용량에 쓰인 단위를 바꿔도 파일이 차지한 바이트는 그대로예요. 같은 화면에서 전체가 931이고 남은 공간이 700이라면 그 차이는 단위 환산만으로 설명할 수 없어요.</p>
+<p data-ke-size="size16">이때부터 포맷 정보와 시스템이 쓰는 공간, 직접 저장한 파일을 살펴보면 돼요. 같은 디스크를 Mac에 연결하면 숫자가 또 달라 보여요. 요즘 Mac은 제조사처럼 1000씩 묶어 세거든요. 글을 쓰는 Mac에서도 494,384,795,648바이트짜리 저장 공간이 494.4GB로 나왔어요. Windows 방식으로 세면 약 460GB예요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 저장장치에서 먼저 구분할 세 숫자">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>같은 저장장치에서 먼저 구분할 세 숫자</caption>
+<thead>
+<tr>
+<th scope="col">보고 있는 것</th>
+<th scope="col">숫자가 달라지는 이유</th>
+<th scope="col">다음 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제품의 전체 바이트 수</td>
+<td>제품 사양과 장치가 보고한 원래 용량</td>
+<td>바이트 정의·정확한 모델</td>
+</tr>
+<tr>
+<td>화면의 전체 용량</td>
+<td>단위·반올림·선택한 볼륨 범위</td>
+<td>같은 단위와 범위로 환산</td>
+</tr>
+<tr>
+<td>남은 공간</td>
+<td>파일·포맷 정보·시스템·예약 공간</td>
+<td>사용 내역과 파티션 구성</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">그런데 탐색기에 D 드라이브 전체가 500GB로 나온다면 얘기가 달라져요. 1000과 1024의 차이로 1TB가 절반까지 줄어들진 않거든요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">Windows에서 D 드라이브 옆을 보세요</h4>
+<p data-ke-size="size16">디스크 한 개를 여러 구역으로 나누면 D는 그중 한 구역만 가리킬 수 있어요. 이렇게 드라이브 문자를 붙여 쓰는 저장 영역을 볼륨이라고 합니다.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>파일 탐색기의 ‘내 PC’에서 드라이브 이름과 문자를 읽고 전체 크기와 남은 공간을 적어 보세요.</li>
+<li>시작 버튼을 오른쪽 클릭해 ‘디스크 관리’를 열어요. 아래쪽에서 해당 디스크를 찾아 왼쪽의 전체 크기와 오른쪽의 볼륨 구성을 비교하세요.</li>
+<li>볼륨 크기가 예상과 비슷하면 ‘설정 → 시스템 → 저장소’에서 사용 내역을 보세요. 다른 드라이브는 고급 저장소 설정에서 골라요.</li>
+</ul>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="디스크, 볼륨, 남은 공간 중 어디서 차이가 났나요?">
+<table class="digest-compact-table" data-ke-align="alignLeft"><caption>디스크, 볼륨, 남은 공간 중 어디서 차이가 났나요?</caption>
+<thead>
+<tr>
+<th scope="col">확인한 상태</th>
+<th scope="col">다음에 볼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>디스크 전체는 예상 범위인데 볼륨만 작음</td>
+<td>다른 파티션·할당되지 않은 영역이 있는지 읽기</td>
+</tr>
+<tr>
+<td>볼륨 전체는 비슷하지만 남은 공간만 작음</td>
+<td>해당 드라이브의 앱·파일·시스템 사용 내역</td>
+</tr>
+<tr>
+<td>단위를 맞춰도 디스크 전체가 사양과 크게 다름</td>
+<td>정확한 모델·연결 방식·제조사의 용량 안내</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">예를 들어 왼쪽은 약 931GB이고 오른쪽에서 D가 500GB, 그 옆이 약 431GB라면 나머지 공간의 위치가 보이죠. 옆 구역에 다른 볼륨이 있는지, ‘할당되지 않음’으로 표시되는지 읽기만 하세요.</p>
+<p data-ke-size="size16">Microsoft 안내를 바탕으로 만든 예라서 실제 화면의 번호와 크기는 다를 수 있어요. 용량을 읽는 데 초기화나 볼륨 삭제는 필요 없어요. 두 작업 모두 데이터를 잃을 위험이 있습니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-01/1TB-용량-확인순서.webp" alt="1TB 용량의 제품 바이트 정의와 화면 단위를 확인해 같은 기준으로 계산하는 순서도" width="1200" height="630">
+<figcaption>1TB 용량은 제품의 바이트 정의와 화면 단위를 확인한 뒤 같은 기준으로 계산한다 — 생성한 확인 순서도이며 실제 제품 화면이 아니다.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">다른 용량에도 써먹는 계산법</h4>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="제품 사양의 바이트 수를 무엇으로 나눌까요?">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>제품 사양의 바이트 수를 무엇으로 나눌까요?</caption>
+<thead>
+<tr>
+<th scope="col">단위</th>
+<th scope="col">1단위의 바이트 수</th>
+<th scope="col">묶는 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kB · 킬로바이트</td>
+<td>1,000</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>KiB · 키비바이트</td>
+<td>1,024</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>GB · 기가바이트</td>
+<td>1,000,000,000</td>
+<td>1000을 세 번 곱함</td>
+</tr>
+<tr>
+<td>GiB · 기비바이트</td>
+<td>1,073,741,824</td>
+<td>1024를 세 번 곱함</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>바이트 수를 1,000,000,000으로 나누면 GB가 돼요.</li>
+<li>같은 수를 1,073,741,824로 나누면 GiB가 돼요.</li>
+<li>2TB 제품이 정확히 2조 바이트라면 약 1,862.65GiB예요. 1TB 때와 같은 방식으로 계산할 수 있어요.</li>
+</ul>
+<p data-ke-size="size16">약 931.32라는 값은 정확히 1조 바이트를 GiB로 바꾼 계산 예시예요. 특정 SSD를 측정한 결과나 포맷 뒤 실제로 저장할 수 있는 공간을 뜻하지 않아요.</p>
+<p data-ke-size="size16">반대로 단위를 맞춰도 디스크 전체가 사양의 절반밖에 안 된다면 ‘원래 다 그렇다’고 넘기지 마세요. 제품 모델명과 연결 방식, 화면에 나온 전체 바이트 수를 함께 적어 판매처에 문의하세요.</p>
+</div>
+</div>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">상자와 화면의 숫자가 다를 때 저는 ‘931’보다 ‘500’이 더 궁금해요. 앞의 숫자는 단위를 바꾸면 나오지만, 뒤의 숫자를 설명하려면 디스크를 어떻게 나눠 썼는지 알아야 하니까요. 디스크 전체는 약 931GB인데 D만 500GB라면, 나머지 약 431GB가 어느 칸에 표시되는지부터 찾아보세요.</p>
+</section>
+<section class="digest-project-aid" aria-label="30초 요약">
+<p class="digest-section-label" data-ke-size="size16">똑똑한 소비</p>
+<h2 data-ke-size="size26">30초 요약</h2>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>1TB가 약 931로 보이면 화면의 전체 용량부터 확인하세요.</li>
+<li>1조 바이트는 1000GB이고 약 931.32GiB예요. 같은 양을 다른 단위로 센 값이에요.</li>
+<li>디스크 전체가 맞는데 드라이브만 작다면 Windows 디스크 관리에서 볼륨 구성을 보세요.</li>
+</ul>
+<div class="digest-project-glossary">
+<h3 data-ke-size="size23">용어 풀이</h3>
+<div>바이트파일과 저장장치의 크기를 세는 단위예요. 한 바이트는 8비트예요.</div>
+<div>GiB기비바이트라고 읽어요. 1GiB는 1,073,741,824바이트로 1GB보다 조금 커요.</div>
+</div>
+</section>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://physics.nist.gov/cuu/Units/binary.html" target="_blank" rel="noopener">NIST: Prefixes for binary multiples — 단위와 1998~1999년 표준화 기록</a><span>institution</span></li>
+<li><a href="https://support.apple.com/en-us/102119" target="_blank" rel="noopener">Apple: How storage capacity is measured on Apple devices</a><span>공식</span></li>
+<li><a href="https://www.cl.cam.ac.uk/~mgk25/information-units.txt" target="_blank" rel="noopener">Markus Kuhn: Standardized units for use in information technology (1996, 1999 수정)</a><span>historical</span></li>
+<li><a href="https://foldoc.org/binary%2Bprefix" target="_blank" rel="noopener">FOLDOC: binary prefix — 1000과 1024를 구분하는 설명</a><span>독립 자료</span></li>
+<li><a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows" target="_blank" rel="noopener">Microsoft: 디스크 관리 열기와 디스크·볼륨의 구분</a><span>공식</span></li>
+<li><a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/storage-settings-in-windows" target="_blank" rel="noopener">Microsoft: 저장소 설정과 다른 드라이브의 사용 내역</a><span>공식</span></li>
+<li><a href="https://learn.microsoft.com/en-us/answers/questions/3206754/why-is-there-missing-gb-from-my-hard-drive" target="_blank" rel="noopener">Microsoft Q&amp;A: Why is there missing GB from my hard drive?</a><span>사용자 답변</span></li></ul>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/175#binary"><b>Java 반복문으로 숫자를 2진수로 바꾸기</b><span>컴퓨터가 왜 2의 거듭제곱과 친한지 궁금하면 작은 수를 이진수로 바꿔 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/239"><b>압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리</b><span>이번엔 파일 자체의 크기를 줄여 볼까요? 같은 파일로 만든 ZIP 두 개의 크기가 달라지는 이유를 살펴봐요.</span></a></li>
+</ul>
+</section>
+</article>

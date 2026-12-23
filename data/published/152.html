@@ -1,0 +1,352 @@
+<div>
+<style>
+.ml-workflow-post {
+  --ml-ink: #16243a;
+  --ml-muted: #647080;
+  --ml-line: #dce3e7;
+  --ml-accent: #0f766e;
+  --ml-soft: #eaf7f4;
+  --ml-warm: #fff7e8;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 26px;
+  color: var(--ml-ink);
+  font-size: 18px;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ml-workflow-post * { box-sizing: border-box; }
+.ml-workflow-post p { margin: 0 0 1.15em; }
+.ml-workflow-post h2 {
+  margin: 2.7em 0 0.85em;
+  padding-bottom: 0.38em;
+  border-bottom: 2px solid var(--ml-ink);
+  font-size: 1.5em;
+  line-height: 1.4;
+}
+.ml-workflow-post h3 { margin: 2em 0 0.65em; color: var(--ml-accent); font-size: 1.17em; }
+.ml-workflow-post strong { color: #0c3851; }
+.ml-workflow-post .ml-lead { font-size: 1.08em; line-height: 1.9; }
+.ml-workflow-post .ml-key,
+.ml-workflow-post .ml-note { width: 100%; margin: 1.45em 0; border-left: 5px solid var(--ml-accent); background: var(--ml-soft); }
+.ml-workflow-post .ml-note { border: 1px solid #ead5a6; border-left-width: 5px; background: var(--ml-warm); }
+.ml-workflow-post .ml-key p,
+.ml-workflow-post .ml-note p { margin: 0; padding: 15px 18px; }
+.ml-workflow-post .ml-toc { margin: 1.7em 0 2.2em; border: 1px solid var(--ml-line); background: #fff; }
+.ml-workflow-post .ml-toc strong { display: block; padding: 16px 18px 5px; }
+.ml-workflow-post .ml-toc ol { margin: 0; padding: 4px 18px 17px 40px; }
+.ml-workflow-post li { margin: 0.38em 0; }
+.ml-workflow-post .ml-visual { margin: 2em 0 2.3em; }
+.ml-workflow-post .ml-visual figure { margin: 0 !important; }
+.ml-workflow-post .ml-visual img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ml-workflow-post .ml-caption { margin: 10px 0 0; color: var(--ml-muted); font-size: 0.83em; line-height: 1.6; text-align: center; }
+.ml-workflow-post .ml-code { max-width: 100%; margin: 1.25em 0 1.7em; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #111827; }
+.ml-workflow-post .ml-code pre { min-width: max-content; margin: 0; padding: 18px 20px; color: #e5edf7; font: 15px/1.7 SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+.ml-workflow-post code:not(pre code) { padding: 0.12em 0.38em; background: #eef2f6; color: #9b3f20; font-size: 0.92em; }
+.ml-workflow-post .ml-table { max-width: 100%; margin: 1.3em 0 1.8em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ml-workflow-post table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 0.92em; }
+.ml-workflow-post th,
+.ml-workflow-post td { padding: 11px 13px; border: 1px solid var(--ml-line); text-align: left; vertical-align: top; }
+.ml-workflow-post th { background: #f1f7f6; white-space: nowrap; }
+.ml-workflow-post .ml-summary { margin-top: 2.3em; border-top: 3px solid var(--ml-accent); background: #f7faf9; }
+.ml-workflow-post .ml-summary-inner { padding: 18px 20px; }
+.ml-workflow-post .ml-summary h2 { margin: 0 0 0.6em; padding: 0; border: 0; font-size: 1.28em; }
+@media (max-width: 640px) {
+  .ml-workflow-post { padding: 0 19px; font-size: 17px; line-height: 1.82; }
+  .ml-workflow-post h2 { margin-top: 2.35em; font-size: 1.35em; }
+  .ml-workflow-post h3 { font-size: 1.1em; }
+  .ml-workflow-post .ml-code pre { padding: 16px; font-size: 14px; }
+}
+</style>
+</div>
+<div>
+<style>
+/* Tistory skin code rules must not override this article's code cards. */
+.ml-workflow-post > p { margin-bottom: 1.15em !important; line-height: 1.85 !important; }
+.ml-workflow-post .ml-code { padding: 0 !important; border: 1px solid #dce3e7 !important; background: #f5f7f9 !important; }
+.ml-workflow-post .ml-code pre { min-width: 100%; width: max-content; max-width: none !important; margin: 0 !important; padding: 18px 20px !important; border: 0 !important; background: #f5f7f9 !important; color: #16243a !important; white-space: pre !important; overflow-wrap: normal !important; word-break: normal !important; font: 15px/1.7 SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace !important; }
+.ml-workflow-post .ml-code pre code { display: block; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; color: inherit !important; font: inherit !important; white-space: inherit !important; overflow-wrap: normal !important; word-break: normal !important; }
+.ml-workflow-post .ml-code pre code span { background: transparent !important; color: inherit !important; }
+.ml-workflow-post summary { cursor: pointer; padding: 12px 0; line-height: 1.7; }
+@media (max-width: 640px) { .ml-workflow-post .ml-code pre { padding: 16px !important; font-size: 14px !important; } }
+</style>
+</div>
+<article class="ml-workflow-post">
+<p class="ml-lead" data-ke-size="size16">스팸 필터 두 개 중 하나를 골라야 한다. 첫 번째는 메일 100통 중 98통을 맞혔다. 꽤 잘한 것 같은데, 받은편지함을 열어 보니 <b>스팸 두 통이 고스란히 남아 있다.</b> 어떻게 된 일일까?</p>
+<p data-ke-size="size16">일반 메일이 98통이라면 모든 메일을 그냥 통과시켜도 정확도는 98%다. 그렇다면 두 번째 필터를 만든 사람에게는 뭘 물어봐야 할까? 이번에는 오답을 한 건씩 들여다볼 수 있는 작은 데이터로 그 질문을 연습해 보자.</p>
+<div class="ml-key">
+<p data-ke-size="size16"><b>실습은 한 가지만 골라도 된다.</b> 코드를 쓰지 않고 과정을 보고 싶다면 2절의 Orange로, 직접 숫자를 확인하고 싶다면 3절의 Python으로 시작하자. 두 길은 4절에서 다시 만난다. 앙상블과 군집화는 나중에 돌아와도 좋다.</p>
+</div>
+<div class="ml-visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="152-cover.webp" data-origin-width="1200" data-origin-height="630"><span data-url="https://blog.kakaocdn.net/dna/GRo55/dJMcaagY2GR/AAAAAAAAAAAAAAAAAAAAAMDVUiFqzy7uzFGZKXMXtTxfw2HkjrImtaM6fV7-3xNW/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jx%2FxxqWJLcNh4XlaZfopp%2BThm8E%3D" data-phocus="https://blog.kakaocdn.net/dna/GRo55/dJMcaagY2GR/AAAAAAAAAAAAAAAAAAAAAMDVUiFqzy7uzFGZKXMXtTxfw2HkjrImtaM6fV7-3xNW/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jx%2FxxqWJLcNh4XlaZfopp%2BThm8E%3D"><img src="https://blog.kakaocdn.net/dna/GRo55/dJMcaagY2GR/AAAAAAAAAAAAAAAAAAAAAMDVUiFqzy7uzFGZKXMXtTxfw2HkjrImtaM6fV7-3xNW/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jx%2FxxqWJLcNh4XlaZfopp%2BThm8E%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FGRo55%2FdJMcaagY2GR%2FAAAAAAAAAAAAAAAAAAAAAMDVUiFqzy7uzFGZKXMXtTxfw2HkjrImtaM6fV7-3xNW%2Fimg.webp%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3Djx%252FxxqWJLcNh4XlaZfopp%252BThm8E%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="정확도 92%, 재현율 48%, F1 76%로 갈린 모델 점수와 놓친 희귀 사례를 살펴보는 사람" loading="lazy" width="1200" height="630" data-filename="152-cover.webp" data-origin-width="1200" data-origin-height="630"/></span></figure>
+<p class="ml-caption" data-ke-size="size16">일반 메일만 맞혀도 정확도는 98%다. 그림의 메일은 가상 사례이고, 아래에서 실제로 분류할 대상은 붓꽃이다.</p>
+</div>
+<nav class="ml-toc" aria-label="목차"><b>필요한 부분부터 읽기</b>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><a href="#ml-problem">꽃을 분류하면서 용어 익히기</a></li>
+<li><a href="#ml-orange">코딩 없이: Orange 연결 순서</a></li>
+<li><a href="#ml-python">Python: 전체 코드와 실행 결과</a></li>
+<li><a href="#ml-evaluation">98% 정확도와 평가의 함정</a></li>
+<li><a href="#ml-cases">다른 데이터로 옮길 때 확인할 것</a></li>
+<li><a href="#ml-models">첫 모델을 고르는 기준</a></li>
+<li><a href="#ml-ensemble">선택 심화: 앙상블</a></li>
+<li><a href="#ml-clustering">선택 심화: K-means 군집화</a></li>
+<li><a href="#ml-mistakes">오류가 나면 확인할 순서</a></li>
+<li><a href="#ml-practice">실습을 끝내는 세 가지 질문</a></li>
+</ol>
+</nav>
+<h2 id="ml-problem" data-ke-size="size26">1. 꽃 이름을 맞히는 일부터 시작하자</h2>
+<p data-ke-size="size16">붓꽃 한 송이를 건네받았다고 생각해 보자. 자로 꽃받침의 길이와 너비, 꽃잎의 길이와 너비를 잰다. 이 네 숫자만 보고 품종을 알아맞힐 수 있을까? 실습에 쓰는 Iris에는 꽃 150송이의 측정값과 품종이 이미 들어 있어 따로 사진이나 CSV를 구할 필요가 없다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>특성:</b> 예측할 때 넣는 정보. 여기서는 네 측정값이다.</li>
+<li><b>정답:</b> 맞히려는 값. 여기서는 setosa&middot;versicolor&middot;virginica 세 품종이다.</li>
+<li><b>학습:</b> 정답을 보며 규칙을 익히는 과정이다.</li>
+<li><b>평가:</b> 배우는 데 쓰지 않은 꽃을 얼마나 잘 맞히는지 확인하는 과정이다.</li>
+</ul>
+<p data-ke-size="size16">여기서는 품종 이름을 고르니 <b>분류</b>다. 반대로 꽃잎 길이를 몇 cm인지 예측한다면 <b>회귀</b>가 된다. 품종표를 덮어 두고 크기가 비슷한 꽃끼리 모아 보면 어떨까? 뒤에서 해 볼 <b>군집화</b>다.</p>
+<div class="ml-key">
+<p data-ke-size="size16"><b>Python 실습의 순서</b><br />① 꽃 150개를 학습용 120개와 최종 평가용 30개로 분리<br />② 학습용 120개 안에서 전처리&middot;학습&middot;검증을 5번 나눠 반복<br />③ 같은 분할에서 세 모델을 비교하고 후보 하나 선택<br />④ 그 후보만 별도로 남긴 30개로 최종 평가</p>
+</div>
+<p data-ke-size="size16">②에서 꽃 120송이를 24송이씩 다섯 묶음으로 나눈다. 네 묶음으로 배우고 남은 한 묶음의 품종을 맞힌 뒤, 시험을 볼 묶음을 바꾼다. 다섯 차례면 모든 꽃이 한 번씩 시험에 나온다. 이게 <b>교차 검증</b>이다. 처음에 따로 남긴 30송이는 여전히 꺼내지 않는다.</p>
+<h2 id="ml-orange" data-ke-size="size26">2. Orange에서는 &lsquo;데이터&rsquo;와 &lsquo;처리 방법&rsquo;을 따로 연결한다</h2>
+<p data-ke-size="size16">Orange는 분석 블록을 선으로 잇는 도구다. <a href="https://orangedatamining.com/widget-catalog/evaluate/testandscore/" target="_blank" rel="noopener noreferrer">공식 Test and Score 안내</a>를 기준으로 다음처럼 구성한다. 여기서는 교차 검증 흐름을 배우며, Python 경로와 동일한 점수가 나온다고 약속하는 실습은 아니다.</p>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>File:</b> 내장 예제 목록에서 iris를 불러온다. Data Table에 연결해 측정값 네 열과 품종 열을 확인한다. Data Table은 내용을 보는 가지이며 필수 중간 처리 단계는 아니다.</li>
+<li><b>Select Columns:</b> 측정값 네 열은 Features, 품종 열은 Target에 둔다. 나오는 Data를 Test and Score의 Data 입력에 연결한다.</li>
+<li><b>Logistic Regression&middot;Tree:</b> 각 모델의 Learner 출력을 Test and Score의 Learner 입력에 연결한다. 학습된 Model 출력과 혼동하지 않는다.</li>
+<li><b>Preprocess:</b> 정규화를 추가하고, <i>Preprocessor 출력</i>을 Test and Score의 Preprocessor 입력에 연결한다. 이 예제의 Iris에는 결측치가 없으므로 대체 단계는 필수가 아니다.</li>
+<li><b>Test and Score:</b> Cross validation을 5 folds로 설정하고 층화(Stratified)를 켠다. 표의 CA&middot;F1 등과 함께 잘못 맞힌 종류를 살펴본다.</li>
+<li><b>Confusion Matrix:</b> Test and Score의 Evaluation Results를 연결한다. 행&middot;열의 실제/예측 표시를 읽고 어떤 품종끼리 혼동했는지 확인한다.</li>
+</ol>
+<div class="ml-note">
+<p data-ke-size="size16"><b>여기서 선 하나를 잘못 잇기 쉽다.</b> Preprocess의 <i>Preprocessed Data</i>는 이미 변환을 마친 데이터다. 전체 꽃의 평균을 써서 변환했다면 시험에 낼 꽃도 그 평균에 들어간다. 평가기에는 처리 방법인 <i>Preprocessor</i>를 넘겨서 매번 학습용 꽃으로만 변환 기준을 구하게 하자.</p>
+</div>
+<p data-ke-size="size16">Orange의 연결 방법은 공식 안내를 바탕으로 정리했다. 아래에서 직접 실행해 얻은 수치는 Python 결과다. Orange의 전체 클래스 요약 F1은 가중 평균이고, 아래 코드는 품종마다 같은 비중을 주는 <code>macro F1</code>을 쓴다. 데이터를 나누는 방법과 기본 설정도 달라질 수 있으니 두 화면의 숫자가 꼭 일치할 필요는 없다.</p>
+<h2 id="ml-python" data-ke-size="size26">3. Python으로 세 모델을 같은 시험에 세워보자</h2>
+<p data-ke-size="size16">빈 폴더에 <code>ml152_iris.py</code>를 만들고 아래 코드를 통째로 저장한다. 출력에서 먼저 찾을 이름은 의외로 가장 단순한 모델인 dummy다. 매번 같은 품종만 답하면 몇 개나 맞힐까?</p>
+<h3 data-ke-size="size23">설치와 실행</h3>
+<p data-ke-size="size16">Python 3.12에서 검증했다. 터미널이 어렵다면 앞의 Orange 경로까지만 따라가도 된다. 아래 명령은 새 가상환경에 라이브러리를 설치하며 기존 Python 환경을 바꾸지 않는다. 첫 설치에는 인터넷 연결이 필요하다.</p>
+<div class="ml-code">
+<pre class="jboss-cli"><code># Mac / Linux
+python3 -m venv .venv
+.venv/bin/python -m pip install scikit-learn==1.7.2
+.venv/bin/python ml152_iris.py</code></pre>
+</div>
+<div class="ml-code">
+<pre class="vim"><code># Windows: PowerShell / 명령 프롬프트
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install scikit-learn==1.7.2
+.venv\Scripts\python.exe ml152_iris.py</code></pre>
+</div>
+<p data-ke-size="size16"><code>scikit-learn.py</code>나 <code>sklearn.py</code>라는 파일명은 피한다. 설치한 패키지와 이름이 겹쳐 가져오기 오류가 날 수 있다. 코드는 Iris 내장 자료를 읽으며 파일을 새로 쓰거나 원본 자료를 변경하지 않는다.</p>
+<details>
+<summary><b>전체 실행 코드 펼치기 &mdash; ml152_iris.py</b></summary>
+<div class="ml-code">
+<pre class="routeros"><code>"""Train-only model selection, then one untouched Iris holdout evaluation."""
+import numpy as np
+import sklearn
+from sklearn.datasets import load_iris
+from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+def run():
+    iris = load_iris()
+    train_ids, test_ids = train_test_split(
+        np.arange(len(iris.target)), test_size=0.2,
+        stratify=iris.target, random_state=42
+    )
+    X_train, y_train = iris.data[train_ids], iris.target[train_ids]
+    X_test, y_test = iris.data[test_ids], iris.target[test_ids]
+    folds = list(StratifiedKFold(
+        n_splits=5, shuffle=True, random_state=42
+    ).split(X_train, y_train))
+    models = {
+        "dummy": DummyClassifier(strategy="most_frequent"),
+        "logistic": make_pipeline(
+            StandardScaler(), LogisticRegression(max_iter=1000)
+        ),
+        "forest": RandomForestClassifier(
+            n_estimators=100, random_state=42, n_jobs=1
+        ),
+    }
+    print("scikit-learn:", sklearn.__version__)
+    print("train / test:", len(train_ids), len(test_ids))
+    print("train counts:", np.bincount(y_train).tolist())
+    print("test counts:", np.bincount(y_test).tolist())
+    results = {}
+    for name, model in models.items():
+        scores = cross_validate(
+            model, X_train, y_train, cv=folds,
+            scoring=["accuracy", "f1_macro", "recall_macro"]
+        )
+        results[name] = scores
+        print(name)
+        for metric in ("accuracy", "f1_macro", "recall_macro"):
+            values = scores["test_" + metric]
+            print(f"  {metric}: {values.mean():.3f} +/- {values.std():.3f}")
+    # Toy rule: highest mean macro F1; tied scores keep dictionary order.
+    chosen = max(results, key=lambda name: results[name]["test_f1_macro"].mean())
+    model = models[chosen]
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    matrix = confusion_matrix(y_test, pred, labels=[0, 1, 2])
+    print("chosen:", chosen)
+    print(f"holdout accuracy: {accuracy_score(y_test, pred):.3f}")
+    print(f"holdout macro F1: {f1_score(y_test, pred, average='macro'):.3f}")
+    print("rows=actual, columns=predicted:", iris.target_names.tolist())
+    print(matrix)
+    return iris, train_ids, test_ids, folds, models, results, chosen, matrix
+if __name__ == "__main__":
+    run()</code></pre>
+</div>
+</details>
+<h3 data-ke-size="size23">실행 결과를 이렇게 읽으면 된다</h3>
+<p data-ke-size="size16">검증 환경은 Python 3.12&middot;scikit-learn 1.7.2&middot;NumPy 2.5.3이다. 학습용은 품종마다 40개, 최종 평가용은 품종마다 10개였다. 아래 값은 이 데이터와 설정에서 얻은 결과이지, 모델의 보편적인 순위가 아니다. 의존 패키지나 환경이 달라지면 세부 수치가 달라질 수 있다.</p>
+<div class="ml-table">
+<table data-ke-align="alignLeft"><caption>학습용 120개 안의 5회 교차 검증 &mdash; 평균 &plusmn; 폴드 간 표준편차</caption>
+<thead>
+<tr>
+<th>모델</th>
+<th>정확도</th>
+<th>macro F1</th>
+<th>macro 재현율</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>항상 같은 품종: dummy</td>
+<td>0.333 &plusmn; 0.000</td>
+<td>0.167 &plusmn; 0.000</td>
+<td>0.333 &plusmn; 0.000</td>
+</tr>
+<tr>
+<td>표준화 + 로지스틱 회귀</td>
+<td>0.958 &plusmn; 0.026</td>
+<td>0.958 &plusmn; 0.027</td>
+<td>0.958 &plusmn; 0.026</td>
+</tr>
+<tr>
+<td>랜덤 포레스트</td>
+<td>0.950 &plusmn; 0.031</td>
+<td>0.949 &plusmn; 0.032</td>
+<td>0.950 &plusmn; 0.031</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16"><b>dummy는 매번 같은 품종을 답한다.</b> 세 품종이 50송이씩 있으니 세 번 중 한 번꼴로 맞힌다. 앞에서 모든 메일을 통과시키던 필터와 비슷한 전략인데 이번에는 정확도가 3분의 1에 불과하다. 정답이 어떻게 섞여 있느냐에 따라 출발점부터 이렇게 다르다.</p>
+<p data-ke-size="size16">이번 예제에서는 다섯 번의 <b>macro F1 평균</b>이 가장 높았던 로지스틱 회귀를 골랐다. 표준편차를 보면 시험에 낸 꽃이 달라질 때 성적이 얼마나 흔들렸는지도 알 수 있다. 이 값은 신뢰구간이 아니며, 근소한 점수 차이가 다른 데이터에서도 이어진다는 보장은 없다.</p>
+<div class="ml-code">
+<pre class="yaml"><code>chosen: logistic
+holdout accuracy: 0.933
+holdout macro F1: 0.933
+rows=actual, columns=predicted: ['setosa', 'versicolor', 'virginica']
+[[10  0  0]
+ [ 0  9  1]
+ [ 0  1  9]]</code></pre>
+</div>
+<p data-ke-size="size16">이제 아껴 둔 30송이를 꺼낼 차례다. 28송이는 맞혔다. <b>틀린 두 송이는 어떤 꽃일까?</b> 행에서 실제 품종을 찾고 열을 따라가면 versicolor 한 송이를 virginica로, virginica 한 송이를 versicolor로 잘못 짚은 게 보인다. 93.3%라는 숫자만 봐서는 알 수 없던 사실이다.</p>
+<div class="ml-note">
+<p data-ke-size="size16">이 두 송이를 맞힐 때까지 설정을 바꾸고 다시 점수를 내고 싶을 수 있다. 그러면 두 송이의 정답이 모델 선택에 영향을 준다. <b>다음 개선은 학습용 120송이로 돌아가서</b> 시도하자. 최종 평가에 쓴 30송이는 이미 한 번 답을 확인했다.</p>
+</div>
+<!-- AD -->
+<h2 id="ml-evaluation" data-ke-size="size26">4. 정확도 98%인데 쓸모없을 수 있는 이유</h2>
+<p data-ke-size="size16">이제 두 번째 필터를 만든 사람에게 물어볼 수 있다. &ldquo;스팸 두 통 중 몇 통을 걸러 냈나요?&rdquo; 첫 번째 필터의 답은 0통이다. 스팸을 찾아낸 비율, 곧 <b>스팸 재현율은 0/2 = 0%</b>다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>정밀도:</b> 스팸이라고 표시한 메일 중 실제 스팸의 비율. 일반 메일을 잘못 막는 일이 많으면 낮아진다.</li>
+<li><b>재현율:</b> 실제 스팸 중 잡아낸 비율. 스팸을 많이 놓치면 낮아진다.</li>
+<li><b>F1:</b> 정밀도와 재현율의 조화평균. 두 지표를 함께 보려는 요약값이다.</li>
+<li><b>macro 평균:</b> 종류마다 점수를 계산하고 동일한 비중으로 평균한다. 적게 등장하는 종류도 똑같이 한 표를 갖는다.</li>
+</ul>
+<p data-ke-size="size16">한 가지 더 물어보자. &ldquo;스팸함으로 보낸 메일 중 진짜 스팸은 몇 통인가요?&rdquo; 이게 정밀도다. 첫 필터는 스팸함으로 보낸 메일이 아예 없어서 분모가 0이다. 도구가 이 경우를 어떻게 표시하는지 살펴보자. 일반 메일을 잘못 보낸 적이 없다고 정밀도 100%라고 할 수는 없다.</p>
+<p data-ke-size="size16"><b>데이터 누수</b>는 시험에 쓰일 정보가 공부 과정으로 들어가는 문제다. 평균&middot;표준편차&middot;결측치 대체값도 자료에서 배운 정보다. Python의 <code>Pipeline</code>은 전처리와 모델을 묶어, 교차 검증 때 학습 묶음으로만 그 값을 계산하게 한다.</p>
+<h2 id="ml-cases" data-ke-size="size26">5. 고객 데이터에 옮길 때는 &lsquo;언제 알 수 있었나&rsquo;를 묻자</h2>
+<p data-ke-size="size16">꽃 대신 고객을 생각해 보자. 지난달 말에 다음 달 이탈 고객을 예상하는 일을 맡았다면, 오늘 내려받은 파일에서 어떤 열을 가려야 할까? 해지 후 남긴 상담 기록이나 최종 해지 상태는 지난달 말에는 볼 수 없던 정보다.</p>
+<p data-ke-size="size16">&lsquo;월 계약 고객이 더 많이 떠날 것이다&rsquo;는 <b>검증할 가설</b>이지, 이 글에서 측정한 결과가 아니다. 자료의 기준일&middot;이탈 정의&middot;사용 가능한 열을 먼저 정하고 확인해야 한다. 상관관계를 봤다고 원인이라고 단정할 수도 없다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li>타이타닉처럼 정답이 있는 과거 사건을 맞히는 연습과, 미래 고객을 예측하는 운영 문제는 목적이 다르다.</li>
+<li>숫자 열은 결측치 처리&middot;스케일링, 문자 열은 범주 변환이 필요할 수 있다. 실제 CSV의 자료형과 빈 값부터 확인한다.</li>
+<li>새 범주를 처리할 수 있다고 해서 모든 입력 오류가 해결되지는 않는다. 열 누락&middot;잘못된 숫자&middot;누수 여부는 별도 검사한다.</li>
+<li>시간이나 같은 고객의 반복 기록이 중요하면 무작위 분할만 쓰지 않는다. 과거/미래 또는 고객 그룹을 분리하는 평가가 필요할 수 있다.</li>
+</ul>
+<p data-ke-size="size16">여기서는 고객&middot;타이타닉 CSV의 학습 결과를 제공하지 않는다. 입력 자료 없이 코드 몇 줄만 실행하면 같은 결과를 얻는다는 오해를 피하기 위해, 실행 실습은 내장 Iris 자료 하나로 제한했다.</p>
+<h2 id="ml-models" data-ke-size="size26">6. 첫 모델은 왜 단순한 것으로 시작할까?</h2>
+<p data-ke-size="size16">이름에 &lsquo;회귀&rsquo;가 들어가는 로지스틱 회귀가 왜 여기 나왔는지 궁금할 수 있다. 이 예제에서 모델이 고르는 답은 세 품종 중 하나다. 그래서 하는 일은 <b>분류</b>다. 아래에서는 이 모델과 여러 나무의 예측을 모은 모델을 비교한다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>KNN:</b> 가까운 자료의 정답을 참고한다. 길이와 금액처럼 단위가 다른 값을 함께 쓰면 거리 계산에 큰 단위가 과하게 영향을 줄 수 있다.</li>
+<li><b>결정 트리:</b> 조건을 따라 가지를 나누는 방식이다. 규칙은 보기 쉽지만 너무 깊게 만들면 학습 자료의 예외까지 외울 수 있다.</li>
+<li><b>랜덤 포레스트:</b> 여러 트리의 판단을 합친다. 이번 예제에서는 로지스틱 회귀보다 교차 검증 평균이 조금 낮았다. &lsquo;앙상블이면 무조건 더 좋다&rsquo;는 결론은 낼 수 없다.</li>
+</ul>
+<div class="ml-visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="3번-머신러닝-모델선택-앙상블-군집화.png" data-origin-width="1731" data-origin-height="909"><span data-url="https://blog.kakaocdn.net/dna/T0QXd/dJMcajbXXcj/AAAAAAAAAAAAAAAAAAAAAAikES32TclSmmizQ0wHyxsIm8LpVjx0hVoLRzKftnY1/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jMVlUxG87NfNm1PPkGuc6RSkw%2Bg%3D" data-phocus="https://blog.kakaocdn.net/dna/T0QXd/dJMcajbXXcj/AAAAAAAAAAAAAAAAAAAAAAikES32TclSmmizQ0wHyxsIm8LpVjx0hVoLRzKftnY1/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jMVlUxG87NfNm1PPkGuc6RSkw%2Bg%3D"><img src="https://blog.kakaocdn.net/dna/T0QXd/dJMcajbXXcj/AAAAAAAAAAAAAAAAAAAAAAikES32TclSmmizQ0wHyxsIm8LpVjx0hVoLRzKftnY1/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=jMVlUxG87NfNm1PPkGuc6RSkw%2Bg%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FT0QXd%2FdJMcajbXXcj%2FAAAAAAAAAAAAAAAAAAAAAAikES32TclSmmizQ0wHyxsIm8LpVjx0hVoLRzKftnY1%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DjMVlUxG87NfNm1PPkGuc6RSkw%252Bg%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="정답 열이 있으면 분류와 회귀, 없으면 군집화를 고르는 모델 선택 지도와 배깅&middot;부스팅&middot;보팅 비교" loading="lazy" width="1731" height="909" data-filename="3번-머신러닝-모델선택-앙상블-군집화.png" data-origin-width="1731" data-origin-height="909"/></span></figure>
+<p class="ml-caption" data-ke-size="size16">문제 유형과 여러 모델을 합치는 방법의 개념 지도. 실제 성능 순위를 뜻하지 않는다.</p>
+</div>
+<h2 id="ml-ensemble" data-ke-size="size26">7. 선택 심화: 앙상블은 여러 판단을 합친다</h2>
+<p data-ke-size="size16">여러 모델의 답을 모으는 방법을 앙상블이라고 한다. 세 모델이 매번 같은 꽃을 틀린다면 다수결을 해도 그 꽃은 또 틀린다. 모델을 더할 때는 학습용 자료에서 서로 어떤 실수를 하는지부터 보는 게 좋다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>배깅:</b> 자료를 중복을 허용해 뽑은 여러 묶음으로 나눠 모델을 학습하고 합친다. 랜덤 포레스트는 여기에 분기마다 일부 특성 후보를 사용하는 무작위성도 더한다.</li>
+<li><b>부스팅:</b> 앞 단계가 부족했던 부분을 보완하도록 다음 모델을 더한다. 설정에 따라 잡음까지 학습할 수 있어 검증이 필요하다.</li>
+<li><b>보팅:</b> 여러 모델의 답을 다수결로 합치거나 확률을 평균한다. 예측 확률을 합칠 때는 그 확률이 얼마나 믿을 만한지도 확인한다.</li>
+</ul>
+<p data-ke-size="size16">포레스트 비교 코드는 이미 3절에 포함되어 있다. 다른 모델을 더하더라도 <b>동일한 학습용 자료&middot;동일한 검증 묶음&middot;동일한 지표</b>로 비교한다. 최종 평가용 30개까지 합쳐 다시 교차 검증하지 않는다.</p>
+<h2 id="ml-clustering" data-ke-size="size26">8. 선택 심화: 정답 없이 비슷한 꽃을 묶으면?</h2>
+<p data-ke-size="size16">이번에는 품종 이름을 잠깐 가려 보자. K-means는 각 꽃을 가장 가까운 중심에 배정하고, 그 묶음의 평균으로 중심을 옮긴다. 이 과정을 반복하려면 먼저 중심을 몇 개 둘지, 즉 <code>k</code>를 정해야 한다.</p>
+<details>
+<summary><b>별도 군집 실습 펼치기 &mdash; ml152_cluster.py</b></summary>
+<p data-ke-size="size16">다음 코드는 앞 파일과 독립적으로 실행한다. 같은 가상환경에서 실행하며 꽃 150개 전체를 탐색하지만, 분류 모델의 학습&middot;최종 평가에는 이 결과를 사용하지 않는다.</p>
+<div class="ml-code">
+<pre class="nix"><code>from sklearn.cluster import KMeans
+from sklearn.datasets import load_iris
+from sklearn.metrics import silhouette_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+X = load_iris().data  # 품종 정답은 쓰지 않는다.
+clusterer = make_pipeline(
+    StandardScaler(),
+    KMeans(n_clusters=3, n_init=10, random_state=42)
+)
+labels = clusterer.fit_predict(X)
+scaled_X = clusterer.named_steps["standardscaler"].transform(X)
+print(f"silhouette: {silhouette_score(scaled_X, labels):.3f}")</code></pre>
+</div>
+<p data-ke-size="size16">3절의 가상환경 Python으로 <code>ml152_cluster.py</code>를 실행한 결과는 <code>silhouette: 0.460</code>이었다. 실루엣은 같은 묶음과 다른 묶음까지의 거리를 바탕으로 분리 정도를 요약하며 범위는 &minus;1~1이다. <b>정확도 46%라는 뜻이 아니다.</b> 기본/선택 실습의 분리와 코드 실행을 확인했으나 실제 고객 군집의 유용성은 측정하지 않았다.</p>
+</details>
+<p data-ke-size="size16">군집 번호 0&middot;1&middot;2는 품종 번호나 순위가 아니다. <code>k=3</code> 역시 이 연습의 설정일 뿐 최선의 묶음 수를 증명하지 않는다. 실루엣 점수와 함께 실제로 설명할 수 있는 묶음인지 확인해야 한다. 일부 Mac 환경에서는 CPU 수 확인 경고가 뜰 수 있는데, 이 검증에서는 계산 결과는 정상 출력됐다.</p>
+<h2 id="ml-mistakes" data-ke-size="size26">9. 실행이 안 되거나 점수가 이상하면</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>sklearn을 찾지 못함:</b> 설치한 가상환경의 Python으로 실행했는지 확인한다. 위 명령의 Python 경로를 설치와 실행에 동일하게 사용한다.</li>
+<li><b>파일을 찾지 못함:</b> 현재 폴더에 <code>ml152_iris.py</code>가 있는지, 확장자가 <code>.py.txt</code>가 되지 않았는지 확인한다.</li>
+<li><b>Windows에서 py 명령이 없음:</b> Python 설치와 실행 경로부터 확인한다. 코드 문제와 실행 환경 문제를 구분한다.</li>
+<li><b>점수가 본문과 다름:</b> 버전&middot;데이터&middot;랜덤 시드&middot;폴드 수가 같은지 확인한다. 최종 테스트 점수와 교차 검증 평균을 같은 숫자로 기대하지 않는다.</li>
+<li><b>점수가 지나치게 높음:</b> 정답 열이나 미래 정보가 입력에 들어갔는지, 전체 자료로 전처리를 먼저 학습했는지 검사한다.</li>
+</ul>
+<h2 id="ml-practice" data-ke-size="size26">10. 실습을 끝내는 세 가지 질문</h2>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>무엇을 맞혔나?</b> 꽃의 네 측정값으로 세 품종 중 하나를 골랐다.</li>
+<li><b>공정하게 비교했나?</b> 학습용 120개 안의 같은 검증 묶음으로 세 모델을 비교했고 전처리도 각 학습 묶음 안에서 배웠다.</li>
+<li><b>어디서 틀렸나?</b> 별도 30개 중 두 개를 틀렸고, versicolor와 virginica가 하나씩 서로 바뀌었다.</li>
+</ol>
+<p data-ke-size="size16">다음에 코드를 다시 열면 <b>학습용 120송이</b>의 교차 검증에서 서로 자주 뒤바뀌는 두 품종을 찾아보자. 어느 측정값이 비슷한지 살펴본 뒤 조건 하나만 바꿔 비교한다. 마지막 30송이의 오답에 맞춰 설정을 고르는 일은 피하자.</p>
+<div class="ml-summary">
+<div class="ml-summary-inner">
+<h2 data-ke-size="size26">가져갈 것은 모델 이름보다 확인 순서다</h2>
+<p data-ke-size="size16">&ldquo;정확도가 98%예요&rdquo;라는 말을 다시 들으면 나는 스팸함과 받은편지함을 둘 다 열어 보고 싶다. 스팸을 몇 통 놓쳤는지, 혹시 중요한 메일을 스팸함으로 보내 버리진 않았는지. 어떤 실수를 더 줄여야 할지는 그 두 곳을 본 뒤에야 정할 수 있다.</p>
+</div>
+</div>
+<h3 data-ke-size="size23">공식 참고 자료</h3>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://orangedatamining.com/widget-catalog/evaluate/testandscore/" target="_blank" rel="noopener noreferrer">Orange Test and Score</a> &mdash; 입력 연결&middot;교차 검증&middot;전처리와 F1 집계 방식</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">scikit-learn: 흔한 실수와 데이터 누수</a> &mdash; 학습/평가 분리와 Pipeline</li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">scikit-learn: 교차 검증</a> &mdash; 모델 선택과 별도 평가 자료</li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn: 평가지표</a> &mdash; 정확도&middot;정밀도&middot;재현율&middot;평균 방식</li>
+<li><a href="https://scikit-learn.org/stable/modules/clustering.html#k-means" target="_blank" rel="noopener noreferrer">scikit-learn: K-means와 군집 평가</a> &mdash; 알고리즘 가정과 실루엣</li>
+</ul>
+<h3 data-ke-size="size23">이어서 읽기</h3>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/155">통계 검정과 회귀를 시험 범위로 다시 정리한 글</a></li>
+<li><a href="https://won0322.tistory.com/153">문장 데이터를 다루는 모델의 차이</a></li>
+</ul>
+</article>

@@ -1,0 +1,122 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<p class="digest-lead" data-ke-size="size16">작업이 Queued에서 움직이지 않는데 러너 목록에는 Idle이 떠 있다면, 서버를 다시 켜기 전에 러너 버전부터 봐 주세요. GitHub은 업데이트가 늦은 러너에 작업을 보내지 않는데, Idle이라는 글자에는 그 버전을 언제까지 쓸 수 있는지가 나오지 않거든요.</p>
+<p class="digest-bridge" data-ke-size="size16">직접 운영하는 러너(셀프 호스티드 러너)는 서버도, 그 안에서 도는 프로그램도 우리가 챙겨야 합니다. 그래서 큐가 멈추면 볼 곳이 여기저기 흩어져 있어요. 작업이 러너까지 가는 길을 따라가면서 확인할 곳 다섯 군데를 차례로 짚어 볼게요.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-31/GitHub-Actions-러너-업데이트-대표.webp" alt="GitHub Actions 셀프 호스티드 러너가 낡은 버전 다이얼 때문에 작업 큐를 받지 못하는 장면" width="1200" height="630" /></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">작업은 어디에서 멈췄을까</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 GitHub 공식 문서 기준</p>
+<div class="digest-full-content">
+<p data-ke-size="size16">워크플로를 실행하면 GitHub은 <code>runs-on</code>에 적힌 라벨과 그룹이 맞는 러너를 찾습니다. 온라인이면서 쉬고 있는 러너가 있으면 작업을 보내고, 러너가 60초 안에 받아 가지 않으면 작업을 다시 줄에 세워요. 맞는 러너가 하나도 없으면 작업은 그 자리에서 기다립니다.</p>
+<p data-ke-size="size16">이 기다림에는 끝이 있습니다. 24시간이 넘도록 러너를 못 만난 작업은 실패로 끝나요. 금요일 저녁에 멈춘 배포를 월요일에 열어 보면 대기 표시는 사라지고 실패 기록만 남아 있을 수 있습니다.</p>
+<p data-ke-size="size16">그러니 확인도 작업이 지나가는 순서대로 하면 덜 헤맵니다. 라벨이 맞는지, 연결돼 있는지, 버전이 받아들여지는지를 하나씩 보는 거예요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-31/GitHub-Actions-작업-배정-흐름.webp" alt="GitHub Actions 작업이 라벨과 연결 상태 및 러너 버전을 확인한 뒤 배정되는 흐름" width="1200" height="630" />
+<figcaption>작업은 라벨, 연결, 버전을 차례로 지나 러너에 도착해요. 순서를 설명하려고 그린 그림입니다.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">1. 라벨과 상태, 이 작업을 받을 러너가 있나요</h4>
+<p data-ke-size="size16">가장 먼저 열어 볼 곳은 저장소나 조직 설정의 Actions → Runners 화면입니다. 멈춘 작업의 <code>runs-on</code> 값과 러너에 붙은 라벨을 나란히 놓고 보세요. <code>[self-hosted, linux, gpu]</code>처럼 라벨을 여러 개 적었다면 그 라벨을 모두 가진 러너만 작업을 받습니다. 하나라도 빠진 러너는 옆에서 쉬고 있어도 작업을 받지 못해요.</p>
+<p data-ke-size="size16">라벨이 맞는데도 움직이지 않으면 그 옆의 상태를 봅니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="러너 상태가 말해 주는 것">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>러너 상태가 말해 주는 것</caption>
+<thead>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">상태</th>
+<th scope="col">뜻</th>
+<th scope="col">이어서 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap !important;">Idle</td>
+<td>GitHub에 연결되어 작업을 기다림</td>
+<td>2번 버전과 3번 기한</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">Active</td>
+<td>다른 작업을 실행하는 중</td>
+<td>쉬는 러너 수</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">Offline</td>
+<td>서버가 꺼졌거나, 러너 프로그램이 멈췄거나, GitHub와 통신하지 못함</td>
+<td>4번 로그와 연결 점검</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">Offline은 원인이 서버 쪽에 있다고 알려 주기라도 합니다. 헷갈리는 쪽은 Idle이에요. 연결은 됐다는데 작업이 오지 않는다면 이제 버전을 볼 차례입니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">2. 버전, 등록할 때와 일할 때의 기준이 달라요</h4>
+<p data-ke-size="size16">러너 버전에는 기준이 두 개 있습니다. 하나는 러너를 GitHub에 새로 등록할 때, 다른 하나는 등록을 마친 러너가 작업을 받을 때 적용돼요. 그래서 스스로 업데이트하며 잘 돌던 서버를 예전 설치 파일로 다시 만들면, 일하기도 전에 등록부터 막힐 수 있습니다. 새 러너를 등록할 때 요구하는 버전과 이미 등록한 러너가 작업을 받을 때 필요한 버전을 나눠 확인해 보자.</p>
+<p data-ke-size="size16">등록에 필요한 최소 버전은 2.329.0입니다. 여기서 안심하기 쉬운데, 이 숫자는 등록 창구를 지나는 데만 쓰여요. GitHub은 6월 공지에서 2.329.0에 멈춰 둔 러너는 작업을 받지 못한다고 따로 적어 두었습니다. 작업을 받는 기준은 새 버전이 나올 때마다 앞으로 움직이기 때문이에요.</p>
+<p data-ke-size="size16">같은 공지에 따르면 이 기준은 데이터 레지던시를 쓰는 Enterprise Cloud에 7월 31일, 일반 github.com에 9월 25일부터 전면 적용하기로 되어 있었습니다. 예정일은 지났지만 적용을 마쳤다는 공지는 찾지 못했어요. 오래된 설치 파일을 쓰고 있다면 이미 적용됐다고 보고 준비하는 편이 안전합니다. 회사에 직접 설치해 쓰는 GitHub Enterprise Server는 이 일정의 대상이 아니니 쓰고 있는 버전의 문서를 따로 보면 돼요.</p>
+<p data-ke-size="size16">지금 어떤 버전이 돌고 있는지는 명령 한 줄로 모아 볼 수 있습니다.</p>
+<pre class="digest-code-block language-bash"><code>gh api "/orgs/ORG/actions/runners" --paginate \
+  --jq '.runners[] | [.name, .status, .version] | @tsv'</code></pre>
+<p data-ke-size="size16"><code>ORG</code>를 조직 이름으로 바꾸면 러너 이름, 상태, 버전이 나란히 나와요. 12월 23일 기준 최신 버전은 12월 16일에 나온 2.339.1입니다. 목록의 버전이 이보다 낮다고 해서 그날로 막히는 건 아니에요. 언제까지 쓸 수 있는지는 날짜로 확인할 수 있습니다.</p>
+</div>
+</div>
+</section>
+<!-- AD -->
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<h4 class="digest-subheading" data-ke-size="size20">3. 기한, 30일일까 63일일까</h4>
+<p data-ke-size="size16">러너는 기본적으로 새 버전이 나오면 스스로 업데이트합니다. 신경 써야 할 때는 <code>--disableupdate</code>로 자동 업데이트를 꺼 둔 경우예요. 컨테이너로 러너를 띄우면 새 버전이 나올 때마다 컨테이너마다 업데이트를 반복하게 되니, GitHub 문서도 이럴 때는 자동 업데이트를 끄고 이미지를 직접 갱신하는 방법을 안내합니다.</p>
+<p data-ke-size="size16">문제는 며칠 안에 올려야 하는지예요. 6월 12일 공지에는 새 버전이 나온 뒤 30일이라고 적혀 있는데, 12월 23일에 연 공식 문서에는 63일이라고 되어 있습니다. 어느 쪽이 맞는지 고민하는 대신, 내가 쓰는 버전의 날짜를 GitHub에 직접 물어볼 수 있어요.</p>
+<pre class="digest-code-block language-bash"><code>gh api "/orgs/ORG/actions/runners/deprecations/2.337.0"</code></pre>
+<p data-ke-size="size16">저장소에 등록한 러너라면 앞부분을 <code>/repos/OWNER/REPO</code>로 바꿉니다. 응답에는 날짜가 두 개 들어 있어요. <code>registration_deprecates_at</code>은 그 버전으로 새 러너를 등록할 수 없게 되는 날이고, <code>runtime_deprecates_at</code>은 이미 등록한 러너가 작업을 받지 못하게 되는 날입니다. 앞에서 나눈 두 기준이 날짜로 바뀌어 나오는 셈이에요. 값이 <code>null</code>이면 아직 정해진 날이 없다는 뜻입니다.</p>
+<p data-ke-size="size16">이 조회에는 관리자 권한이 필요해요. 권한이 없다면 명령과 버전 번호를 그대로 관리자에게 보내면 됩니다. 일정은 짧은 쪽인 30일에 맞춰 두면 두 숫자 중 무엇이 적용돼도 여유가 남아요.</p>
+<p data-ke-size="size16">다만 날짜가 넉넉해도 막히는 경우가 하나 있습니다. 중요한 보안 업데이트가 나오면 GitHub은 그 업데이트를 마칠 때까지 러너에 작업을 보내지 않아요. 어제까지 괜찮던 러너들이 한꺼번에 조용해졌다면 <a href="https://github.com/actions/runner/releases" target="_blank" rel="noopener">러너 릴리스 목록</a>에 새 보안 업데이트가 올라왔는지 확인해 볼 만합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">4. 로그, 업데이트가 중간에 멈추지 않았나요</h4>
+<p data-ke-size="size16">자동 업데이트를 켜 두었는데 버전이 그대로일 때도 있습니다. 이때는 러너가 업데이트를 하다가 멈췄을 가능성이 있어요. 흔적은 러너를 설치한 폴더의 <code>_diag</code>에 남습니다. <code>Runner_</code>로 시작하는 파일에는 GitHub과의 연결과 업데이트 시도가, <code>Worker_</code>로 시작하는 파일에는 작업 하나하나의 실행이 적혀요. <code>SelfUpdate</code> 로그가 따로 있다면 업데이트 과정은 그 파일이 가장 자세합니다.</p>
+<p data-ke-size="size16">리눅스에서 서비스로 띄운 러너라면 지금 일어나는 일을 바로 따라가며 볼 수도 있어요.</p>
+<pre class="digest-code-block language-bash"><code>sudo journalctl -u actions.runner.ORG-REPO.RUNNER.service -f</code></pre>
+<p data-ke-size="size16">로그에 연결 오류가 보이거나 상태가 Offline이라면 러너 폴더에서 점검 명령을 돌립니다. 러너가 써야 하는 GitHub 서비스를 하나씩 시험해서 PASS나 FAIL로 알려 줘요.</p>
+<pre class="digest-code-block language-bash"><code>./config.sh --check --url https://github.com/ORG/REPO --pat 점검용_토큰</code></pre>
+<p data-ke-size="size16">FAIL이 나온 항목은 회사 방화벽이나 프록시가 막고 있는 주소일 수 있으니, 그 줄을 네트워크 담당자에게 전달하면 이야기가 빨라집니다. 토큰은 명령 기록에 남기 쉬워요. 점검용으로 짧게 만들어 쓰고 끝나면 지우는 편이 좋습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">5. 이미지, 다음에 만들 러너도 새 버전인가요</h4>
+<p data-ke-size="size16">여기까지 해서 작업이 다시 돌기 시작했다면 마지막 한 군데가 남습니다. 방금 올린 버전이 다음에 만들어질 러너에도 들어 있는지예요.</p>
+<p data-ke-size="size16">고정된 서버 한 대라면 그 서버의 러너 패키지를 바꾸는 것으로 끝납니다. 컨테이너나 ARC(쿠버네티스에서 러너를 자동으로 늘리고 줄이는 도구)를 쓴다면 한 걸음이 더 필요해요. 실행 중인 컨테이너 안에서 버전을 올려도 새 러너는 원본 이미지로 만들어지니, 교체되는 순간 예전 버전으로 돌아갑니다. 이미지를 새 버전으로 다시 만들고 배포 설정이 그 이미지를 가리키는지까지 봐야 해요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-31/GitHub-Actions-러너-업데이트-경로.webp" alt="GitHub Actions 러너의 고정 서버 패키지 교체와 컨테이너 및 ARC 이미지 재빌드 경로" width="1200" height="630" />
+<figcaption>고정된 서버는 패키지를 바꾸고, 컨테이너와 ARC는 이미지를 다시 만들어요.</figcaption>
+</figure>
+<p data-ke-size="size16">바꾼 뒤에는 실제 배포 대신 작은 확인 작업을 하나 보내 봅니다. 새로 만든 러너 하나에만 <code>runner-check</code>라는 라벨을 붙이고 이 워크플로를 실행하면 라벨, 연결, 버전이 한꺼번에 확인돼요.</p>
+<pre class="digest-code-block language-yaml"><code>name: runner-check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: [self-hosted, runner-check]
+    steps:
+      - run: echo "작업을 받은 러너는 $RUNNER_NAME"</code></pre>
+<p data-ke-size="size16">이 작업이 시작되면 나머지 러너를 차례로 바꾸고, 다 끝나면 확인용 라벨을 떼면 됩니다. 시작하지 않는다면 1번으로 돌아가 라벨부터 다시 보면 돼요. 한 대만 바꿨으니 원인을 좁히기도 쉽습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">다음에 덜 헤매려면</h4>
+<p data-ke-size="size16">다섯 곳을 한 번 돌아보고 나면 표에 적을 내용도 저절로 모입니다. 러너 이름, 지금 버전, 자동 업데이트를 켰는지, 이미지를 관리하는 사람, 그리고 3번에서 확인한 두 날짜예요. 한 달에 하루를 정해 버전 조회 명령을 돌리고, 날짜가 다음 점검일보다 가까운 러너만 골라 바꾸면 큐가 멈춘 뒤에 찾아다닐 일이 크게 줄어듭니다.</p>
+<p data-ke-size="size16">이 글은 GitHub의 공지와 문서를 서로 맞춰 보며 정리했고, 실제 조직의 러너를 교체하며 잰 기록은 아니에요. 버전과 기한은 계속 바뀌는 값이니 작업 전에 3번의 조회 명령으로 다시 확인해 주세요.</p>
+</div>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners" target="_blank" rel="noopener">Self-hosted runners reference</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot?platform=linux" target="_blank" rel="noopener">Monitoring and troubleshooting self-hosted runners</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/rest/actions/self-hosted-runners" target="_blank" rel="noopener">REST API endpoints for self-hosted runners</a><span>공식</span></li>
+<li><a href="https://github.blog/changelog/2026-06-12-github-actions-minimum-version-enforcement-timeline-for-self-hosted-runners/" target="_blank" rel="noopener">GitHub Actions: Minimum version enforcement timeline for self-hosted runners</a><span>공식</span></li>
+<li><a href="https://github.com/actions/runner/releases" target="_blank" rel="noopener">actions/runner 릴리스 목록</a><span>공식</span></li>
+<li><a href="https://gitdash.dev/blog/github-actions-self-hosted-runner-enforcement" target="_blank" rel="noopener">GitHub Actions Self-Hosted Runner Updates: Prepare Before Enforcement</a><span>독립 자료</span></li>
+</ul>
+</section>
+</div>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/128"><b>GitHub Actions 대기 중: queued·pending·승인 대기 구분하기</b><span>러너는 멀쩡한데 작업이 시작되지 않는다면, 승인을 기다리는 중인지도 함께 확인해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/174"><b>Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 법: 그룹과 3일 쿨다운 설정</b><span>새 버전을 시험할 시간은 두면서 보안 패치는 제때 받는 설정을 이어서 볼 수 있어요.</span></a></li>
+</ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">러너 업데이트는 잘 돌아갈 때는 아무도 떠올리지 않는 일이에요. 오늘은 버전 조회 명령만 한 번 돌려서, 가장 오래된 러너 한 대가 무엇인지 알아 두는 것으로도 충분합니다.</p>
+</section>
+</article>

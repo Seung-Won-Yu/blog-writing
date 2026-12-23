@@ -1,0 +1,109 @@
+<article class="daily-digest-post" data-digest-version="3">
+<section class="digest-hero" aria-label="글 소개">
+<p class="digest-lead" data-ke-size="size16">Dependabot PR이 너무 많다면 개발 도구의 마이너·패치 업데이트만 한 그룹으로 묶으세요. 보안 업데이트는 이 묶음에 들어가지 않고, 일반 업데이트가 기다리는 기본 3일도 적용되지 않아요.</p>
+<p class="digest-bridge" data-ke-size="size16">월요일 아침에 PR 여덟 개가 쌓였다고 해 볼게요. 테스트 도구 여섯 개, 결제 라이브러리 하나, 보안 패치 하나예요. 테스트 도구 하나가 빌드를 깨뜨려도 나머지가 기다리지 않게 나눠 보겠습니다.</p>
+</section>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-30/Dependabot-두-업데이트-속도-대표.webp" alt="같은 패키지 선반의 상자가 주간 검토 바구니와 보안 경보가 켜진 빠른 통로로 갈라지는 Dependabot 편집 장면" width="1200" height="630" /></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">함께 되돌려도 괜찮은 변경끼리 묶어요</h2>
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+<div class="digest-news-copy">
+<div class="digest-full-content">
+<p data-ke-size="size16">여덟 개를 모두 묶으면 PR은 하나로 줄지만, 테스트 도구 하나 때문에 보안 패치까지 멈춰요. 한 번에 검증하고 한 번에 되돌릴 수 있는 것만 묶는 편이 낫습니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="여덟 건을 나눠 검토하는 방법">
+<table class="digest-compact-table" data-ke-align="alignLeft"><caption>여덟 건을 나눠 검토하는 방법</caption>
+<thead>
+<tr><th scope="col">변경</th><th scope="col">검토할 일</th></tr>
+</thead>
+<tbody>
+<tr><td>개발 도구 6건</td><td>PR 하나로 묶어 테스트 결과 비교</td></tr>
+<tr><td>결제 라이브러리 1건</td><td>결제 금액을 이전 버전과 따로 대조</td></tr>
+<tr><td>취약점 수정 1건</td><td>경보와 수정 버전을 바로 확인</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-30/Dependabot-일반과-보안-업데이트-비교.webp" alt="일반 업데이트는 주간 그룹 PR로, 보안 업데이트는 취약점 알림 뒤 빠른 PR로 이어지는 두 갈래 Dependabot 흐름" width="1200" height="630" />
+<figcaption>일반 업데이트는 정한 일정에 모아 받고, 보안 업데이트는 취약점 경보에서 따로 시작해요.</figcaption>
+</figure>
+<h4 class="digest-subheading" data-ke-size="size20">설정 파일 하나에 묶음과 대기 기간을 함께 적어요</h4>
+<p data-ke-size="size16">npm을 쓰고 <code class="jn-s">package.json</code>이 맨 위 폴더에 하나 있는 저장소라면 <code>.github/dependabot.yml</code>은 이렇게 됩니다. 이미 npm 항목이 있다면 새로 만들지 말고 그 안에 <code class="jn-s">cooldown</code>과 <code class="jn-s">groups</code>를 추가하세요.</p>
+<pre class="digest-code-block nohighlight"><code>version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    cooldown:
+      default-days: 3
+      semver-major-days: 14
+    groups:
+      dev-tools:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"</code></pre>
+<p data-ke-size="size16"><code class="jn-s">schedule</code>은 새 버전을 찾는 날, <code class="jn-s">cooldown</code>은 공개된 뒤 기다리는 기간, <code class="jn-s">groups</code>는 찾은 것 중 한 PR에 넣을 대상을 정해요. 일반 업데이트의 3일은 이 항목을 적지 않아도 적용되는 기본값입니다. 여기서는 3.0.0처럼 첫 숫자가 바뀌는 큰 업데이트만 14일로 늘렸어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">개발 도구인데 묶음에서 빠졌다면</h4>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><code class="jn-s">package.json</code>의 <code class="jn-s">devDependencies</code>가 아니라 <code class="jn-s">dependencies</code>에 적혀 있어요. 이름이 아니라 적힌 위치로 구분합니다.</li>
+<li>4.9.0에서 5.0.0으로 올라가는 메이저 업데이트예요. 위 묶음은 마이너와 패치만 받습니다.</li>
+<li>다른 그룹에 먼저 걸렸어요. 여러 그룹에 맞으면 파일에서 먼저 일치한 그룹으로 들어갑니다.</li>
+</ul>
+<p data-ke-size="size16">묶음에 넣으려고 <code class="jn-s">dependencies</code>의 패키지를 옮기는 것은 조심하세요. 배포할 때 개발용 패키지를 빼고 설치한다면 실행에 필요한 도구까지 사라질 수 있어요. 반대로 매번 같은 도구 때문에 여섯 건이 함께 멈춘다면 <code class="jn-s">dev-tools</code> 아래에 <code class="jn-s">exclude-patterns</code>를 두고 그 이름만 빼면 됩니다.</p>
+<!-- AD -->
+<h4 class="digest-subheading" data-ke-size="size20">금요일에 나온 버전이 월요일에 안 보이는 이유</h4>
+<p data-ke-size="size16">금요일 오후 4시에 버그 수정판이 npm에 올라왔어요. 월요일 오전 9시면 사흘이 지난 것 같지만 실제로는 65시간이에요. 대기 시간은 날짜가 아니라 패키지가 공개된 시각부터 셉니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="금요일 오후 4시에 공개된 버전이 PR 후보가 되는 때">
+<table class="digest-compact-table" data-ke-align="alignLeft"><caption>금요일 오후 4시에 공개된 버전이 PR 후보가 되는 때</caption>
+<thead>
+<tr><th scope="col">시각</th><th scope="col">상태</th></tr>
+</thead>
+<tbody>
+<tr><td>금요일 오후 4시</td><td>npm에 공개</td></tr>
+<tr><td>월요일 오전 9시</td><td>65시간 경과. 이번 점검에서 제외</td></tr>
+<tr><td>월요일 오후 4시</td><td>72시간 경과. 대기 끝</td></tr>
+<tr><td>다음 월요일 오전 9시</td><td>주간 점검에서 다시 확인</td></tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">일곱 시간 차이로 일주일을 더 기다리게 됐어요. 사흘은 지키면서 이 간격만 줄이고 싶다면 <code class="jn-s">interval</code>을 <code class="jn-s">daily</code>로 바꾸고 <code class="jn-s">day</code> 줄을 지우세요. <code class="jn-s">daily</code>는 월요일부터 금요일까지 매일 확인하므로 화요일 아침부터 후보가 됩니다. 대신 PR이 열리는 날이 늘 수 있으니, 알림을 줄이는 것이 먼저라면 주간 점검을 유지하는 편이 맞아요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">보안 패치가 정말 따로 오는지 확인해요</h4>
+<p data-ke-size="size16">이 설정 파일이 보안 업데이트를 켜 주지는 않아요. 저장소의 보안 설정에서 의존성 그래프, Dependabot alerts, Dependabot security updates가 각각 켜져 있는지 봐야 합니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-30/Dependabot-보안-그룹-선행조건.webp" alt="Dependency graph와 Dependabot alerts, 보안 업데이트 설정 뒤 groups 규칙 순서를 확인하는 흐름" width="1200" height="630" />
+<figcaption>보안 업데이트를 묶고 싶을 때도 앞의 세 가지가 먼저 켜져 있어야 해요.</figcaption>
+</figure>
+<p data-ke-size="size16"><code class="jn-s">applies-to</code>를 적지 않은 그룹은 일반 업데이트에만 적용돼요. 보안 패치까지 묶여 온다면 값이 <code class="jn-s">security-updates</code>인 그룹이 있는지 찾아보세요. 경보는 있는데 PR이 없다면 일정 문제가 아닐 때가 많아요. 수정된 버전이 나왔는지, 다른 패키지의 버전 조건과 부딪치지 않는지 확인합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">기다려도 PR이 없을 때 로그를 보는 순서</h4>
+<p data-ke-size="size16">저장소의 의존성 그래프에서 Dependabot 탭을 열면 최근 작업과 로그가 나와요.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>실행 기록이 없으면 설정 파일이 기본 브랜치에 있는지, 요일과 시간대가 맞는지 봐요.</li>
+<li>실패했다면 패키지 저장소에 접근하지 못한 것인지, 버전이 충돌한 것인지 구분해요.</li>
+<li>성공했는데 PR이 없다면 공개 시각과 대기 기간을 다시 계산하고, 이미 열린 그룹 PR 안에 들어갔는지 확인해요.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">회의까지 30분이 남았다면 보안 경보에 연결된 PR부터 열어 보세요. 개발 도구 묶음은 그사이 빌드가 깨져도 결제나 보안 패치를 붙잡지 않아요. 다음 주에도 같은 도구가 묶음을 멈추게 한다면 그 하나만 밖으로 빼면 됩니다.</p>
+</section>
+<section class="digest-references" aria-label="참고한 자료">
+<h4 data-ke-size="size20">참고한 자료</h4>
+<ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference" target="_blank" rel="noopener">Dependabot 설정 항목</a><span>공식 문서</span></li>
+<li><a href="https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown/" target="_blank" rel="noopener">Dependabot version updates introduce default package cooldown</a><span>공식</span></li>
+<li><a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates" target="_blank" rel="noopener">Dependabot 보안 업데이트 설정</a><span>공식 문서</span></li>
+<li><a href="https://github.blog/security/supply-chain-security/tame-dependabot-group-your-updates-slow-the-cadence-keep-security-fast" target="_blank" rel="noopener">Tame Dependabot: Group your updates, slow the cadence, keep security fast</a><span>공식</span></li>
+<li><a href="https://docs.publishing.service.gov.uk/manual/manage-dependencies.html" target="_blank" rel="noopener">Manage dependencies with Dependabot</a><span>독립 자료</span></li>
+</ul>
+</section>
+<section class="digest-related-posts">
+<p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
+<h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/226"><b>Dependabot 비공개 패키지: PAT 없이 읽는 권한 설정</b><span>로그에서 비공개 패키지를 읽지 못했다면 접근 권한부터 확인해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/217"><b>GitHub Actions 러너 업데이트: 큐 대기 전에 확인할 5곳</b><span>패키지처럼 러너도 정해진 기간 안에 올려야 해요. 어디를 확인하는지 이어서 보세요.</span></a></li>
+</ul>
+</section>
+</article>

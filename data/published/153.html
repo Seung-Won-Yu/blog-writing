@@ -1,0 +1,276 @@
+<div>
+<style>
+.sequence-model-post {
+  --sm-ink: #17223a;
+  --sm-muted: #626d7c;
+  --sm-line: #dbe2e8;
+  --sm-accent: #3157a5;
+  --sm-soft: #edf3ff;
+  --sm-warm: #fff6e9;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 26px;
+  color: var(--sm-ink);
+  font-size: 18px;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.sequence-model-post * { box-sizing: border-box; }
+.sequence-model-post p { margin: 0 0 1.15em; }
+.sequence-model-post h2 { margin: 2.7em 0 0.85em; padding-bottom: 0.38em; border-bottom: 2px solid var(--sm-ink); font-size: 1.5em; line-height: 1.4; }
+.sequence-model-post h3 { margin: 2em 0 0.65em; color: var(--sm-accent); font-size: 1.17em; }
+.sequence-model-post strong { color: #163a72; }
+.sequence-model-post .sm-lead { font-size: 1.08em; line-height: 1.9; }
+.sequence-model-post .sm-key,
+.sequence-model-post .sm-note { width: 100%; margin: 1.45em 0; border-left: 5px solid var(--sm-accent); background: var(--sm-soft); }
+.sequence-model-post .sm-note { border: 1px solid #ead4a6; border-left-width: 5px; background: var(--sm-warm); }
+.sequence-model-post .sm-key p,
+.sequence-model-post .sm-note p { margin: 0; padding: 15px 18px; }
+.sequence-model-post .sm-toc { margin: 1.7em 0 2.2em; border: 1px solid var(--sm-line); background: #fff; }
+.sequence-model-post .sm-toc strong { display: block; padding: 16px 18px 5px; }
+.sequence-model-post .sm-toc ol { margin: 0; padding: 4px 18px 17px 40px; }
+.sequence-model-post li { margin: 0.38em 0; }
+.sequence-model-post .sm-visual { margin: 2em 0 2.3em; }
+.sequence-model-post .sm-visual figure { margin: 0 !important; }
+.sequence-model-post .sm-visual img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.sequence-model-post .sm-caption { margin: 10px 0 0; color: var(--sm-muted); font-size: 0.83em; line-height: 1.6; text-align: center; }
+.sequence-model-post .sm-code { max-width: 100%; margin: 1.25em 0 1.7em; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #111827; }
+.sequence-model-post .sm-code pre { min-width: max-content; margin: 0; padding: 18px 20px; color: #e5edf7; font: 15px/1.7 SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+.sequence-model-post code:not(pre code) { padding: 0.12em 0.38em; background: #eef2f6; color: #9b3f20; font-size: 0.92em; }
+.sequence-model-post .sm-formula { max-width: 100%; margin: 1.25em 0; padding: 18px; overflow-x: auto; background: #f6f8fb; border: 1px solid var(--sm-line); font-family: SFMono-Regular, Consolas, monospace; text-align: center; }
+.sequence-model-post .sm-table { max-width: 100%; margin: 1.3em 0 1.8em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sequence-model-post table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 0.92em; }
+.sequence-model-post th,
+.sequence-model-post td { padding: 11px 13px; border: 1px solid var(--sm-line); text-align: left; vertical-align: top; }
+.sequence-model-post th { background: #f1f4fa; white-space: nowrap; }
+.sequence-model-post .sm-summary { margin-top: 2.3em; border-top: 3px solid var(--sm-accent); background: #f7f9fc; }
+.sequence-model-post .sm-summary-inner { padding: 18px 20px; }
+.sequence-model-post .sm-summary h2 { margin: 0 0 0.6em; padding: 0; border: 0; font-size: 1.28em; }
+@media (max-width: 640px) {
+  .sequence-model-post { padding: 0 19px; font-size: 17px; line-height: 1.82; }
+  .sequence-model-post h2 { margin-top: 2.35em; font-size: 1.35em; }
+  .sequence-model-post h3 { font-size: 1.1em; }
+  .sequence-model-post .sm-code pre { padding: 16px; font-size: 14px; }
+}
+</style>
+</div>
+<article class="sequence-model-post">
+<p class="sm-lead" data-ke-size="size16">&ldquo;개가 사람을 물었다&rdquo;와 &ldquo;사람이 개를 물었다&rdquo;는 전혀 다른 기사다. 문장 끝의 &lsquo;물었다&rsquo;를 읽는 순간, 모델은 앞에 나온 두 단어 중 누가 누구를 물었는지 어떻게 알아낼까?</p>
+<div class="sm-key">
+<p data-ke-size="size16">RNN은 단어를 읽을 때마다 메모 한 장을 고쳐 쓴다고 생각해 보자. LSTM과 GRU는 그 메모에서 무엇을 남길지 고른다. Transformer까지 가면 앞의 단어를 직접 다시 살피는 과정이 Q&middot;K&middot;V 계산으로 어떻게 나타나는지 볼 수 있다.</p>
+</div>
+<div class="sm-visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="153-cover.webp" data-origin-width="1200" data-origin-height="630"><span data-url="https://blog.kakaocdn.net/dna/0wBwZ/dJMcaautN6y/AAAAAAAAAAAAAAAAAAAAANBIm1Y2sU84tfK1h78ijcp-nbo05-QyajpJAkbFL1Wb/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=JWEAj%2Bb%2BQqUA7zfol4SXJC%2FVxuw%3D" data-phocus="https://blog.kakaocdn.net/dna/0wBwZ/dJMcaautN6y/AAAAAAAAAAAAAAAAAAAAANBIm1Y2sU84tfK1h78ijcp-nbo05-QyajpJAkbFL1Wb/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=JWEAj%2Bb%2BQqUA7zfol4SXJC%2FVxuw%3D"><img src="https://blog.kakaocdn.net/dna/0wBwZ/dJMcaautN6y/AAAAAAAAAAAAAAAAAAAAANBIm1Y2sU84tfK1h78ijcp-nbo05-QyajpJAkbFL1Wb/img.webp?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=JWEAj%2Bb%2BQqUA7zfol4SXJC%2FVxuw%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2F0wBwZ%2FdJMcaautN6y%2FAAAAAAAAAAAAAAAAAAAAANBIm1Y2sU84tfK1h78ijcp-nbo05-QyajpJAkbFL1Wb%2Fimg.webp%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DJWEAj%252Bb%252BQqUA7zfol4SXJC%252FVxuw%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="앞에서부터 읽는 RNN, 수첩에 골라 적는 LSTM&middot;GRU, 필요한 단어를 한 번에 비추는 Transformer 비교 그림" loading="lazy" width="1200" height="630" data-filename="153-cover.webp" data-origin-width="1200" data-origin-height="630"/></span></figure>
+<p class="sm-caption" data-ke-size="size16">긴 문장에서 멀어진 정보를 순차 상태&middot;게이트 기억&middot;어텐션이 처리하는 차이</p>
+</div>
+<nav class="sm-toc" aria-label="목차"><b>목차</b>
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><a href="#sm-sequence">시퀀스 문제의 입출력 형태</a></li>
+<li><a href="#sm-rnn">RNN의 순환 상태</a></li>
+<li><a href="#sm-lstm">LSTM과 GRU의 게이트</a></li>
+<li><a href="#sm-transformer">Transformer와 Q&middot;K&middot;V</a></li>
+<li><a href="#sm-types">Self&middot;Cross&middot;Multi-Head Attention</a></li>
+<li><a href="#sm-position">위치 정보와 마스크</a></li>
+<li><a href="#sm-code">PyTorch로 형태 확인하기</a></li>
+<li><a href="#sm-choice">모델 선택과 흔한 오해</a></li>
+</ol>
+</nav>
+<div class="sm-visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="2번-RNN-LSTM-GRU-Transformer-비교.png" data-origin-width="1731" data-origin-height="909"><span data-url="https://blog.kakaocdn.net/dna/cWFfpv/dJMcag7p9EN/AAAAAAAAAAAAAAAAAAAAALDBXNuSF9_APHicYcJGWUvdMIGo7Askk77aUq0WTLf-/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=nt8GB593I7KkUdlqdtUgXWGFKC4%3D" data-phocus="https://blog.kakaocdn.net/dna/cWFfpv/dJMcag7p9EN/AAAAAAAAAAAAAAAAAAAAALDBXNuSF9_APHicYcJGWUvdMIGo7Askk77aUq0WTLf-/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=nt8GB593I7KkUdlqdtUgXWGFKC4%3D"><img src="https://blog.kakaocdn.net/dna/cWFfpv/dJMcag7p9EN/AAAAAAAAAAAAAAAAAAAAALDBXNuSF9_APHicYcJGWUvdMIGo7Askk77aUq0WTLf-/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=nt8GB593I7KkUdlqdtUgXWGFKC4%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FcWFfpv%2FdJMcag7p9EN%2FAAAAAAAAAAAAAAAAAAAAALDBXNuSF9_APHicYcJGWUvdMIGo7Askk77aUq0WTLf-%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3Dnt8GB593I7KkUdlqdtUgXWGFKC4%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="RNN, LSTM&middot;GRU, Transformer가 문장을 처리하는 방식과 장점&middot;한계 비교표" loading="lazy" width="1731" height="909" data-filename="2번-RNN-LSTM-GRU-Transformer-비교.png" data-origin-width="1731" data-origin-height="909"/></span></figure>
+<p class="sm-caption" data-ke-size="size16">같은 시퀀스를 순차 상태&middot;게이트 기억&middot;병렬 어텐션으로 처리하는 방식 비교</p>
+</div>
+<h2 id="sm-sequence" data-ke-size="size26">1. 시퀀스는 입력과 출력 길이부터 본다</h2>
+<div class="sm-table">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>구조</th>
+<th>입력 &rarr; 출력</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-to-One</td>
+<td>하나 &rarr; 하나</td>
+<td>고정 특성으로 클래스 예측</td>
+</tr>
+<tr>
+<td>One-to-Many</td>
+<td>하나 &rarr; 여러 시점</td>
+<td>이미지 설명 문장 생성</td>
+</tr>
+<tr>
+<td>Many-to-One</td>
+<td>여러 시점 &rarr; 하나</td>
+<td>리뷰 감성 분류</td>
+</tr>
+<tr>
+<td>Many-to-Many</td>
+<td>여러 시점 &rarr; 여러 시점</td>
+<td>번역, 개체명 인식</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">같은 Many-to-Many라도 출력이 입력과 같은 길이인지, 한 문장을 읽은 뒤 다른 길이의 문장을 생성하는지에 따라 구현이 달라진다. 모델 이름보다 먼저 입력 텐서의 모양과 필요한 출력 시점을 정해야 한다.</p>
+<h2 id="sm-rnn" data-ke-size="size26">2. RNN은 이전 상태를 현재 계산에 넣는다</h2>
+<p data-ke-size="size16">기본 RNN은 현재 입력 <code>x_t</code>와 이전 은닉 상태 <code>h_(t-1)</code>로 새 상태 <code>h_t</code>를 만든다. 같은 가중치를 모든 시점에 공유하므로 길이가 달라도 같은 규칙으로 처리할 수 있다.</p>
+<div class="sm-formula">h_t = tanh(W_x x_t + W_h h_(t-1) + b)</div>
+<p data-ke-size="size16">&ldquo;영화가 지루하지 않았다&rdquo;를 읽는다면 마지막 단어를 해석할 때 앞선 &ldquo;지루하지&rdquo;의 정보가 은닉 상태에 반영된다. 감성 분류처럼 마지막 상태 하나를 쓰기도 하고, 품사 태깅처럼 모든 시점의 상태를 출력하기도 한다.</p>
+<p data-ke-size="size16">문제는 긴 시퀀스를 역전파할 때 같은 연산이 반복된다는 점이다. 기울기가 매우 작아지면 먼 과거 정보가 학습되지 않고, 매우 커지면 학습이 불안정해진다. 기본 RNN이 장기 의존 관계에 약한 이유다.</p>
+<h2 id="sm-lstm" data-ke-size="size26">3. LSTM과 GRU는 정보 통로를 게이트로 조절한다</h2>
+<h3 data-ke-size="size23">LSTM: 셀 상태와 세 종류의 게이트</h3>
+<p data-ke-size="size16">LSTM은 은닉 상태와 별도로 셀 상태를 둔다. 망각 게이트는 이전 기억 중 버릴 부분, 입력 게이트는 새로 저장할 부분, 출력 게이트는 현재 출력으로 드러낼 부분을 조절한다. 덧셈 중심의 셀 상태 경로가 먼 시점까지 기울기를 전달하는 데 도움을 준다.</p>
+<h3 data-ke-size="size23">GRU: 두 게이트로 단순화</h3>
+<p data-ke-size="size16">GRU는 셀 상태와 은닉 상태를 하나로 합치고 업데이트 게이트와 리셋 게이트를 사용한다. LSTM보다 매개변수가 적어 학습과 추론이 가벼울 수 있다. 그러나 어느 구조가 항상 더 정확하다고 단정할 수는 없다. 데이터 길이, 크기, 지연 시간 조건에서 직접 비교해야 한다.</p>
+<div class="sm-table">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>구조</th>
+<th>핵심 상태</th>
+<th>장점</th>
+<th>주의점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNN</td>
+<td>은닉 상태</td>
+<td>단순하고 가벼움</td>
+<td>긴 의존 관계 학습이 어려움</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>은닉 상태 + 셀 상태</td>
+<td>장기 정보 제어가 세밀함</td>
+<td>계산과 매개변수가 큼</td>
+</tr>
+<tr>
+<td>GRU</td>
+<td>통합된 은닉 상태</td>
+<td>LSTM보다 구조가 간결함</td>
+<td>과제별 성능 검증 필요</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- AD -->
+<h2 id="sm-transformer" data-ke-size="size26">4. Transformer는 관련 위치를 직접 찾는다</h2>
+<p data-ke-size="size16">RNN은 시점을 순서대로 통과한다. Transformer의 Self-Attention은 한 층 안에서 각 토큰이 다른 모든 토큰과의 관련성을 계산한다. 학습 시 여러 위치를 병렬로 처리하기 쉽고, 멀리 떨어진 단어도 짧은 계산 경로로 연결된다.</p>
+<p data-ke-size="size16">입력 표현에 서로 다른 선형 변환을 적용해 Query, Key, Value를 만든다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>Query(Q):</b> 현재 위치가 찾는 정보</li>
+<li><b>Key(K):</b> 각 위치가 가진 정보의 표지</li>
+<li><b>Value(V):</b> 실제로 가져올 내용</li>
+</ul>
+<div class="sm-formula">Attention(Q, K, V) = softmax(QKᵀ / &radic;d_k) V</div>
+<p data-ke-size="size16">Query와 모든 Key의 내적은 관련성 점수가 된다. 차원 수의 제곱근으로 나눠 값이 지나치게 커지는 것을 줄이고, softmax로 가중치 합을 1로 만든 뒤 Value를 가중합한다. 결과는 &ldquo;현재 위치가 다른 위치의 정보를 얼마나 섞어 받을지&rdquo;를 나타낸다.</p>
+<div class="sm-note">
+<p data-ke-size="size16"><b>텐서 모양:</b> 배치 우선 표현에서 입력이 <code>[batch, length, d_model]</code>이라면 Q&middot;K&middot;V도 보통 앞의 두 축을 유지한다. 행렬곱 뒤 Attention 점수는 head별 <code>[batch, heads, query_length, key_length]</code>가 된다.</p>
+</div>
+<div class="sm-visual"><figure class="imageblock alignCenter" data-ke-mobileStyle="widthOrigin" data-filename="3번-어텐션-QKV-세가지구조.png" data-origin-width="1730" data-origin-height="909"><span data-url="https://blog.kakaocdn.net/dna/Coup4/dJMcad3Uc5S/AAAAAAAAAAAAAAAAAAAAADJ5Ej70zrZPKo4C8LsJCa1v71DX73FR28nEMnsM6-vE/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=Z%2F8zg%2BGyBJsGwd6%2BftQzW1hCGps%3D" data-phocus="https://blog.kakaocdn.net/dna/Coup4/dJMcad3Uc5S/AAAAAAAAAAAAAAAAAAAAADJ5Ej70zrZPKo4C8LsJCa1v71DX73FR28nEMnsM6-vE/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=Z%2F8zg%2BGyBJsGwd6%2BftQzW1hCGps%3D"><img src="https://blog.kakaocdn.net/dna/Coup4/dJMcad3Uc5S/AAAAAAAAAAAAAAAAAAAAADJ5Ej70zrZPKo4C8LsJCa1v71DX73FR28nEMnsM6-vE/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=Z%2F8zg%2BGyBJsGwd6%2BftQzW1hCGps%3D" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FCoup4%2FdJMcad3Uc5S%2FAAAAAAAAAAAAAAAAAAAAADJ5Ej70zrZPKo4C8LsJCa1v71DX73FR28nEMnsM6-vE%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DZ%252F8zg%252BGyBJsGwd6%252BftQzW1hCGps%253D" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="Query&middot;Key&middot;Value로 어텐션을 계산하는 순서와 셀프&middot;크로스&middot;멀티헤드 어텐션 구조" loading="lazy" width="1730" height="909" data-filename="3번-어텐션-QKV-세가지구조.png" data-origin-width="1730" data-origin-height="909"/></span></figure>
+<p class="sm-caption" data-ke-size="size16">Q&middot;K&middot;V 계산과 Self&middot;Cross&middot;Multi-Head Attention의 입력 관계</p>
+</div>
+<h2 id="sm-types" data-ke-size="size26">5. Self&middot;Cross&middot;Multi-Head Attention은 입력 관계가 다르다</h2>
+<h3 data-ke-size="size23">Self-Attention</h3>
+<p data-ke-size="size16">Q, K, V가 같은 시퀀스에서 나온다. 문장 안에서 대명사가 어느 명사를 가리키는지, 코드의 함수 호출이 어느 정의와 연결되는지처럼 내부 관계를 학습한다.</p>
+<h3 data-ke-size="size23">Cross-Attention</h3>
+<p data-ke-size="size16">Q는 한 시퀀스, K와 V는 다른 시퀀스에서 나온다. 번역 모델의 디코더가 원문 표현을 참고하거나, 이미지 질문 모델이 텍스트 Query로 이미지 특징을 찾는 상황이 예다. Cross-Attention은 특정 &ldquo;디코더 전용 기능&rdquo;이 아니라 <b>서로 다른 정보원을 연결하는 방식</b>이다.</p>
+<h3 data-ke-size="size23">Multi-Head Attention</h3>
+<p data-ke-size="size16">입력을 여러 head의 작은 공간으로 투영해 Attention을 병렬 계산한다. 각 head는 Q만 여러 개 만드는 것이 아니라 Q, K, V 각각에 다른 투영을 적용한다. 어떤 head는 가까운 문법 관계, 다른 head는 먼 의미 관계를 학습할 수 있다. 모든 head의 결과를 이어 붙인 뒤 다시 선형 변환한다.</p>
+<h2 id="sm-position" data-ke-size="size26">6. Attention만으로는 순서를 알 수 없다</h2>
+<p data-ke-size="size16">Self-Attention은 위치 정보를 별도로 넣지 않으면 같은 단어 집합의 순서를 구분하지 못한다. 그래서 입력 임베딩에 고정 또는 학습 가능한 위치 표현을 더한다. 긴 문맥을 다룰 수 있는 범위는 모델의 위치 표현, 학습 설정, 메모리 제한에 따라 달라지며 무제한이 아니다.</p>
+<p data-ke-size="size16">다음 단어를 맞히는 연습에서 뒤쪽 단어까지 읽게 두면 답을 보여 주고 시험을 치르는 셈이다. 현재 위치에서 미래의 토큰을 가리는 장치가 Causal mask다.</p>
+<h2 id="sm-code" data-ke-size="size26">7. PyTorch로 출력 형태를 확인한다</h2>
+<h3 data-ke-size="size23">GRU: 마지막 상태로 문장 분류</h3>
+<div class="sm-code">
+<pre class="angelscript"><code>import torch
+from torch import nn
+batch, length, input_size = 4, 12, 32
+x = torch.randn(batch, length, input_size)
+gru = nn.GRU(
+    input_size=input_size,
+    hidden_size=64,
+    batch_first=True
+)
+outputs, last_hidden = gru(x)
+print(outputs.shape)      # [4, 12, 64]
+print(last_hidden.shape)  # [1, 4, 64]</code></pre>
+</div>
+<h3 data-ke-size="size23">Multi-Head Attention: 모든 위치의 표현 갱신</h3>
+<div class="sm-code">
+<pre class="routeros"><code>attention = nn.MultiheadAttention(
+    embed_dim=64,
+    num_heads=4,
+    batch_first=True
+)
+x = torch.randn(4, 12, 64)
+updated, weights = attention(
+    query=x,
+    key=x,
+    value=x,
+    need_weights=True
+)
+print(updated.shape)  # [4, 12, 64]
+print(weights.shape)  # [4, 12, 12]</code></pre>
+</div>
+<p data-ke-size="size16">실전에서는 Attention 뒤에 잔차 연결과 정규화, 피드포워드 네트워크가 이어진다. 위 코드는 핵심 입력&middot;출력 모양을 확인하기 위한 최소 예제다.</p>
+<h2 id="sm-choice" data-ke-size="size26">8. 어떤 모델을 선택할까</h2>
+<div class="sm-table">
+<table data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>조건</th>
+<th>먼저 검토할 구조</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>센서 값을 한 시점씩 즉시 처리</td>
+<td>GRU&middot;LSTM</td>
+<td>상태를 유지하며 스트리밍하기 쉬움</td>
+</tr>
+<tr>
+<td>긴 문서의 문맥 관계</td>
+<td>Transformer 계열</td>
+<td>먼 위치를 직접 연결</td>
+</tr>
+<tr>
+<td>작은 데이터&middot;낮은 지연 시간</td>
+<td>작은 GRU와 기준 모델 비교</td>
+<td>구조와 연산이 비교적 단순</td>
+</tr>
+<tr>
+<td>대규모 병렬 학습</td>
+<td>Transformer 계열</td>
+<td>시퀀스 위치의 병렬 처리에 유리</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>&ldquo;Transformer는 항상 더 빠르다&rdquo;:</b> 학습 병렬성은 좋지만 긴 시퀀스의 기본 Attention은 메모리와 연산량이 길이의 제곱에 비례한다.</li>
+<li><b>&ldquo;GPT는 Transformer 전체 구조다&rdquo;:</b> GPT 계열은 대표적인 decoder-only, BERT 계열은 encoder-only 구조다.</li>
+<li><b>&ldquo;Multi-Head는 Query만 여러 개다&rdquo;:</b> 각 head가 Q&middot;K&middot;V 모두를 별도 공간으로 투영한다.</li>
+<li><b>&ldquo;Attention 그림이 곧 설명이다&rdquo;:</b> 가중치는 모델 내부 관계를 보여주는 단서지만, 단독으로 인과 설명이 되지는 않는다.</li>
+</ul>
+<div class="sm-summary">
+<div class="sm-summary-inner">
+<h2 data-ke-size="size26">핵심 요약</h2>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li>RNN은 이전 은닉 상태를 순서대로 전달한다.</li>
+<li>LSTM과 GRU는 게이트로 유지&middot;삭제할 정보를 조절한다.</li>
+<li>Transformer는 Q&middot;K&middot;V로 필요한 위치의 정보를 가중합한다.</li>
+<li>Cross-Attention은 서로 다른 시퀀스나 모달리티를 연결한다.</li>
+<li>모델 선택은 정확도뿐 아니라 길이, 지연 시간, 메모리, 스트리밍 조건으로 결정한다.</li>
+</ul>
+</div>
+</div>
+<h3 data-ke-size="size23">이어서 읽기</h3>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://won0322.tistory.com/245">임베딩 검색과 키워드 검색을 함께 쓰는 기준</a></li>
+<li><a href="https://won0322.tistory.com/152">모델 점수를 공정하게 비교하는 실습</a></li>
+</ul>
+</article>
