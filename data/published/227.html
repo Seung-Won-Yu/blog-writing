@@ -1,157 +1,140 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">특수문자는 사이트가 요구할 때 넣으면 돼요. 안전을 더 크게 좌우하는 건 길이와 재사용 여부예요. 늘 쓰던 비밀번호 끝에 느낌표만 붙이면 가입 화면은 통과해도 다른 계정과 함께 뚫릴 위험은 그대로 남습니다.</p>
-<p class="digest-bridge" data-ke-size="size16">기호를 넣었는데 저장이 안 된다면 그 사이트에서 허용하지 않는 문자일 수 있어요. 화면 문구별로 확인할 것을 바로 아래에 정리했어요.</p>
+<p class="digest-lead" data-ke-size="size16">특수문자는 사이트가 요구할 때 넣으면 돼요. 안전을 더 크게 좌우하는 건 길이와 재사용 여부예요. 늘 쓰던 비밀번호 끝에 느낌표만 붙이면 가입 화면은 통과해도, 다른 계정과 함께 뚫릴 위험은 그대로 남습니다.</p>
+<p class="digest-bridge" data-ke-size="size16">특수문자가 쓸모없어서가 아니라, 사람들이 넣는 자리와 글자가 서로 너무 닮았기 때문이에요. 왜 그런지부터 보고, 기호를 넣었는데도 저장이 안 될 때 볼 것과 지금 쓰는 비밀번호에서 먼저 바꿀 것까지 이어 가 볼게요.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-10/비밀번호-특수문자-예측패턴-대표.webp" alt="비밀번호 특수문자 한 글자는 예측 가능한 짧은 패턴을 안전하게 바꾸지 못한다. 느낌표를 붙이는 손과 같은 끝자리를 미리 적은 예상 카드 더미" width="1200" height="630"></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">느낌표 하나로 해결되지 않는 문제</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">쇼핑몰에 가입하면서 늘 쓰던 메일 비밀번호 끝에 느낌표만 붙였다고 해 볼까요? 가입 화면은 기호가 들어갔는지만 확인해요. 쇼핑몰에서 그 비밀번호가 새면 느낌표를 뺀 메일 비밀번호도 쉽게 짐작할 수 있어요.</p>
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 NIST SP 800-63B-4, Google 계정 고객센터 기준</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">경고에 적힌 단어부터 구별해 보세요</h4>
-<p data-ke-size="size16">‘특수문자를 포함하세요’ 같은 문자 조합 규칙은 아직 필요한 문자가 빠졌다는 뜻이에요. ‘허용하지 않는 문자입니다’는 이미 넣은 기호나 공백이 걸렸을 수 있고요. ‘유출된 비밀번호입니다’라는 경고라면 이야기가 달라져요. 이전 값의 뒷자리만 바꾸지 말고 새로 만드세요.</p><div class="digest-table-wrap" tabindex="0" role="region" aria-label="기호를 넣었는데도 저장되지 않을 때">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>기호를 넣었는데도 저장되지 않을 때</caption>
+<p data-ke-size="size16">쇼핑몰에 가입하면서 늘 쓰던 메일 비밀번호 끝에 느낌표만 붙였다고 해 볼게요. 가입 화면은 기호가 들어갔는지만 보니 바로 통과합니다. 그런데 나중에 그 쇼핑몰에서 비밀번호가 새어 나가면, 느낌표를 뺀 메일 비밀번호까지 짐작하기는 어렵지 않아요.</p>
+<p data-ke-size="size16">이런 습관은 드문 일이 아닙니다. 미국 국립표준기술연구소(NIST)의 비밀번호 지침에는 사람들이 문자 규칙에 아주 예측하기 쉽게 반응한다는 설명이 있어요. 예로 든 것이 <code>password</code>입니다. 대문자와 숫자를 넣으라고 하면 <code>Password1</code>을, 기호까지 넣으라고 하면 <code>Password1!</code>을 고르기 쉽다는 거예요. 규칙은 모두 지켰는데, 공격하는 쪽에서도 먼저 넣어 볼 만한 값이 되어 버렸습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">똑같은 느낌표도 고르는 방식에 따라 달라요</h4>
+<p data-ke-size="size16">그렇다고 특수문자가 소용없다는 말은 아닙니다. 비밀번호 관리자가 긴 값을 만들면서 수많은 글자 가운데 하나로 느낌표를 골랐다면, 그 자리에 무엇이 올지 아무도 모르니 제 몫을 해요. 반면 내가 늘 같은 단어 맨 끝에 붙이는 느낌표는 자리도 글자도 이미 정해져 있습니다. 겉으로는 둘 다 기호가 들어간 비밀번호지만, 뒤쪽은 맞혀야 할 것이 거의 늘지 않아요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-10/비밀번호-특수문자-도움-경계.webp" alt="비밀번호 특수문자는 선택지를 늘리지만 재사용·유출·피싱 위험은 남는다는 사실 경계도" width="1200" height="630">
+<figcaption>특수문자를 섞으면 고를 수 있는 글자는 늘어나요. 재사용과 유출, 피싱은 그릇 바깥에 따로 놓인 문제라 특수문자로는 줄지 않습니다.</figcaption>
+</figure>
+<p data-ke-size="size16">2011년 카네기멜런대 등의 연구진은 여러 비밀번호 규칙을 놓고 실제로 만들어진 비밀번호의 강도와 사람들의 행동을 <a href="https://www.nist.gov/publications/passwords-and-people-measuring-effect-password-composition-policies" target="_blank" rel="noopener">비교한 연구</a>를 발표했어요. 결론은 비밀번호 구성과 강도에 대해 널리 믿던 생각 가운데 여러 개가 정확하지 않았다는 것입니다. 규칙을 복잡하게 만드는 일과 사람이 매번 다른 값을 고르는 일은 따로 움직인다는 이야기로 읽을 수 있어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">기호를 넣었는데도 저장되지 않을 때</h4>
+<p data-ke-size="size16">이유를 알아도 가입 화면이 막고 있으면 일단 통과부터 해야죠. 이때는 화면에 적힌 문구를 보면 됩니다. 필요한 글자가 빠졌다는 말인지, 이미 넣은 글자가 문제라는 말인지에 따라 할 일이 반대거든요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="비밀번호가 저장되지 않을 때 화면 문구별로 볼 것">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>비밀번호가 저장되지 않을 때 화면 문구별로 볼 것</caption>
 <thead>
 <tr>
-<th scope="col">화면 안내</th>
-<th scope="col">다음에 확인할 것</th>
+<th style="word-break: keep-all !important; overflow-wrap: normal !important;" scope="col">화면 안내</th>
+<th scope="col">볼 것</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>기호를 넣으세요</td>
-<td>공식 화면에 표시된 허용 기호와 길이를 확인하고, 비밀번호 관리자에서 그 조건을 충족하는 새 값을 만든다.</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">특수문자 포함하세요</td>
+<td>아직 필요한 글자가 빠졌어요. 화면에 적힌 허용 기호 가운데서 골라 넣습니다.</td>
 </tr>
 <tr>
-<td>허용되지 않는 문자</td>
-<td>그 사이트가 받는 문자와 공백 규칙을 확인하고 새로 만드세요. Google 계정은 키보드의 일반 영문·숫자·기호(ASCII)만 받고, 맨 앞과 뒤에는 공백을 둘 수 없어요. 길이는 12자 이상을 권해요.</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">허용하지 않는 문자입니다</td>
+<td>이미 넣은 기호나 공백이 걸린 거예요. 그 사이트가 받는 문자만으로 다시 만듭니다.</td>
 </tr>
 <tr>
-<td>이전에 사용했거나 너무 쉬운 값</td>
-<td>옛 비밀번호 끝에 기호만 붙이지 않는다. 다른 계정에도 쓰지 않은 새 값을 만든다.</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">전에 썼거나 쉬운 값</td>
+<td>끝자리만 바꾸면 다시 걸리기 쉬워요. 다른 계정에도 쓰지 않은 새 값이 필요합니다.</td>
+</tr>
+<tr>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">유출된 값</td>
+<td>조합의 문제가 아니에요. 같은 비밀번호를 쓰던 다른 계정까지 함께 바꿔야 합니다.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-10/비밀번호-특수문자-도움-경계.webp" alt="비밀번호 특수문자는 선택지를 늘리지만 재사용·유출·피싱 위험은 남는다는 사실 경계도" width="1200" height="630">
-<figcaption>비밀번호 특수문자는 선택지를 늘릴 수 있지만 길이·고유성·유출 여부·추가 인증을 대신하지 못한다. 무작위로 고른 긴 값에 포함될 때는 도움이 되지만 익숙한 값의 끝자리만 바꾸면 경계 밖 위험은 남는다.</figcaption>
-</figure>
-<h4 class="digest-subheading" data-ke-size="size20">다른 계정에서도 같은 값을 쓰고 있나요?</h4>
-<p data-ke-size="size16">먼저 평소 쓰는 비밀번호 관리자의 보안 점검을 열어 보세요. 비밀번호를 보여 주거나 복사하지 않고도 재사용과 유출 경고를 확인할 수 있어요. 모르는 사이트의 강도 검사 칸에 지금 쓰는 비밀번호를 넣을 필요도 없어요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>자주 쓰는 이메일 계정을 한 개 고르고 평소 쓰는 관리자에서 경고 항목을 열어요.</li>
-<li>유출 경고가 보이면 안내 메일의 링크를 따라가지 말고 공식 앱이나 직접 연 사이트에서 비밀번호를 바꾸세요.</li>
-<li>같은 비밀번호를 쓴 다른 계정도 각각 다른 값으로 교체하세요. 서비스가 허용하는 범위에서 관리자가 길고 무작위인 값을 만들게 하세요.</li>
-<li>가능하면 패스키나 추가 인증을 설정하고 나중에 기기를 바꿔도 접근할 수 있도록 복구 방법도 확인해요.</li>
-</ul>
+<p data-ke-size="size16">받아 주는 문자는 사이트마다 달라요. Google 계정을 예로 들면 키보드에 있는 일반 영문자, 숫자, 기호만 받고, 공백으로 시작하거나 끝나는 비밀번호와 예전에 쓴 적 있는 비밀번호는 받지 않습니다. 권하는 길이는 12자 이상이에요. 그래도 막혀서 고객센터에 물어봐야 한다면 화면 문구만 알려 주면 됩니다. 입력한 비밀번호를 적을 필요는 없어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">다른 계정에서도 같은 값을 쓰고 있을까</h4>
+<p data-ke-size="size16">새 비밀번호를 만들었다면 이제 예전 것들이 남습니다. 어느 계정끼리 같은 값을 쓰는지 기억으로 떠올리기는 어려우니, 비밀번호를 저장해 둔 관리자에게 물어보는 편이 빨라요. 컴퓨터의 크롬에서는 더보기에서 ‘비밀번호 및 자동 완성 → Google 비밀번호 관리자’를 열고 왼쪽의 ‘진단’을 고릅니다. iPhone에서는 암호 앱의 ‘보안’에 같은 역할을 하는 목록이 있어요.</p>
+<p data-ke-size="size16">이 화면은 유출된 비밀번호, 여러 번 쓴 비밀번호, 취약한 비밀번호를 알려 줍니다. 비밀번호를 복사하거나 어딘가에 새로 입력할 일이 없다는 것도 장점이에요. 처음 보는 사이트의 강도 검사 칸에 지금 쓰는 비밀번호를 넣어 보는 것보다 훨씬 안전합니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-10/비밀번호-안전-1분점검.webp" alt="비밀번호 관리자에서 재사용과 유출 경고를 보고 15자 이상 고유 값과 추가 인증을 확인하는 순서" width="1200" height="630">
-<figcaption>비밀번호 관리자에서는 실제 비밀번호를 외부에 입력하지 않고도 재사용·유출 경고·길이·추가 인증을 차례로 확인할 수 있다. 한 계정에서 네 항목을 확인하면 특수문자 체크 하나보다 실제 위험에 가까운 점검이 된다.</figcaption>
+<figcaption>비밀번호 관리자에서 재사용과 유출 경고를 먼저 보고, 길이와 추가 인증을 이어서 확인하는 순서예요.</figcaption>
 </figure>
-<p data-ke-size="size16">유출 경고가 없다는 건 확인 가능한 자료에서 발견하지 못했다는 뜻이에요. 새로 만든 값이 다른 계정과 겹치지 않는지, 로그인할 때 한 번 더 본인을 확인할 수 있는지도 살펴보세요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">똑같은 느낌표도 고르는 방식에 따라 달라요</h4>
-<p data-ke-size="size16">비밀번호 관리자가 긴 값을 만들면서 여러 문자 중 하나로 느낌표를 골랐어요. 그런데 나는 늘 같은 단어 맨 끝에만 느낌표를 붙여요. 완성된 문자열에는 둘 다 기호가 보이지만, 두 번째 경우에는 기호와 위치를 정하는 데 아무 선택도 남지 않죠.</p>
-<p data-ke-size="size16">2011년 카네기멜런대 연구진은 다양한 조합 규칙이 비밀번호의 강도와 기억 부담에 어떤 영향을 주는지 비교했어요. 가입할 때 조건을 복잡하게 만드는 일과 사람이 그 값을 매번 다르게 고르는 일 사이에는 간격이 있어요.</p>
+<p data-ke-size="size16">경고가 여러 개라면 순서를 정하면 덜 막막해요.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>유출 경고가 붙은 계정부터 공식 앱이나 직접 연 사이트에서 바꿔요. 안내 메일의 링크는 따라가지 않습니다.</li>
+<li>그 비밀번호를 함께 쓰던 계정도 각각 다른 값으로 바꿔요.</li>
+<li>새 값은 관리자가 길고 무작위로 만들게 맡겨요.</li>
+<li>패스키나 추가 인증을 켜고, 기기를 바꿔도 들어갈 수 있게 복구 방법까지 확인해요.</li>
+</ul>
+<p data-ke-size="size16">경고가 하나도 없다면 다행이지만, 알려진 유출 자료에서 찾지 못했다는 뜻에 가깝습니다. 아직 드러나지 않은 유출까지 없다고 보장해 주지는 않아요.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
 <h4 class="digest-subheading" data-ke-size="size20">‘15자 이상’이라는 말에도 조건이 있어요</h4>
-<p data-ke-size="size16">미국 국립표준기술연구소의 2025년 지침인 NIST SP 800-63B-4를 보면 비밀번호 하나로 인증하는 서비스에는 최소 15자를 요구해요. 다중 인증의 일부로만 쓸 때는 8자 이상까지 허용할 수 있어요. 둘 다 서비스를 설계하는 쪽에 주는 기준이에요.</p>
+<p data-ke-size="size16">그림 속 ‘15자 이상’은 앞에서 본 NIST 지침에서 나온 숫자입니다. 2025년에 나온 SP 800-63B-4는 비밀번호 하나만으로 로그인하는 서비스라면 최소 15자를 요구하라고 해요. 추가 인증과 함께 쓰는 비밀번호는 8자까지 짧아져도 됩니다. 두 숫자 모두 서비스를 만드는 쪽에 주는 기준이라, 내가 가입한 사이트가 꼭 이렇게 움직이는 것은 아니에요.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-09-10/NIST-비밀번호-길이-문자규칙-원문.webp" alt="비밀번호 특수문자 강제 금지와 단일 인증 비밀번호 15자 이상을 함께 명시한 NIST SP 800-63B-4 원문" width="1200" height="630">
-<figcaption>2025년 NIST SP 800-63B-4는 단일 인증 비밀번호 15자 이상과 문자 조합 규칙 강제 금지를 함께 요구한다. 원문의 1번과 5번 항목을 같이 보면 ‘길이는 늘리고 특정 문자 체크는 강제하지 않는다’는 정책 방향이 보인다.</figcaption>
+<figcaption>NIST 지침 원문이에요. 위쪽 상자에는 단일 인증 비밀번호 15자 이상, 아래쪽 상자에는 문자 종류를 섞으라는 규칙을 강제하지 말라는 내용이 적혀 있습니다.</figcaption>
 </figure>
-<p data-ke-size="size16">같은 지침은 특정 종류의 문자를 반드시 섞도록 강제하지 말라고 해요. 기호를 쓰지 말라는 뜻으로 읽으면 곤란해요. 흔하거나 유출된 값을 거르는 차단 목록, 로그인 시도 횟수 제한, 비밀번호 관리자 사용 허용 같은 조건도 함께 들어 있어요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="가입 화면에서 확인한 것과 아직 모르는 것">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>가입 화면에서 확인한 것과 아직 모르는 것</caption>
+<p data-ke-size="size16">같은 지침에서 눈에 띄는 대목은 특정 종류의 문자를 반드시 섞으라고 강제하지 말라는 부분입니다. 기호를 쓰지 말라는 뜻은 아니에요. 문자 규칙을 거는 대신 흔하거나 유출된 비밀번호를 목록으로 걸러 내고, 로그인 시도 횟수를 제한하고, 비밀번호 관리자를 쓸 수 있게 하라고 함께 적혀 있습니다. 가입 화면의 초록색 표시가 알려 주는 것은 그중 일부뿐인 셈이에요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="가입 화면의 표시만으로는 모르는 것">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>가입 화면의 표시만으로는 모르는 것</caption>
 <thead>
 <tr>
-<th scope="col">보이는 조건</th>
-<th scope="col">도움이 되는 때</th>
-<th scope="col">놓치는 위험</th>
+<th style="word-break: keep-all !important; overflow-wrap: normal !important;" scope="col">화면 표시</th>
+<th scope="col">그래도 남는 위험</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>특수문자 포함</td>
-<td>길고 무작위인 고유 비밀번호의 선택 공간을 넓힐 때</td>
-<td>끝자리 느낌표처럼 예측 가능한 패턴</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">특수문자 포함</td>
+<td>끝자리 느낌표처럼 누구나 고를 만한 모양일 수 있어요.</td>
 </tr>
 <tr>
-<td>15자 이상</td>
-<td>짧은 값보다 추측 후보를 크게 늘릴 때</td>
-<td>유출된 긴 값이나 다른 계정과의 재사용</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">15자 이상</td>
+<td>이미 유출됐거나 다른 계정에도 쓰는 긴 비밀번호일 수 있어요.</td>
 </tr>
 <tr>
-<td>유출 경고 없음</td>
-<td>알려진 유출 목록의 흔한 값을 피할 때</td>
-<td>새로운 피싱·악성코드·서비스 쪽 유출</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">유출 경고 없음</td>
+<td>가짜 로그인 화면이나 새로 일어난 유출은 아직 잡히지 않아요.</td>
 </tr>
 <tr>
-<td>다중 인증 켜짐</td>
-<td>비밀번호 하나가 노출돼도 추가 확인을 요구할 때</td>
-<td>피싱에 약한 방식과 승인 알림을 무심코 누르는 행동</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">추가 인증 켜짐</td>
+<td>모르는 로그인 승인 알림을 무심코 누르면 소용이 없어요.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">그렇다면 이미 특수문자를 요구하는 사이트에서는 어떻게 해야 할까요? 지금 쓰는 서비스의 허용 범위에 맞춰야 해요. 관리자의 생성 설정에서 허용된 기호와 길이를 고르고 그 계정에 쓸 값을 다시 만들어 보세요.</p>
-<p data-ke-size="size16">예를 들어 Google 계정에서는 맨 앞이나 맨 뒤의 공백을 허용하지 않아요. 다른 서비스도 같다고 짐작하기보다 해당 사이트의 도움말을 확인하세요. 문의할 때는 입력한 비밀번호를 빼고 오류 문구만 전달하세요.</p>
 <h4 class="digest-subheading" data-ke-size="size20">쇼핑몰 문제로 메일 계정까지 걱정되는 이유</h4>
-<p data-ke-size="size16">쇼핑몰과 메일의 비밀번호를 다르게 만들었다면 한쪽 값이 유출돼도 그 값으로 다른 계정까지 로그인할 수는 없겠죠. 특히 메일은 여러 서비스의 비밀번호 재설정 안내를 받는 곳이어서 먼저 보호할 가치가 커요.</p>
-<p data-ke-size="size16">가짜 로그인 창에 비밀번호를 직접 입력하는 상황도 생각해 보세요. 입력값이 아무리 길어도 그대로 상대에게 전달될 수 있어요. 낯선 로그인 요청을 승인하지 말고 공식 앱에서 활동 기록을 확인하세요. 지원한다면 피싱에 강한 패스키나 보안 키를 검토해 보세요.</p>
+<p data-ke-size="size16">표에서 가장 자주 나오는 말은 다른 계정이에요. 쇼핑몰과 메일의 비밀번호가 다르면 쇼핑몰에서 새어 나간 값으로 메일까지 들어갈 수는 없습니다. 같다면 이야기가 커져요. 메일은 여러 서비스의 비밀번호 재설정 안내를 받는 곳이라, 메일 하나가 열리면 다른 계정의 비밀번호까지 새로 바꿀 수 있거든요. 그래서 하나만 먼저 바꾼다면 메일부터입니다.</p>
+<p data-ke-size="size16">길고 겹치지 않는 비밀번호로도 막지 못하는 상황은 있어요. 가짜 로그인 화면에 내 손으로 직접 입력할 때입니다. 이때는 아무리 긴 값도 그대로 넘어가요. 추가 인증이 필요한 이유가 여기에 있고, 그중에서도 진짜 사이트가 아니면 작동하지 않는 패스키나 보안 키가 이런 속임수에 강합니다. 미국 사이버보안국(CISA)도 문자로 받는 코드보다 보안 키를 더 안전한 쪽에 놓아요.</p>
 <h4 class="digest-subheading" data-ke-size="size20">‘해독에 몇 년’이라는 숫자로 판단하기 어려운 이유</h4>
-<p data-ke-size="size16">같은 길이여도 무작위로 뽑은 값과 해마다 연도만 바꾸는 값은 다르죠. 가능한 문자 수와 길이만으로 시간을 계산한 표는 사람이 고르는 습관까지 알 수 없어요.</p>
-<p data-ke-size="size16">서비스마다 로그인 실패를 제한하는 방식과 비밀번호를 보관하는 방식도 달라요. 특정 사이트의 계정이 언제까지 안전할지 외부 계산기 하나로 예측할 수 없는 이유예요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>새로 가입한다면 관리자가 만든 값을 그곳에서만 쓰세요.</li>
-<li>기억해야 하는 값이라면 서로 관계없는 단어를 무작위로 골라 충분히 긴 문구를 만들고 다른 계정과 겹치지 않게 하세요.</li>
-<li>유출 경고가 있다면 그 값을 쓰던 곳을 모두 확인하고 각 계정의 최근 로그인도 살펴보세요.</li>
-</ul>
-<p data-ke-size="size16">지금 당장 한 가지만 할 수 있다면 비밀번호 관리자에서 재사용으로 묶인 계정 목록을 열어 보세요. 여러 곳을 한꺼번에 바꾸기 부담스러워도 어디부터 시작할지는 보일 거예요.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">오늘 확인할 질문은 “기호가 몇 개지?”보다 “이 값이 알려지면 다른 계정도 같이 바꿔야 할까?”예요.</blockquote>
+<p data-ke-size="size16">비밀번호 길이별로 푸는 데 몇 년이 걸리는지 적은 표를 본 적이 있을 거예요. 이런 표는 보통 모든 글자를 무작위로 골랐다고 치고 계산합니다. 해마다 끝의 연도만 바꾸는 비밀번호라면 길이가 같아도 훨씬 빨리 맞힐 수 있는데, 표에는 그런 습관이 드러나지 않아요.</p>
+<p data-ke-size="size16">사이트가 로그인 실패를 몇 번까지 봐주는지, 비밀번호를 어떤 방식으로 보관하는지도 저마다 다릅니다. 그러니 내 계정이 앞으로 몇 년 안전할지를 계산기 하나로 알 수는 없어요. 숫자를 보고 안심하거나 겁내기보다, 이 비밀번호를 다른 곳에서도 쓰는지 한 번 확인하는 쪽이 실제 위험에 더 가깝습니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">꼭 외워야 하는 비밀번호라면</h4>
+<p data-ke-size="size16">비밀번호 관리자를 여는 비밀번호나 컴퓨터 로그인처럼 머리로 기억해야 하는 것이 몇 개는 남아요. 이런 곳에는 짧고 복잡한 값보다 서로 관계없는 단어를 여러 개 이은 긴 문구가 잘 맞습니다. 좋아하는 노래 제목이나 가족 이름처럼 나를 아는 사람이 떠올릴 만한 단어는 피하고, 만든 문구는 그 한 곳에서만 써요. 사이트가 기호를 요구하면 단어 사이에 넣으면 됩니다.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">가입 화면의 초록색 표시를 보고 안심하기 전에 비밀번호 관리자에 남은 경고를 한 번 읽어 보세요. ‘재사용’이라고 적혀 있다면 느낌표가 몇 개냐보다 같은 값을 쓰는 계정이 몇 개냐가 더 중요해요. 우선 다른 계정의 비밀번호를 재설정할 때 쓰는 이메일부터 살펴보세요. 그 계정에서만 쓰는 긴 비밀번호와 추가 인증을 함께 설정해 두는 게 좋습니다.</p>
-</section>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">디지털 생활</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>가입 화면의 특수문자 조건과 관리자의 비밀번호 재사용 경고는 따로 확인하세요.</li>
-<li>비밀번호가 유출됐다면 그 값을 쓰던 곳마다 서로 다른 새 값으로 바꾸세요.</li>
-<li>메일 비밀번호를 점검할 때는 다중 인증과 복구 방법도 확인하세요.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">용어 풀이</h3>
-<div>문자 조합 규칙대문자·소문자·숫자·특수문자를 각각 하나 이상 넣으라고 요구하는 비밀번호 생성 규칙이다.</div>
-<div>차단 목록자주 쓰이거나 이미 유출돼 공격자가 먼저 시도할 가능성이 큰 비밀번호 목록이다.</div>
-<div>비밀번호 재사용한 비밀번호를 여러 계정에 반복해서 써서 한 곳의 유출이 다른 계정 침해로 이어질 수 있는 상태다.</div>
-<div>다중 인증비밀번호 외에 인증 앱·보안 키처럼 서로 다른 확인 수단을 하나 더 요구하는 방식이다.</div>
-</div>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver" target="_blank" rel="noopener">NIST SP 800-63B-4: Password Verifiers</a><span>standard</span></li>
+<li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver" target="_blank" rel="noopener">NIST SP 800-63B-4: Password Verifiers</a><span>공식</span></li>
 <li><a href="https://support.google.com/accounts/answer/32040?hl=ko" target="_blank" rel="noopener">Google 계정 고객센터: 비밀번호 요구사항</a><span>공식</span></li>
-<li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B (2017, superseded)</a><span>historical</span></li>
+<li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B (2017, superseded)</a><span>이전 지침</span></li>
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Authentication Cheat Sheet</a><span>독립 자료</span></li>
-<li><a href="https://www.ece.cmu.edu/~lbauer/papers/2011/chi2011-passwords.pdf" target="_blank" rel="noopener">Of Passwords and People: Measuring the Effect of Password-Composition Policies</a><span>연구</span></li>
 <li><a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-multifactor-authentication" target="_blank" rel="noopener">CISA: Require Multifactor Authentication</a><span>공식</span></li>
+<li><a href="https://www.nist.gov/publications/passwords-and-people-measuring-effect-password-composition-policies" target="_blank" rel="noopener">Of Passwords and People: 비밀번호 규칙과 강도를 비교한 2011년 연구 초록</a><span>연구</span></li>
+<li><a href="https://support.google.com/accounts/answer/9457609?hl=ko" target="_blank" rel="noopener">Google 계정 고객센터: 유출·재사용 비밀번호 진단</a><span>공식</span></li>
+<li><a href="https://support.apple.com/ko-kr/guide/iphone/iphd5d8daf4f/ios" target="_blank" rel="noopener">Apple: iPhone에서 취약하거나 유출된 암호 변경하기</a><span>공식</span></li>
 </ul>
+</section>
+</div>
 </section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/138"><b>Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서</b><span>회사 PC에서 보안 키를 쓰려고 한다면 Windows 로그인에 필요한 준비를 확인하세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/138"><b>Windows 로그인에 FIDO2 보안 키를 더한 Google Workspace, 바뀌는 지점과 준비 순서</b><span>회사 PC에서 보안 키로 로그인하면 무엇이 달라지는지 이어서 볼 수 있어요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">새 비밀번호를 만들 때 떠올릴 질문을 하나만 고른다면 “기호가 몇 개지?”보다 “이 값이 알려지면 같이 바꿔야 할 계정이 몇 개지?”가 낫습니다. 답이 하나뿐이라면, 끝에 느낌표가 없어도 꽤 잘 만든 비밀번호예요.</p>
 </section>
 </article>
