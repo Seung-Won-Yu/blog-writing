@@ -1,67 +1,33 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<div class="digest-author">
-<p class="digest-greeting" data-ke-size="size16">안녕하세요. 하루의 생활연구소에서 작은 자동화 도구를 만듭니다.</p>
-</div>
-<p class="digest-lead" data-ke-size="size16">토요일 사진 수업에 취소 자리가 나면 알려 주는 프로그램을 만든다고 해 볼까요? 페이지가 바뀔 때마다 알림을 켜 뒀더니 1분에 한 번씩 울립니다. 수업은 여전히 마감인데요.</p>
-<p class="digest-bridge" data-ke-size="size16">범인은 신청 버튼 밑에 적힌 &lsquo;마지막 확인 시각&rsquo;이에요. 시계가 움직일 때는 조용하고 빈자리가 생길 때만 반응하게 하려면 어디를 읽어야 할까요?</p>
+<p class="digest-lead" data-ke-size="size16">페이지가 바뀔 때마다 알림이 울려서 쓸모없어졌다면, 페이지 전체 대신 내가 기다리는 칸만 비교하면 됩니다.</p>
+<p class="digest-bridge" data-ke-size="size16">토요일 사진 수업에 취소 자리가 나면 알려 주는 프로그램을 만든다고 해 볼게요. 켜 뒀더니 1분에 한 번씩 울리는데 수업은 여전히 마감입니다. 범인은 신청 단추 밑에 적힌 ‘마지막 확인 시각’이에요. 시계가 움직일 때는 조용하고 자리가 날 때만 울리게 만들어 보겠습니다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/웹페이지-변경-감지-대표.webp" alt="마감된 클래스 신청 카드가 신청 가능 상태로 바뀌자 한 번만 알림이 울리는 웹페이지 변경 감지 대표 이미지" width="1200" height="630" /></figure>
-<h2 class="digest-news-heading" data-ke-size="size26">시계를 빼고 신청 카드만 읽어 봤어요</h2>
+<h2 class="digest-news-heading" data-ke-size="size26">시계를 빼고 신청 카드만 읽기</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">먼저 작은 신청 페이지를 만들었어요. &lsquo;마감&rsquo;과 &lsquo;0명&rsquo;은 한 카드 안에 넣고, 시각은 바로 아래에 따로 뒀습니다. 이 경계가 있으면 페이지 전체를 비교할 때와 결과가 어떻게 달라지는지 볼 수 있어요.</p>
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 다시 실행한 결과 기준</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">카드 밖의 시각만 바꿔 봤어요</h4>
-<p data-ke-size="size16">이번에 다시 실행한 예제에서는 신청 카드 아래에 &lsquo;11:30&rsquo;이라는 문단을 추가했어요. 파일은 분명 바뀌었는데 결과는 UNCHANGED였어요. 같은 파일에서 카드 안의 &lsquo;마감&rsquo;을 &lsquo;신청 가능&rsquo;으로 바꾸자 그제야 CHANGED가 떴어요.</p>
-<p data-ke-size="size16">기준은 HTML의 id예요. 아래 예제에서는 watch-target이라는 이름표가 붙은 영역의 글자만 꺼내요. 공백을 정리한 뒤 이전에 읽은 글자와 비교하죠. 글자 그대로라면 버튼 색만 바뀌어도 감지하지 못해요.</p>
+<p data-ke-size="size16">작은 신청 페이지부터 만들었습니다. ‘마감’과 ‘0명’은 한 카드 안에 넣고, 시각은 바로 아래에 따로 뒀습니다. 그리고 카드에 watch-target이라는 이름표, HTML에서 말하는 id를 붙였어요. 프로그램은 이 이름표가 붙은 영역의 글자만 꺼내서 지난번에 읽은 글자와 비교합니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/01-변경전-마감-화면.webp" alt="로컬 테스트 페이지에서 신청 상태 마감과 남은 자리 0명을 보여 주는 실제 변경 전 화면" width="1200" height="630" />
-<figcaption>처음 실험한 신청 카드예요. &lsquo;마감&rsquo;과 &lsquo;0명&rsquo;이 보이는 이 상태를 비교 기준으로 삼았어요.</figcaption>
+<figcaption>처음 실험한 신청 카드예요. 카드 안에 보이는 ‘다음 확인’ 날짜는 아래 예제에서 카드 밖의 시각으로 옮겼습니다.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">공고 하나 보려고 꼭 코드를 짜야 할까요?</h4>
-<p data-ke-size="size16">오늘 저녁 한 번 확인할 공고라면 직접 열어 보는 편이 빨라요. 사이트에서 대기 신청이나 재입고 알림을 지원하면 그 기능부터 써 보세요. 아래 예제는 내가 비교할 범위를 직접 정해 보고 싶은 분을 위해 준비했어요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="하루에 몇 번씩 확인하는 페이지라면 어떤 방법이 편할까요?">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>하루에 몇 번씩 확인하는 페이지라면 어떤 방법이 편할까요?</caption>
-<thead>
-<tr>
-<th scope="col">방식</th>
-<th scope="col">장점</th>
-<th scope="col">문제</th>
-<th scope="col">추천 상황</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>직접 새로고침</td>
-<td>준비가 필요 없다</td>
-<td>반복 확인과 놓침이 생긴다</td>
-<td>한두 번만 확인할 때</td>
-</tr>
-<tr>
-<td>페이지 전체 비교</td>
-<td>구현이 쉽다</td>
-<td>광고&middot;시간 변화에도 반응한다</td>
-<td>페이지 전체 개편을 볼 때</td>
-</tr>
-<tr>
-<td>핵심 영역 비교</td>
-<td>알림 잡음이 적다</td>
-<td>선택자를 먼저 찾아야 한다</td>
-<td>가격&middot;재고&middot;접수 상태를 볼 때</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p data-ke-size="size16">코드를 쓰지 않고 비교할 영역만 지정하고 싶다면 아래 참고 자료의 changedetection.io도 살펴보세요. 여기서는 다른 사이트에 요청을 보내지 않고 내 컴퓨터 안의 파일로 네 가지 상황을 만들 거예요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">빈 폴더에 파일 두 개만 준비하세요</h4>
-<p data-ke-size="size16">아래 내용을 UTF-8로 저장하고 이름을 demo.html로 지어 주세요. 이 파일이 신청 페이지예요. 메모장을 쓴다면 파일 이름 끝에 .txt가 붙지 않았는지도 확인해 주세요.</p>
+<p data-ke-size="size16">카드 아래의 시각을 11:00에서 11:30으로 바꾸고 실행하니 결과는 UNCHANGED, 바뀐 것이 없다고 나왔습니다. 파일은 분명 달라졌는데 카드 안의 글자가 그대로였으니까요. 이어서 카드 안의 ‘마감’을 ‘신청 가능’으로, ‘0명’을 ‘12명’으로 바꾸자 그제야 CHANGED가 떴어요.</p>
+<p data-ke-size="size16">글자만 보는 방법이라 단추 색이 회색에서 초록으로 바뀌는 건 알아채지 못합니다. 색으로만 상태를 보여 주는 페이지에는 맞지 않아요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">이 정도 일에 코드가 필요할까</h4>
+<p data-ke-size="size16">오늘 저녁에 한 번 볼 공고라면 직접 열어 보는 게 빠릅니다. 사이트에 대기 신청이나 재입고 알림이 있으면 그쪽이 더 확실하고요. 코드를 쓰지 않고 비교할 칸만 지정하고 싶다면 <a href="https://github.com/dgtlmoon/changedetection.io" target="_blank" rel="noopener">changedetection.io</a> 같은 공개 도구도 있습니다.</p>
+<p data-ke-size="size16">아래 예제는 무엇을 비교하고 무엇을 버릴지 직접 정해 보고 싶을 때 맞아요. 다른 사이트에는 요청을 보내지 않고 내 컴퓨터 안의 파일로만 시험합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">빈 폴더에 파일 두 개</h4>
+<p data-ke-size="size16">첫 파일은 신청 페이지 역할을 할 demo.html입니다. UTF-8로 저장하고, 메모장을 쓴다면 이름 끝에 .txt가 붙지 않았는지 확인해야 해요.</p>
 <pre class="digest-code-block language-html xml"><code>&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;div id="watch-target"&gt;
   &lt;p&gt;마감&lt;/p&gt;
   &lt;p&gt;0명&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-<p data-ke-size="size16">다음 코드를 펼쳐 같은 폴더에 monitor.py로 저장하세요. Python 3 표준 라이브러리만 써요. 코드가 길어 보여도 실험하는 동안 손볼 곳은 demo.html의 두 줄뿐이에요.</p>
+&lt;/div&gt;
+&lt;p&gt;마지막 확인 11:00&lt;/p&gt;</code></pre>
+<p data-ke-size="size16">둘째 파일은 monitor.py예요. Python 3에 기본으로 든 기능만 써서 따로 설치할 것은 없습니다. 길어 보이지만 실험하면서 고칠 곳은 위의 demo.html뿐이에요.</p>
 <details class="digest-code-details">
 <summary>전체 Python 코드 펼치기</summary>
 <pre class="digest-code-block language-python"><code>"""교육용 변경 감지기. UTF-8 HTML의 고유 id 하나만 비교한다."""
@@ -110,7 +76,7 @@ class TargetText(HTMLParser):
             for line in "".join(self.parts).splitlines() if line.strip()
         )
         if self.matches != 1 or self.stack or not text:
-            raise ValueError("대상은 닫힌 태그&middot;고유 id&middot;비어 있지 않은 텍스트여야 합니다.")
+            raise ValueError("대상은 닫힌 태그·고유 id·비어 있지 않은 텍스트여야 합니다.")
         return text
 def main():
     cli = argparse.ArgumentParser()
@@ -172,103 +138,74 @@ def main():
 if __name__ == "__main__":
     raise SystemExit(main())</code></pre>
 </details>
-<p data-ke-size="size16">터미널에서 두 파일이 있는 폴더로 이동한 다음 아래 명령을 두 번 실행하세요. Windows에서 python3 명령이 없다면 앞부분을 py -3으로 바꿔 보세요.</p>
-<pre class="digest-code-block language-bash"><code>python3 monitor.py demo.html --html-file --state demo-state.json</code></pre>
+<p data-ke-size="size16">코드의 상당 부분은 비교가 아니라 멈추는 조건입니다. 이름표가 두 군데 있거나, 영역이 비었거나, 저장해 둔 기록이 망가졌으면 결과를 내지 않고 오류로 끝나요. 왜 이렇게까지 하는지는 아래 표에서 나옵니다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">첫 실행 때 아무 알림이 없어도 괜찮아요</h4>
-<p data-ke-size="size16">첫 번째에는 BASELINE이 나와요. 방금 읽은 글자와 그 내용을 요약한 값인 해시를 demo-state.json에 저장한 거예요. 이 파일은 프로그램이 만들기 때문에 미리 작성할 필요가 없어요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/02-변경-감지-작동-흐름.webp" alt="페이지 읽기부터 핵심 영역 추출과 이전 값 비교를 거쳐 바뀐 경우만 알리는 네 단계 한국어 흐름도" width="1200" height="630" />
-<figcaption>읽기와 비교를 분리하면, 페이지를 읽지 못한 순간에 빈자리가 생겼다고 잘못 알리는 일을 줄일 수 있어요.</figcaption>
-</figure>
-<p data-ke-size="size16">두 번째에는 UNCHANGED가 나와요. 이제 닫는 div 태그 아래에 시간만 한 줄 추가해 보세요. 같은 명령을 다시 실행해도 그대로예요. 이게 첫 번째 확인이에요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">이번엔 빈자리 12개가 생긴다면</h4>
-<p data-ke-size="size16">이번에는 두 p 태그 안의 &lsquo;마감&rsquo;을 &lsquo;신청 가능&rsquo;으로, &lsquo;0명&rsquo;을 &lsquo;12명&rsquo;으로 바꾸고 저장하세요. 같은 명령을 실행하면 CHANGED 아래에 빠진 줄은 빼기 기호로, 새로 들어온 줄은 더하기 기호로 나와요.</p>
-<p data-ke-size="size16">터미널에 &lsquo;알림 대상&rsquo;이 찍히는 데까지가 예제예요. 실제 메일이나 메시지를 보내지는 않아요. 아무것도 바꾸지 않고 한 번 더 실행하면 새 문구가 기준이 됐으니 다시 조용해져요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/03-변경-감지-실행-결과.webp" alt="마감에서 신청 가능과 0명에서 12명으로 달라진 줄을 표시한 Python 변경 감지 실제 실행 결과" width="1200" height="630" />
-<figcaption>기존 로컬 웹 실험에서는 확인 문구까지 바꿨어요. 지금 따라 하는 두 줄 예제와는 변경된 줄 수가 달라요.</figcaption>
-</figure>
-<p data-ke-size="size16">처음 로컬 서버로 실험했을 때는 해시가 59d73bf72749로 시작했다가 1489a823f9da로 바뀌었어요. 지금은 더 짧은 HTML을 사용하니 같은 해시가 나올 필요는 없어요. 비교할 부분은 판정과 바뀐 문장이에요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="처음 로컬 웹페이지에서 확인한 네 가지 결과">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>처음 로컬 웹페이지에서 확인한 네 가지 결과</caption>
+<h4 class="digest-subheading" data-ke-size="size20">한 군데씩 바꿔 가며 실행한 결과</h4>
+<p data-ke-size="size16">터미널에서 두 파일이 있는 폴더로 가서 같은 명령을 반복했습니다. Windows에서 python3이 없다면 앞부분을 <code>py -3</code>으로 바꾸면 돼요.</p>
+<pre class="digest-code-block language-bash"><code>python3 monitor.py demo.html --html-file --state demo-state.json</code></pre>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="demo.html을 바꿀 때마다 나온 판정">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>demo.html을 바꿀 때마다 나온 판정</caption>
 <thead>
 <tr>
-<th scope="col">실행</th>
-<th scope="col">입력 상태</th>
-<th scope="col">판정</th>
-<th scope="col">알림</th>
+<th style="white-space: nowrap !important;" scope="col">바꾼 곳</th>
+<th style="white-space: nowrap !important;" scope="col">판정</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1회차</td>
-<td>마감&middot;0명</td>
-<td>BASELINE</td>
-<td>없음</td>
+<td style="white-space: nowrap !important;">처음 그대로</td>
+<td style="white-space: nowrap !important;">BASELINE</td>
 </tr>
 <tr>
-<td>2회차</td>
-<td>마감&middot;0명</td>
+<td>그대로 한 번 더</td>
 <td>UNCHANGED</td>
-<td>없음</td>
 </tr>
 <tr>
-<td>3회차</td>
-<td>신청 가능&middot;12명</td>
-<td>CHANGED</td>
-<td>알림 대상</td>
+<td>카드 밖의 시각을 11:30으로</td>
+<td>UNCHANGED</td>
 </tr>
 <tr>
-<td>오류 시험</td>
-<td>대상 영역 없음</td>
-<td>ERROR&middot;종료 2</td>
-<td>기준 유지</td>
+<td>신청 가능, 12명</td>
+<td style="white-space: nowrap !important;">CHANGED</td>
+</tr>
+<tr>
+<td>그대로 한 번 더</td>
+<td>UNCHANGED</td>
+</tr>
+<tr>
+<td>이름표를 gone으로</td>
+<td style="white-space: nowrap !important;">ERROR</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">이름표를 되돌림</td>
+<td>UNCHANGED</td>
 </tr>
 </tbody>
 </table>
 </div>
-<h4 class="digest-subheading" data-ke-size="size20">신청 카드 자체가 사라지면 어떻게 될까요?</h4>
-<p data-ke-size="size16">id를 watch-target에서 gone으로 살짝 바꿔 봤어요. 프로그램이 ERROR를 표시하고 종료 코드 2로 멈췄어요. 이름을 다시 원래대로 돌려놓고 실행하자 UNCHANGED가 나왔어요. 오류 직전의 &lsquo;신청 가능&middot;12명&rsquo;이 그대로 남은 덕분이에요.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">카드가 사라진 순간에는 빈자리가 있는지 알 수 없어요. 이때 마지막으로 읽은 정상 기록이 필요해요.</blockquote>
-<p data-ke-size="size16">주소나 id가 다른 대상을 비교하려면 새 상태 파일 이름을 지정하세요. 예제는 비교 대상이 달라졌거나 저장한 기록이 손상되면 중단해요. 같은 파일을 두 프로그램에서 동시에 쓰지 마세요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">실제 공고에 적용하기 전 확인할 세 가지</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>사이트에서 자동 확인을 허용하는지 이용 약관과 robots.txt를 확인하세요. 허용 여부가 불분명하면 공식 알림을 이용하세요.</li>
-<li>로그인 없이 읽을 수 있는 공개 문구만 고르세요. 계정 정보나 개인별 신청 내역은 상태 파일에 저장하지 마세요.</li>
-<li>페이지 소스에 신청 문구가 있는지 확인하세요. 화면이 뜬 뒤 자바스크립트로 생기는 글자는 이 코드가 읽지 못해요.</li>
-</ul>
-<p data-ke-size="size16">URL을 입력할 때는 위 명령에서 demo.html 자리에 허용된 공개 주소를 넣고 --html-file을 빼세요. 상태 파일 이름도 새로 정하세요. 예제는 한 번 실행하고 끝나요. 반복 실행을 설정한다면 사이트에서 정한 주기를 지키고 요청이 겹치지 않게 하세요.</p>
-<p data-ke-size="size16">예제는 UTF-8 HTML을 최대 100만 바이트까지만 읽어요. 읽기 제한을 넘거나 연결이 끊기면 먼저 오류부터 확인하세요. 확인에 실패한 동안 잠깐 열렸다 닫힌 자리는 나중에 알아낼 수 없어요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">&lsquo;변경&rsquo;과 &lsquo;신청 가능&rsquo; 사이에 남은 한 단계</h4>
-<p data-ke-size="size16">&lsquo;마감&rsquo;에서 &lsquo;접수 종료&rsquo;로 문구만 고쳐도 예제는 반응해요. 반대로 신청 카드 밖에 별도의 대기 버튼이 생기면 놓칠 수 있어요. 이런 경우에는 실제로 누를 수 있는 상태가 카드에 어떻게 표시되는지 먼저 확인하세요.</p>
-<p data-ke-size="size16">예를 들어 카드 안에서 접수 상태와 남은 인원이 늘 함께 나온다면, 이전에는 마감이었고 지금은 신청이 가능하며 남은 자리가 한 명 이상일 때를 따로 골라낼 수 있어요. 그 조건까지 맞은 순간이 알림을 보낼 후보예요.</p>
+<p data-ke-size="size16">BASELINE은 비교할 지난 기록이 없어서 지금 글자를 기준으로 저장했다는 뜻이에요. 기준은 demo-state.json에 들어가고, 다음 실행부터 여기에 견줍니다. CHANGED가 나오면 사라진 줄 앞에는 빼기, 새 줄 앞에는 더하기가 붙어요. 한 번 알린 뒤에는 바뀐 글자가 새 기준이 되니 다시 조용해집니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/03-변경-감지-실행-결과.webp" alt="마감에서 신청 가능과 0명에서 12명으로 달라진 줄을 표시한 Python 변경 감지 실제 실행 결과" width="1200" height="630" />
+<figcaption>처음 실험할 때의 화면이에요. 안내 문구까지 바꿔서 지금 예제보다 달라진 줄이 많습니다.</figcaption>
+</figure>
+<p data-ke-size="size16">프로그램이 하는 일은 터미널에 ‘알림 대상’이라고 찍는 데까지입니다. 메일이나 메시지로 보내는 부분은 들어 있지 않아요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">카드가 사라졌을 때 조용히 넘어가면 안 되는 이유</h4>
+<p data-ke-size="size16">표에서 눈여겨볼 줄은 ERROR입니다. 이름표를 gone으로 바꾸면 찾을 영역이 없다고 알리고 멈춰요. 만약 빈 글자를 ‘바뀐 내용’으로 여겼다면 자리도 없는데 알림이 갔을 거고, 그걸 새 기준으로 저장했다면 페이지가 돌아왔을 때 또 한 번 잘못 울렸을 겁니다. 오류가 난 동안 기준을 건드리지 않은 덕분에, 이름표를 되돌리자 바로 UNCHANGED로 이어졌어요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-19-automation/02-변경-감지-작동-흐름.webp" alt="페이지 읽기부터 핵심 영역 추출과 이전 값 비교를 거쳐 바뀐 경우만 알리는 네 단계 한국어 흐름도" width="1200" height="630" />
+<figcaption>읽기와 비교를 나눠 두면 페이지를 읽지 못한 순간을 빈자리로 착각하지 않아요.</figcaption>
+</figure>
+<p data-ke-size="size16">실제 사이트에서는 점검이나 개편으로 카드가 통째로 없어지곤 합니다. 그때 프로그램이 정직하게 할 수 있는 말은 “모른다”뿐이에요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">마지막 한 자리가 팔려도 울립니다</h4>
+<p data-ke-size="size16">아직 빈틈이 하나 있습니다. ‘12명’을 ‘11명’으로 줄여도, 다시 ‘마감, 0명’으로 돌려도 CHANGED가 나왔어요. 달라졌다는 것만 알 뿐 반가운 변화인지는 모르거든요. 사진 수업을 기다린다면 이전에는 마감이었고, 지금은 신청 가능이면서 한 자리 이상 남았을 때만 알리도록 조건을 하나 더 얹어야 합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">진짜 사이트에 쓰기 전에</h4>
+<p data-ke-size="size16">이용 약관과 robots.txt에서 자동 확인을 허용하는지부터 봅니다. 분명하지 않으면 공식 알림을 쓰는 게 맞아요. 그다음은 페이지 소스에 신청 문구가 실제로 들어 있는지입니다. 화면이 뜬 뒤에 자바스크립트로 채워지는 글자는 이 코드가 읽지 못해요. 로그인해야 보이는 내용도 대상이 아닙니다.</p>
+<p data-ke-size="size16">주소로 쓸 때는 명령의 demo.html 자리에 공개 주소를 넣고 <code>--html-file</code>을 뺍니다. 비교할 영역의 id도 <code>--target-id 실제id</code>로 알려 줘야 하고, 그 영역에 id가 없으면 이 코드로는 읽을 수 없어요. 기록 파일 이름도 새로 정해야 해요. 다른 대상의 기록이면 프로그램이 거부합니다. 한 번 실행하고 끝나는 프로그램이라 반복은 따로 걸어야 하는데, 확인과 확인 사이에 잠깐 열렸다 닫힌 자리는 이 방법으로 알 수 없어요. 그렇다고 간격을 너무 좁히면 사이트에 부담이 되고 막힐 수도 있습니다. 앞 실행이 끝나기 전에 같은 기록 파일로 또 실행하면 오류가 나니 겹치지 않게 해야 해요.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">이 감지기는 시계가 바뀔 때는 조용하지만 마지막 한 자리가 팔려도 알려 줍니다. 신청 카드에 변화가 있었다는 점에서는 취소 자리가 났을 때와 똑같으니까요. 사진 수업을 기다리는 사람이라면 &lsquo;마감&middot;0명&rsquo;에서 &lsquo;신청 가능&middot;12명&rsquo;으로 바뀔 때만 알림을 받고 싶겠죠. 반대 방향으로도 값을 바꿔 보면 알림 조건을 제대로 걸었는지 알 수 있어요.</p>
-</section>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">업무 효율</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>신청 카드 안의 문구만 읽으면 페이지 밖 시각이 바뀌어도 알림을 줄일 수 있어요.</li>
-<li>첫 실행은 기준을 저장하고 다음 실행부터 달라진 문구를 비교해요.</li>
-<li>신청 카드가 사라지면 오류를 알리고 마지막으로 확인한 기준은 보존해요.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">용어 풀이</h3>
-<div>idHTML에서 특정 요소를 찾을 수 있게 붙인 고유한 이름이에요.</div>
-<div>해시입력 내용이 같은지 비교할 때 쓰는 일정한 길이의 값이에요.</div>
-<div>상태 파일마지막으로 읽은 정상 문구와 비교에 필요한 정보를 담는 파일이에요.</div>
-</div>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
@@ -280,12 +217,17 @@ if __name__ == "__main__":
 <li><a href="https://arxiv.org/abs/1901.02660" target="_blank" rel="noopener">웹페이지 변경 감지와 알림 기술 조사 논문</a><span>연구</span></li>
 </ul>
 </section>
+</div>
+</section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/174"><b>Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 법: 그룹과 3일 쿨다운 설정</b><span>공지처럼 업데이트도 전부 알리면 피곤해져요. 보안 패치와 일반 업데이트를 어떻게 나누는지 살펴보세요.</span></a></li>
-<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>어제 본 화면이 그대로라면 저장된 응답을 언제 다시 확인하는지도 알아보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/174"><b>Dependabot 알림은 줄이고 보안 패치는 늦추지 않는 법: 그룹과 3일 쿨다운 설정</b><span>알림이 너무 많아서 정작 급한 것을 놓칠 때, 묶을 것과 바로 볼 것을 나누는 방법이에요.</span></a></li>
+<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>페이지는 바뀌었는데 내 화면만 어제 그대로일 때, 브라우저가 무엇을 다시 확인하는지 다뤘어요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">1분마다 울리던 알림은 시각 한 줄을 비교에서 뺀 것만으로 조용해졌습니다. 알림을 만들 때는 무엇이 바뀌면 울릴지보다 무엇이 바뀌어도 울리지 않을지를 먼저 적어 두는 편이 낫더라고요. 사진 수업이라면 시계, 그리고 줄어드는 자리 수가 그 목록의 첫 두 줄입니다.</p>
 </section>
 </article>
