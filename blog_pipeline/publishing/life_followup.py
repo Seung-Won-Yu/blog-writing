@@ -80,9 +80,11 @@ def check_proof(root, draft, market, *, html=None, official_url=None, require_pl
             or (track == "it" and not research and proof["output"].strip() == proof["failure"].strip())):
         raise ValueError("Record technical results and comparison evidence before handoff")
 
+    from .export_tistory import ANSWER_FIRST_FROM
     if html is None:
         html = (root / "docs/tistory" / (draft + ".html")).read_text()
-    check_copy(html, proof, official_url, reader_case=market["reader_case"], require_plan=require_plan, intro=intro)
+    check_copy(html, proof, official_url, reader_case=market["reader_case"], require_plan=require_plan, intro=intro,
+               answer_first=draft[:10] >= ANSWER_FIRST_FROM)
 
 
 def check_selected(root, day, draft, group, review, *, source_only=False):

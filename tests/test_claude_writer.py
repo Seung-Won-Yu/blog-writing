@@ -26,7 +26,6 @@ def answer(images, title):
     filler = "앞면 숫자는 안에 든 전지의 크기라서 꺼내 쓰는 양과 달라요. 그래서 뒷면을 같이 봐야 합니다."
     return {
         "headline": "보조배터리 정격 용량 읽는 법", "meta_description": "뒷면 숫자로 비교하는 법",
-        "greeting": "안녕하세요, 하루예요.",
         "opening": "앞면 숫자가 같은 보조배터리 두 개라면 뒷면의 정격 용량이 큰 쪽이 에너지를 더 내보내요.",
         "bridge": "두 모델의 공식 사양을 같은 조건으로 놓고 계산해 봤어요.",
         "story_heading": "앞면은 같은데 뒷면이 달라요", "blurb": "두 제품을 나란히 놓고 보겠습니다.",
@@ -116,6 +115,14 @@ class ClaudeWriterTests(unittest.TestCase):
         self.assertIn("COPY_REJECTED", output)
         self.assertEqual(self.source.read_bytes(), before)
 
+    def test_the_writer_is_told_which_stock_phrase_was_rejected(self):
+        bad = copy.deepcopy(self.good)
+        paragraph = next(b for b in bad["content"] if b["t"] == "p")
+        paragraph["text"] = "결론적으로 " + paragraph["text"]
+        code, _, request = self.run_writer("run", DAY, replies=[bad, self.good])
+        self.assertEqual(code, 0)
+        self.assertIn("결론적으로", request.call_args_list[1].args[2])
+
     def test_voice_names_orders_twins_even_sentences_and_question_headings(self):
         self.assertEqual(writer.voice(self.good), [])
         stiff = copy.deepcopy(self.good)
@@ -128,6 +135,7 @@ class ClaudeWriterTests(unittest.TestCase):
         flat = copy.deepcopy(self.good)
         flat["content"] = [block("p", text=f"{n}번 전지는 {n * 7}칸 옆 자리에 놓여 있어요.") for n in range(10, 40)]
         self.assertIn("문장 길이", " ".join(writer.voice(flat)))
+        self.assertIn("'~요'", " ".join(writer.voice(flat)))
 
     def test_repeated_names_and_values_are_not_twins(self):
         self.good["content"].append(block("table", caption="값", headers=["도구", "값"], rows=[["TypeScript 7 컴파일러", "2026-10-26T00:00:00"]] * 2))
@@ -147,10 +155,10 @@ class ClaudeWriterTests(unittest.TestCase):
             self.assertEqual(self.run_writer("restore", DAY)[0], 0)
 
     def test_missing_images_and_long_intro_are_reported_together(self):
-        self.good["greeting"] = "가" * 61
+        self.good["bridge"] = "가" * 131
         self.good["content"] = [b for b in self.good["content"] if b["t"] != "visual"]
         found = writer.problems(DAY, writer.read(self.source), writer.read(self.proof), self.good)
-        self.assertTrue(any("greeting" in item for item in found) and any("그림 키" in item for item in found), found)
+        self.assertTrue(any("bridge" in item for item in found) and any("그림 키" in item for item in found), found)
 
     def test_new_editorial_gaps_become_plain_requests(self):
         draft = writer.read(self.source)

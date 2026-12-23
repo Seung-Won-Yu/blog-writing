@@ -181,7 +181,7 @@ class MarketTest(unittest.TestCase):
         result = review_result(worklist(self.plan, day, root=self.root, manual_it=manual_it), review)
         self.assertEqual(result["status"], "SELECTED")
         self.assertIn("오호출", result["writing_brief"]["angle"])
-        self.assertIn("greeting", result["writing_brief"]["author_voice"])
+        self.assertIn("인사말은 넣지 않고", result["writing_brief"]["author_voice"])
         self.assertEqual(result["writing_brief"]["metric"], item["market"]["metric"])
         self.save(f"docs/tistory/{draft}.json", dict(draft_id=draft, title="테스트", publish_date=str(day),
                                                    publish_ready=True, tistory_category="실전 IT/AI·개발 도구"))

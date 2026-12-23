@@ -2470,6 +2470,21 @@ def _reader_access_reasons(source, identity):
     return []
 
 
+def unnatural_phrases(text):
+    """Stock phrases, and internal labels printed as a label. '막혔을 때' inside a sentence is ordinary Korean."""
+    text = plain(text).casefold()
+    label = next((x for x in INTERNAL_REVISIT_LABELS if re.match(rf"{re.escape(x)}\s*(?:[·:|—–-]|$)", text)), None)
+    keys = [x for x in ("재방문 가치", "reuse_case", "failure_case", "update_triggers") if x in text]
+    return list(dict.fromkeys([*(x for x in sorted(FUTURE_AI_CLICHES) if x in text), *([label] if label else []), *keys]))
+
+
+def stock_phrases(source):
+    """Every phrase that the prose rules reject, so the writer can be told which words to change."""
+    values = [plain(value) for value in _text_values(source)]
+    banned = [x for x in sorted(BANNED_EDITORIAL_PHRASES) if any(x in value.casefold() for value in values)]
+    return list(dict.fromkeys([*banned, *(x for value in values for x in unnatural_phrases(value))]))
+
+
 def _prose_reasons(source, identity):
     values = [plain(value) for value in _text_values(source)]
     searchable = "\n".join(values).casefold()
@@ -2497,8 +2512,7 @@ def _prose_reasons(source, identity):
             else ""
         ).casefold()
         unnatural = (
-            any(phrase in searchable for phrase in FUTURE_AI_CLICHES)
-            or any(phrase in searchable for phrase in INTERNAL_REVISIT_LABELS)
+            any(unnatural_phrases(value) for value in values)
             or any(heading in REPORT_ONLY_HEADINGS for heading in headings)
             or any(
                 phrase in heading

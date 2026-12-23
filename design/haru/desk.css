@@ -237,6 +237,8 @@ body:not(.dk-home) #wrap #container #aside .tab-ui h2 a + a, body:not(.dk-home) 
 #wrap #container #aside .tab-ui h2 a::before, #wrap #container #aside .tab-ui h2 a::after {display:none}
 html .dk-post #wrap #article-view .daily-digest-post .digest-bridge {margin-top:14px !important}
 .dk-post #wrap #article-view :is(p,li,dd,td,th,h2,h3,h4,figcaption) {word-break:keep-all; overflow-wrap:anywhere}
+/* 표의 좁은 칸이 ‘넘어/짐’처럼 낱말 가운데서 꺾이지 않게 한다 */
+.dk-post #wrap #article-view table :is(td,th) {overflow-wrap:break-word}
 @media(min-width:1081px){.dk-post:has(.hn-rail) #wrap .ed-reader details {display:none}}
 /* 작은 글자와 흐린 글자 */
 .dk-home #wrap #haru .hr-eyebrow time {font-size:16px}
@@ -250,6 +252,7 @@ html .dk-post #wrap #article-view .daily-digest-post .digest-bridge {margin-top:
 .dk-post #wrap .ed-reader :is(summary,span,a) {font-size:16px}
 .dk-post #wrap #content .tags a {font-size:16px; line-height:1.9; color:var(--dk-text)}
 #wrap #container #aside .dev-profile-card nav a {display:inline-block; border:0; padding-block:8px; text-decoration:underline; text-underline-offset:5px}
+#wrap #container #aside :is(li,p,a) {word-break:keep-all; overflow-wrap:anywhere}
 .dk-after .dk-all {padding-block:10px}
 .dk-after a:focus-visible, .dk-home #haru .hr-feature :is(a,button):focus-visible {outline:3px solid var(--dk-ink); outline-offset:3px; border-radius:4px}
 /* 글 끝 부록: 본문 소제목보다 한 단계 작게, 같은 왼쪽 선 */
@@ -269,16 +272,25 @@ html .dk-post #wrap #article-view .daily-digest-post .digest-related-posts li sp
 body.dk-post #wrap #content > .inner > .tags, body.dk-post #wrap #content .related-articles {box-sizing:border-box; width:calc(100% - 40px); max-width:none; margin-inline:auto; padding-inline:0}
 body.dk-post:has(.daily-digest-post) #wrap #content > .inner > .tags, body.dk-post:has(.daily-digest-post) #wrap #content .related-articles {max-width:700px}
 body.dk-post #wrap #content > .inner > .tags h2 {font-size:18px; margin-bottom:8px}
-body.dk-post #wrap #content .related-articles h2 {font-size:23px; margin:0 0 8px}
+body.dk-post #wrap #content .related-articles h2 {font-size:23px; margin:0 0 18px}
 body.dk-post #wrap #content .related-articles ul {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; width:100%; margin:0; padding:0}
 body.dk-post #wrap #content .related-articles li {float:none; width:auto; min-width:0; margin:0}
 body.dk-post #wrap #content .related-articles .title {word-break:keep-all; overflow-wrap:anywhere}
 @media(max-width:767px){
   body.dk-post #wrap #content > .inner > .tags, body.dk-post #wrap #content .related-articles {width:100%}
   body.dk-post #wrap #content .related-articles ul {grid-template-columns:minmax(0,1fr)}
+  body.dk-post:has(.daily-digest-post) #wrap #article-view .container_postbtn {margin-inline:-18px 0}
+  /* 옛 글의 세 칸 이하 표도 옆으로 밀지 않고 화면 폭에 맞춘다 */
+  .dk-post #wrap #article-view div > table[data-ke-align]:not(:has(tr > :nth-child(4))) {width:100% !important; min-width:0 !important; table-layout:auto}
+  .dk-post #wrap #article-view div > table[data-ke-align]:not(:has(tr > :nth-child(4))) :is(th,td) {padding-inline:10px !important; white-space:normal !important; word-break:keep-all; overflow-wrap:break-word}
   html .dk-post #wrap #article-view .daily-digest-post :is(.digest-project-aid,.digest-references,.digest-related-posts) :is(h2,h3,h4) {margin:0 0 12px !important; font-size:21px !important}
 }
-html .dk-post #wrap #article-view .daily-digest-post :is(.digest-project-aid,.digest-related-posts) .digest-section-label {display:none}
+html .dk-post #wrap #article-view .daily-digest-post :is(.digest-project-aid,.digest-related-posts) .digest-section-label {display:none !important}
+/* 12월 24일 글부터 30초 요약이 없고 용어 풀이만 남는다. 참고한 자료와 같은 무게로 놓는다 */
+html .dk-post #wrap #article-view .daily-digest-post .digest-project-aid[aria-label="용어 풀이"] {padding-top:0 !important; border-top:0 !important}
+html .dk-post #wrap #article-view .daily-digest-post .digest-project-aid[aria-label="용어 풀이"] .digest-project-glossary {margin-top:0 !important; padding-bottom:0 !important; border-bottom:0 !important}
+html .dk-post #wrap #article-view .digest-project-glossary span {word-break:keep-all}
+html .dk-post #wrap #article-view .daily-digest-post p > a:not([class]) {color:var(--dk-green) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
 html .dk-post #wrap #article-view .daily-digest-post :is(.digest-reference-list,.digest-related-posts ul) > li:last-child {border-bottom:0 !important}
 
 /* ── 글 머리 장면: 본문 첫 그림을 제목 옆으로 올리고, 그 그림의 벽 색을 화면 끝까지 잇는다 ── */
@@ -400,6 +412,13 @@ html .dk-post #wrap #article-view .daily-digest-post .dk-bye {position:relative;
 /* 코드: 흰 바탕에서 흐리던 주석과 값 색을 진하게 */
 #wrap #article-view pre .hljs-comment, #wrap #article-view pre .hljs-quote {color:#5d6a66}
 #wrap #article-view pre .hljs-literal, #wrap #article-view pre .hljs-built_in {color:#0b5c49}
+/* 어두운 코드 상자: 강조색이 바탕에 묻히던 것을 두 가지 밝은 색과 흐린 주석으로 정리 */
+#wrap #article-view pre.digest-code-block [class^=hljs-] {color:inherit}
+#wrap #article-view pre.digest-code-block :is(.hljs-string,.hljs-number,.hljs-literal,.hljs-symbol,.hljs-regexp,.hljs-bullet,.hljs-link,.hljs-addition,.hljs-meta-string) {color:#f2c66d}
+#wrap #article-view pre.digest-code-block :is(.hljs-built_in,.hljs-attr,.hljs-attribute,.hljs-title,.hljs-section,.hljs-variable,.hljs-type,.hljs-name,.hljs-selector-class,.hljs-selector-id,.hljs-selector-attr,.hljs-template-variable,.hljs-code) {color:#8fd6b4}
+#wrap #article-view pre.digest-code-block :is(.hljs-comment,.hljs-quote,.hljs-meta) {color:#a9bdb3}
+#wrap #article-view pre.digest-code-block .hljs-deletion {color:#f3a58f}
+html .dk-post #wrap #article-view .daily-digest-post details.digest-code-details {margin-block:24px 32px !important}
 /* 머리글: 분류와 글 화면도 홈과 같은 크기와 자리 */
 @media(min-width:768px){
   #wrap #header .inner .util .profile {display:none}

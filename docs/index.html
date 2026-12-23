@@ -93,6 +93,10 @@ details[open]>summary:after {transform:rotate(225deg);margin-top:7px}
 #revisionDesk p {max-width:36em;line-height:1.75;margin:12px 0 20px}
 #revisionDesk .btn {display:inline-flex}
 .notice a {text-decoration:underline;margin-left:6px}
+#editorNotes {padding:14px 18px;line-height:1.7;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
+#editorNotes h2 {margin:0 0 6px;font-size:16px;font-weight:700}
+#editorNotes ul {margin:0;padding-left:20px;color:var(--ink,#22302b)}
+#editorNotes li+li {margin-top:6px}
 /* Give the title and artwork the full reading width. */
 .field {display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:12px;align-items:center;overflow-wrap:anywhere;font-weight:500}
 .headline {grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding-bottom:20px;margin-bottom:9px;border-bottom:1px solid var(--line)}
@@ -525,6 +529,10 @@ body:has(#imageViewer[open]) {overflow:hidden}
       </section>
       <div id="copyDesk">
       <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
+      <section class="notice" id="editorNotes" aria-labelledby="editorNotesTitle" hidden>
+        <h2 id="editorNotesTitle">올리기 전에 볼 곳</h2>
+        <ul></ul>
+      </section>
       <section class="sheet" aria-label="티스토리 붙여넣기">
         <div class="fields">
           <div class="field headline">
@@ -1014,6 +1022,12 @@ body:has(#imageViewer[open]) {overflow:hidden}
       } else {
         els.replacementTarget.removeAttribute("href");
       }
+      get("editorNotes").hidden = !draft.editor_notes;
+      get("editorNotes").querySelector("ul").replaceChildren(...(draft.editor_notes || []).map((note) => {
+        const item = document.createElement("li");
+        item.textContent = note;
+        return item;
+      }));
       renderReaderScores(draft.reader_scores);
       currentBaseHtml = "";
       currentAdfitHtml = "";

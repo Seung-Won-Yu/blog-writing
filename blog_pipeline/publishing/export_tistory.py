@@ -59,8 +59,9 @@ REFERENCE_KIND_LABELS = {
     "research": "연구",
 }
 MIN_PUBLISH_REVISION = 7
-# Earlier posts are already public with the greeting first and an undated label; exporting them
-# again must not change that.
+# From this day a post opens with its answer and goes straight into the story, without a greeting
+# or a recap box. Earlier posts are already public in the older shape; exporting them again must
+# not change that.
 ANSWER_FIRST_FROM = "2026-12-24"
 TISTORY_ADFIT_MARKER = (
     '<figure class="ad-wp" contenteditable="false" data-ke-type="revenue" '
@@ -690,6 +691,15 @@ def build_project_reader_aid(day):
     )
     if not quick_rows:
         return ""
+    if story_heading(day) and plain(day.get("draft_id") or day.get("publish_date"))[:10] >= ANSWER_FIRST_FROM:
+        # The skin opens each meaning from the first mention in the story, so only the terms stay.
+        return (
+            '<section class="digest-project-aid" aria-label="용어 풀이">\n'
+            f'  <div class="digest-project-glossary"><h3>용어 풀이</h3>{glossary_rows}</div>\n'
+            "</section>"
+            if glossary_rows
+            else ""
+        )
     category = publication_category(day)
     series = (
         (category if category in CATEGORIES.values()
@@ -1014,7 +1024,7 @@ def render_post(draft_id, day):
                     analysis_label = ""
                     lead_options.update(show_source_meta=False)
             # Keep the author's voice out of search descriptions and the decision paragraph.
-            if plain(editorial.get("greeting")):
+            if plain(editorial.get("greeting")) and str(draft_id)[:10] < ANSWER_FIRST_FROM:
                 # The skin styles a direct first <p> as a category label.
                 greeting = f'    <div class="digest-author"><p class="digest-greeting">{esc(plain(editorial["greeting"]))}</p></div>\n'
             if plain(editorial.get("bridge")):
@@ -1055,13 +1065,9 @@ def render_post(draft_id, day):
                 else lead_html
             )
         closing_html = "" if scene or content_type == "project_log" else build_closing_section(editorial)
-        # Search results quote the first sentence, so the answer now comes before the greeting.
-        after_lead = ""
-        if greeting and str(draft_id)[:10] >= ANSWER_FIRST_FROM:
-            greeting, after_lead = "", "\n" + greeting.rstrip("\n")
         rendered = f"""<article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-{kicker_html}{greeting}    <p class="digest-lead">{inline_markup(lead)}</p>{after_lead}{bridge}
+{kicker_html}{greeting}    <p class="digest-lead">{inline_markup(lead)}</p>{bridge}
   </section>
 
   {build_editorial_image(images.get("cover"), "cover")}
@@ -1323,6 +1329,8 @@ def write_post(
                 "meta_description": build_meta_description(day),
                 "key_summary": build_key_summary(day),
                 "publish_checklist": build_publish_checklist(day),
+                # What the writer and the second reader could not settle. The helper page shows it.
+                **({"editor_notes": [plain(note) for note in day["editor_notes"]]} if day.get("editor_notes") else {}),
                 "generation_provider": generation_provider,
                 "estimated_read_minutes": estimate_read_minutes(day),
                 "reader_scores": reader_access_scores(day, identity),

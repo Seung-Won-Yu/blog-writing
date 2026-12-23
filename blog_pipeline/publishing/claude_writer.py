@@ -23,7 +23,7 @@ from pathlib import Path
 from statistics import mean, pstdev
 
 from .draft_identity import resolve_draft_identity
-from .editorial_quality import depth_policy_for, editorial_length_rules, source_authoring_reasons
+from .editorial_quality import depth_policy_for, editorial_length_rules, source_authoring_reasons, stock_phrases
 from .writing import check_copy, compact, excerpt_pattern
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,7 +48,7 @@ IT_QUOTES = {"metric": "무엇을 쟀고 값이 얼마인지", "scope": "비교�
 PROOF_KEYS = ("input", "variable", "before", "after", "decision", "limits", "success", "fallback")
 LEVELS = {"general": "전문가가 아닌 일반 독자", "practitioner": "그 프로그램이나 서비스를 쓰는 사람. 개발자는 아님",
           "developer": "현업 개발자. 기본 용어는 풀이 없이 써도 됨", "mixed": "개발자와 일반 독자가 섞여 있음"}
-LIMITS = {"greeting": (1, 60), "opening": (35, 110), "bridge": (1, 130)}
+LIMITS = {"opening": (35, 110), "bridge": (1, 130)}
 HINTS = {
     "quality_depth": "소제목 수, 본문 길이, 목록과 표가 자료 묶음의 '분량'과 맞아야 합니다.",
     "quality_reader_path": "따라 할 순서는 12~140자 항목 2~5개짜리 목록 하나로 모으고, 다 됐는지 확인하는 문장은 글의 마지막 3분의 1이나 closing에 둡니다.",
@@ -66,7 +66,7 @@ HINTS = {
 TEXT = {"type": "string"}
 KEEP = {"h": ("text",), "p": ("text",), "ul": ("items",), "table": ("caption", "headers", "rows"),
         "code": ("language", "text"), "visual": ("image",), "ad_break": ()}
-COPY = ("headline", "meta_description", "greeting", "opening", "bridge", "story_heading", "closing")
+COPY = ("headline", "meta_description", "opening", "bridge", "story_heading", "closing")
 
 
 class WriterError(Exception):
@@ -371,7 +371,7 @@ def problems(draft, source, proof, answer, strict=False):
 
     Strict also reports rules that the notes already missed, because no editor follows on GitHub.
     """
-    from .export_tistory import render_post
+    from .export_tistory import ANSWER_FIRST_FROM, render_post
     found = []
     for key, (low, high) in LIMITS.items():
         size = len(" ".join(answer[key].split()))
@@ -389,11 +389,11 @@ def problems(draft, source, proof, answer, strict=False):
         found.append("content에 소제목이 부족합니다.")
     places = [compact(x) for b in answer["content"] for x in
               ([b["text"], *b["items"], *(" ".join(r) for r in b["rows"]), b["caption"]])]
-    places += [compact(answer[k]) for k in ("opening", "bridge", "blurb", "closing")]
+    places += [compact(answer[k]) for k in ("opening", "blurb", "closing")]  # the checker does not read the bridge
     quotes = {k: compact(v) for k, v in answer["quotes"].items()}
     lost = [k for k, v in quotes.items() if len(v) < 6 or not any(excerpt_pattern(v).search(p) for p in places)]
     if lost:
-        found.append(f"quotes의 {', '.join(lost)}가 본문 한 문단 안에 글자 그대로 없습니다. 본문은 두고 quotes를 고쳐 옮기세요.")
+        found.append(f"quotes의 {', '.join(lost)}가 본문 한 문단 안에 글자 그대로 없습니다. bridge는 세지 않습니다. 본문은 두고 quotes를 고쳐 옮기세요.")
     groups = (("input", "variable", "before", "after", "decision", "limits", "reader_check", *IT_QUOTES), ("step1", "step2", "success", "fallback"))
     for group in groups:
         values = [quotes[k] for k in group if k in quotes]
@@ -410,11 +410,14 @@ def problems(draft, source, proof, answer, strict=False):
         return ["원고 ID를 확인할 수 없습니다."]
     try:
         check_copy(render_post(draft, d), checked, reader_case={"format": deliverable_format(source, proof), "deliverable": proof["deliverable"]},
-                   require_plan="story_plan" in proof, intro=d["editorial"])
+                   require_plan="story_plan" in proof, intro=d["editorial"], answer_first=draft[:10] >= ANSWER_FIRST_FROM)
     except ValueError as error:
         found.append(str(error))
     known = [] if strict else source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
     found += [HINTS.get(code, f"편집 규칙 {code}") for code in source_authoring_reasons(d, identity) if code not in known]
+    stock = [x for x in stock_phrases(d) if strict or x not in stock_phrases(source)]
+    if stock:
+        found.append(f"이 말을 다른 말로 바꾸거나 빼 주세요: {', '.join(stock)}")
     return found
 
 
@@ -428,9 +431,12 @@ def voice(answer):
                          *(b["text"] for b in answer["content"] if b["t"] == "p"), answer["closing"]] for s in sentences(t)]
     notes = []
     orders = [s for s in prose if re.search(r"(세요|십시오)[^가-힣]*$", s)]
-    if len(orders) > 4 and len(orders) > len(prose) * 0.18:
+    if len(orders) > 3 and len(orders) > len(prose) * 0.1:
         notes.append(f"본문 문장 {len(prose)}개 가운데 {len(orders)}개가 '~하세요'로 끝납니다. 따라 할 순서는 목록에만 두고, "
                      f"본문의 지시는 이유나 결과를 들려주는 문장으로 바꿔 주세요. 예: {orders[len(orders) // 2]}")
+    ends = [m[1] for m in (re.search(r"(다|요)[^가-힣]*$", s) for s in prose) if m]
+    if len(ends) > 19 and max(ends.count("다"), ends.count("요")) > len(ends) * 0.85:
+        notes.append(f"문장 끝이 거의 모두 '~{max('다요', key=ends.count)}'입니다. 사실과 결과는 '~합니다'로, 말을 거는 설명은 '~해요'로 자연스럽게 섞어 주세요.")
     rows = prose + [x for b in answer["content"] for x in [*b["items"], *(c for r in b["rows"] for c in r)]]
     rows = [x for x in rows if len(x) > 14 and re.search(r"(다|요|오)[.!?]?$", x)]  # names and values may repeat
     parts = [{w[i:i + 3] for w in [re.sub(r"\W", "", x)] for i in range(len(w) - 2)} for x in rows]
@@ -451,7 +457,7 @@ def voice(answer):
 
 def readable(answer):
     """A plain copy for the person who reviews the article."""
-    s = f"# {answer['headline']}\n\n{answer['opening']}\n\n{answer['greeting']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
+    s = f"# {answer['headline']}\n\n{answer['opening']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
     for b in answer["content"]:
         if b["t"] == "h":
             s += f"\n## {b['text']}\n"

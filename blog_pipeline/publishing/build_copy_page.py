@@ -207,6 +207,7 @@ def load_drafts():
                 "meta_description": meta.get("meta_description") or "",
                 "key_summary": meta.get("key_summary") or [],
                 "publish_checklist": checklist,
+                **({"editor_notes": meta["editor_notes"]} if meta.get("editor_notes") else {}),
                 "image_assets": safe_image_assets(meta.get("image_assets")),
                 "generation_provider": meta.get("generation_provider") or "unknown",
                 "reader_scores": dict(meta.get("reader_scores") or {}),
@@ -517,6 +518,10 @@ def render(drafts, skin_contract=None):
       </section>
       <div id="copyDesk">
       <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
+      <section class="notice" id="editorNotes" aria-labelledby="editorNotesTitle" hidden>
+        <h2 id="editorNotesTitle">올리기 전에 볼 곳</h2>
+        <ul></ul>
+      </section>
       <section class="sheet" aria-label="티스토리 붙여넣기">
         <div class="fields">
           <div class="field headline">
@@ -832,6 +837,12 @@ def render(drafts, skin_contract=None):
       }} else {{
         els.replacementTarget.removeAttribute("href");
       }}
+      get("editorNotes").hidden = !draft.editor_notes;
+      get("editorNotes").querySelector("ul").replaceChildren(...(draft.editor_notes || []).map((note) => {{
+        const item = document.createElement("li");
+        item.textContent = note;
+        return item;
+      }}));
       renderReaderScores(draft.reader_scores);
       currentBaseHtml = "";
       currentAdfitHtml = "";

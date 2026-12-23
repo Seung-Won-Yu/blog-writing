@@ -76,6 +76,10 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(any("question_url" in b for b in self.problems(TUE, lambda f: f.update(question_url="https://made.example.up/1"))))
         self.assertTrue(any("후보 검색어" in b for b in self.problems(TUE, lambda f: f.update(keyword="아무도 찾지 않는 말"))))
 
+    def test_stock_phrases_in_related_reasons_are_named_before_writing(self):
+        reason = "결론적으로 같은 문제를 다른 조건에서 확인할 수 있는 앞선 글이에요."
+        self.assertTrue(any("결론적으로" in b for b in self.problems(TUE, lambda f: f["related"][0].update(reason=reason))))
+
     def test_measured_values_must_come_from_the_program_output(self):
         self.assertTrue(any("같은 줄" in b for b in self.problems(THU, lambda f: f["run"]["points"][0].update(value=99))))
         self.assertTrue(any("run.output" in b for b in self.problems(THU, lambda f: f["run"].update(output="가 28"))))
@@ -219,6 +223,75 @@ class SpendingTests(unittest.TestCase):
         self.assertEqual(["조사", "조사 정리", "조사 정리"], [step for step, _ in asked])
         self.assertIn("읽은 내용", asked[2][1])
         self.assertEqual((found, sorted(URLS)), (notes_, proof["opened"]))
+
+    def finished_copy(self):
+        """A passed draft: the packed facts, Claude's answer and the source file."""
+        copy = {"headline": "제목", "opening": "답이에요.", "bridge": "이유예요.", "story_heading": "장면", "blurb": "첫 문단이에요.",
+                "content": [{"t": "p", "text": "전압은 9V로 고정됩니다."}], "closing": "끝이에요.", "needs": ["가격은 올리는 날 다시 보세요."]}
+        cloud.say(self.root / writer.OUT / f"{TUE}.json", copy)
+        (self.root / writer.OUT / f"{TUE}.pack.md").write_text("전압은 5V", encoding="utf-8")
+        cloud.say(self.root / "data/days" / f"{TUE}.json", {"generation": {"provider": writer.PROVIDER}})
+        (self.root / "agent").mkdir()
+        (self.root / cloud.REVIEW).write_text("대조", encoding="utf-8")
+
+    def corrected(self, *_, **__):
+        path = self.root / writer.OUT / f"{TUE}.json"
+        copy = writer.read(path)
+        copy["content"][0]["text"] = "전압은 5V로 고정됩니다."
+        cloud.say(path, copy)
+
+    def reread(self, answer, correction=None):
+        with patch.object(cloud, "ask", side_effect=answer if isinstance(answer, Exception) else [(answer, [])]) as asked, \
+                patch.object(writer, "run", side_effect=correction) as rewrite, contextlib.redirect_stdout(io.StringIO()):
+            cloud.write(self.root, TUE)
+        return asked, rewrite, writer.read(self.root / "data/days" / f"{TUE}.json")["editor_notes"]
+
+    def test_second_reading_corrects_once_and_leaves_open_points_for_the_person(self):
+        self.finished_copy()
+        point = lambda level, quote: {"level": level, "quote": quote, "why": "자료에는 5V예요.", "how": "5V로 고쳐요."}
+        found = {"problems": [point("fix", "전압은 9V로"), point("check", "답이에요"), point("fix", "원고에 없는 말")]}
+        asked, rewrite, left = self.reread(found, self.corrected)
+        self.assertIn("전압은 5V", asked.call_args.kwargs["content"])
+        self.assertEqual(1, rewrite.call_count)
+        self.assertIn("전압은 9V로", rewrite.call_args.args[2])
+        self.assertNotIn("원고에 없는 말", rewrite.call_args.args[2])
+        self.assertEqual(2, len(left))
+        self.assertIn("답이에요", left[0])
+        path = self.root / "data/days" / f"{TUE}.json"
+        writer.save(path, {**writer.read(path), "editorial": {"headline": "제목"}, "primary_query": "검색어"})
+        report = cloud.summary(self.root, TUE)
+        self.assertIn("고칠 곳 1개, 고침 1개, 남음 0개", report)
+        self.assertIn("가격은 올리는 날", report)
+        asked, rewrite, again = self.reread(found)  # a later run must not pay for it again
+        self.assertEqual((0, 0, left), (asked.call_count, rewrite.call_count, again))
+
+    def test_a_failed_second_reading_never_costs_the_draft(self):
+        self.finished_copy()
+        _, rewrite, left = self.reread(writer.WriterError(4, "API_ERROR 529"))
+        rewrite.assert_not_called()
+        self.assertIn("대조하지 못했습니다", left[0])  # say so instead of looking checked
+        self.assertEqual("가격은 올리는 날 다시 보세요.", left[1])
+        for error in (writer.WriterError(5, "COPY_REJECTED"), TypeError("x")):
+            with self.subTest(error=error):
+                (self.root / cloud.WORK / TUE / "review.json").unlink(missing_ok=True)
+                _, rewrite, left = self.reread(self.WRONG, error)
+                self.assertEqual(1, rewrite.call_count)
+                self.assertIn("전압은 9V로", left[0])
+
+    WRONG = {"problems": [{"level": "fix", "quote": "전압은 9V로", "why": "자료에는 5V예요.", "how": "5V로 고쳐요."}]}
+
+    def test_a_correction_that_was_ignored_stays_open(self):
+        self.finished_copy()
+        _, rewrite, left = self.reread(self.WRONG)  # the rewrite returns the same copy
+        self.assertEqual(1, rewrite.call_count)
+        self.assertIn("전압은 9V로", left[0])
+
+    def test_second_reading_leaves_money_for_the_pictures(self):
+        self.finished_copy()
+        cloud.spend(self.root, TUE, "조사", cloud.MAX_USD - cloud.PICTURES_USD)
+        asked, rewrite, left = self.reread(self.WRONG)
+        self.assertEqual((0, 0), (asked.call_count, rewrite.call_count))
+        self.assertIn("대조하지 못했습니다", left[0])
 
     def test_new_work_starts_only_on_its_own_day(self):
         with patch.object(cloud, "today", return_value="2026-12-24"), patch.object(cloud, "write") as write, \

@@ -32,12 +32,14 @@ from .writing import compact
 
 ROOT = Path(__file__).resolve().parents[2]
 GUIDE = Path("agent/CLOUD_RESEARCH.md")
+REVIEW = Path("agent/CLOUD_REVIEW.md")
 WORK = Path(".local-drafts/cloud")
 WORKFLOW = "github-cloud-draft"
 TERM = re.compile(r"[가-힣A-Za-z0-9]{2,}")
 NUMBER = re.compile(r"(?<![A-Za-z0-9_.])-?\d+(?:\.\d+)?")
 REPAIRS = 3  # corrections without tools, about $0.15 to $0.25 each
 MAX_USD = 5.0  # no further paid request once one draft has cost this much
+PICTURES_USD = 1.5  # kept back for the pictures, so a second reading never uses up their share
 SHAPES = ("research_interpretation", "decision_guide")
 COVERAGE = sorted(rules.CURIOSITY_COVERAGE)
 GROUPS = ("디지털 생활", "생활비 절약", "구매·소비 판단", "생활 행정·서비스", "AI·업무 효율")
@@ -367,6 +369,9 @@ def research_problems(root, day, found, proof, rows):
     posts = {url.rstrip("/") for url, _ in public_posts(root)}
     if len({r["url"].rstrip("/") for r in found["related"]} & posts) != 2 or any(not 25 <= len(r["reason"]) <= 79 for r in found["related"]):
         bad.append("related는 이미 있는 글 목록의 서로 다른 주소 두 개와 25~75자 이유여야 합니다.")
+    stock = [x for r in found["related"] for x in rules.unnatural_phrases(r["reason"])]
+    if stock:  # the writer cannot change these sentences later
+        bad.append(f"related의 reason에서 이 말을 다른 말로 바꾸세요: {', '.join(dict.fromkeys(stock))}")
     if any(not 15 <= len(s) <= 120 for s in found["steps"]):
         bad.append("steps의 한 항목은 15~120자여야 합니다.")
     if any(not 2 <= len(g["term"]) <= 30 or not 15 <= len(g["meaning"]) <= 120 for g in found["glossary"]):
@@ -550,7 +555,7 @@ def assemble(root, day, found):
         "publication_mode": publication_mode_for_identity(identity), "scheduled_at": regular_schedule_for_identity(identity),
         "primary_query": found["keyword"], "tags": tags(found), "visual": visual,
         "editorial": {
-            "headline": f"{found['keyword']}, 확인할 기준", "meta_description": found["answer"], "greeting": "하루의 생활연구소, 하루예요.",
+            "headline": f"{found['keyword']}, 확인할 기준", "meta_description": found["answer"],
             "opening": found["answer"], "bridge": found["contribution"], "story_heading": found["outline"][0]["heading"], "closing": found["action"],
             **{k: found[k] for k in ("action", "audience_problem", "reader_takeaway", "why_now", "topic_key", "reader_question", "entities", "market_group")},
             "coverage": COVERAGE, "article_shape": next(s for s in SHAPES if s != last_shape), "weekly_lane": lane,
@@ -649,13 +654,71 @@ def written(root, day):
     return path.exists() and writer.read(path)["generation"].get("provider") == writer.PROVIDER
 
 
+def compose(root, day, step, note=""):
+    writer.run(root, day, note, strict=True, guard=lambda: check_budget(root, day),
+               paid=lambda usd, detail: spend(root, day, step, usd, detail))
+
+
+def still_open(state, copy):
+    """Points for the person who publishes. A wrong fact counts as corrected only when its words are gone."""
+    text = compact(copy)
+    return [r for r in state["problems"] if r["level"] == "check" or (r["level"] == "flow" and not state["fixed"])
+            or (r["level"] == "fix" and compact(r["quote"]) in text)]
+
+
+def short_of_money(root, day):
+    if total_cost(root, day) < MAX_USD - PICTURES_USD:
+        return False
+    print("그림에 쓸 금액을 남기려고 사실 검토나 고쳐 쓰기를 건너뜁니다.")
+    return True
+
+
+def second_reading(root, day):
+    """Compare the finished copy with the evidence once, and let the writer correct it once.
+
+    The draft has already passed its checks, so nothing that goes wrong here may cost it.
+    Returns the points that are still open, or None when nobody has compared the copy."""
+    folder = root / WORK / day
+    kept, packed, last = folder / "review.json", root / writer.OUT / f"{day}.pack.md", root / writer.OUT / f"{day}.json"
+    copy = writer.readable(writer.read(last)) if last.exists() else ""
+    if kept.exists():  # paid for once
+        return still_open(writer.read(kept), copy)
+    if not packed.exists() or not copy or short_of_money(root, day):
+        return None
+    blocks = folder / "research.blocks.json"
+    row = writer.obj({"level": {"type": "string", "enum": ["fix", "flow", "check"]}, "quote": writer.TEXT, "why": writer.TEXT, "how": writer.TEXT})
+    try:
+        found, _ = ask(root, day, "사실 검토", system=(root / REVIEW).read_text(encoding="utf-8"), schema=writer.obj({"problems": writer.arr(row)}),
+                       content=f"{packed.read_text(encoding='utf-8')}\n\n# 연 페이지의 내용\n{pages(writer.read(blocks)) if blocks.exists() else '없음'}\n\n# 원고\n{copy}")
+    except Exception as error:
+        print(f"사실 검토를 하지 못해 원고를 그대로 씁니다. {error if isinstance(error, writer.WriterError) else type(error).__name__}")
+        return None
+    rows = [r for r in found["problems"] if compact(r["quote"]) and compact(r["quote"]) in compact(copy)][:8]
+    state, wrong = {"problems": rows, "fixed": False}, [r for r in rows if r["level"] != "check"]
+    say(kept, state)
+    if wrong and not short_of_money(root, day):
+        try:
+            compose(root, day, "고쳐 쓰기", "\n".join(f"- “{r['quote']}” {r['why']} {r['how']}" for r in wrong))
+        except Exception as error:
+            print(f"검토에서 나온 곳을 고치지 못해 확인할 곳으로 남깁니다. {error if isinstance(error, writer.WriterError) else type(error).__name__}")
+        after = writer.readable(writer.read(last))
+        state["fixed"], copy = after != copy, after
+        say(kept, state)
+    return still_open(state, copy)
+
+
 def write(root, day):
-    if written(root, day):
-        return
-    save_draft(root, day, research(root, day))
-    writer.run(root, day, strict=True, guard=lambda: check_budget(root, day), paid=lambda usd, detail: spend(root, day, "집필", usd, detail))
-    copy = (root / writer.OUT / f"{day}.md").read_text(encoding="utf-8")
-    (root / WORK / day / "원고.md").write_text(copy, encoding="utf-8")
+    if not written(root, day):
+        save_draft(root, day, research(root, day))
+        compose(root, day, "집필")
+    rows = second_reading(root, day)
+    answer, path = writer.read(root / writer.OUT / f"{day}.json"), root / "data/days" / f"{day}.json"
+    source = writer.read(path)
+    unread = ["이 원고는 조사 자료와 다시 대조하지 못했습니다. 숫자, 메뉴 이름, 조건을 참고 자료와 한 번 맞춰 보세요."] if rows is None else []
+    source["editor_notes"] = [*unread, *(f"“{r['quote']}” {r['why']} {r['how']}" for r in rows or []), *answer["needs"]][:10]
+    writer.save(path, source)
+    (root / WORK / day).mkdir(parents=True, exist_ok=True)
+    (root / WORK / day / "원고.md").write_text(writer.readable(answer), encoding="utf-8")
 
 
 def finish(root, day):
@@ -722,6 +785,16 @@ def summary(root, day):
     if path.exists():
         d = writer.read(path)
         lines += [f"- 제목: {d['editorial']['headline']}", f"- 검색어: {d['primary_query']}"]
+        if d.get("editor_notes"):
+            lines += ["- 올리기 전에 볼 곳", *(f"  - {note}" for note in d["editor_notes"])]
+    last = root / writer.OUT / f"{day}.json"
+    if (folder / "review.json").exists() and last.exists():
+        state = writer.read(folder / "review.json")
+        wrong = [r for r in state["problems"] if r["level"] != "check"]
+        left = [r for r in still_open(state, writer.readable(writer.read(last))) if r["level"] != "check"]
+        lines.append(f"- 사실 검토: 고칠 곳 {len(wrong)}개" + (f", 고침 {len(wrong) - len(left)}개, 남음 {len(left)}개" if wrong else ""))
+    elif path.exists():
+        lines.append("- 사실 검토: 하지 못함")
     if (folder / "cost.json").exists():
         steps = {}
         for r in writer.read(folder / "cost.json"):

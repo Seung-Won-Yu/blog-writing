@@ -114,9 +114,10 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 ## 운영 흐름
 
 ```text
-화·목 00:17 KST · GitHub Actions(write-drafts.yml)
+화·목 00:17 KST · GitHub Actions(write-drafts.yml, 늦게 시작될 때를 대비해 전날 18:17·21:17에도 시도)
   → 반응이 확인된 글의 후속 질문에서 글감 선정(config/proven_topics.json)
   → Claude가 검색·공식 문서 조사와 집필, 자동 검사에 걸리면 다시 쓰기
+  → Claude가 완성된 글을 자료와 다시 대조하고 끊긴 흐름을 찾아 한 번 고치기
   → OpenAI가 표지와 원리 그림 제작
   → 품질 검사 통과 시 main 저장, Pages 발행 도우미 배포
   → 끝나지 않으면 04:47에 이어서 진행

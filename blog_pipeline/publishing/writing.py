@@ -48,8 +48,8 @@ def writing_brief(item):
                  reader_tool=market["reader_result"], angle=ANGLES[angle], story_prompt=story_prompt(market),
                  official_url=evidence["official_url"])
     brief["author_voice"] = (
-        "editorial.opening에 독자가 막힌 상황과 첫 판단(글의 첫 문장이며 검색 설명에도 보인다), greeting에 그 다음에 올 하루의 생활연구소 필자의 짧은 인사, "
-        "bridge에 왜 이 근거를 골랐는지 쓴다. 첫 판단은 독자가 바로 고를 수 있는 선택지나 한 줄의 질문으로 보여 줘도 된다. 쉬운 해요체로 대화하고 사실과 판단에는 합니다체도 자연스럽게 쓴다. "
+        "editorial.opening에 독자가 막힌 상황과 첫 판단(글의 첫 문장이며 검색 설명에도 보인다), "
+        "bridge에 왜 이 근거를 골랐는지 쓴다. 인사말은 넣지 않고 답에서 이유로 바로 이어 간다. 첫 판단은 독자가 바로 고를 수 있는 선택지나 한 줄의 질문으로 보여 줘도 된다. 해요체와 합니다체를 섞어 옆에서 설명하듯 쓴다. "
         "직전 두 글의 진행 순서와 결말을 비교한다. 형식적인 장면 전환과 안내 멘트를 덜고, 생활 글은 손에 든 물건과 금액을, 개발 글은 실제 입력과 예상 결과를 먼저 보여 준다. "
         + ("연구진의 관찰과 개발자로서 권할 검증을 구별한다. 직접 사용한 경험을 꾸미지 않는다."
            if market.get("evidence_mode") == "research" else
@@ -276,27 +276,30 @@ def check_reader_path(copy, proof, case):
         raise ValueError("선정한 deliverable의 문구와 형식을 본문에 포함하세요.")
 
 
-def check_intro(copy, editorial):
-    """Check presence and order without prescribing a stock greeting or judging tone."""
+def check_intro(copy, editorial, answer_first=False):
+    """Check presence and order without prescribing a stock greeting or judging tone.
+
+    Posts from 2026-12-24 open with the answer and carry no greeting; earlier ones keep it.
+    """
     expected = []
-    for key, limit in (("greeting", 60), ("bridge", 130)):
+    for key, limit in (("bridge", 130),) if answer_first else (("greeting", 60), ("bridge", 130)):
         value = editorial.get(key)
         if not isinstance(value, str) or not value.strip() or len(" ".join(value.split())) > limit:
             raise ValueError(f"editorial.{key}에 {limit}자 이내의 짧은 문단을 작성하세요.")
         expected.append(compact(value))
-    # Posts from 2026-12-24 answer first; earlier ones keep the greeting on top.
-    if [role for role, _ in copy.intro] not in (["lead", "greeting", "bridge"], ["greeting", "lead", "bridge"]):
+    orders = (["lead", "bridge"],) if answer_first else (["lead", "greeting", "bridge"], ["greeting", "lead", "bridge"])
+    if [role for role, _ in copy.intro] not in orders:
         raise ValueError("독자의 상황과 첫 판단, 인사, 근거로 이어지는 문단 순서를 확인하세요.")
     found = {role: compact("".join(text)) for role, text in copy.intro}
-    greeting, lead, bridge = found["greeting"], found["lead"], found["bridge"]
-    if [greeting, bridge] != expected or len({greeting, lead, bridge}) != 3:
+    shown = [found[role] for role in ("greeting", "bridge") if role in found]
+    if shown != expected or len(set(found.values())) != len(found):
         raise ValueError("인사와 비교 이유가 원고와 일치하고 서로 다른 문단인지 확인하세요.")
 
 
-def check_copy(html, proof, official_url=None, *, reader_case=None, require_plan=False, intro=None):
+def check_copy(html, proof, official_url=None, *, reader_case=None, require_plan=False, intro=None, answer_first=False):
     copy = ReaderCopy(html)
     if intro is not None:
-        check_intro(copy, intro)
+        check_intro(copy, intro, answer_first)
     if official_url and official_url not in copy.links:
         raise ValueError("공식 근거를 실제 링크로 추가하세요.")
     if proof["track"] == "it" and proof["study_url"] not in copy.links:

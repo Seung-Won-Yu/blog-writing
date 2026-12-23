@@ -25,6 +25,10 @@ class ReaderDecisionTests(unittest.TestCase):
                     html.replace(bridge, "").replace(greeting, greeting + bridge), greeting + html):
             with self.assertRaisesRegex(ValueError, "인사"):
                 check_copy(bad, self.proof, intro=intro)
+        check_copy(self.html.replace("</p>", "</p>" + bridge, 1), self.proof, intro=intro, answer_first=True)
+        for bad in (html, self.html):  # a greeting came back, or the bridge is missing
+            with self.assertRaises(ValueError):
+                check_copy(bad, self.proof, intro=intro, answer_first=True)
         with self.assertRaisesRegex(ValueError, "before"):
             check_copy(html, dict(self.proof, before=intro["bridge"]), intro=intro)
         with self.assertRaisesRegex(ValueError, "bridge"):

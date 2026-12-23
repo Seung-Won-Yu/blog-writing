@@ -11,12 +11,12 @@ Codex 예약을 다시 쓰거나 사람이 직접 제작할 때 따르는 계약
 
 | 언제(KST) | 어디서 | 하는 일 |
 |---|---|---|
-| 화·목 00:17 | GitHub Actions `write-drafts.yml` | `config/proven_topics.json`에서 글감을 고르고 Claude가 조사·집필·그림 검사, OpenAI가 그림 제작. 검사를 통과하면 `main`에 저장하고 Pages 발행 도우미를 배포 |
+| 화·목 00:17 | GitHub Actions `write-drafts.yml` | `config/proven_topics.json`에서 글감을 고르고 Claude가 조사·집필·사실 검토·그림 검사, OpenAI가 그림 제작. 검사를 통과하면 `main`에 저장하고 Pages 발행 도우미를 배포 |
 | 화·목 04:47 | 같은 작업 | 끝나지 않은 글만 이어서 제작. 이미 끝난 날은 비용이 들지 않음 |
 | `main`이 바뀔 때 | `publish-drafts.yml` | 전체 시험과 발행 도우미 배포 |
 | 필요할 때 수동 | `collect-news.yml`, `collect-automation.yml` | 뉴스·개발 후보 수집. 화·목 제작은 이 결과를 읽지 않음 |
 
-GitHub 예약은 몇 시간씩 늦게 시작될 수 있다. 티스토리 게시는 언제나 사용자가 검토한 뒤 직접 한다.
+GitHub 예약은 몇 시간씩 늦게 시작될 수 있어 전날 18:17과 21:17에도 같은 작업을 걸어 둔다. 자정 전에 시작되면 비용 없이 끝난다. 티스토리 게시는 언제나 사용자가 검토한 뒤 직접 한다.
 
 ## 평일 새 글 우선 편성
 

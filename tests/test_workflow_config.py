@@ -1,7 +1,11 @@
+import datetime
 import hashlib
 import json
+import os
 import subprocess
 import sys
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -186,6 +190,31 @@ class WorkflowConfigTests(unittest.TestCase):
         self.assertNotIn("git push", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertNotIn("models: read", workflow)
+
+    def test_writing_starts_early_but_spends_nothing_outside_its_day(self):
+        workflow = (ROOT / ".github/workflows/write-drafts.yml").read_text(encoding="utf-8")
+
+        self.assertIn("- cron: '17 9,12,15 * * 1,3'", workflow)
+        self.assertIn("- cron: '47 19 * * 1,3'", workflow)
+        self.assertIn('group: content-main-writer', workflow)
+        # Every step after the day is decided waits for it, directly or through the draft step.
+        for step in workflow.split("      - name: ")[2:]:
+            with self.subTest(step=step.splitlines()[0]):
+                self.assertRegex(step, r"if: .*steps\.(day\.outputs\.go == 'true'|draft\.)")
+
+        decide = workflow.split("        run: |\n", 1)[1].split("\n\n", 1)[0]
+        for day, mode, expected in (("2030-01-07", "run", "false"), ("2030-01-08", "run", "true"),
+                                    ("2030-01-10", "run", "true"), ("2030-01-07", "check", "true"),
+                                    ("2026-12-22", "run", "false")):
+            with self.subTest(day=day, mode=mode), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder) / "out"
+                # The runner has GNU date. Give the script the same answer on a Mac.
+                week = datetime.date.fromisoformat(day).isoweekday()
+                script = f"date() {{ echo {week}; }}\n" + textwrap.dedent(decide)
+                subprocess.run(["bash", "-e", "-c", script], cwd=ROOT, check=True, capture_output=True,
+                               env={"PATH": os.environ["PATH"], "HOME": str(Path.home()), "INPUT_DAY": day, "MODE": mode,
+                                    "GITHUB_OUTPUT": str(out), "GITHUB_ENV": str(Path(folder) / "env")})
+                self.assertIn(f"go={expected}", out.read_text(encoding="utf-8").splitlines())
 
     def test_collection_workflow_only_collects_ranked_candidates(self):
         workflow = COLLECT_WORKFLOW.read_text(encoding="utf-8")

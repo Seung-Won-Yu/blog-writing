@@ -5,6 +5,7 @@ import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from blog_pipeline.publishing import editorial_quality
 from blog_pipeline.publishing.draft_identity import (
     category_for_content_type,
     editorial_lane_for_identity,
@@ -2012,6 +2013,11 @@ class EditorialQualityTests(unittest.TestCase):
         )
 
         self.assertIn("quality_natural_voice", reasons)
+
+    def test_a_label_phrase_is_fine_inside_a_sentence(self):
+        self.assertEqual([], editorial_quality.unnatural_phrases("설정을 적용할 때 화면이 막혔을 때와 같은 문구가 나옵니다."))
+        self.assertEqual(["막혔을 때"], editorial_quality.unnatural_phrases("막혔을 때: 처음부터 다시"))
+        self.assertEqual(["다음과 같습니다"], editorial_quality.unnatural_phrases("순서는 다음과 같습니다."))
 
     def test_future_daily_allows_no_reusable_block_but_rejects_multiple(self):
         source = valid_daily_source("2026-08-04")
