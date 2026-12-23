@@ -533,9 +533,10 @@
       "width": 1200,
       "height": 630,
       "format": "webp",
-      "bytes": 85624,
-      "quality": 82,
-      "sha256": "dacbf8566013fe465eed9c803ef224f68b15f77dc5e3c104867251706abe70bb"
+      "bytes": 69376,
+      "quality": 84,
+      "sha256": "e75ad5faa723c5a85151f97c353c76d7756e254cf665c4fdc1172a146a514acf",
+      "revision_note": "2026-12-23 가장자리 얼룩을 종이색으로 정리"
     }
   },
   "related_posts": [

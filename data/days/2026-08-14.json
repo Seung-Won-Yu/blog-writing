@@ -390,9 +390,10 @@
       "width": 1200,
       "height": 630,
       "format": "webp",
-      "bytes": 48070,
-      "quality": 82,
-      "sha256": "4161812b9addecb5ce925817a846200ca0f16ed5cb793679ad4354ef2721a343"
+      "bytes": 36484,
+      "quality": 84,
+      "sha256": "924c6a2f76c26def881d084b553bbd323d478dd5c22d26d8201e6d035d696fd8",
+      "revision_note": "2026-12-23 배경이 깨져 글자와 도형으로 다시 그림. 생성 모델과 지시문은 처음 그림의 기록"
     },
     "visual_2": {
       "origin": "capture",

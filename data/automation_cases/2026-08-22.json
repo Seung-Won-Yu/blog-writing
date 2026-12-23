@@ -256,9 +256,10 @@
       "width": 1200,
       "height": 630,
       "format": "webp",
-      "bytes": 51028,
-      "quality": 82,
-      "sha256": "25d0ee5c0d47d117ad85b9ca0afff8a64e5305a9378451fbddc9fdaebc11037d"
+      "bytes": 35168,
+      "quality": 84,
+      "sha256": "d6c82f1e7973bbf6a2eb28f71f44111c4392e5cce3e03cb48a50722450514ba2",
+      "revision_note": "2026-12-23 배경이 깨지고 순서가 본문과 달라 글자와 도형으로 다시 그림. 생성 모델과 지시문은 처음 그림의 기록"
     },
     "visual_3": {
       "origin": "imagegen",
