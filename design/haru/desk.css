@@ -400,3 +400,40 @@ html .dk-post #wrap #article-view .daily-digest-post .dk-bye {position:relative;
 /* 코드: 흰 바탕에서 흐리던 주석과 값 색을 진하게 */
 #wrap #article-view pre .hljs-comment, #wrap #article-view pre .hljs-quote {color:#5d6a66}
 #wrap #article-view pre .hljs-literal, #wrap #article-view pre .hljs-built_in {color:#0b5c49}
+/* 머리글: 분류와 글 화면도 홈과 같은 크기와 자리 */
+@media(min-width:768px){
+  #wrap #header .inner .util .profile {display:none}
+  #wrap #header #gnb ul li a {font-size:17px; font-weight:600; color:var(--dk-ink)}
+  #wrap #header .inner .util .search:not(.on) {width:44px; height:44px; border:0; background:none}
+  /* 덮개(::before)를 눌러야 검색칸이 펼쳐진다. 숨기면 빈 검색으로 넘어간다 */
+  #wrap #header .inner .util .search:not(.on)::before {inset:0; width:44px; height:44px; border:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23172426' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='7.5'/%3E%3Cpath d='m16.4 16.4 5 5'/%3E%3C/svg%3E") center/22px no-repeat}
+  #wrap #header .inner .util .search:not(.on) input {width:44px; height:44px; border:0}
+  #wrap #header .inner .util .search:not(.on) input::placeholder {color:transparent}
+  #wrap #header .inner .util .search:not(.on) button {inset:0; width:44px; height:44px; border:0; background:none; font-size:0}
+}
+@media(min-width:1024px){
+  #wrap #header, #wrap #header .inner {height:80px; min-height:80px}
+  #wrap #header .inner {column-gap:0; align-items:center}
+  #wrap #header #gnb, #wrap #header #gnb ul {height:80px}
+  #wrap #header #gnb ul {gap:clamp(16px,calc(6vw - 56px),36px); align-items:stretch}
+  #wrap #header #gnb ul li a {height:80px; line-height:80px; padding:0}
+  #wrap #header #gnb ul li:first-child a {min-width:26px; justify-content:center}
+  #wrap #header .inner .util {position:relative; inset:auto; width:94px; height:44px; padding:0}
+  /* 펼친 검색칸은 오른쪽 끝을 고정하고 왼쪽으로 넓어진다 */
+  #wrap #header .inner .util .search.on {position:absolute; top:0; right:0; width:188px; height:44px; transition:none}
+  #wrap #header .inner .util .search.on input {height:44px; padding:0 44px 0 14px; border-color:#14664e; border-radius:6px; background:#fff; font-size:14px}
+  #wrap #header .inner .util .search.on button {top:7px; right:7px}
+}
+@media(min-width:1081px){body:has(.menu_toolbar > :not(.screen_out, #menubar_wrapper)):has(#menubar_wrapper) #wrap #header .inner .util {margin-right:max(0px,calc(816px - 50vw))}}
+@media(max-width:767px){#wrap #header #gnb ul li a {color:var(--dk-ink)} #wrap #header #gnb ul li:first-child a {min-width:0}}
+#wrap #header #gnb ul li a[aria-current] {color:#14664e}
+/* 휴대폰 홈에서도 전체 분류로 가는 메뉴 */
+#haru .hr-utils .dk-menu {display:none}
+@media(max-width:767px){#haru .hr-utils .dk-menu {display:grid}}
+/* 댓글: 본문과 같은 폭, 입력칸 테두리는 하나만 */
+.dk-post #wrap #content .tt-comment-cont {max-width:700px}
+.dk-post #wrap #content .tt-comments-wrap textarea {border:0 !important; border-radius:0 !important; background:transparent}
+.dk-post #wrap #content .tt-comment-cont .tt-inner-g:focus-within {border-color:#14664e}
+@media(max-width:767px){.dk-post #wrap #content .tt-comments-wrap {padding-inline:0}}
+.dk-post #wrap #content .related-articles h2 {margin-bottom:18px}

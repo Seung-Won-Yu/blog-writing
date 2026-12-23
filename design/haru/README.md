@@ -47,6 +47,8 @@
 | [desk-posts.js](desk-posts.js) | 공개 글 102편의 답 한 줄과 표지 색 |
 | [skin-desk.json](skin-desk.json) | 스킨 HTML에서 바꿀 곳. `[이전, 이후, 개수]` 순서 |
 
+분류와 글 화면의 머리글은 홈과 같은 높이·글자·간격을 씁니다. 티스토리의 구독 버튼이 오른쪽 위에 떠 있어, 겹치던 프로필 단추는 숨기고 펼친 검색칸은 왼쪽으로 넓어집니다. 휴대폰 홈에는 전체 분류를 여는 메뉴 단추를 `desk.js`가 넣습니다.
+
 이 목록에 없는 새 글은 [scenes.json](https://seung-won-yu.github.io/blog-writing/scenes.json)에서 제목으로 찾습니다. 원고를 마무리할 때 [scenes.py](../../blog_pipeline/publishing/scenes.py)가 답 한 줄과 표지 색을 적습니다. 찾지 못하면 기본 색과 티스토리 요약이 나옵니다. 게시하면서 제목을 원고의 두 제목과 다르게 바꾸면 찾지 못합니다.
 
 ## 스킨에 적용하고 되돌리기

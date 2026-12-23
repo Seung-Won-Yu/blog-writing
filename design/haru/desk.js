@@ -66,6 +66,12 @@
   const home = document.getElementById('haru');
   if (home) {
     document.body.classList.add('dk-home');
+    const tools = home.querySelector('.hr-utils'), drawer = document.querySelector('#header .util .menu');
+    if (tools && drawer) {                                  // 휴대폰 홈에는 메뉴 단추가 없어 전체 분류를 볼 수 없었다. 다른 화면의 서랍을 그대로 연다
+      const open = make('button', 'dk-menu'); open.type = 'button'; open.setAttribute('aria-label', '메뉴');
+      open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>';
+      open.addEventListener('click', () => drawer.click()); tools.append(open);
+    }
     const scene = home.querySelector('.hr-feature'), title = scene.querySelector('.hr-title'), intro = scene.querySelector('.hr-intro'), hero = scene.querySelector('.hr-hero');
     const paint = () => {
       const id = idOf(title.getAttribute('href')); tone(scene, id);
