@@ -69,14 +69,54 @@
       "draft_id": "2026-07-25"
     },
     {
+      "url": "https://won0322.tistory.com/149",
+      "title": "딥러닝 기초 수학: 행렬곱·조건부 확률·활성화 함수 연결하기",
+      "removed_on": "2026-12-23"
+    },
+    {
       "url": "https://won0322.tistory.com/151",
       "title": "AI가 직무 경계를 넓힌다: 80만 건 메시지가 보여준 일의 재배치",
       "removed_on": "2026-12-23",
       "draft_id": "2026-07-28"
     },
     {
+      "url": "https://won0322.tistory.com/154",
+      "title": "객체 검출 완전정리: OpenCV 에지·템플릿 매칭부터 YOLO·Faster R-CNN까지",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/157",
+      "title": "Python 주피터 노트북 입문: 변수·문자열·조건문·리스트·튜플",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/159",
+      "title": "AI 개발 도구 고르는 법: 데이터·모델·실험·온디바이스 보안까지",
+      "removed_on": "2026-12-23"
+    },
+    {
       "url": "https://won0322.tistory.com/161",
       "title": "개발팀 기술 논쟁 줄이는 법: 코드 리뷰·ADR·작은 실험으로 결정하기",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/163",
+      "title": "컴퓨터 비전 학습 로드맵: 영상처리·CNN·YOLO·ViT를 한 흐름으로",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/164",
+      "title": "정보처리기사 실기 핵심 연결: DB·소프트웨어·네트워크·보안을 한 흐름으로",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/167",
+      "title": "VAE·GAN·Diffusion 차이: 이미지 생성 원리와 선택 기준",
+      "removed_on": "2026-12-23"
+    },
+    {
+      "url": "https://won0322.tistory.com/169",
+      "title": "PyTorch U-Net 이미지 세그멘테이션: 구조·Dice Loss·반려동물 실습",
       "removed_on": "2026-12-23"
     },
     {

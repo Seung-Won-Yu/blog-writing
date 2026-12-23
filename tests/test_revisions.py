@@ -50,7 +50,7 @@ for (const record of posts) {
   assert.equal(reviseArticle(original,post),body(1));
   const slot = '<div class="ad-slot">&nbsp;</div>';
   const empty = original.replace('<figure data-ad-vendor="adfit"></figure>', slot);
-  if ([150,155,158,159,160,161,162,163,164,168,169,170,171].includes(post.id)) {
+  if ([150,155,158,160,162,168,170,171].includes(post.id)) {
     const restored = reviseArticle(empty,post);
     assert.equal(restored,body(1).replace('<figure data-ad-vendor="adfit"></figure>',
       '<div class="ad-slot">' + post.slotMarkup + '</div>'));
