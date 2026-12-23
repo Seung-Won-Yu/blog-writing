@@ -2,6 +2,8 @@
 
 2026-12-22부터 평일 새 글은 [하루 표지 기준](HARU_PRINT.md)을 먼저 읽는다. 이미지 기획 전 print_check brief, WebP 최적화 후 proof와 직접 검수, 최종 HTML 내보내기 전 check를 실행한다. 이 규칙은 과거 표지 허용 문구보다 우선한다.
 
+2026-12-24부터 평일 새 글의 본문은 [클로드 본문 쓰기](CLAUDE_WRITER.md)를 따른다. 코덱스는 사실 초안까지 쓰고, 문장은 claude_writer가 쓴다.
+
 2026-12-17부터 평일은 [생활연구소 실험](LAB_MONTH.md)과 SEARCH_DEMAND 기준을 적용한다.
 신규는 외부 질문만으로 선정한다. RSS 동기화 뒤 trial_report로 고정 기간을 점검하고, 새 글은 실제 비교 자료와 최종 본문을 life_followup으로 대조한 뒤 커밋한다.
 
@@ -90,7 +92,8 @@
    CI는 이 영수증으로 선정 근거를 검사한다. 로컬 원시 관측이 없으면 영수증 일부만으로
    전체 후보 소진을 결론내리지 않고 실제 통계 접근을 시도한다.
    선정된 실제 ID를 `.local-drafts/실행일.run.json`에 기록한다. 기존 글은 ID·최초
-   발행일·URL·유효 이미지를 유지한다. 정식 원고 → source-only 가드 → 신규 life_followup --check-source → 이미지 → HTML →
+   발행일·URL·유효 이미지를 유지한다. 정식 원고 → source-only 가드 → 신규 life_followup --check-source →
+   claude_writer run ID → --check-source 재검사 → 이미지 → HTML →
    browser_qa --draft-id 실제ID → 가드·테스트·publish_bundle → 단일 커밋을 마친다.
    CAPTURED는 시각 승인이 아니다. PNG를 직접 열어 PC 1280·모바일 390의 실제 너비,
    표 안팎 폭·스크롤, 이미지 로딩·비율·잘림, 코드·말풍선 가독성을 확인한다.

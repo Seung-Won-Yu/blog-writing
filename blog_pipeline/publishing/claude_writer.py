@@ -1,0 +1,474 @@
+"""Let Claude write the reader-facing copy from a checked Codex draft.
+
+Codex researches, runs the experiment, plans the images and saves a factual draft.
+This step sends that material to the Claude API (paid), checks the returned copy
+against the same quoting rules, and only then replaces the draft's prose. The proof
+record quotes the finished article, never the other way round.
+
+  run ID [--note TEXT]  pack, write and apply. A note revises the last copy.
+  pack ID | apply ID    single steps, without an API call
+  restore ID            put the Codex draft's prose back
+  key-check             confirm that a key is available (no charge)
+
+Exit codes: 0 applied, 3 no key, 4 the API call failed or gave no copy, 5 copy failed the checks twice.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from .draft_identity import resolve_draft_identity
+from .editorial_quality import depth_policy_for, editorial_length_rules, source_authoring_reasons
+from .writing import check_copy, compact, excerpt_pattern
+
+ROOT = Path(__file__).resolve().parents[2]
+STYLE = Path("agent/CLAUDE_STYLE.md")
+OUT = Path(".local-drafts/claude-writer/out")
+USAGE = Path(".local-drafts/claude-writer/usage.csv")
+KEYCHAIN = "blog-writing-claude"
+PROVIDER = "claude-api"
+MODEL, IN_USD, OUT_USD = "claude-opus-5-6", 4.0, 20.0  # USD per million tokens
+MAX_CALLS = 6  # paid calls per draft ID, revisions included
+
+QUOTES = {
+    "input": "비교에 쓴 원본이나 출발 조건", "variable": "두 경우에 다르게 둔 것 하나",
+    "before": "첫 번째 경우의 결과", "after": "두 번째 경우의 결과",
+    "decision": "opening 안에 있는 핵심 판단", "limits": "이 글로 알 수 없는 것",
+    "reader_check": "독자가 직접 확인할 것", "step1": "독자가 할 첫 단계(목록 항목이나 본문)",
+    "step2": "그다음 단계. step1보다 뒤에 나와야 함", "success": "다 됐다고 판단하는 기준",
+    "fallback": "안 될 때의 대안", "evidence": "content의 문단·목록·표에서 첫 비교나 증거가 보이는 구절",
+}
+IT_QUOTES = {"metric": "무엇을 쟀고 값이 얼마인지", "scope": "비교한 대상과 규모", "artifact": "독자가 가져다 쓸 자료를 설명한 구절"}
+PROOF_KEYS = ("input", "variable", "before", "after", "decision", "limits", "success", "fallback")
+LEVELS = {"general": "전문가가 아닌 일반 독자", "practitioner": "그 프로그램이나 서비스를 쓰는 사람. 개발자는 아님",
+          "developer": "현업 개발자. 기본 용어는 풀이 없이 써도 됨", "mixed": "개발자와 일반 독자가 섞여 있음"}
+LIMITS = {"greeting": (1, 60), "opening": (35, 110), "bridge": (1, 130)}
+HINTS = {
+    "quality_depth": "소제목 수, 본문 길이, 목록과 표가 자료 묶음의 '분량'과 맞아야 합니다.",
+    "quality_reader_path": "따라 할 순서는 12~140자 항목 2~5개짜리 목록 하나로 모으고, 다 됐는지 확인하는 문장은 글의 마지막 3분의 1이나 closing에 둡니다.",
+    "quality_reader_access": "일반 독자가 읽기 어렵습니다. 문단과 문장을 짧게 나누고 용어를 풀어 주세요.",
+    "quality_readability": "문단 하나는 공백 포함 220자를 넘지 않아야 합니다.",
+    "quality_search_conversion": "headline은 자료의 '검색어'로 시작해야 합니다.",
+    "quality_search_metadata": "headline에 검색어와 함께 방법, 이유, 차이, 기준, 확인, 왜, 어떻게 가운데 하나를 넣어 주세요.",
+    "quality_editorial": "headline, meta_description, closing, story_heading의 길이를 자료의 '칸 길이'에 맞춰 주세요.",
+    "quality_repetition": "같은 문장이 되풀이됩니다. 한 번만 남겨 주세요.",
+    "quality_natural_voice": "보고서 같은 소제목과 '이번 글은' 식의 시작, 한 문장으로 끊긴 구성을 피해 주세요.",
+    "quality_revisit_value": "독자가 가져갈 자료 하나에만 reusable을 true로 해 주세요.",
+}
+TEXT = {"type": "string"}
+KEEP = {"h": ("text",), "p": ("text",), "ul": ("items",), "table": ("caption", "headers", "rows"),
+        "code": ("language", "text"), "visual": ("image",), "ad_break": ()}
+COPY = ("headline", "meta_description", "greeting", "opening", "bridge", "story_heading", "closing")
+
+
+class WriterError(Exception):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+def obj(props):
+    return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+
+
+def arr(item):
+    return {"type": "array", "items": item}
+
+
+def quotes_for(track):
+    return {**QUOTES, **IT_QUOTES} if track == "it" else QUOTES
+
+
+def schema(track):
+    block = obj({"t": {"type": "string", "enum": list(KEEP)}, "text": TEXT, "items": arr(TEXT), "caption": TEXT,
+                 "headers": arr(TEXT), "rows": arr(arr(TEXT)), "language": TEXT, "image": TEXT,
+                 "reusable": {"type": "boolean"}})
+    return obj({**{key: TEXT for key in COPY}, "blurb": TEXT, "content": arr(block), "quick_summary": arr(TEXT),
+                "quotes": obj({key: TEXT for key in quotes_for(track)}), "needs": arr(TEXT)})
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def paths(root, draft):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:-automation)?", draft):
+        raise WriterError(2, "신규 평일 원고 ID(YYYY-MM-DD 또는 YYYY-MM-DD-automation)를 넣으세요.")
+    folder = "automation_cases" if draft.endswith("-automation") else "days"
+    source = root / "data" / folder / (draft[:10] + ".json")
+    found = [p for p in (root / ".local-drafts" / f / (draft + ".json") for f in ("life-proof", "it-proof")) if p.exists()]
+    if not source.exists() or len(found) != 1:
+        raise WriterError(2, "정식 원고와 LAB_MONTH 검증 기록을 먼저 저장하고 --check-source를 통과시키세요.")
+    return source, found[0]
+
+
+def visuals(source):
+    return {b["image"]: b for b in source["news"][0]["content"] if b["t"] == "visual"}
+
+
+def deliverable_format(source, proof):
+    """The promised take-away is a table, code or steps. The draft already shows which."""
+    title = compact(proof["deliverable"])
+    kinds = {b["t"] for b in source["news"][0]["content"] if title in compact(b.get("caption") or "")}
+    if "table" in kinds or any(b.get("reusable") and b["t"] == "table" for b in source["news"][0]["content"]):
+        return "table"
+    return "code" if any(b["t"] == "code" for b in source["news"][0]["content"]) else "steps"
+
+
+def pack(root, draft):
+    """Collect the checked facts. Remember the Codex prose so that it can be restored."""
+    source_path, proof_path = paths(root, draft)
+    d, proof = read(source_path), read(proof_path)
+    if d["generation"].get("provider") == PROVIDER:
+        raise WriterError(2, "이미 클로드가 쓴 원고입니다. 고칠 점은 run ID --note, 처음부터는 restore 후 run을 쓰세요.")
+    if len(d["news"]) != 1:
+        raise WriterError(2, "글 한 편짜리 원고만 다룹니다.")
+    save(root / OUT / f"{draft}.before.json", {"source": d, "proof": proof})
+    e, n = d["editorial"], d["news"][0]
+    value = e.get("original_value", {})
+    line = lambda key, text: f"- {key}: {text}\n" if text else ""
+    bullets = lambda rows: "".join(f"- {row}\n" for row in rows)
+    size = depth_policy_for(resolve_draft_identity(draft, d), e.get("article_shape", ""))
+    need = " · ".join(name for key, name in (("ul", "목록"), ("table", "표")) if key in size["required_block_types"])
+    kind = {"table": "표", "code": "코드", "steps": "순서 목록"}[deliverable_format(d, proof)]
+    s = "# 자료 묶음\n\n## 주제\n" + line("검색어", d.get("primary_query")) + line("독자의 질문", e.get("reader_question"))
+    s += line("독자 수준", LEVELS.get(e.get("reader_path", {}).get("reader_level")))
+    s += line("독자의 상황", e.get("audience_problem")) + line("다른 글에 없는 것", value.get("source_gap"))
+    s += line("이 글이 주는 것", value.get("contribution")) + line("한계", value.get("limits"))
+    s += line("독자가 가져갈 자료", f"'{proof['deliverable']}' ({kind}). 이 이름을 글자 그대로 붙인다") + line("분류", d.get("category"))
+    s += line("분량", f"content의 소제목 {size['minimum_headings']}~{size['maximum_headings']}개, 본문 공백 포함 {size['minimum_minutes'] * 360:,}~{size['minimum_minutes'] * 600:,}자, {need} 필수")
+    s += line("칸 길이", ", ".join(f"{k} {a}~{b}자" for k, (a, b) in editorial_length_rules(d).items() if k in COPY))
+    s += "\n## 출처\n" + bullets(f"[{r['kind']}] {r['title']} {r['url']}" for r in n["references"])
+    record = "".join(line(k, proof.get(k)) for k in ("environment", "command", "output", "failure", "recovery"))
+    verified = "".join(line(k, d.get("verification", {}).get(k)) for k in ("mode", "scope", "method", "limitations"))
+    s += "\n## 실행 기록\n" + (record or "없음. 직접 해 봤다고 쓰지 않는다.\n")
+    s += "\n## 검증 방식\n" + verified if verified else ""
+    said = {k: " / ".join(x["text"] for x in b.get("dialogue", [])) for k, b in visuals(d).items()}
+    s += "\n## 그림(키: 담긴 내용)\n" + bullets(
+        f"{k}: {d['images'].get(k, {}).get('steps') or d['images'].get(k, {}).get('teaching_claim') or d['images'].get(k, {}).get('alt') or b.get('caption')}"
+        + (f" (그림 속 말풍선 '{said[k]}')" if said[k] else "") + (f" 그림 아래 설명: {b['caption']}" if b.get("caption") else "") for k, b in visuals(d).items())
+    s += "\n## 용어\n" + bullets(f"{g['term']}: {g['meaning']}" for g in d.get("reader_access", {}).get("glossary", []))
+    s += "\n## 코덱스 초안(사실 확인용, 문장 재사용 금지)\n" + "\n".join(filter(None, [e["opening"], e.get("bridge"), n.get("blurb_kr")])) + "\n"
+    for b in n["content"]:
+        if b["t"] == "h":
+            s += f"\n### {b['text']}\n"
+        elif b["t"] == "p":
+            s += b["text"] + "\n"
+        elif b["t"] == "code":
+            s += f"```{b.get('language', '')}\n{b['text']}\n```\n"
+        elif b["t"] == "ul":
+            s += bullets(b["items"])
+        elif b["t"] == "table":
+            s += f"[표] {b['caption']}\n" + "".join(" | ".join(r) + "\n" for r in [b["headers"], *b["rows"]])
+    s += (e.get("closing") or "") + "\n\n## quotes 칸의 뜻\n" + bullets(f"{k}: {v}" for k, v in quotes_for(proof["track"]).items())
+    path = root / OUT / f"{draft}.pack.md"
+    path.write_text(s.replace(str(Path.home()), "~"), encoding="utf-8")  # no local account name in the request
+    return path
+
+
+def api_key():
+    """Environment first, then the macOS keychain. Never print or store the value."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return os.environ["ANTHROPIC_API_KEY"]
+    try:
+        found = subprocess.run(["security", "find-generic-password", "-s", KEYCHAIN, "-w"], capture_output=True, text=True)
+    except FileNotFoundError:
+        found = None
+    if found is None or found.returncode or not found.stdout.strip():
+        raise WriterError(3, "KEY_MISSING 클로드 API 키가 없습니다. 등록 방법은 agent/CLAUDE_WRITER.md에 있습니다.")
+    return found.stdout.strip()
+
+
+def client():
+    key = api_key()
+    try:
+        import anthropic
+    except ImportError:
+        raise WriterError(4, "anthropic 패키지가 없습니다. requirements-writer.txt를 .venv에 설치하세요.")
+    return anthropic.Anthropic(api_key=key)
+
+
+def calls(root, draft):
+    path = root / USAGE
+    return sum(row.split(",")[1] == draft for row in path.read_text(encoding="utf-8").splitlines()[1:]) if path.exists() else 0
+
+
+def request(root, draft, user, track):
+    """One paid call. Record what it cost before looking at the answer."""
+    if calls(root, draft) >= MAX_CALLS:
+        raise WriterError(4, f"CALL_LIMIT {draft}에 이미 {MAX_CALLS}번 호출했습니다. 사용자에게 확인하세요.")
+    api = client()
+    import anthropic
+    try:
+        with api.beta.messages.stream(
+            model=MODEL, max_tokens=32000, thinking={"type": "adaptive"},
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema(track)}},
+            system=(root / STYLE).read_text(encoding="utf-8"),
+            messages=[{"role": "user", "content": user}],
+        ) as stream:
+            r = stream.get_final_message()
+    except anthropic.APIStatusError as error:
+        raise WriterError(4, f"API_ERROR {error.status_code} {type(error).__name__}: {error.message}") from None
+    except (anthropic.APIConnectionError, ValueError) as error:
+        raise WriterError(4, f"API_ERROR {type(error).__name__}") from None
+    cost = (r.usage.input_tokens * IN_USD + r.usage.output_tokens * OUT_USD) / 1e6
+    path = root / USAGE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        path.write_text("at,draft,model,input,output,usd_estimate,stop\n", encoding="utf-8")
+    with path.open("a", encoding="utf-8") as log:
+        log.write(f"{dt.datetime.now().isoformat(timespec='seconds')},{draft},{r.model},{r.usage.input_tokens},{r.usage.output_tokens},{cost:.3f},{r.stop_reason}\n")
+    print(f"{r.model} 입력 {r.usage.input_tokens} 출력 {r.usage.output_tokens} 약 ${cost:.2f}")
+    if r.stop_reason != "end_turn":
+        raise WriterError(4, f"NO_COPY 원고를 받지 못했습니다: {r.stop_reason}")
+    answer = json.loads(next(b.text for b in reversed(r.content) if b.type == "text"))
+    answer["model"] = r.model
+    return answer
+
+
+def sentence(answer, quote):
+    """The whole sentence around a quote, from paragraphs and list items first."""
+    texts = [x for b in answer["content"] for x in ([b["text"]] if b["t"] == "p" else b["items"] if b["t"] == "ul" else [])]
+    for text in [*texts, answer["bridge"], answer["blurb"], answer["opening"], answer["closing"]]:
+        for part in re.split(r"(?<=[.!?])\s+", text):
+            if compact(quote) in compact(part):
+                return part
+    return quote
+
+
+def steps_list(blocks, quotes):
+    """The whole list that holds both quoted steps."""
+    for b in blocks:
+        if b["t"] == "ul" and all(any(compact(quotes[k]) in compact(x) for x in b["items"]) for k in ("step1", "step2")):
+            return b["items"][:5]
+    return []
+
+
+def completion(blocks, answer):
+    """How the reader knows it worked, as shown near the end of the article."""
+    tail = [b["text"] for b in blocks[-(len(blocks) * 3 // 10):] if b["t"] == "p"]
+    wanted = sentence(answer, answer["quotes"]["success"])
+    options = [wanted, *re.split(r"(?<=[.!?])\s+", answer["closing"]), answer["closing"]]
+    return next((s for s in options if 30 <= len(s) <= 220 and any(s in x for x in [answer["closing"], *tail])), wanted)
+
+
+def place_ad(blocks):
+    """Move the single ad slot in front of the heading nearest to 40% of the article."""
+    blocks = [b for b in blocks if b["t"] != "ad_break"]
+    ends = {"p", "table", "ul", "code", "quote"}
+    spots = [i for i, b in enumerate(blocks) if b["t"] == "h" and i and blocks[i - 1]["t"] in ends]
+    if not spots:
+        return blocks
+    i = min(spots, key=lambda i: abs(i / len(blocks) - 0.4))
+    return [*blocks[:i], {"t": "ad_break"}, *blocks[i:]]
+
+
+def merge(source, proof, answer):
+    """Return a new source and proof. Keep facts, images, links and identifiers from Codex."""
+    d, proof = json.loads(json.dumps(source)), json.loads(json.dumps(proof))
+    e, n, q = d["editorial"], d["news"][0], answer["quotes"]
+    before = visuals(d)
+    label = next((b.get("reuse_label") for b in n["content"] if b.get("reusable")), None)
+    blocks = []
+    for b in answer["content"]:
+        new = {"t": b["t"], **{k: b[k] for k in KEEP[b["t"]]}}
+        if b["t"] == "visual":  # the caption states the image's checked claim, so it stays with the image
+            new = before.get(b["image"], new)
+        if b["t"] == "table" and b.get("reusable"):
+            new.update(reusable=True, reuse_label=label or b["caption"])
+        blocks.append(new)
+    n["content"] = place_ad(blocks)
+    e.update({key: answer[key] for key in COPY})
+    n["blurb_kr"] = answer["blurb"]
+    d.setdefault("reader_access", {})["quick_summary"] = answer["quick_summary"]
+    heads = [b["text"] for b in blocks if b["t"] == "h"] or [answer["story_heading"]]
+    path = e.setdefault("reader_path", {})
+    path.update(entry_heading=heads[0], immediate_answer=answer["opening"],
+                action_steps=steps_list(blocks, q) or [q["step1"], q["step2"]], completion_check=completion(blocks, answer))
+    if path.get("advanced_heading"):
+        last = max((i for i, b in enumerate(blocks) if b["t"] == "ul"), default=0)
+        path["advanced_heading"] = next((b["text"] for i, b in enumerate(blocks) if b["t"] == "h" and i > last), heads[-1])
+    prose = [x for b in blocks for x in ([b["text"]] if b["t"] == "p" else b.get("items", []))]
+    shown = next((s for s in (sentence(answer, q[k]) for k in ("evidence", "after", "before", "input", "variable"))
+                  if len(s) >= 12 and any(s in x for x in prose)), q["evidence"])
+    for row in e.get("value_review", {}).get("contributions", []):
+        row.update(excerpt=shown, limit_excerpt=sentence(answer, q["limits"]))
+    if "revisit" in e:
+        e["revisit"]["quick_answer"] = answer["opening"]
+    if e.get("action"):
+        e["action"] = sentence(answer, q["reader_check"])
+    d["generation"].update(provider=PROVIDER, model=answer.get("model") or MODEL)
+    proof.update({k: q[k] for k in PROOF_KEYS}, steps=[q["step1"], q["step2"]])
+    proof.update({k: q[k] for k in (IT_QUOTES if proof["track"] == "it" else ("reader_check",))})
+    if "story_plan" in proof:
+        proof["story_plan"]["evidence"] = q["evidence"]
+    return d, proof
+
+
+def problems(draft, source, proof, answer):
+    """Reasons that Claude can act on. An empty list means the copy can be applied."""
+    from .export_tistory import render_post
+    found = []
+    for key, (low, high) in LIMITS.items():
+        size = len(" ".join(answer[key].split()))
+        if not low <= size <= high:
+            found.append(f"{key}는 공백 포함 {low}~{high}자여야 합니다. 지금 {size}자입니다.")
+    used, wanted = [b["image"] for b in answer["content"] if b["t"] == "visual"], list(visuals(source))
+    if sorted(used) != sorted(wanted):
+        found.append(f"그림 키 {', '.join(wanted)}를 한 번씩 써야 합니다. 지금은 {', '.join(used) or '없음'}입니다.")
+    if len(answer["quick_summary"]) != 3 or any(not 20 <= len(s) <= 110 for s in answer["quick_summary"]):
+        found.append("quick_summary는 20~110자 문장 세 개여야 합니다.")
+    wide = [b["caption"] for b in answer["content"] if b["t"] == "table" and any(len(r) != len(b["headers"]) for r in b["rows"])]
+    if wide:
+        found.append(f"표의 칸 수가 제목 줄과 다릅니다: {', '.join(wide)}")
+    if len([b for b in answer["content"] if b["t"] == "h"]) < 2:
+        found.append("content에 소제목이 부족합니다.")
+    places = [compact(x) for b in answer["content"] for x in
+              ([b["text"], *b["items"], *(" ".join(r) for r in b["rows"]), b["caption"]])]
+    places += [compact(answer[k]) for k in ("opening", "bridge", "blurb", "closing")]
+    quotes = {k: compact(v) for k, v in answer["quotes"].items()}
+    lost = [k for k, v in quotes.items() if len(v) < 6 or not any(excerpt_pattern(v).search(p) for p in places)]
+    if lost:
+        found.append(f"quotes의 {', '.join(lost)}가 본문 한 문단 안에 글자 그대로 없습니다. 본문은 두고 quotes를 고쳐 옮기세요.")
+    groups = (("input", "variable", "before", "after", "decision", "limits", "reader_check", *IT_QUOTES), ("step1", "step2", "success", "fallback"))
+    for group in groups:
+        values = [quotes[k] for k in group if k in quotes]
+        same = [k for k in group if k in quotes and values.count(quotes[k]) > 1]
+        if same:
+            found.append(f"quotes의 {', '.join(same)}가 서로 같은 구절입니다.")
+    if not lost and not steps_list(answer["content"], answer["quotes"]):
+        found.append("step1과 step2는 같은 목록(ul)의 항목이어야 합니다.")
+    if found:
+        return found
+    d, checked = merge(source, proof, answer)
+    identity = resolve_draft_identity(draft, d)
+    if not identity:
+        return ["원고 ID를 확인할 수 없습니다."]
+    try:
+        check_copy(render_post(draft, d), checked, reader_case={"format": deliverable_format(source, proof), "deliverable": proof["deliverable"]},
+                   require_plan="story_plan" in proof, intro=d["editorial"])
+    except ValueError as error:
+        found.append(str(error))
+    known = source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
+    found += [HINTS.get(code, f"편집 규칙 {code}") for code in source_authoring_reasons(d, identity) if code not in known]
+    return found
+
+
+def readable(answer):
+    """A plain copy for the person who reviews the article."""
+    s = f"# {answer['headline']}\n\n{answer['greeting']}\n\n{answer['opening']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
+    for b in answer["content"]:
+        if b["t"] == "h":
+            s += f"\n## {b['text']}\n"
+        elif b["t"] == "p":
+            s += f"\n{b['text']}\n"
+        elif b["t"] == "ul":
+            s += "\n" + "".join(f"- {item}\n" for item in b["items"])
+        elif b["t"] == "code":
+            s += f"\n```{b['language']}\n{b['text']}\n```\n"
+        elif b["t"] == "visual":
+            s += f"\n[그림 {b['image']}]\n"
+        elif b["t"] == "table":
+            rows = [b["headers"], ["---"] * len(b["headers"]), *b["rows"]]
+            s += f"\n{b['caption']}\n\n" + "".join("| " + " | ".join(r) + " |\n" for r in rows)
+    return s + f"\n{answer['closing']}\n\n더 확인할 것\n" + "".join(f"- {x}\n" for x in answer["needs"] or ["없음"])
+
+
+def apply(root, draft):
+    source_path, proof_path = paths(root, draft)
+    source, proof = read(source_path), read(proof_path)
+    answer = read(root / OUT / f"{draft}.json")
+    found = problems(draft, source, proof, answer)
+    if found:
+        raise WriterError(5, "COPY_REJECTED " + " / ".join(found))
+    d, proof = merge(source, proof, answer)
+    save(source_path, d)
+    save(proof_path, proof)
+
+
+def run(root, draft, note=""):
+    source_path, proof_path = paths(root, draft)
+    source, proof = read(source_path), read(proof_path)
+    packed, last = root / OUT / f"{draft}.pack.md", root / OUT / f"{draft}.json"
+    written = source["generation"].get("provider") == PROVIDER
+    if note and not (written and packed.exists() and last.exists()):
+        raise WriterError(2, "--note는 클로드가 쓴 원고를 고칠 때만 씁니다.")
+    if not note:
+        packed = pack(root, draft)
+    base = packed.read_text(encoding="utf-8")
+    revise = lambda old, text: (f"{base}\n\n## 지난 원고\n{json.dumps(old, ensure_ascii=False)}\n\n## 검토 의견\n{text}\n"
+                                "의견과 관련된 곳만 고치고 나머지는 그대로 둡니다.")
+    user = revise(read(last), note) if note else base
+    for attempt in range(2):
+        answer = request(root, draft, user, proof["track"])
+        found = problems(draft, source, proof, answer)
+        if not found:
+            break
+        print("다시 고칠 점: " + " / ".join(found))
+        user = revise(answer, "\n".join([note, *found]).strip())
+    else:
+        save(root / OUT / f"{draft}.rejected.json", answer)
+        raise WriterError(5, "COPY_REJECTED 원고는 바꾸지 않았습니다. " + " / ".join(found))
+    save(last, answer)
+    (root / OUT / f"{draft}.md").write_text(readable(answer), encoding="utf-8")
+    apply(root, draft)
+    print(f"APPLIED {draft} · 읽기용 {OUT / (draft + '.md')}")
+    for item in answer["needs"]:
+        print(f"확인할 것: {item}")
+
+
+def restore(root, draft):
+    """Return the Codex prose. Keep image records that were added afterwards."""
+    source_path, proof_path = paths(root, draft)
+    d, saved = read(source_path), read(root / OUT / f"{draft}.before.json")
+    old = saved["source"]
+    d["editorial"], d["news"] = old["editorial"], old["news"]
+    if "reader_access" in old:
+        d["reader_access"] = old["reader_access"]
+    d["generation"].update({k: old["generation"][k] for k in ("provider", "model")})
+    save(source_path, d)
+    save(proof_path, saved["proof"])
+    print(f"RESTORED {draft}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["run", "pack", "apply", "restore", "key-check"])
+    parser.add_argument("draft", nargs="?", default="")
+    parser.add_argument("--note", default="")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "key-check":
+            import anthropic
+            try:
+                client().models.retrieve(MODEL)
+            except anthropic.APIStatusError as error:
+                raise WriterError(4, f"KEY_REJECTED {error.status_code} {type(error).__name__}") from None
+            except anthropic.APIConnectionError:
+                raise WriterError(4, "API_ERROR 연결하지 못했습니다.") from None
+            print(f"KEY_OK {MODEL}")
+        elif args.command == "run":
+            run(args.root, args.draft, args.note)
+        elif args.command == "pack":
+            print(pack(args.root, args.draft))
+        else:
+            {"apply": apply, "restore": restore}[args.command](args.root, args.draft)
+    except WriterError as error:
+        print(error, file=sys.stderr)
+        return error.code
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

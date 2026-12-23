@@ -24,6 +24,7 @@ from .draft_identity import (
 from .editorial_format import image_kinds_for_day, is_lead_story, lead_visual_kinds
 from .editorial_quality import (
     COVER_VARIETY_POLICY_START,
+    ad_position_ok,
     editorial_length_rules,
     PUBLISH_GATE_START,
     REVISIT_VALUE_POLICY_START,
@@ -529,7 +530,7 @@ def _lead_source_reasons(
     else:
         content_count = max(1, len(blocks) - 1)
         position = ad_indexes[0] / content_count
-        if not 0.35 <= position <= 0.45:
+        if not ad_position_ok(source, position):
             reasons.append("lead_ad_break_position")
 
     related = source.get("related_posts") if isinstance(source.get("related_posts"), list) else []

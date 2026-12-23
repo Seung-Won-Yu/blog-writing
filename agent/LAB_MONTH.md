@@ -121,6 +121,7 @@
 - 신규는 정식 원고를 저장하고 이미지 생성 전에 다음 검사를 실행한다. DATE는 발행일(YYYY-MM-DD), GROUP은 target.market.group으로 바꾼다.
   `sh scripts/blog-env python3 -m blog_pipeline.publishing.life_followup --check-source DATE --group "GROUP" --review /tmp/blog-writing-qa/DATE/selection-review.json`
   SOURCE_CHECKED는 파일을 내보내지 않고 본문을 미리 렌더링해 비교한 결과다. 누락이 있으면 근거를 다시 읽고 본문과 기록을 고쳐 재검사한다. 인용 일치만으로 사실 확인을 대신하지 않는다.
+  2026-12-24부터 이 검사를 통과한 원고는 사실 초안이다. 이어서 [클로드 본문 쓰기](CLAUDE_WRITER.md)를 실행하고 같은 검사를 다시 통과시킨다.
   `edit_notes`는 편집 권고다. 첫 문장과 제목의 중복, 지나치게 긴 문장, 맺음말의 반복, 제목·reader_result가 약속한 표나 실행 예제의 누락, 연구를 직접 측정한 것처럼 보이는 표현을 확인한다. 사실과 예외를 보존하고 고쳐 읽은 후 검사한다. 표현상 권고만으로 보류하지 않는다.
 - 신규는 최종 QA 후 커밋 전에 SEARCH_DEMAND의 life_followup --prepare 명령을 실행한다. 실패하면 원인부터 바로잡는다.
   원고 ID와 실제 공개 제목을 대조하고, RSS의 정확한 제목 일치가 없으면 공개 본문·숫자 URL과 발행 시각을 확인한 뒤에만 로컬 기록을 보완한다.

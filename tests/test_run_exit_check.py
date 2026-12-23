@@ -34,6 +34,20 @@ class RunExitCheckTests(unittest.TestCase):
             record.update(status='LOCAL_COMPLETE')
             self.assertEqual(check_run(record,root=root)['status'],'LOCAL_COMPLETE')
 
+    def test_new_articles_need_claude_copy_or_a_recorded_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for folder in ('docs/tistory','data/days'):(root/folder).mkdir(parents=True)
+            (root/'docs/tistory/2026-12-24.json').write_text(json.dumps({'publish_ready':True}))
+            source=root/'data/days/2026-12-24.json'
+            source.write_text(json.dumps({'generation':{'provider':'codex-agent'}}))
+            record=dict(draft_id='2026-12-24',status='LOCAL_COMPLETE',final_guard='COMPLETE',bundle='READY',visual_review='PASS',tests='PASS',commit='a'*40)
+            self.assertEqual(check_run(record,root=root)['reason'],'claude_writer_required')
+            self.assertEqual(check_run(dict(record,claude_writer='시간 부족'),root=root)['status'],'CONTINUE_REQUIRED')
+            self.assertEqual(check_run(dict(record,claude_writer='KEY_MISSING'),root=root)['status'],'LOCAL_COMPLETE')
+            source.write_text(json.dumps({'generation':{'provider':'claude-api'}}))
+            self.assertEqual(check_run(record,root=root)['status'],'LOCAL_COMPLETE')
+
 
 if __name__ == '__main__':
     unittest.main()

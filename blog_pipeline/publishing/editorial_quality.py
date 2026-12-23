@@ -1830,13 +1830,24 @@ def _depth_reasons(source, identity):
     if not invalid:
         non_ad_count = max(1, len(blocks) - 1)
         position = ad_indexes[0] / non_ad_count
-        invalid = not 0.35 <= position <= 0.45
+        invalid = not ad_position_ok(source, position)
     if not invalid and date.fromisoformat(identity.publish_date) >= AD_FLOW_POLICY_START:
         ad_index = ad_indexes[0]
         previous_type = blocks[ad_index - 1].get("t") if ad_index > 0 else ""
         next_type = blocks[ad_index + 1].get("t") if ad_index + 1 < len(blocks) else ""
         invalid = previous_type not in {"p", "table", "ul", "code", "quote"} or next_type != "h"
     return ["quality_depth"] if invalid else []
+
+
+def story_first(source):
+    """Claude drafts explain first and gather the steps where the story needs them."""
+    generation = source.get("generation") if isinstance(source.get("generation"), dict) else {}
+    return plain(generation.get("provider")) == "claude-api"
+
+
+def ad_position_ok(source, position):
+    low, high = (0.30, 0.55) if story_first(source) else (0.35, 0.45)
+    return low <= position <= high
 
 
 def _valid_reader_summary(access):
@@ -2196,7 +2207,8 @@ def _reader_path_issues(source, identity):
         if isinstance(source.get("reader_access"), dict)
         else []
     )
-    early_limit = max(1, math.ceil(len(blocks) * profile["action_ratio"]))
+    action_ratio = 1.0 if story_first(source) else profile["action_ratio"]
+    early_limit = max(1, math.ceil(len(blocks) * action_ratio))
     early_blocks = blocks[:early_limit]
     early_candidates = [
         plain(editorial.get("opening")),
@@ -2242,7 +2254,7 @@ def _reader_path_issues(source, identity):
         issues.add("completion")
 
     maximum_terms = profile.get("maximum_early_technical_terms")
-    if maximum_terms is not None:
+    if maximum_terms is not None and not story_first(source):
         advanced_heading = plain(path.get("advanced_heading"))
         advanced_indexes = [
             index for index, heading in headings if heading == advanced_heading
@@ -3390,7 +3402,7 @@ def _generation_reasons(source):
     except (TypeError, ValueError):
         revision = 0
     if (
-        plain(generation.get("provider")) != "codex-agent"
+        plain(generation.get("provider")) not in {"codex-agent", "claude-api"}
         or not plain(generation.get("model"))
         or revision < 7
     ):

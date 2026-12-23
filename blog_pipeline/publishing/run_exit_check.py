@@ -9,6 +9,23 @@ import re
 from ..collection.search_demand import ROOT
 
 
+CLAUDE_COPY_START = "2026-12-24"
+WRITER_FAILURES = {"KEY_MISSING", "API_ERROR", "NO_COPY", "COPY_REJECTED", "CALL_LIMIT", "DENIED"}
+
+
+def copy_step_missing(record, draft_id, root):
+    """A new weekday article is written by claude_writer, or the run says why it was not."""
+    if draft_id[:10] < CLAUDE_COPY_START:
+        return False
+    folder = "automation_cases" if draft_id.endswith("-automation") else "days"
+    try:
+        source = json.loads((Path(root) / "data" / folder / f"{draft_id[:10]}.json").read_text())
+        provider = source["generation"]["provider"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return provider != "claude-api" and record.get("claude_writer") not in WRITER_FAILURES
+
+
 def check_run(record, *, root=ROOT):
     if not isinstance(record, dict):
         return {"status": "CONTINUE_REQUIRED", "reason": "missing_run_record"}
@@ -35,6 +52,9 @@ def check_run(record, *, root=ROOT):
     expected = ("COMPLETE", "READY", "PASS", "PASS")
     if not isinstance(ready, dict) or ready.get("publish_ready") is not True or any(record.get(k) != v for k, v in zip(required, expected)) or not re.fullmatch(r"[0-9a-f]{40}", str(record.get("commit", ""))):
         return {"status": "CONTINUE_REQUIRED", "reason": "final_checks_or_commit_missing"}
+    if copy_step_missing(record, draft_id, root):
+        return {"status": "CONTINUE_REQUIRED", "reason": "claude_writer_required",
+                "note": "agent/CLAUDE_WRITER.md를 따른다. 실제로 실패했을 때만 run.json의 claude_writer에 오류 코드를 적는다."}
     if record["status"] == "COMPLETE" and (record.get("actions") != "success" or record.get("published_qa") != "PASS"):
         return {"status": "CONTINUE_REQUIRED", "reason": "deployment_unverified"}
     return {"status": record["status"], "draft_id": draft_id,

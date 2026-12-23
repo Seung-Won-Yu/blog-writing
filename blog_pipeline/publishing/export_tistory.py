@@ -1260,7 +1260,7 @@ def write_post(
     except (TypeError, ValueError):
         generation_revision = 0
     allowed_generation_providers = (
-        {"codex-agent"}
+        {"codex-agent", "claude-api"}
         if policy_active(identity)
         else {"codex-agent", "github-models", "gemini"}
     )

@@ -132,7 +132,7 @@
 - `weekday`: `화` 또는 `목`
 - `publication_mode`: `manual_review`
 - `scheduled_at`: `YYYY-MM-DDT09:00:00+09:00` — Codex 제작 시작 기준이며 티스토리 예약 시각이 아님
-- `generation.provider`: `codex-agent`
+- `generation.provider`: `codex-agent` (클로드가 본문을 쓰면 claude_writer가 `claude-api`로 바꾼다)
 - `generation.model`: 실제 사용한 모델 ID (현재 예약은 `gpt-6.2-sol`)
 - `generation.revision`: 7 이상
 
