@@ -24,7 +24,7 @@ from ..collection.search_demand import evidence_host
 from ..trial import slot
 from . import claude_writer as writer
 from . import cloud_images as pictures
-from . import daily_guard, haru_print
+from . import daily_guard, haru_print, scenes
 from . import editorial_quality as rules
 from .draft_identity import (category_for_identity, publication_mode_for_identity,
                              regular_schedule_for_identity, resolve_draft_identity)
@@ -669,6 +669,7 @@ def finish(root, day):
     state = daily_guard.inspect_draft_state(day, root=root)
     if state["status"] != "COMPLETE":
         raise writer.WriterError(5, f"GUARD {state['status']} {' / '.join(state['reasons'])}")
+    scenes.add(root, source)
 
 
 def restart(root, day, scope):
