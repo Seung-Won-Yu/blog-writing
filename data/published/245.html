@@ -1,25 +1,17 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<div class="digest-author">
-<p class="digest-greeting" data-ke-size="size16">안녕하세요. 개발자가 쓰는 하루의 생활연구소예요.</p>
-</div>
-<p class="digest-lead" data-ke-size="size16">출장 숙박비가 지난달에 5만 원으로 올랐는데 사내 챗봇은 아직도 3만 원이라고 답해요. 바뀐 규정까지 올려 뒀는데 예전 숫자는 어디서 끌고 온 걸까요?</p>
-<p class="digest-bridge" data-ke-size="size16">가상의 출장 규정을 검색해 봤더니 새 문서가 열 건 중 네 번째였어요. 챗봇이 앞의 세 건만 읽는다면 딱 한 칸 차이로 새 규정을 놓칩니다. 이 순서를 바꾸면 답도 달라질까요?</p>
+<p class="digest-lead" data-ke-size="size16">RAG 챗봇이 엉뚱한 답을 하면 필요한 근거가 검색 후보에 들어왔는지부터 확인합니다. 근거 문서가 후보에 있는데 뒤로 밀렸다면 순서를 다시 매겨 해결할 수 있지만, 후보에 아예 없다면 순서를 아무리 바꿔도 나오지 않아요.</p>
+<p class="digest-bridge" data-ke-size="size16">출장 숙박비 한도가 지난달에 5만 원으로 올랐는데 사내 챗봇은 아직도 3만 원이라고 답합니다. 새 규정도 분명히 올려 뒀어요. 찾아보니 새 규정은 검색 결과 열 건 중 네 번째에 있었고, 챗봇은 앞의 세 건만 읽고 답을 썼습니다. 딱 한 칸 차이로 놓친 거예요. 이 가상의 출장 규정을 따라가며 어디를 고쳐야 하는지 찾아보겠습니다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/RAG-빠진-근거-대표.webp" alt="RAG 후보 밖의 근거 문서는 재순위화만으로 돌아오지 않는다" width="1200" height="630" /></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">새 규정이 검색 결과 4위라면</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">검색 결과가 구 규정, 교통비, 식비, 새 규정 순서였다고 해 볼게요. 이 중 모델이 실제로 읽은 건 앞의 세 문서뿐이에요. 이때 &ldquo;최신 자료만 참고해&rdquo;라는 지시를 한 줄 더 붙여도 새 금액을 알 수는 없어요.</p>
+<p class="digest-source" data-ke-size="size16">Qdrant·Elasticsearch·Sentence Transformers 공식 문서와 BEIR 논문 기준</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">검색 목록과 모델에 보낸 목록을 따로 봐요</h4>
-<p data-ke-size="size16">RAG는 질문과 관련된 자료를 찾아 그 내용을 바탕으로 답을 만들어요. 그래서 틀린 답 하나를 조사할 때도 자료를 찾은 시점과 모델에 건넨 시점을 나눠 볼 수 있어요. 문서 제목은 같아도 적용일과 조항이 다르면 구분할 표시가 필요합니다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>질문의 기준일과 답을 뒷받침하는 문단을 먼저 정해요.</li>
-<li>검색 후보에 그 문단이 있는지, 있다면 몇 번째인지 확인해요.</li>
-<li>모델에 실제로 보낸 내용에 금액과 적용일이 함께 남았는지 살펴봐요.</li>
-</ul>
-<p data-ke-size="size16">아래 예제는 파이썬만 있으면 됩니다. 문서 이름을 짧은 식별자로 줄였어요. 순위를 임의로 정한 예제라서 검색 엔진을 설치할 필요가 없어요.</p>
+<p data-ke-size="size16">RAG는 질문과 관련 있는 문서를 찾아서 모델에게 함께 건네주고, 모델은 그 문서를 읽고 답을 씁니다. 그러니 답이 틀렸을 때 의심할 순간도 둘이에요. 문서를 찾을 때와, 찾은 문서를 모델에게 건넬 때입니다.</p>
+<p data-ke-size="size16">우리 챗봇은 옛 규정, 교통비, 식비, 새 규정을 이 순서로 찾았고 앞의 셋만 건넸습니다. 이 상태에서 “최신 자료만 참고해”라는 지시를 덧붙여 봐야 소용이 없어요. 모델은 5만 원이 적힌 문서를 본 적이 없으니까요. 그래서 지시문을 고치기 전에 찾은 목록과 건넨 목록을 나란히 놓고 봐야 합니다.</p>
+<p data-ke-size="size16">아래 코드는 그 비교를 아주 작게 줄인 것입니다. 검색 엔진 없이 Python만 있으면 돌아가고, 문서 이름은 짧은 단어로 바꿨어요.</p>
 <pre class="digest-code-block language-python"><code>def locate(found, sent, key):
     if key not in found:
         return "검색 후보에 없음"
@@ -32,101 +24,68 @@ top = docs[:3]
 print(locate(top, top, "new"))
 print(locate(docs, top, "new"))
 print(locate(docs, docs, "new"))</code></pre>
-<p data-ke-size="size16">세 번 모두 찾고 싶은 건 new예요. 첫째는 검색 후보에 없고, 둘째는 4위로 찾았지만 전달하지 않았어요. 마지막은 모델까지 갔어요. 세 번째 경우에는 문서 번호뿐 아니라 실제로 보낸 조각을 펼쳐 봐야 해요. 제목만 남고 금액이 잘렸을 수도 있거든요.</p>
+<p data-ke-size="size16">세 줄이 차례로 ‘검색 후보에 없음’, ‘4위, 전달 누락’, ‘전달됨, 근거 문단 확인’이라고 나옵니다. 우리 챗봇은 두 번째예요. 세 번째가 나왔는데도 답이 틀렸다면 건넨 문단을 직접 펼쳐 봐야 합니다. 문서를 잘게 나누는 과정에서 제목만 남고 금액이 잘려 나갔을 수 있거든요.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/RAG-후보-선택-지도.webp" alt="RAG에서 후보를 찾는 일과 후보의 순서를 다시 정하는 일은 다르다" width="1200" height="630" />
-<figcaption>RAG에서 후보를 찾는 일과 후보의 순서를 다시 정하는 일은 다르다. 재순위화는 전달받지 못한 문서를 새로 찾지 않는다.</figcaption>
+<figcaption>후보를 찾는 일과 찾은 후보의 순서를 바꾸는 일은 서로 다른 단계예요.</figcaption>
 </figure>
-<p data-ke-size="size16">실제 서비스에서는 검색 로그에 원문을 전부 남기지 않아도 돼요. 접근이 허용된 범위에서 문서 버전과 문단 식별자, 검색 순위, 최종 전달 여부를 연결하면 같은 실패를 다시 찾아가기 쉬워요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">문서 번호로 찾을 때와 말로 풀어 물을 때</h4>
-<p data-ke-size="size16">새 규정의 문서 번호가 TR-17이라고 해 볼게요. &ldquo;TR-17 숙박비&rdquo;를 검색했는데 후보에 없다면 색인에 이 번호가 어떻게 들어갔는지 보세요. 검색기가 하이픈 앞뒤를 떼어 저장하면 원문과 검색어가 서로 다르게 처리될 수 있어요.</p>
-<p data-ke-size="size16">BM25는 질의에 들어 있는 단어가 문서에 얼마나 자주 나오는지, 다른 문서에도 흔한지, 문서 길이가 어떤지 등을 반영해 순위를 정해요. Elasticsearch에서 이 방식을 쓰더라도 문서 번호가 정확히 일치하는지 검사할 전용 필드를 따로 두는 편이 나은 경우가 있어요.</p>
-<p data-ke-size="size16">반대로 &ldquo;출장 가서 하룻밤 자면 회사가 얼마까지 내 줘?&rdquo;에는 문서 번호도 &lsquo;숙박비&rsquo;도 없어요. 이때는 문장 의미를 숫자 배열로 나타내는 임베딩 검색을 비교해 볼 만해요. 다만 지난해 규정도 주제가 똑같아서 새 규정 옆에 나란히 잡힐 수 있죠.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/재순위화-공식-근거.webp" alt="Sentence Transformers 공식 문서는 후보 검색 뒤 Cross-Encoder 재순위화가 후보 관련도를 다시 계산하는 구성을 설명한다" width="1200" height="630" />
-<figcaption>Sentence Transformers 공식 문서는 후보 검색 뒤 Cross-Encoder 재순위화가 후보 관련도를 다시 계산하는 구성을 설명한다. 공식 문서의 실제 화면이며 이 글의 실행 결과는 아니다.</figcaption>
-</figure>
-<p data-ke-size="size16">같은 질문이라도 지난달 출장비 정산이라면 당시 유효했던 규정이 필요합니다. 무조건 최신 문서부터 보여 주면 이번에는 과거 출장에 대한 답이 틀려요. 출장일을 모를 때는 기준일을 되묻는 선택지도 남겨 두세요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">후보에 아예 없었다면 찾는 방법을 봅니다</h4>
+<p data-ke-size="size16">새 규정의 문서 번호가 TR-17이라고 해 볼게요. “TR-17 숙박비”라고 물었는데 후보에 없다면, 번호가 검색용 목록에 어떤 모양으로 들어갔는지 확인할 차례입니다. 붙임표를 기준으로 ‘TR’과 ‘17’로 쪼개 저장했다면 찾는 말과 저장된 말이 달라져요.</p>
+<p data-ke-size="size16">이렇게 글자를 맞춰 찾는 방식의 대표가 BM25입니다. 찾는 단어가 문서에 자주 나오는지, 다른 문서에도 흔한 단어인지, 문서가 얼마나 긴지를 따져 순위를 매겨요. 문서 번호처럼 딱 맞아야 하는 값은 전용 칸을 따로 두고 찾는 편이 나을 때가 있습니다.</p>
+<p data-ke-size="size16">반대로 “출장 가서 하룻밤 자면 회사가 얼마까지 내 줘?”라는 질문에는 문서 번호도, ‘숙박비’라는 말도 없습니다. 글자로는 찾을 수가 없죠. 이럴 때는 문장의 뜻을 숫자로 바꿔 가까운 것을 찾는 임베딩 검색이 힘을 냅니다. 약점도 있어요. 지난해 규정과 올해 규정은 뜻이 거의 같아서 둘 다 나란히 잡힙니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">두 가지를 섞으면 얼마나 더 찾을까요</h4>
+<p data-ke-size="size16">글자로 찾는 방식과 뜻으로 찾는 방식이 서로 다른 질문을 맞힌다면 함께 쓰는 게 좋아 보입니다. 정말 그런지는 숫자를 적어 보면 알 수 있어요. 질문 열 개 중 글자 검색이 여섯 개, 뜻 검색이 일곱 개의 근거를 찾았고 둘 다 맞힌 것이 다섯 개라면, 합쳐서 찾을 수 있는 질문은 여덟 개입니다.</p>
+<p data-ke-size="size16">그런데 글자 검색이 맞힌 여섯 개를 뜻 검색도 모두 맞혔다면 합쳐도 일곱 개예요. 각각의 성적은 똑같이 여섯과 일곱인데 섞어서 더 찾는 질문은 하나도 없습니다. 그래서 두 검색의 점수보다 어떤 질문을 서로 다르게 맞혔는지를 먼저 봐야 합니다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">검색 두 개를 섞기 전에 따로 적어 볼 숫자</h4>
-<p data-ke-size="size16">가상의 질문 열 개에서 키워드 검색이 여섯 개, 임베딩 검색이 일곱 개의 질문에 필요한 문단을 찾았다고 해 볼게요. 두 방식이 모두 맞힌 질문이 다섯 개라면 합쳐서 찾을 수 있는 건 여덟 개예요. 여섯에 일곱을 더한 뒤 겹치는 다섯을 한 번 빼면 됩니다.</p>
-<p data-ke-size="size16">만약 키워드로 맞힌 여섯 개를 임베딩도 전부 맞혔다면 합쳐도 일곱 개예요. 첫 경우와 두 검색의 개별 성적은 같은데 결합으로 더 찾을 수 있는 질문 수는 다르죠. 이 계산은 합친 목록을 다시 자르기 전의 이야기예요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/RAG-후보-결합-공식-근거.webp" alt="Qdrant 공식 문서는 RAG의 여러 후보 검색 결과의 순위를 RRF로 결합하는 방식을 설명한다" width="1200" height="630" />
-<figcaption>Qdrant 공식 문서는 RAG의 여러 후보 검색 결과의 순위를 RRF로 결합하는 방식을 설명한다. 이 결합은 질문과 문서를 새로 읽는 Cross-Encoder 재순위화와 구분한다.</figcaption>
+<h4 class="digest-subheading" data-ke-size="size20">4위 문서를 3위 안으로 올리는 방법</h4>
+<p data-ke-size="size16">이제 우리 챗봇의 문제로 돌아가 보겠습니다. 새 규정은 후보 안에 있으니 순서만 바꾸면 돼요. 재순위화라고 부르는 방법인데, 질문과 문단을 한 쌍씩 모델에게 함께 읽히고 얼마나 맞는지 점수를 다시 매깁니다. 꼼꼼하게 읽는 만큼 후보가 많아지면 느려지기 때문에, 먼저 추려 놓은 후보에만 씁니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/재순위화-공식-근거.webp" alt="Sentence Transformers 공식 문서는 후보 검색 뒤 Cross-Encoder 재순위화가 후보 관련도를 다시 계산하는 구성을 설명한다" width="1200" height="630" />
+<figcaption>Sentence Transformers 문서의 설명이에요. 먼저 후보를 찾고, 그다음 질문과 후보를 함께 읽어 점수를 다시 매깁니다.</figcaption>
 </figure>
-<p data-ke-size="size16">Qdrant의 하이브리드 검색 예시에는 여러 목록의 순위를 이용하는 RRF가 나와요. 키워드 점수와 벡터 유사도를 그대로 더하기 어려울 때 각 목록에서 몇 등인지로 합치는 방식이에요. 어떤 규정이 출장일에 유효한지까지 판정해 주지는 않아요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">네 번째 문서를 세 번째 안으로 올리고 싶을 때</h4>
-<p data-ke-size="size16">후보 안에서 질문과 각 문단을 함께 읽고 점수를 다시 매기는 방법이 있어요. Sentence Transformers가 설명하는 Cross-Encoder를 이용한 재순위화가 그 예예요. 후보가 많아질수록 평가할 쌍이 늘어서 응답 시간도 같이 봐야 합니다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="숙박비 답변이 틀렸을 때 다음에 열어 볼 곳">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>숙박비 답변이 틀렸을 때 다음에 열어 볼 곳</caption>
+<p data-ke-size="size16">두 검색의 결과를 섞을 때 쓰는 RRF는 이것과 다릅니다. 글자 검색의 점수와 뜻 검색의 점수는 단위가 달라 그대로 더하기 어려우니, 각 목록에서 몇 등이었는지로 합치는 방법이에요. 두 방법 모두 어느 규정이 지금 유효한지는 모릅니다. 옛 규정과 새 규정이 둘 다 올라왔을 때 고르는 기준은 따로 알려 줘야 해요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-09-automation/RAG-후보-결합-공식-근거.webp" alt="Qdrant 공식 문서는 RAG의 여러 후보 검색 결과의 순위를 RRF로 결합하는 방식을 설명한다" width="1200" height="630" />
+<figcaption>Qdrant 문서에 나온 순위 합치기입니다. 질문과 문서를 다시 읽지 않고, 두 목록에서 몇 등이었는지만으로 섞어요.</figcaption>
+</figure>
+<p data-ke-size="size16">여기서 무조건 최신을 고르게 하면 또 다른 오답이 생깁니다. 한도가 오르기 전에 다녀온 출장을 이제 정산하는 사람에게는 그때 유효했던 3만 원이 맞을 수 있으니까요. 출장일을 모르겠다면 답하기 전에 언제 다녀왔는지 되묻게 하는 편이 낫습니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="3만 원이라는 답을 받았을 때 볼 곳">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>3만 원이라는 답을 받았을 때 볼 곳</caption>
 <thead>
 <tr>
-<th scope="col">관찰한 상황</th>
-<th scope="col">다음 확인</th>
+<th style="white-space: nowrap !important;" scope="col">보인 모습</th>
+<th style="white-space: nowrap !important;" scope="col">다음에 볼 것</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>새 규정이 검색되지 않음</td>
-<td>색인 갱신, 읽기 권한, 문서 분할과 필터를 확인해요.</td>
+<td>새 규정이 후보에 없음</td>
+<td>목록 갱신, 읽기 권한, 문서 나누기</td>
 </tr>
 <tr>
-<td>후보 4위에서 탈락</td>
-<td>같은 후보에 재순위화를 적용하고 상위 세 문단을 비교해요.</td>
+<td>후보 4위에서 밀림</td>
+<td>재순위화 뒤 앞의 세 문단</td>
 </tr>
 <tr>
-<td>전달했지만 금액이 없음</td>
-<td>표 머리글과 금액, 적용일이 같은 문단에 남았는지 봐요.</td>
+<td>건넸는데 금액이 없음</td>
+<td>표 머리글과 금액이 같이 남았는지</td>
 </tr>
 <tr>
-<td>두 규정을 다 읽고 오답</td>
-<td>출장일과 유효 기간을 명시해 충돌을 처리하는지 확인해요.</td>
+<td>둘 다 읽고 틀림</td>
+<td>출장일과 유효 기간을 비교하는지</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">제가 이 사례에서 재순위화를 먼저 시험할 지점은 새 규정을 이미 찾았는데도 뒤로 밀린 두 번째 경우예요. 검색 결과에서 빠진 문서를 후보 안에서만 순서를 바꾸는 도구가 가져올 수는 없으니까요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">개선됐다고 말하려면 무엇을 재야 할까요?</h4>
-<p data-ke-size="size16">정답 문단을 두 개로 정한 질문에서 앞의 세 결과에 그중 하나만 있다면 Recall@3은 1/2이에요. 반면 정답이 한 개라도 들어왔는지 보는 기준으로는 성공이에요. 적용일과 금액이 서로 다른 문서에 있다면 한 개만 찾은 걸 성공으로 세도 되는지 먼저 정하세요.</p>
-<p data-ke-size="size16">문단마다 유용한 정도가 다르고 좋은 근거가 위에 올수록 의미가 크다면 nDCG 같은 순위 지표도 살펴보세요. 이때도 기준이 될 문단과 관련도는 미리 정해야 합니다. 검색 지표가 좋아져도 실제 답의 금액과 근거가 맞는지는 따로 채점해요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>문서 번호를 그대로 쓴 질문과 일상어로 풀어 쓴 질문을 나눠요.</li>
-<li>같은 문서 버전과 동일한 후보 수에서 한 단계씩 바꿔요.</li>
-<li>답을 낼 자료가 없는 질문은 별도로 모아 근거 없이 금액을 말하는지 봐요.</li>
-<li>응답이 느린 질문과 새로 틀리기 시작한 질문도 기록해요.</li>
-</ul>
-<p data-ke-size="size16">예를 들어 &ldquo;출장 전날 숙소를 취소하면 얼마나 돌려받나요?&rdquo;에는 숙박비 상한만으로 답할 수 없어요. 이 질문에서 5만 원을 정확히 인용해도 취소 수수료의 근거가 없다면 오답으로 기록합니다.</p>
-<p data-ke-size="size16">같은 질문을 다음 달에도 써 보려면 정답표에 적용일을 적어 두세요. 규정이 바뀐 뒤에는 정답표도 함께 고쳐야 검색이 나빠진 건지 기준이 달라진 건지 알 수 있어요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">공개 벤치마크를 읽고 나서 할 일</h4>
-<p data-ke-size="size16">BEIR 논문과 공개 구현에서 참고할 점은 문서 모음, 질문, 관련 문서 정답표를 분리한 구조예요. 공개 순위를 그대로 우리 회사의 한국어 표 문서 성적으로 옮길 수는 없어요. 질문을 만든 사람이 익숙한 용어만 고르지 않았는지도 확인해 보세요.</p>
-<p data-ke-size="size16">이 글은 문서와 논문을 읽고 가상의 검색 목록으로 누락 위치를 구분한 예시예요. 실제 검색 모델을 설치하거나 한국어 검색 정확도와 속도를 측정하지 않았어요. 네 번째라는 수치도 설명을 위해 정했어요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">고쳤다고 말하려면 같은 질문을 다시</h4>
+<p data-ke-size="size16">순서를 바꾼 뒤 숙박비 질문이 맞았다고 끝은 아닙니다. 다른 질문이 새로 틀리기 시작했을 수도 있어요. 자주 들어오는 질문을 열 개쯤 모아 정답이 적힌 문단을 미리 정해 두고, 바꿀 때마다 같은 질문으로 다시 재 봅니다.</p>
+<p data-ke-size="size16">근거가 두 문단에 나뉘어 있는 질문은 기준을 먼저 정해야 해요. 적용일과 금액이 다른 문서에 있는데 앞의 세 건에 하나만 들어왔다면, 필요한 근거 중 얼마나 찾았는지 보는 Recall@3은 1/2입니다. ‘하나라도 찾았나’로 세면 성공이 되어 버리고요. 답을 하려면 둘 다 필요한 질문이라면 앞의 기준이 맞습니다.</p>
+<p data-ke-size="size16">답이 없는 질문도 하나 넣어 두면 좋습니다. “출장 전날 숙소를 취소하면 얼마나 돌려받나요?”에는 숙박비 한도만으로 답할 수 없어요. 그런데도 챗봇이 5만 원을 자신 있게 말한다면 찾는 일이 아니라 모른다고 말하는 일을 고쳐야 합니다. 정답표에는 적용일도 함께 적어 둡니다. 규정이 또 바뀌었을 때 검색이 나빠진 것인지 정답이 낡은 것인지 구분할 수 있으니까요.</p>
+<p data-ke-size="size16">이 글의 순위와 금액은 설명을 위해 정한 값이고, 검색 모델의 정확도나 속도를 재지는 않았습니다. 공개 시험인 <a href="https://arxiv.org/abs/2104.08663" target="_blank" rel="noopener">BEIR</a>의 순위도 우리 회사의 한국어 표 문서 성적을 대신해 주지는 못해요. 대신 문서, 질문, 정답을 따로 나눠 보관하는 구조는 그대로 빌려 올 만합니다.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">새 규정이 검색 결과에 있었다는 말과 챗봇이 그 규정을 읽었다는 말 사이에는 한 칸 차이가 있었어요. 다음에 3만 원이라는 답이 또 나오면 검색 결과와 실제로 전달한 문서를 나란히 열어 볼 거예요. 그래야 순서를 바꿀지, 답을 만드는 과정을 살펴볼지 정할 수 있습니다. 최근 틀린 질문 하나를 골라 필요한 문단이 검색 후보와 최종 전달 목록에 각각 있었는지 나란히 적어 보세요.</p>
-</section>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">개발&middot;AI 인사이트</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>RAG 검색이 틀리면 필요한 근거가 후보에 들어왔는지 먼저 확인해요.</li>
-<li>BM25와 임베딩 검색이 서로 다른 질문을 해결하는지 비교해요.</li>
-<li>재순위화 뒤에는 모델이 읽은 문단과 최종 답을 함께 대조하세요.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">용어 풀이</h3>
-<div>RAG질문과 관련된 자료를 찾아 답변 모델의 입력에 넣는 구성이다.</div>
-<div>BM25검색어와 문서에 등장하는 단어를 바탕으로 관련도를 계산하는 대표적인 키워드 검색 방식이다.</div>
-<div>임베딩문장을 숫자 배열로 표현해 가까운 표현을 찾는 데 쓰는 데이터다.</div>
-<div>재순위화이미 찾은 후보를 질문과 다시 비교해 순서를 조정하는 단계다.</div>
-</div>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
@@ -138,12 +97,17 @@ print(locate(docs, docs, "new"))</code></pre>
 <li><a href="https://simonwillison.net/2025/May/15/building-on-llms/" target="_blank" rel="noopener">Simon Willison: Building software on top of LLMs</a><span>독립 자료</span></li>
 </ul>
 </section>
+</div>
+</section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/234"><b>Ollama&middot;vLLM&middot;LiteLLM&middot;Langfuse 차이: AI 앱 역할별 선택 기준</b><span>같은 출장비 질문으로 모델 실행과 요청 기록을 맡는 도구를 구분해 봐요.</span></a></li>
-<li><a href="https://won0322.tistory.com/258"><b>PDF 문서 읽는 AI: Gemini&middot;Claude를 OCR 대신 쓸 때 확인할 것</b><span>원문이 PDF라면 표와 각주가 읽히는지부터 점검해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/234"><b>Ollama·vLLM·LiteLLM·Langfuse 차이: AI 앱 역할별 선택 기준</b><span>찾은 목록과 건넨 목록을 남기려면 기록을 맡을 도구가 필요해요. 도구마다 맡는 일을 나눠 봤습니다.</span></a></li>
+<li><a href="https://won0322.tistory.com/258"><b>PDF 문서 읽는 AI: Gemini·Claude를 OCR 대신 쓸 때 확인할 것</b><span>규정이 PDF라면 찾기 전에 표와 각주가 제대로 읽혔는지부터 봐야 합니다.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">새 규정이 검색 결과에 있었다는 말과 챗봇이 그 규정을 읽었다는 말 사이에는 한 칸이 있었습니다. 다음에 또 3만 원이라는 답이 나오면 지시문을 고치기 전에 두 목록을 나란히 열어 보면 돼요. 새 규정이 어느 쪽에서 사라졌는지 보이면 고칠 곳도 정해집니다.</p>
 </section>
 </article>
