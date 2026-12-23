@@ -230,6 +230,29 @@ class TistoryContentAuditTests(unittest.TestCase):
         self.assertIn("내부 휴리스틱", report["policy_note"])
         self.assertIn("Google AdSense의 글자 수·게시물 수 기준이 아니다", markdown)
 
+    def test_site_signals_show_problems_no_single_post_reveals(self):
+        def post(number, description, body, day="2026-07-30", category="실전 IT/개발 가이드"):
+            return parse_post_html(
+                f'<title>글 {number}</title><meta property="og:description" content="{description}">'
+                f'<meta property="article:published_time" content="{day}T09:00:00+09:00">'
+                f'<script>{{"categoryLabel":"{category}"}}</script>'
+                f'<div class="tt_article_useless_p_margin">{body}</div>',
+                post_id=number, url=f"https://won0322.tistory.com/{number}")
+
+        report = build_report([
+            post(1, "안녕하세요. 하루의 생활연구소예요. 표가 잘려요.", '<img src="a.png"><p>본문</p>'),
+            post(2, "표는 두 칸이면 잘리지 않아요.", '<img src="a.png" alt="두 칸 표"><a href="/1">앞 글</a>'),
+            post(3, "개발자가 쓰는 하루의 생활연구소예요.", '<a href="/1">앞 글</a>', "2026-08-01", "생활 정보"),
+        ])
+
+        site = report["site"]
+        self.assertEqual(site["greeting_descriptions"], [1, 3])
+        self.assertEqual(site["images_without_alt"], [1])
+        self.assertEqual(site["no_internal_links"], [1])
+        self.assertEqual(site["busiest_day"], {"date": "2026-07-30", "posts": 2})
+        self.assertIn("생활 정보", site["small_categories"])
+        self.assertIn("검색 설명이 인사말로 시작하는 글: 2개 (1, 3)", render_markdown(report))
+
     def test_counts_page_level_ad_units_separately_from_content_risk(self):
         html = article_html(
             title="광고 레이아웃 점검",

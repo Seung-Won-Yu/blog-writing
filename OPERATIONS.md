@@ -83,7 +83,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 
 모든 글은 같은 모바일 레이아웃·이미지 규격·광고 위치·출처 표기·발행 도우미를 공유하지만, 독자와 전개를 하나의 만능 템플릿으로 통일하지 않습니다. [요일별 독자 약속](agent/WEEKLY_READER_PROMISES.md)에 따라 월요일은 문제 해결, 수요일은 변화 대응, 금요일은 도구 활용·판단을 제공합니다. 기존 글 보완본은 실행 요일과 관계없이 원래 글의 독자 경로를 유지합니다. 토요일 프로젝트 규칙은 기존 발행본 검증 및 별도 요청용으로 남깁니다.
 
-[월~금 파이프라인 운영 계약](agent/WEEKLY_PIPELINE.md)은 월·수·금 06:30 후보 수집, 월~금 09:00 글 제작 시작, 10시 전후 사용자 수동 발행이라는 경계를 고정합니다. 월요일과 수요일은 같은 후보 원천을 보더라도 점수 가중치와 최소 통과선을 다르게 적용하고, 화·목·금은 각 역할에 맞는 별도 입력과 선정표를 사용합니다. 화·목의 직접 선정 점수와 하드 게이트는 원고의 `editorial.selection_evaluation`에 남아 품질 가드가 합계까지 다시 확인합니다. 과거 토요일 묶음의 비공개 정보 검사는 이력 검증용으로 유지합니다.
+[월~금 파이프라인 운영 계약](agent/WEEKLY_PIPELINE.md)은 지금 켜져 있는 화·목 자동 제작과 사용자 수동 발행의 경계를 맨 앞에 적고, 수동 후보 수집과 09:00 Codex 제작 절차를 그 아래에 보관합니다. 월요일과 수요일은 같은 후보 원천을 보더라도 점수 가중치와 최소 통과선을 다르게 적용하고, 화·목·금은 각 역할에 맞는 별도 입력과 선정표를 사용합니다. 화·목의 직접 선정 점수와 하드 게이트는 원고의 `editorial.selection_evaluation`에 남아 품질 가드가 합계까지 다시 확인합니다. 과거 토요일 묶음의 비공개 정보 검사는 이력 검증용으로 유지합니다.
 
 [요일별 이미지 약속](agent/WEEKLY_VISUAL_PROMISES.md)은 크기·진위·대체 텍스트 같은 공통 품질은 유지하면서 이미지가 하는 일을 분리합니다. 월요일은 진단과 복구, 화요일은 고정 남성 캐릭터 `하루`가 이끄는 4컷 IT 원리툰, 수요일은 변경 전후와 행동, 목요일은 오해와 근거, 금요일은 공식 근거와 도구 선택을 시각화합니다. 기사 고유 주제어와 이미지가 가르칠 한 문장을 브리프·캡션·대체 텍스트·제작 프롬프트까지 연결해 역할 태그만 붙인 엉뚱한 이미지는 차단합니다. 하루의 외형만 브랜드 자산으로 잠그고 다른 요일의 색상·그림체와 각 장면의 구도는 최근 글과 겹치지 않게 순환합니다.
 
@@ -114,7 +114,15 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
 ## 운영 흐름
 
 ```text
-월·수 06:30 KST · GitHub Actions
+화·목 00:17 KST · GitHub Actions(write-drafts.yml)
+  → 반응이 확인된 글의 후속 질문에서 글감 선정(config/proven_topics.json)
+  → Claude가 검색·공식 문서 조사와 집필, 자동 검사에 걸리면 다시 쓰기
+  → OpenAI가 표지와 원리 그림 제작
+  → 품질 검사 통과 시 main 저장, Pages 발행 도우미 배포
+  → 끝나지 않으면 04:47에 이어서 진행
+  → 사용자가 검토한 뒤 티스토리에 직접 게시
+
+월·수 후보 수집 · GitHub Actions(2026-12-24부터 수동 실행)
   → RSS·Atom·HTML 수집
   → URL·제목 정규화
   → 최근 사용 기사와 중복 확인
@@ -124,8 +132,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
   → 오늘의 추천 후보 5건과 추가 후보 저장
   → 저장소 후보함과 상태 기록 갱신(Pages는 완성 원고 변경 때만 배포)
 
-  ※ GitHub 예약 실행 지연을 고려해 09:00 편집보다 150분 먼저 예약합니다.
-     당일 후보함이 없거나 오래됐으면 편집 작업이 로컬 수집을 한 번 실행합니다.
+  ※ 당일 후보함이 없거나 오래됐으면 편집 작업이 로컬 수집을 한 번 실행합니다.
      `inbox_guard`는 마지막 정상 후보함과 이번 실패 상태를 구분해 오래된 후보 사용을 막습니다.
 
 월·수 09:00 KST · Codex 예약 작업
@@ -143,7 +150,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.preview_server --draft-i
   → 당일 ID로 원고·이미지·번들·실화면 검수
   → Pages 도우미에 인계
 
-금요일 06:30 KST · GitHub Actions
+금요일 후보 수집 · GitHub Actions(2026-12-24부터 수동 실행)
   → GitHub Trending·공식 문서·공개 저장소·연구 후보 수집
   → 최근 180일 금요일 주제 제외
   → 검색 지속성·개발자 관련성·출처 신뢰도·새 분석·궁금증 점수 계산
@@ -268,13 +275,14 @@ python3 -m unittest \
 ## 프로젝트 구조
 
 ```text
-.github/workflows/collect-news.yml   월·수 실전 IT 후보 수집
-.github/workflows/collect-automation.yml 금요일 개발·자동화 후보 수집
+.github/workflows/write-drafts.yml   화·목 글과 그림 자동 제작
+.github/workflows/collect-news.yml   월·수 실전 IT 후보 수집(수동)
+.github/workflows/collect-automation.yml 금요일 개발·자동화 후보 수집(수동)
 agent/DAILY_EDITOR.md                월·수 09:00 실전 IT 아티클 편집·발행 준비 계약
 agent/CURIOSITY_EDITOR.md            화·목 09:00 궁금한 IT 원리 편집·발행 준비 계약
 agent/SATURDAY_AUTOMATION.md         금요일 09:00 실전 개발·자동화 계약(파일명은 기존 작업 호환용)
 agent/PROJECT_SERIES.md              종료된 토요일 주식 앱 제작기 편집 계약 기록
-agent/WEEKLY_PIPELINE.md             06:30 수집·09:00 제작·요일별 선정·수동 발행 경계
+agent/WEEKLY_PIPELINE.md             화·목 자동 제작·요일별 선정·수동 발행 경계
 agent/WEEKLY_READER_PROMISES.md      공통 디자인과 월~금 독자·전개 계약(토요일은 기록)
 agent/WEEKLY_VISUAL_PROMISES.md      공통 이미지 품질과 월~금 시각 역할 계약(토요일은 기록)
 agent/READER_QUALITY_LOOP.md         활성 월~금 글의 8.5 미달 자동 재편집 계약

@@ -395,6 +395,12 @@ class SaturdayAutomationExportTests(unittest.TestCase):
         self.assertNotIn("digest-kicker", rendered)
         self.assertNotIn('class="digest-source"', rendered)
         self.assertLess(rendered.index("digest-greeting"), rendered.index("digest-lead"))
+        # Search descriptions start with the answer from 2026-12-24.
+        with patch("blog_pipeline.publishing.export_tistory.ANSWER_FIRST_FROM", source["draft_id"][:10]):
+            newer = render_post(source["draft_id"], source)
+        self.assertLess(newer.index("digest-lead"), newer.index("digest-greeting"))
+        self.assertLess(newer.index("digest-greeting"), newer.index("digest-bridge"))
+        self.assertEqual(sorted(newer.split()), sorted(rendered.split()))
         self.assertLess(rendered.index("digest-closing-copy"), rendered.index("digest-references"))
         for ref in source["news"][0]["references"]:
             self.assertIn(ref["url"], rendered)

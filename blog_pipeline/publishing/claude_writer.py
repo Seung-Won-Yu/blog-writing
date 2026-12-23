@@ -419,7 +419,7 @@ def problems(draft, source, proof, answer, strict=False):
 
 def readable(answer):
     """A plain copy for the person who reviews the article."""
-    s = f"# {answer['headline']}\n\n{answer['greeting']}\n\n{answer['opening']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
+    s = f"# {answer['headline']}\n\n{answer['opening']}\n\n{answer['greeting']}\n\n{answer['bridge']}\n\n## {answer['story_heading']}\n\n{answer['blurb']}\n"
     for b in answer["content"]:
         if b["t"] == "h":
             s += f"\n## {b['text']}\n"

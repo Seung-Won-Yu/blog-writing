@@ -471,7 +471,7 @@ def render(posts):
   <div class="wrap">
     <header class="masthead">
       <h1>티스토리 보강글 발행 도우미</h1>
-      <p class="lead">기존 글은 문단 교정에서 확인하세요. Java 실습 글을 다시 조립할 때만 아래 네 단계를 위에서부터 차례대로 진행하세요.</p>
+      <p class="lead">기존 글은 문단 교정에서 확인하세요. 아래 Java 실습 글 네 편은 12월 23일에 새 글로 합치고 지웠습니다. 기록으로만 남기며 다시 발행하지 않습니다.</p>
     </header>
     __REVISION_FORM__
     <div class="steps" aria-label="사용 순서">

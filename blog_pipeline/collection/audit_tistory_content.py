@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import json
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from html import unescape
 from html.parser import HTMLParser
@@ -53,6 +54,11 @@ DAILY_AUXILIARY_HEADINGS = {
 SPACE_PATTERN = re.compile(r"\s+")
 TITLE_PATTERN = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 CATEGORY_PATTERN = re.compile(r'categoryLabel":"([^"]*)"')
+DESCRIPTION_PATTERN = re.compile(r'<meta property="og:description" content="([^"]*)"')
+PUBLISHED_PATTERN = re.compile(r'article:published_time" content="(\d{4}-\d{2}-\d{2})')
+# Search results quote the first sentence, so a greeting there hides the answer.
+GREETING_PATTERN = re.compile(r"\s*(?:안녕|반갑습니다|(?:개발자가 쓰는 )?하루의 생활연구소)")
+SMALL_CATEGORY_POSTS = 2
 
 # Internal review thresholds only. Never present these as AdSense requirements.
 THIN_TEXT_REVIEW_CHARS = 1500
@@ -101,6 +107,7 @@ class _ArticleParser(HTMLParser):
         self.news_labels = set()
         self.current_paragraph_parts = None
         self.images = 0
+        self.images_without_alt = 0
         self.tables = 0
         self.external_links = 0
         self.internal_post_ids = []
@@ -141,6 +148,7 @@ class _ArticleParser(HTMLParser):
             self.current_heading_parts = []
         elif tag == "img":
             self.images += 1
+            self.images_without_alt += not str(attributes.get("alt") or "").strip()
         elif tag == "table":
             self.tables += 1
         elif tag in {"pre", "code"}:
@@ -203,6 +211,8 @@ def parse_post_html(html_text, *, post_id, url, blog_url=BLOG_URL):
     parser.feed(str(html_text or ""))
     title_match = TITLE_PATTERN.search(str(html_text or ""))
     category_match = CATEGORY_PATTERN.search(str(html_text or ""))
+    description_match = DESCRIPTION_PATTERN.search(str(html_text or ""))
+    published_match = PUBLISHED_PATTERN.search(str(html_text or ""))
     title = unescape(title_match.group(1)).strip() if title_match else ""
     category = unescape(category_match.group(1)).strip() if category_match else ""
     text = _clean_text(parser.text_parts)
@@ -223,10 +233,15 @@ def parse_post_html(html_text, *, post_id, url, blog_url=BLOG_URL):
         "url": str(url),
         "title": title,
         "category": category,
+        "published_on": published_match.group(1) if published_match else "",
+        "greeting_description": bool(
+            description_match and GREETING_PATTERN.match(unescape(description_match.group(1)))
+        ),
         "chars": len(text),
         "paragraphs": parser.paragraphs,
         "headings": parser.headings,
         "images": parser.images,
+        "images_without_alt": parser.images_without_alt,
         "tables": parser.tables,
         "code_chars": len(code),
         "external_links": parser.external_links,
@@ -322,6 +337,22 @@ def audit_posts(posts):
     return sorted(audited, key=lambda item: (-item["risk_score"], item["id"]))
 
 
+def site_signals(posts):
+    """Summarize what a visitor or reviewer sees across the whole blog, not in one post."""
+    ids = lambda test: sorted(item["id"] for item in posts if test(item))
+    categories = Counter(item.get("category") or "(분류 없음)" for item in posts)
+    days = Counter(item["published_on"] for item in posts if item.get("published_on"))
+    busiest = max(days.items(), key=lambda row: (row[1], row[0]), default=("", 0))
+    return {
+        "categories": dict(categories.most_common()),
+        "small_categories": sorted(name for name, count in categories.items() if count <= SMALL_CATEGORY_POSTS),
+        "busiest_day": {"date": busiest[0], "posts": busiest[1]},
+        "greeting_descriptions": ids(lambda item: item.get("greeting_description")),
+        "images_without_alt": ids(lambda item: item.get("images_without_alt")),
+        "no_internal_links": ids(lambda item: item.get("article_found") and not item.get("internal_post_ids")),
+    }
+
+
 def build_report(posts, *, generated_at=None, errors=None):
     current = generated_at or dt.datetime.now(ZoneInfo("Asia/Seoul"))
     audited = audit_posts(posts)
@@ -337,6 +368,7 @@ def build_report(posts, *, generated_at=None, errors=None):
             "Google AdSense의 글자 수·게시물 수 기준이 아니다."
         ),
         "counts": counts,
+        "site": site_signals(audited),
         "layout": {
             "maximum_ad_units_on_page": max(
                 (int(item.get("page_ad_units") or 0) for item in audited),
@@ -358,6 +390,22 @@ def build_report(posts, *, generated_at=None, errors=None):
     }
 
 
+def render_site(site):
+    listed = lambda ids: f"{len(ids)}개" + (f" ({', '.join(map(str, ids))})" if ids else "")
+    busiest = site["busiest_day"]
+    return [
+        "## 블로그 전체",
+        "",
+        "- 분류별 글: " + " · ".join(f"{name} {count}" for name, count in site["categories"].items()),
+        f"- 글이 {SMALL_CATEGORY_POSTS}개 이하인 분류: " + (", ".join(site["small_categories"]) or "없음"),
+        f"- 하루에 가장 많이 발행한 날: {busiest['date'] or '확인 못 함'} · {busiest['posts']}개",
+        "- 검색 설명이 인사말로 시작하는 글: " + listed(site["greeting_descriptions"]),
+        "- 그림 설명(alt)이 빠진 글: " + listed(site["images_without_alt"]),
+        "- 다른 글로 가는 링크가 없는 글: " + listed(site["no_internal_links"]),
+        "",
+    ]
+
+
 def render_markdown(report):
     lines = [
         "# Tistory 공개 콘텐츠 품질 감사",
@@ -377,6 +425,7 @@ def render_markdown(report):
         ).format(**report["layout"]),
         f"- 주의: {report['policy_note']}",
         "",
+        *render_site(report["site"]),
         "## 고위험·검토 글",
         "",
         "| ID | 위험 | 제목 | 신호 |",

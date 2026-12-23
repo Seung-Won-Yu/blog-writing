@@ -29,7 +29,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.selection_worklist --tod
    신규 SELECTED의 `writing_brief`에서 비교 질문과 독자가 가져갈 결과물을 확인한다. LAB_MONTH에 따라 이미지 생성 전과 HTML 내보내기 후 본문을 대조한다.
    신규 원고의 `editorial.market_group`에 SELECTED의 `target.market.group`을 그대로 기록한다.
    편집용 `category`와 `content_label`은 유지하며 도우미와 인계에는 `tistory_category`를 사용한다.
-   생활비 절약 → 생활비 절약, 생활 행정·서비스 → 생활 정보, 디지털 생활 → 디지털 생활,
+   생활비 절약 → 똑똑한 소비, 생활 행정·서비스 → 디지털 생활, 디지털 생활 → 디지털 생활,
    구매·소비 판단 → 똑똑한 소비, AI·업무 효율 → 업무 효율, 심화 IT → 실전 IT/AI·개발 도구로 연결한다.
    기존 글 개선은 기존 공개 분류와 주소를 보존한다. 개발자 전용·자격증 글은 IT 자료실 하위 분류에 둔다.
 

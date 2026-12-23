@@ -95,7 +95,7 @@ class IntegrationPageTests(unittest.TestCase):
         )
 
         self.assertIn("티스토리 보강글 발행 도우미", page)
-        self.assertIn("위에서부터 차례대로", page)
+        self.assertIn("다시 발행하지 않습니다", page)
         self.assertIn('href="./"', page)
         self.assertIn('id="imageLocation"', page)
         self.assertIn('id="imagePosition"', page)

@@ -173,8 +173,8 @@ class WorkflowConfigTests(unittest.TestCase):
         workflow = COLLECT_WORKFLOW.read_text(encoding="utf-8")
 
         self.assertIn("name: Collect Monday Wednesday news candidates", workflow)
-        self.assertIn("cron: '30 21 * * 0,2'", workflow)
-        self.assertIn("150-minute buffer", workflow)
+        self.assertNotIn("cron:", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("contents: write", workflow)
         self.assertIn(
             "python3 -m blog_pipeline.collection.collect_news", workflow
@@ -200,8 +200,8 @@ class WorkflowConfigTests(unittest.TestCase):
         workflow = AUTOMATION_COLLECT_WORKFLOW.read_text(encoding="utf-8")
 
         self.assertIn("name: Collect Friday developer insight candidates", workflow)
-        self.assertIn("cron: '30 21 * * 4'", workflow)
-        self.assertIn("150-minute buffer", workflow)
+        self.assertNotIn("cron:", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("contents: write", workflow)
         self.assertIn(
             "python3 -m blog_pipeline.collection.collect_automation",
@@ -253,8 +253,10 @@ class WorkflowConfigTests(unittest.TestCase):
                     "WEEKLY_PIPELINE.md",
                     contract_path.read_text(encoding="utf-8"),
                 )
-        self.assertIn("06:30 KST", pipeline)
-        self.assertIn("150분", pipeline)
+        self.assertIn("## 2026-12-24부터 실제로 도는 순서", pipeline)
+        self.assertIn("| 화·목 00:17 | GitHub Actions `write-drafts.yml`", pipeline)
+        self.assertIn("필요할 때 수동으로 실행한다", pipeline)
+        self.assertNotIn("06:30 KST", pipeline)
         self.assertIn("09:00 KST", pipeline)
         self.assertIn("10:00 KST 전후", pipeline)
         self.assertIn("자동 발행하지 않는다", pipeline)

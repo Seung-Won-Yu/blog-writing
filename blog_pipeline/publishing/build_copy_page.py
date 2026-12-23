@@ -451,7 +451,7 @@ def render(drafts, skin_contract=None):
     skin_status = render_skin_contract_status(skin_contract)
     guide_open = "" if (skin_contract or {}).get("status") == "COMPLETE" else "open"
     copy_icon = '<svg class="icon" aria-hidden="true"><use href="#copy"/></svg>'
-    category_options = "".join(f"<option>{esc(label)}</option>" for label in CATEGORIES.values())
+    category_options = "".join(f"<option>{esc(label)}</option>" for label in dict.fromkeys(CATEGORIES.values()))
     return f"""<!doctype html>
 <html lang="ko">
 <head>

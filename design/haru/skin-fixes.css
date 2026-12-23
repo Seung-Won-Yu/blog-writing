@@ -17,3 +17,12 @@
 #article-view pre.digest-code-block :is(.hljs-string,.hljs-number,.hljs-literal,.hljs-symbol,.hljs-regexp) {color:#f2c66d}
 #article-view pre.digest-code-block :is(.hljs-built_in,.hljs-attr,.hljs-attribute,.hljs-title,.hljs-variable,.hljs-type) {color:#8fd6b4}
 #article-view pre.digest-code-block :is(.hljs-comment,.hljs-quote,.hljs-meta) {color:#a9bdb3}
+
+/* 3. 첫 소제목 아래 정보 줄이 휴대폰에서 말줄임표로 잘리지 않게 한다. */
+#article-view .digest-lead-story .digest-source {white-space:normal !important; overflow:visible !important; word-break:keep-all}
+
+/* 4. 휴대폰 메뉴 여섯 칸을 세 칸씩 두 줄로 맞춘다. skin-menu.json의 메뉴 정리와 함께 쓴다. */
+@media (max-width:767px) {
+  #haru nav, #header #gnb ul {display:grid !important; grid-template-columns:repeat(3,1fr) !important; justify-items:center; gap:0 !important}
+  #haru nav > *, #header #gnb ul li {grid-column:auto !important; width:auto !important; margin:0 !important}
+}

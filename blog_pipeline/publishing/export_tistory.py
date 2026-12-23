@@ -59,6 +59,9 @@ REFERENCE_KIND_LABELS = {
     "research": "연구",
 }
 MIN_PUBLISH_REVISION = 7
+# Earlier posts are already public with the greeting first and an undated label; exporting them
+# again must not change that.
+ANSWER_FIRST_FROM = "2026-12-24"
 TISTORY_ADFIT_MARKER = (
     '<figure class="ad-wp" contenteditable="false" data-ke-type="revenue" '
     'data-ad-vendor="adfit" data-ad-id-pc="713977" '
@@ -1020,6 +1023,10 @@ def render_post(draft_id, day):
                 bridge = f'\n    <p class="digest-bridge">{esc(plain(editorial["bridge"]))}</p>'
             section_heading = scene
             lead_options.update(show_item_title=False)
+            if analysis_label and str(draft_id)[:10] >= ANSWER_FIRST_FROM:
+                # The skin already dates the post; the line only has to say what was checked.
+                analysis_label = "확인한 자료"
+                lead_story = dict(lead_story, published_at="")
         section_heading_html = (
             f'  <h2 class="digest-news-heading">{esc(section_heading)}</h2>\n'
             if section_heading
@@ -1050,9 +1057,13 @@ def render_post(draft_id, day):
                 else lead_html
             )
         closing_html = "" if scene or content_type == "project_log" else build_closing_section(editorial)
+        # Search results quote the first sentence, so the answer now comes before the greeting.
+        after_lead = ""
+        if greeting and str(draft_id)[:10] >= ANSWER_FIRST_FROM:
+            greeting, after_lead = "", "\n" + greeting.rstrip("\n")
         rendered = f"""<article class="daily-digest-post" data-digest-version="3">
   <section class="digest-hero" aria-label="글 소개">
-{kicker_html}{greeting}    <p class="digest-lead">{inline_markup(lead)}</p>{bridge}
+{kicker_html}{greeting}    <p class="digest-lead">{inline_markup(lead)}</p>{after_lead}{bridge}
   </section>
 
   {build_editorial_image(images.get("cover"), "cover")}

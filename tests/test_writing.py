@@ -19,7 +19,8 @@ class ReaderDecisionTests(unittest.TestCase):
         bridge = '<p class="digest-bridge">' + intro["bridge"] + '</p>'
         html = greeting + self.html.replace("</p>", "</p>" + bridge, 1)
         check_copy(html, self.proof, intro=intro)
-        for bad in (html.replace(greeting, ""), html.replace(bridge, ""),
+        check_copy(self.html.replace("</p>", "</p>" + greeting + bridge, 1), self.proof, intro=intro)
+        for bad in (self.html.replace("</p>", "</p>" + bridge + greeting, 1), html.replace(greeting, ""), html.replace(bridge, ""),
                     html.replace(greeting, greeting.replace("<p ", "<p hidden ")),
                     html.replace(bridge, "").replace(greeting, greeting + bridge), greeting + html):
             with self.assertRaisesRegex(ValueError, "인사"):

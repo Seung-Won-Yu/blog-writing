@@ -5,7 +5,7 @@
     "월말에 새 유심을 꽂으면 데이터가 얼마나 들어올까?"
   ],
   "category": "개발 가이드",
-  "tistory_category": "생활비 절약",
+  "tistory_category": "똑똑한 소비",
   "draft_id": "2026-12-21",
   "publish_date": "2026-12-21",
   "content_type": "daily_news",
@@ -30,7 +30,7 @@
     "본문 이미지가 정상 표시되는지 확인하기",
     "원문 링크와 핵심 사실을 직접 대조해 확인하기",
     "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기",
-    "태그 입력 후 카테고리 지정하기 — 생활비 절약",
+    "태그 입력 후 카테고리 지정하기 — 똑똑한 소비",
     "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기",
     "추천 제목: 알뜰폰 번호이동 전후, 400MB 추가요금 차이"
   ],
@@ -49,8 +49,8 @@
   "after_ad_html": "docs/tistory/2026-12-21-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-21-adfit.html",
   "source_sha256": "72c382b023e0b0beeabd95816cdf1fbc10dd34e633ef6e19af82bae245ee73d2",
-  "html_sha256": "8721907c54c211f9a54c90c8cc55e04a99136ea542419fafa8572745471eb28e",
-  "adfit_sha256": "31e19382ca584320b4733fe7baf32f2556a5bc5dc1cb021fa36c69504eddbfd1",
+  "html_sha256": "7efb1e26b02f007f7d4afe952c82b7d3bef6788cf292aeff0552a822b14ec4ff",
+  "adfit_sha256": "0896c42b1ce38280547563d8ce1952bcc6b3ccd59c0b605bc13233ba40a0ac1a",
   "image_assets": [
     {
       "kind": "cover",

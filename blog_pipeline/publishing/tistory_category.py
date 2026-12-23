@@ -4,9 +4,10 @@ from pathlib import Path
 
 from ..collection.search_demand import LIFE_START
 
+# On 2026-12-23 two shelves held one post each. Their topics moved to the shelves readers already use.
 CATEGORIES = {
-    "생활비 절약": "생활비 절약",
-    "생활 행정·서비스": "생활 정보",
+    "생활비 절약": "똑똑한 소비",
+    "생활 행정·서비스": "디지털 생활",
     "디지털 생활": "디지털 생활",
     "구매·소비 판단": "똑똑한 소비",
     "AI·업무 효율": "업무 효율",

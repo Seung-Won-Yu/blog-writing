@@ -11,7 +11,7 @@ class DeskTests(unittest.TestCase):
     def test_active_options_are_the_public_categories_only(self):
         page = render([])
         menu = page.split('<optgroup label="새 글 카테고리">')[1].split("</optgroup>")[0]
-        self.assertEqual(menu, "".join(f"<option>{name}</option>" for name in CATEGORIES.values()))
+        self.assertEqual(menu, "".join(f"<option>{name}</option>" for name in dict.fromkeys(CATEGORIES.values())))
         self.assertIn("기존 IT·자격증 보관 글", page)
 
     def test_paths_keep_public_url_but_never_trust_supplied_preview_src(self):
