@@ -1,0 +1,700 @@
+{
+  "schema_version": 3,
+  "format": "lead-story-v1",
+  "draft_id": "2026-12-23",
+  "publish_date": "2026-12-23",
+  "date_label": "2026. 12. 23",
+  "weekday": "수",
+  "content_type": "daily_news",
+  "content_label": "IT 트렌드 해설",
+  "category": "IT 트렌드 해설",
+  "publication_mode": "manual_review",
+  "scheduled_at": "2026-12-23T09:00:00+09:00",
+  "primary_query": "PDF 상대 경로 링크",
+  "tags": [
+    "PDF 상대 경로",
+    "PDF 링크",
+    "LibreOffice Writer",
+    "별첨 PDF",
+    "PDF 내보내기",
+    "폴더 공유"
+  ],
+  "visual": {
+    "subject": "PDF 상대 경로 링크와 별첨 PDF",
+    "subject_terms": [
+      "PDF 상대 경로 링크",
+      "별첨 PDF",
+      "Writer"
+    ],
+    "hook": "PDF 상대 경로 링크가 있으면 별첨도 함께 옮길 수 있을까?",
+    "motif": "안내 PDF와 별첨 PDF를 실로 연결한 서류 폴더",
+    "weekday_profile": "change_impact",
+    "cover": {
+      "label": "PDF 상대 경로 링크가 담긴 서류 폴더",
+      "scene_label": [
+        "안내 PDF",
+        "별첨 PDF",
+        "서류 폴더"
+      ],
+      "steps": "안내 PDF와 별첨 PDF가 같은 서류 폴더 안에서 연결돼 있다.",
+      "curiosity_hook": "PDF 상대 경로 링크가 담긴 서류 폴더",
+      "content_role": "hook",
+      "logic_type": "comparison",
+      "origin": "imagegen",
+      "evidence_type": "diagram",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Use supplied reference solely as a print texture and style reference. Make ONE standalone full-bleed horizontal 1.91:1 illustration, no grid, collage, labels, lettering, border, or watermark. Center action within central 55% width and 70% height so it survives thumbnail cropping. No letters, digits or captions, only clear physical objects, no multi panel. Topic: PDF 상대 경로 링크. A single wide editorial print of one open tactile manila folder containing two unmarked paper documents, one in front and one tucked into a visible inner pocket. Connect the two sheets with ONE short, thick curved navy thread and two visible eyelet holes, a physical image of a document link traveling with its appendix. Overhead macro crop, a large central orange-yellow folder silhouette within the central area, asymmetrical tab and ivory sheets, graphite-blue desk, dark pine contact shadows, directional light from upper left, visibly toothy print grain across folder and background. Four spot inks at most, one saturated sunflower yellow accent. No human, no lettering, no marks resembling text, no app interface.",
+      "cover_kind": "editorial_scene",
+      "art_direction": "linked_sheets_in_folder",
+      "composition_type": "overhead_manila_folder_eyelets",
+      "palette_family": "graphite_blue_pine_ivory_sunflower",
+      "render_family": "tactile_paper",
+      "editorial_treatment": "tactile_realism",
+      "focal_subject": "짧은 실로 연결된 두 장의 PDF를 함께 담은 서류 폴더",
+      "texture_cue": "가장자리의 종이 섬유와 색연필로 채운 서류 폴더",
+      "authenticity_cue": "종이의 작은 구멍을 통과해 묶인 짧은 남색 실",
+      "weekday_profile": "change_impact",
+      "weekday_role": "changed_condition_scene",
+      "visual_claim": "안내 PDF와 별첨 PDF는 폴더째 옮길 수 있어요.",
+      "korean_labels": [],
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "assets": [
+      {
+        "label": "PDF 상대 경로 링크의 두 출발점",
+        "scene_label": [
+          "전체 주소",
+          "상대 주소"
+        ],
+        "steps": "전체 주소는 이전 폴더, 상대 주소는 안내 PDF 옆의 폴더를 출발점으로 삼는다.",
+        "curiosity_hook": "PDF 상대 경로 링크의 두 출발점",
+        "content_role": "explanation",
+        "logic_type": "before_after",
+        "origin": "imagegen",
+        "evidence_type": "diagram",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. PDF 상대 경로 링크. A readable Korean explanatory print diagram, landscape 3:2. Two generous equal-width side-by-side paper file vignettes with large exact headings ‘전체 주소’ and ‘상대 주소’ in bold navy hangul. Left, a loose navy document sheet at right edge of its panel has a long curved arrow reaching away back toward a far-away closed ochre folder. Right, a similar document and its small appendix sheet both nest in the same single open mint file folder with a short curved arrow pointing from the document to its adjacent small sheet. Exactly one arrow in each panel. Large simple elements, ivory stock and broad negative space. No extra text, digits, letters, badges or window interfaces. Exact two headings only.",
+        "teaching_role": "before_after_change",
+        "teaching_claim": "같은 별첨 PDF도 내보내기 설정에 따라 주소의 출발점이 달라져요.",
+        "korean_labels": [
+          "전체 주소",
+          "상대 주소"
+        ],
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "별첨 PDF가 빠진 수신 폴더 확인",
+        "scene_label": [
+          "폴더째 복사",
+          "PDF만 복사"
+        ],
+        "steps": "폴더째 복사하면 기존 폴더 관계가 남고 PDF만 복사하면 별첨이 없을 수 있다.",
+        "curiosity_hook": "별첨 PDF가 빠진 수신 폴더 확인",
+        "content_role": "explanation",
+        "logic_type": "conditional",
+        "origin": "imagegen",
+        "evidence_type": "diagram",
+        "generation_model": "gpt-image-2",
+        "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. 별첨 PDF. Make a simple Korean editorial teaching diagram in a 3:2 landscape composition, ivory background. Two side-by-side examples, wide gap. On left, an open navy case containing one large ivory document and a small ochre paper appendix peeking out of its pocket. On right one ivory document by itself and empty background. Use a tasteful print green and a warm accent. Above left put exactly ‘폴더째 복사’. Above right put exactly ‘PDF만 복사’. Big high contrast bold labels, only these two, no extra text, no arrows or punctuation, no realistic product UI.",
+        "teaching_role": "action_check",
+        "teaching_claim": "별첨 PDF를 함께 넣고 폴더 구조를 유지해야 상대 주소가 가리킨 파일이 남아요.",
+        "korean_labels": [
+          "폴더째 복사",
+          "PDF만 복사"
+        ],
+        "condition": "별첨 PDF를 빼고 안내 PDF만 옮긴 경우",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      },
+      {
+        "label": "PDF 상대 경로 링크의 실제 주소 출력",
+        "scene_label": [
+          "파일 링크",
+          "웹 링크"
+        ],
+        "steps": "같은 PDF 링크 원본을 두 설정으로 내보낸 뒤 pdfinfo로 읽은 주소를 대조한다.",
+        "curiosity_hook": "PDF 상대 경로 링크의 실제 주소 출력",
+        "content_role": "explanation",
+        "logic_type": "evidence",
+        "origin": "capture",
+        "evidence_type": "screenshot",
+        "teaching_role": "source_evidence",
+        "teaching_claim": "PDF 상대 경로 링크 실험에서 별첨 주소는 달라졌고, 웹 주소는 그대로 남았어요.",
+        "capture_tool": "playwright",
+        "capture_target": "PDF 상대 경로 링크 실험의 pdfinfo 두 출력과 별첨 대상 존재 확인 화면",
+        "capture_note": "합성 PDF에서 추출한 실제 링크 주소를 읽기 쉽게 배치한 검증 화면입니다. 실험용 작업 폴더의 공통 앞부분을 줄였고 개인 정보는 없습니다.",
+        "captured_at": "2026-12-23T09:10:52.347469+09:00",
+        "qa": {
+          "topic_match": true,
+          "caption_match": true,
+          "mobile_readable": true,
+          "text_reviewed": true,
+          "not_generic": true
+        }
+      }
+    ],
+    "print_review": {
+      "cover_sha256": "f7cee9da2d7fa6b384187a0ee6866767cc6842876166dee75526e03c6b00881d",
+      "reference_sha256": "8e8bc4b2cdb0c23c3c14bf154dc6ff9a9cfc3f365f5ae988bebea89a50b7c226",
+      "print_match": true,
+      "no_text": true,
+      "object_first": true,
+      "crops_clear": true
+    }
+  },
+  "editorial": {
+    "headline": "PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?",
+    "alternate_headline": "내 컴퓨터에서만 열리는 PDF 별첨을 어떻게 보내야 할까?",
+    "meta_description": "같은 Writer 문서에서 상대 URL 내보내기만 바꿔 PDF 두 개의 별첨 주소를 비교했습니다. 폴더째 옮겼을 때와 PDF만 보냈을 때를 확인하는 표를 제공합니다.",
+    "greeting": "하루의 생활연구소에 오신 걸 환영해요.",
+    "story_heading": "내 자리에서는 열리던 별첨",
+    "opening": "별첨 PDF가 내 컴퓨터에서만 열린다면, Writer로 내보낼 때 상대 주소를 선택하고 별첨을 같은 폴더 구조로 보내세요.",
+    "bridge": "같은 안내문을 두 번 저장해 PDF에 남은 주소를 읽어 봤어요. ‘별첨 열기’라는 글씨 뒤에 숨은 주소부터 볼까요?",
+    "closing": "메일에 안내 PDF 한 장만 넣으려다 멈췄다면 별첨도 같이 넣어야 하는지 확인할 때예요. 보내는 쪽의 폴더가 그대로 남아 있으면 잘못 저장한 주소도 열릴 수 있어요. 그래서 저는 내보낸 자리에서 바로 누르기보다 수신 위치에서 다시 확인했어요.",
+    "action": "받는 사람처럼 다른 폴더에 압축을 풀고, 안내 PDF에서 별첨의 첫 페이지까지 열리는지 확인하세요.",
+    "audience_problem": "업무 안내문을 PDF로 보내면서 별첨 PDF도 연결하고 싶은데, 작성자 컴퓨터에만 있는 주소가 저장돼 받는 쪽에서 파일을 찾지 못한다.",
+    "reader_takeaway": "LibreOffice Writer에서 해당 옵션을 어디서 켜는지 확인하고, 받는 쪽에서 별첨의 첫 페이지가 열릴 때까지 점검한다.",
+    "why_now": "폴더째 자료를 공유하다 보면 작성자 PC에서만 열리는 링크를 발견하기 어렵다. 현재 Writer 내보내기 설정을 실제 출력으로 검증했다.",
+    "topic_key": "writer-pdf-relative-file-links",
+    "reader_question": "별첨 PDF에 건 링크를 폴더째 다른 컴퓨터로 보낼 때 내 컴퓨터의 경로를 떼어낼 수 있을까?",
+    "entities": [
+      "LibreOffice Writer",
+      "PDF",
+      "Poppler"
+    ],
+    "coverage": [
+      "change",
+      "mechanism",
+      "comparison",
+      "application",
+      "limits",
+      "decision"
+    ],
+    "article_shape": "troubleshooting",
+    "weekly_lane": "change_explainer",
+    "market_group": "디지털 생활",
+    "comparison_basis": "documented_setting_change",
+    "sources_checked_on": "2026-12-23",
+    "search_demand": {
+      "basis": "external",
+      "checked_on": "2026-12-23",
+      "question": "별첨 PDF에 건 링크를 폴더째 다른 컴퓨터로 보낼 때 내 컴퓨터의 경로를 떼어낼 수 있을까?",
+      "question_url": "https://community.adobe.com/%EC%A7%88%EB%AC%B8-338/pdf%EC%97%90%EC%84%9C-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%A7%81%ED%81%AC%ED%95%98%EB%A0%A4%EB%8A%94%EB%8D%B0-%EC%83%81%EB%8C%80-%EA%B2%BD%EB%A1%9C%EA%B0%80-%EA%B0%80%EB%8A%A5%ED%95%A0%EA%B9%8C%EC%9A%94-1020131",
+      "official_url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_links.html",
+      "existing_page_urls": [
+        "https://won0322.tistory.com/239",
+        "https://won0322.tistory.com/262"
+      ],
+      "intent_gap": "기존 ZIP 글은 압축 해제와 바이트 복원, 스캔 PDF 글은 제출본의 작은 글씨 판독을 다룬다. 이번에는 폴더를 옮겨도 PDF에서 별첨을 찾을 수 있게 내보내기 설정과 실제 링크 대상을 비교한다."
+    },
+    "reader_hook": {
+      "scene": "별첨 열기라고 써 있는 PDF를 받은 사람이 눌렀는데 내 컴퓨터에서만 열려요.",
+      "stakes": "링크 주소에 보낸 쪽의 폴더가 남으면 같은 별첨을 보내고도 받는 쪽은 다른 경로를 찾습니다.",
+      "payoff": "Writer의 내보내기와 수신 폴더의 배치를 함께 확인해 별첨 파일에 닿는지 판단할 수 있어요.",
+      "open_question": "보내는 쪽에서 전체 주소와 상대 주소를 어떻게 구분할까요?"
+    },
+    "reader_path": {
+      "reader_level": "practitioner",
+      "entry_heading": "‘별첨 열기’에 주소가 두 가지로 남았어요",
+      "immediate_answer": "별첨 PDF가 내 컴퓨터에서만 열린다면, Writer로 내보낼 때 상대 주소를 선택하고 별첨을 같은 폴더 구조로 보내세요.",
+      "action_steps": [
+        "Writer 원본에서 별첨 PDF를 문서 링크로 연결하세요. 안내문과 별첨을 넣을 폴더를 먼저 정해요.",
+        "파일 → 내보내기 형식 → PDF로 내보내기를 열고 ‘링크’ 탭에서 파일 시스템 기준 상대 URL 항목(Export URLs relative to file system)을 켜세요.",
+        "내보낸 PDF와 별첨을 함께 복사하고, 받는 사람이 쓸 뷰어에서 ‘별첨 열기’를 눌러 보세요."
+      ],
+      "completion_check": "받는 사람처럼 다른 폴더에 압축을 풀고, 안내 PDF에서 별첨의 첫 페이지까지 열리는지 확인하세요."
+    },
+    "revisit": {
+      "quick_answer": "별첨 PDF가 내 컴퓨터에서만 열린다면, Writer로 내보낼 때 상대 주소를 선택하고 별첨을 같은 폴더 구조로 보내세요.",
+      "reuse_case": "별첨 PDF가 여러 개인 안내 묶음을 저장하고 같은 구조로 전달할 때",
+      "failure_case": "PDF만 보내거나 대상 이름을 바꾸면 상대 링크에 맞는 파일이 없을 수 있다.",
+      "artifact_type": "decision_matrix",
+      "update_triggers": [
+        "Writer의 PDF 내보내기 링크 탭 변경",
+        "수신쪽 PDF 뷰어 변경",
+        "별첨을 배포하는 폴더 구조 변경"
+      ]
+    },
+    "search_intent": {
+      "query": "PDF 상대 경로 링크",
+      "reader_need": "외부 별첨 PDF를 같은 구조의 폴더에 넣어 다른 컴퓨터로 보내고 싶다.",
+      "answer_format": "같은 실험 원본의 링크 주소 두 종류와 실제 수신 폴더에서 별첨을 확인하는 재사용 표"
+    },
+    "original_value": {
+      "durable_question": "별첨 PDF에 건 링크를 폴더째 다른 컴퓨터로 보낼 때 내 컴퓨터의 경로를 떼어낼 수 있을까?",
+      "source_gap": "기존 ZIP 글은 압축 해제와 바이트 복원, 스캔 PDF 글은 제출본의 작은 글씨 판독을 다룬다. 이번에는 폴더를 옮겨도 PDF에서 별첨을 찾을 수 있게 내보내기 설정과 실제 링크 대상을 비교한다.",
+      "contribution": "같은 Writer 원본에서 PDF 두 장을 내보내 주소 두 종류를 추출하고, 수신 폴더에서 폴더 동봉과 안내 PDF 단독 복사의 결과를 검증했다.",
+      "proof_method": "executed_test",
+      "reader_outcome": "별첨 PDF를 함께 보낼 때 폴더 구조를 만들고 링크 주소와 실제 수신 뷰어에서의 작동을 확인할 수 있다.",
+      "limits": "실험에서는 PDF에 기록된 링크 주소와 대상 파일의 존재를 확인했어요. 뷰어가 실제로 외부 파일을 여는 동작은 제품별로 시험하지 않았어요."
+    },
+    "selection_evaluation": {
+      "editorial_score": 84,
+      "search_durability": 28,
+      "problem_solving": 29,
+      "evidence": 19,
+      "current_interest": 4,
+      "existing_connection": 4
+    },
+    "value_review": {
+      "primary_reader": "LibreOffice Writer에서 안내문을 PDF로 내보내며 별첨 PDF까지 함께 보내려는 사람",
+      "reader_question": "별첨 PDF에 건 링크를 폴더째 다른 컴퓨터로 보낼 때 내 컴퓨터의 경로를 떼어낼 수 있을까?",
+      "source_gap": "기존 ZIP 글은 압축 해제와 바이트 복원, 스캔 PDF 글은 제출본의 작은 글씨 판독을 다룬다. 이번에는 폴더를 옮겨도 PDF에서 별첨을 찾을 수 있게 내보내기 설정과 실제 링크 대상을 비교한다.",
+      "selection_reason": "Adobe 한국어 커뮤니티의 상대 경로 질문과 Stack Overflow의 이동 사례를 대조했다. 공식 설정을 켰을 때 도착 폴더에서 참조할 실제 주소를 검증할 수 있는 주제다.",
+      "contributions": [
+        {
+          "basis": "observed",
+          "excerpt": "기존 별첨을 임시로 치운 뒤 새 폴더에서 확인했어요. 상대 주소를 쓴 PDF는 함께 푼 별첨을 찾았고, 전체 주소를 쓴 PDF는 원래 위치를 계속 가리켰어요.",
+          "limit_excerpt": "실험에서는 PDF에 기록된 링크 주소와 대상 파일의 존재를 확인했어요. 뷰어가 실제로 외부 파일을 여는 동작은 제품별로 시험하지 않았어요.",
+          "source_urls": [
+            "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_links.html",
+            "https://help.libreoffice.org/latest/en-US/text/shared/guide/pdf_params.html"
+          ],
+          "observation_record": "별첨 PDF 링크 주소·대상 파일 비교 A/B (2026-12-23)"
+        }
+      ]
+    }
+  },
+  "news": [
+    {
+      "title_kr": "LibreOffice Writer PDF 링크 내보내기",
+      "source": "LibreOffice 도움말 · 12월 23일 동작 확인",
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_links.html",
+      "published_at": "2026-12-23T09:03:00+09:00",
+      "date_precision": "observed",
+      "blurb_kr": "파일 링크와 웹 링크를 한 문서에 함께 넣고, PDF 안의 주소부터 비교했어요.",
+      "references": [
+        {
+          "title": "PDF 내보내기의 링크 옵션",
+          "url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_links.html",
+          "publisher": "The Document Foundation",
+          "kind": "official"
+        },
+        {
+          "title": "PDF 내보내기 명령과 상대 주소 옵션",
+          "url": "https://help.libreoffice.org/latest/en-US/text/shared/guide/pdf_params.html",
+          "publisher": "The Document Foundation",
+          "kind": "documentation"
+        },
+        {
+          "title": "다른 PDF에 걸 링크를 폴더째 옮기려는 질문",
+          "url": "https://community.adobe.com/%EC%A7%88%EB%AC%B8-338/pdf%EC%97%90%EC%84%9C-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%A7%81%ED%81%AC%ED%95%98%EB%A0%A4%EB%8A%94%EB%8D%B0-%EC%83%81%EB%8C%80-%EA%B2%BD%EB%A1%9C%EA%B0%80-%EA%B0%80%EB%8A%A5%ED%95%A0%EA%B9%8C%EC%9A%94-1020131",
+          "publisher": "Adobe Community",
+          "kind": "independent"
+        },
+        {
+          "title": "PDF 사이의 상대 경로 링크와 뷰어 차이",
+          "url": "https://stackoverflow.com/questions/72525099/add-link-to-pdf-within-a-pdf-file-using-relative-addressing",
+          "publisher": "Stack Overflow",
+          "kind": "independent"
+        },
+        {
+          "title": "Revu의 하이퍼링크 및 경로",
+          "url": "https://support.bluebeam.com/se/kr/revu/features/advanced/hyperlinks-and-paths.html",
+          "publisher": "Bluebeam",
+          "kind": "documentation"
+        }
+      ],
+      "content": [
+        {
+          "t": "h",
+          "text": "‘별첨 열기’에 주소가 두 가지로 남았어요"
+        },
+        {
+          "t": "p",
+          "text": "Writer 원본 한 장에 ‘별첨 열기’와 ‘웹 안내’를 넣었어요. 별첨은 docs 폴더의 appendix.pdf이고, 웹 링크는 example.org예요."
+        },
+        {
+          "t": "p",
+          "text": "두 번 내보낼 때 바꾼 건 파일 시스템 기준 상대 URL 설정 하나였어요."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Writer 원본에서 별첨 PDF를 문서 링크로 연결하세요. 안내문과 별첨을 넣을 폴더를 먼저 정해요.",
+            "파일 → 내보내기 형식 → PDF로 내보내기를 열고 ‘링크’ 탭에서 파일 시스템 기준 상대 URL 항목(Export URLs relative to file system)을 켜세요.",
+            "내보낸 PDF와 별첨을 함께 복사하고, 받는 사람이 쓸 뷰어에서 ‘별첨 열기’를 눌러 보세요."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "끄면 PDF에 보낸 쪽의 전체 파일 주소가 남았어요. 켜면 PDF에 docs/appendix.pdf라는 짧은 주소가 남았어요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_1",
+          "caption": "같은 별첨 PDF도 내보내기 설정에 따라 주소의 출발점이 달라져요."
+        },
+        {
+          "t": "table",
+          "caption": "동일 원본을 내보낸 뒤 확인한 링크 주소",
+          "headers": [
+            "상대 URL",
+            "별첨 주소",
+            "웹 주소"
+          ],
+          "rows": [
+            [
+              "끔",
+              "보낸 쪽의 전체 파일 주소",
+              "https://example.org/"
+            ],
+            [
+              "켬",
+              "docs/appendix.pdf",
+              "https://example.org/"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "macOS 27.0.1에서 LibreOffice 26.2.3.2의 PDF 내보내기를 사용했어요. 주소는 Poppler의 pdfinfo 26.04.0으로 PDF의 링크 주석에서 직접 읽었어요."
+        },
+        {
+          "t": "p",
+          "text": "한쪽은 보낸 쪽 컴퓨터의 특정 폴더에서 시작해요. 다른 쪽은 받는 사람이 지금 연 PDF 옆에서 docs 폴더를 찾아요. PDF의 겉모습만 보면 이 차이는 보이지 않아요."
+        },
+        {
+          "t": "p",
+          "text": "상대 주소를 저장한다는 건 주소의 앞부분을 수신자에게 맡긴다는 뜻이에요. 예를 들어 같은 ZIP을 바탕화면에 풀든 다운로드 폴더에 풀든, 안내 PDF 옆에 docs가 있고 그 안에 appendix.pdf가 있으면 같은 주소를 쓸 수 있어요."
+        },
+        {
+          "t": "h",
+          "text": "상대 주소 설정은 링크 탭에 있어요"
+        },
+        {
+          "t": "p",
+          "text": "내보내기 메뉴에 PDF 아이콘이 바로 보일 수 있어요. 링크 탭에서 설정을 바꾸려면 옵션 창이 열리는 ‘PDF로 내보내기’를 고르세요. 두 설정을 비교할 때는 안내 파일과 별첨의 위치를 그대로 두고 출력 파일 이름만 구분해 두면 돼요."
+        },
+        {
+          "t": "p",
+          "text": "링크 탭에는 다른 문서를 여는 방법을 고르는 항목도 있어요. 이 실험에서는 그 항목을 기본값으로 두었어요. 주소를 짧게 저장하는 선택과 받는 쪽에서 파일을 여는 방식을 한꺼번에 바꾸면 어떤 조건에서 차이가 났는지 알기 어려워요."
+        },
+        {
+          "t": "ad_break"
+        },
+        {
+          "t": "h",
+          "text": "수신 폴더로 옮기자 옛 주소만 끊겼어요"
+        },
+        {
+          "t": "p",
+          "text": "기존 별첨을 임시로 치운 뒤 새 폴더에서 확인했어요. 상대 주소를 쓴 PDF는 함께 푼 별첨을 찾았고, 전체 주소를 쓴 PDF는 원래 위치를 계속 가리켰어요."
+        },
+        {
+          "t": "visual",
+          "image": "visual_3",
+          "caption": "PDF 상대 경로 링크 실험에서 별첨 주소는 달라졌고, 웹 주소는 그대로 남았어요."
+        },
+        {
+          "t": "p",
+          "text": "똑같은 상대 주소 PDF를 별첨 없이 빈 폴더에 붙여 넣었더니 결과가 달라졌어요. 주소에 적힌 docs/appendix.pdf가 그 폴더에 없었습니다."
+        },
+        {
+          "t": "p",
+          "text": "원래 위치에 별첨이 남아 있으면 전체 주소를 쓴 파일도 제 컴퓨터에서는 잘 찾아요. 그래서 시험할 때만 원래 별첨을 잠시 치웠어요. 받는 사람에게는 그 위치가 없으니까요. 원래 자료를 정리할 때는 이동 검증을 마칠 때까지 원본 파일을 보관하세요."
+        },
+        {
+          "t": "h",
+          "text": "PDF 링크를 보내기 전 확인표"
+        },
+        {
+          "t": "table",
+          "caption": "보내는 형태에 따라 확인할 항목",
+          "headers": [
+            "보내는 상황",
+            "확인할 것"
+          ],
+          "rows": [
+            [
+              "PDF와 별첨을 함께 보낼 때",
+              "안내 PDF 옆에 docs 폴더를 두고, 그 안에 appendix.pdf를 넣어요. 폴더째 압축한 다음 다른 위치에 풀어 봐요."
+            ],
+            [
+              "PDF만 보내거나 별첨 이름을 바꿀 때",
+              "상대 주소는 없어진 파일을 찾아 주지 않아요. 별첨을 다시 넣거나 원본에서 링크를 고쳐 PDF를 내보내세요."
+            ],
+            [
+              "대상이 웹 페이지일 때",
+              "웹 주소는 이 설정을 바꿔도 그대로였어요. 받는 쪽에서 접속과 공유 권한을 확인해요."
+            ]
+          ],
+          "reusable": true,
+          "reuse_label": "PDF 링크를 보내기 전 확인표"
+        },
+        {
+          "t": "visual",
+          "image": "visual_2",
+          "caption": "별첨 PDF를 함께 넣고 폴더 구조를 유지해야 상대 주소가 가리킨 파일이 남아요."
+        },
+        {
+          "t": "p",
+          "text": "수신 위치에서 열었을 때 별첨의 첫 페이지가 보이면 검수가 끝나요."
+        },
+        {
+          "t": "h",
+          "text": "주소가 맞는데도 열리지 않는다면"
+        },
+        {
+          "t": "p",
+          "text": "실험에서는 PDF에 기록된 링크 주소와 대상 파일의 존재를 확인했어요. 뷰어가 실제로 외부 파일을 여는 동작은 제품별로 시험하지 않았어요."
+        },
+        {
+          "t": "p",
+          "text": "파일이 있는데도 뷰어에서 막히면 별첨을 폴더에서 직접 열 수 있게 파일 이름을 안내하세요."
+        },
+        {
+          "t": "p",
+          "text": "파일이 실제로 빠진 경우라면 다시 압축할 때 폴더 트리를 먼저 열어 보세요. 반대로 파일 탐색기에서는 별첨이 열리는데 PDF의 글씨를 눌렀을 때만 막히면 사용하는 뷰어를 확인할 차례예요. 주소 설정만 여러 번 바꿔도 두 번째 문제는 풀리지 않을 수 있어요."
+        },
+        {
+          "t": "p",
+          "text": "본문과 별첨을 꼭 한 파일로 제출해야 한다면 별첨을 뒤 페이지에 붙여 한 PDF로 만들 수 있어요. 그때는 별첨 파일을 여는 링크 대신 같은 PDF 안에서 해당 페이지로 이동하는 링크를 써요."
+        },
+        {
+          "t": "h",
+          "text": "PDF에 저장된 주소만 확인하고 싶을 때"
+        },
+        {
+          "t": "p",
+          "text": "처음부터 연습하려면 Writer에 ‘별첨 열기’를 입력하고 글자에 아래 배치의 appendix.pdf를 연결하세요. 안내문 원본과 내보낼 PDF를 같은 위치에 저장하면 실험과 같은 출발점이 돼요. 두 PDF를 각각 다른 이름으로 저장해 나란히 확인합니다."
+        },
+        {
+          "t": "code",
+          "language": "text",
+          "text": "보낼 폴더/\n  guide-false.pdf\n  guide-true.pdf\n  docs/\n    appendix.pdf"
+        },
+        {
+          "t": "p",
+          "text": "Poppler가 설치돼 있다면 아래 두 명령으로 두 파일의 웹·파일 링크 주소를 나란히 봐요. 원본을 다른 파일명으로 저장했다면 명령에도 그 이름을 넣으세요."
+        },
+        {
+          "t": "code",
+          "language": "sh",
+          "text": "pdfinfo -url guide-false.pdf\npdfinfo -url guide-true.pdf"
+        },
+        {
+          "t": "p",
+          "text": "두 파일에서 웹 주소 행만 같고 별첨 행이 다르면 실험에서 켠 설정의 범위를 확인한 셈이에요. 주소 앞에 file:///가 보이는지, 아니면 docs/처럼 폴더 이름부터 시작하는지 보면 돼요. 페이지 번호는 주소를 건 위치를 나타냅니다."
+        },
+        {
+          "t": "p",
+          "text": "주소가 기록돼 있다는 것과 클릭했을 때 문서가 열린다는 것은 별개예요. 이 출력은 주소를 확인하는 데 쓰고, 마지막 클릭은 실제로 전달할 폴더에서 해 보세요."
+        }
+      ]
+    }
+  ],
+  "related_posts": [
+    {
+      "title": "압축 파일은 어떻게 작아졌다가 원본으로 돌아올까? ZIP 원리",
+      "url": "https://won0322.tistory.com/239",
+      "reason": "별첨과 안내문을 ZIP으로 묶을 때 압축 해제 뒤 원본 파일이 어떻게 복원되는지 확인할 수 있어요.",
+      "role": "foundation"
+    },
+    {
+      "title": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?",
+      "url": "https://won0322.tistory.com/262",
+      "reason": "파일 링크까지 확인한 뒤 스캔 별첨의 첨부 용량도 맞춰야 한다면 작은 글씨 판독 조건을 비교할 수 있어요.",
+      "role": "next_step"
+    }
+  ],
+  "reader_access": {
+    "quick_summary": [
+      "Writer에서 PDF로 내보낼 때 상대 주소를 켜면 별첨 파일의 위치가 짧게 기록돼요.",
+      "별첨과 안내 PDF를 같은 폴더 구조로 묶고, 다른 위치에 풀어 파일을 확인해요.",
+      "수신 PDF 뷰어에서 링크가 막히면 별첨을 폴더에서 직접 열 수 있게 이름을 알려 주세요."
+    ],
+    "glossary": [
+      {
+        "term": "상대 주소",
+        "meaning": "지금 연 PDF가 있는 폴더에서 출발해 별첨을 찾는 주소예요."
+      },
+      {
+        "term": "전체 주소",
+        "meaning": "한 컴퓨터나 저장 드라이브 안에서 파일의 위치 전체를 가리키는 주소예요."
+      }
+    ]
+  },
+  "generation": {
+    "provider": "codex-agent",
+    "model": "gpt-6",
+    "revision": 7,
+    "image_provider": "mixed",
+    "image_policy": "webp-v2"
+  },
+  "images": {
+    "cover": {
+      "label": "PDF 상대 경로 링크가 담긴 서류 폴더",
+      "scene_label": [
+        "안내 PDF",
+        "별첨 PDF",
+        "서류 폴더"
+      ],
+      "steps": "안내 PDF와 별첨 PDF가 같은 서류 폴더 안에서 연결돼 있다.",
+      "curiosity_hook": "PDF 상대 경로 링크가 담긴 서류 폴더",
+      "content_role": "hook",
+      "logic_type": "comparison",
+      "origin": "imagegen",
+      "evidence_type": "diagram",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Use case: stylized-concept. Asset intent: editorial-scene. Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Use supplied reference solely as a print texture and style reference. Make ONE standalone full-bleed horizontal 1.91:1 illustration, no grid, collage, labels, lettering, border, or watermark. Center action within central 55% width and 70% height so it survives thumbnail cropping. No letters, digits or captions, only clear physical objects, no multi panel. Topic: PDF 상대 경로 링크. A single wide editorial print of one open tactile manila folder containing two unmarked paper documents, one in front and one tucked into a visible inner pocket. Connect the two sheets with ONE short, thick curved navy thread and two visible eyelet holes, a physical image of a document link traveling with its appendix. Overhead macro crop, a large central orange-yellow folder silhouette within the central area, asymmetrical tab and ivory sheets, graphite-blue desk, dark pine contact shadows, directional light from upper left, visibly toothy print grain across folder and background. Four spot inks at most, one saturated sunflower yellow accent. No human, no lettering, no marks resembling text, no app interface.",
+      "cover_kind": "editorial_scene",
+      "art_direction": "linked_sheets_in_folder",
+      "composition_type": "overhead_manila_folder_eyelets",
+      "palette_family": "graphite_blue_pine_ivory_sunflower",
+      "render_family": "tactile_paper",
+      "editorial_treatment": "tactile_realism",
+      "focal_subject": "짧은 실로 연결된 두 장의 PDF를 함께 담은 서류 폴더",
+      "texture_cue": "가장자리의 종이 섬유와 색연필로 채운 서류 폴더",
+      "authenticity_cue": "종이의 작은 구멍을 통과해 묶인 짧은 남색 실",
+      "weekday_profile": "change_impact",
+      "weekday_role": "changed_condition_scene",
+      "visual_claim": "안내 PDF와 별첨 PDF는 폴더째 옮길 수 있어요.",
+      "korean_labels": [],
+      "path": "docs/tistory/assets/2026-12-23/서류-폴더와-별첨.webp",
+      "alt": "짧은 실로 연결된 두 장의 PDF를 함께 담은 서류 폴더. 안내 PDF와 별첨 PDF는 폴더째 옮길 수 있어요.",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/%EC%84%9C%EB%A5%98-%ED%8F%B4%EB%8D%94%EC%99%80-%EB%B3%84%EC%B2%A8.webp",
+      "width": 1200,
+      "height": 630,
+      "format": "webp",
+      "bytes": 153810,
+      "quality": 82,
+      "sha256": "f7cee9da2d7fa6b384187a0ee6866767cc6842876166dee75526e03c6b00881d",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_1": {
+      "label": "PDF 상대 경로 링크의 두 출발점",
+      "scene_label": [
+        "전체 주소",
+        "상대 주소"
+      ],
+      "steps": "전체 주소는 이전 폴더, 상대 주소는 안내 PDF 옆의 폴더를 출발점으로 삼는다.",
+      "curiosity_hook": "PDF 상대 경로 링크의 두 출발점",
+      "content_role": "explanation",
+      "logic_type": "before_after",
+      "origin": "imagegen",
+      "evidence_type": "diagram",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. PDF 상대 경로 링크. A readable Korean explanatory print diagram, landscape 3:2. Two generous equal-width side-by-side paper file vignettes with large exact headings ‘전체 주소’ and ‘상대 주소’ in bold navy hangul. Left, a loose navy document sheet at right edge of its panel has a long curved arrow reaching away back toward a far-away closed ochre folder. Right, a similar document and its small appendix sheet both nest in the same single open mint file folder with a short curved arrow pointing from the document to its adjacent small sheet. Exactly one arrow in each panel. Large simple elements, ivory stock and broad negative space. No extra text, digits, letters, badges or window interfaces. Exact two headings only.",
+      "teaching_role": "before_after_change",
+      "teaching_claim": "같은 별첨 PDF도 내보내기 설정에 따라 주소의 출발점이 달라져요.",
+      "korean_labels": [
+        "전체 주소",
+        "상대 주소"
+      ],
+      "path": "docs/tistory/assets/2026-12-23/PDF-전체주소와-상대주소.webp",
+      "alt": "PDF 상대 경로 링크의 출발점과 전체 주소의 출발 위치 비교",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%EC%A0%84%EC%B2%B4%EC%A3%BC%EC%86%8C%EC%99%80-%EC%83%81%EB%8C%80%EC%A3%BC%EC%86%8C.webp",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 184756,
+      "quality": 82,
+      "sha256": "0d6ec8d18bb57cffc0af635271f1250ac09de8af302bb3f073af1e1b55a7a0c2",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_2": {
+      "label": "별첨 PDF가 빠진 수신 폴더 확인",
+      "scene_label": [
+        "폴더째 복사",
+        "PDF만 복사"
+      ],
+      "steps": "폴더째 복사하면 기존 폴더 관계가 남고 PDF만 복사하면 별첨이 없을 수 있다.",
+      "curiosity_hook": "별첨 PDF가 빠진 수신 폴더 확인",
+      "content_role": "explanation",
+      "logic_type": "conditional",
+      "origin": "imagegen",
+      "evidence_type": "diagram",
+      "generation_model": "gpt-image-2",
+      "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. 별첨 PDF. Make a simple Korean editorial teaching diagram in a 3:2 landscape composition, ivory background. Two side-by-side examples, wide gap. On left, an open navy case containing one large ivory document and a small ochre paper appendix peeking out of its pocket. On right one ivory document by itself and empty background. Use a tasteful print green and a warm accent. Above left put exactly ‘폴더째 복사’. Above right put exactly ‘PDF만 복사’. Big high contrast bold labels, only these two, no extra text, no arrows or punctuation, no realistic product UI.",
+      "teaching_role": "action_check",
+      "teaching_claim": "별첨 PDF를 함께 넣고 폴더 구조를 유지해야 상대 주소가 가리킨 파일이 남아요.",
+      "korean_labels": [
+        "폴더째 복사",
+        "PDF만 복사"
+      ],
+      "condition": "별첨 PDF를 빼고 안내 PDF만 옮긴 경우",
+      "path": "docs/tistory/assets/2026-12-23/PDF-폴더째-복사.webp",
+      "alt": "별첨 PDF와 함께 폴더째 복사한 경우와 PDF만 복사한 경우의 차이",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%ED%8F%B4%EB%8D%94%EC%A7%B8-%EB%B3%B5%EC%82%AC.webp",
+      "width": 1200,
+      "height": 800,
+      "format": "webp",
+      "bytes": 108662,
+      "quality": 82,
+      "sha256": "2c1334c88e1ac269841b91b353fad6ba4d3af4fec504af545c7b9b2bb2875a24",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    },
+    "visual_3": {
+      "label": "PDF 상대 경로 링크의 실제 주소 출력",
+      "scene_label": [
+        "파일 링크",
+        "웹 링크"
+      ],
+      "steps": "같은 PDF 링크 원본을 두 설정으로 내보낸 뒤 pdfinfo로 읽은 주소를 대조한다.",
+      "curiosity_hook": "PDF 상대 경로 링크의 실제 주소 출력",
+      "content_role": "explanation",
+      "logic_type": "evidence",
+      "origin": "capture",
+      "evidence_type": "screenshot",
+      "teaching_role": "source_evidence",
+      "teaching_claim": "PDF 상대 경로 링크 실험에서 별첨 주소는 달라졌고, 웹 주소는 그대로 남았어요.",
+      "capture_tool": "playwright",
+      "capture_target": "PDF 상대 경로 링크 실험의 pdfinfo 두 출력과 별첨 대상 존재 확인 화면",
+      "capture_note": "합성 PDF에서 추출한 실제 링크 주소를 읽기 쉽게 배치한 검증 화면입니다. 실험용 작업 폴더의 공통 앞부분을 줄였고 개인 정보는 없습니다.",
+      "path": "docs/tistory/assets/2026-12-23/PDF-링크-실제출력.webp",
+      "alt": "PDF 상대 경로 링크 실험에서 pdfinfo로 확인한 전체 주소와 상대 주소, 동일 웹 주소",
+      "captured_at": "2026-12-23T09:10:52.347469+09:00",
+      "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%EB%A7%81%ED%81%AC-%EC%8B%A4%EC%A0%9C%EC%B6%9C%EB%A0%A5.webp",
+      "width": 1200,
+      "height": 660,
+      "format": "webp",
+      "bytes": 33294,
+      "quality": 82,
+      "sha256": "52f99223a6b53b220e96ac5ad2acd35db3a0dbedb067d067473f0c45da523c6b",
+      "capture_sha256": "52f99223a6b53b220e96ac5ad2acd35db3a0dbedb067d067473f0c45da523c6b",
+      "qa": {
+        "topic_match": true,
+        "caption_match": true,
+        "mobile_readable": true,
+        "text_reviewed": true,
+        "not_generic": true
+      }
+    }
+  }
+}

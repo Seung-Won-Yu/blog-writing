@@ -1,0 +1,19 @@
+<article class="daily-digest-post" data-digest-version="3">
+  <section class="digest-hero" aria-label="글 소개">
+    <div class="digest-author"><p class="digest-greeting">하루의 생활연구소에 오신 걸 환영해요.</p></div>
+    <p class="digest-lead">별첨 PDF가 내 컴퓨터에서만 열린다면, Writer로 내보낼 때 상대 주소를 선택하고 별첨을 같은 폴더 구조로 보내세요.</p>
+    <p class="digest-bridge">같은 안내문을 두 번 저장해 PDF에 남은 주소를 읽어 봤어요. ‘별첨 열기’라는 글씨 뒤에 숨은 주소부터 볼까요?</p>
+  </section>
+
+  <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/%EC%84%9C%EB%A5%98-%ED%8F%B4%EB%8D%94%EC%99%80-%EB%B3%84%EC%B2%A8.webp" alt="짧은 실로 연결된 두 장의 PDF를 함께 담은 서류 폴더. 안내 PDF와 별첨 PDF는 폴더째 옮길 수 있어요." width="1200" height="630" loading="eager"></figure>
+
+  <h2 class="digest-news-heading">내 자리에서는 열리던 별첨</h2>
+
+<section id="digest-news-1" class="digest-news-card digest-lead-story">
+  <div class="digest-news-copy">
+    <p class="digest-source">핵심 해설 · LibreOffice 도움말 · 12월 23일 동작 확인 · 2026. 12. 23</p>
+    <p class="digest-blurb">파일 링크와 웹 링크를 한 문서에 함께 넣고, PDF 안의 주소부터 비교했어요.</p>
+    <div class="digest-full-content"><h4 class="digest-subheading">‘별첨 열기’에 주소가 두 가지로 남았어요</h4><p>Writer 원본 한 장에 ‘별첨 열기’와 ‘웹 안내’를 넣었어요. 별첨은 docs 폴더의 appendix.pdf이고, 웹 링크는 example.org예요.</p><p>두 번 내보낼 때 바꾼 건 파일 시스템 기준 상대 URL 설정 하나였어요.</p><ul class="digest-bullet-list"><li>Writer 원본에서 별첨 PDF를 문서 링크로 연결하세요. 안내문과 별첨을 넣을 폴더를 먼저 정해요.</li><li>파일 → 내보내기 형식 → PDF로 내보내기를 열고 ‘링크’ 탭에서 파일 시스템 기준 상대 URL 항목(Export URLs relative to file system)을 켜세요.</li><li>내보낸 PDF와 별첨을 함께 복사하고, 받는 사람이 쓸 뷰어에서 ‘별첨 열기’를 눌러 보세요.</li></ul><p>끄면 PDF에 보낸 쪽의 전체 파일 주소가 남았어요. 켜면 PDF에 docs/appendix.pdf라는 짧은 주소가 남았어요.</p><figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%EC%A0%84%EC%B2%B4%EC%A3%BC%EC%86%8C%EC%99%80-%EC%83%81%EB%8C%80%EC%A3%BC%EC%86%8C.webp" alt="PDF 상대 경로 링크의 출발점과 전체 주소의 출발 위치 비교" width="1200" height="800" loading="lazy"><figcaption>같은 별첨 PDF도 내보내기 설정에 따라 주소의 출발점이 달라져요.</figcaption></figure><div class="digest-table-wrap" role="region" aria-label="동일 원본을 내보낸 뒤 확인한 링크 주소" tabindex="0"><table class="digest-data-table"><caption>동일 원본을 내보낸 뒤 확인한 링크 주소</caption><thead><tr><th scope="col">상대 URL</th><th scope="col">별첨 주소</th><th scope="col">웹 주소</th></tr></thead><tbody><tr><td>끔</td><td>보낸 쪽의 전체 파일 주소</td><td>https://example.org/</td></tr><tr><td>켬</td><td>docs/appendix.pdf</td><td>https://example.org/</td></tr></tbody></table></div><p>macOS 27.0.1에서 LibreOffice 26.2.3.2의 PDF 내보내기를 사용했어요. 주소는 Poppler의 pdfinfo 26.04.0으로 PDF의 링크 주석에서 직접 읽었어요.</p><p>한쪽은 보낸 쪽 컴퓨터의 특정 폴더에서 시작해요. 다른 쪽은 받는 사람이 지금 연 PDF 옆에서 docs 폴더를 찾아요. PDF의 겉모습만 보면 이 차이는 보이지 않아요.</p><p>상대 주소를 저장한다는 건 주소의 앞부분을 수신자에게 맡긴다는 뜻이에요. 예를 들어 같은 ZIP을 바탕화면에 풀든 다운로드 폴더에 풀든, 안내 PDF 옆에 docs가 있고 그 안에 appendix.pdf가 있으면 같은 주소를 쓸 수 있어요.</p><h4 class="digest-subheading">상대 주소 설정은 링크 탭에 있어요</h4><p>내보내기 메뉴에 PDF 아이콘이 바로 보일 수 있어요. 링크 탭에서 설정을 바꾸려면 옵션 창이 열리는 ‘PDF로 내보내기’를 고르세요. 두 설정을 비교할 때는 안내 파일과 별첨의 위치를 그대로 두고 출력 파일 이름만 구분해 두면 돼요.</p><p>링크 탭에는 다른 문서를 여는 방법을 고르는 항목도 있어요. 이 실험에서는 그 항목을 기본값으로 두었어요. 주소를 짧게 저장하는 선택과 받는 쪽에서 파일을 여는 방식을 한꺼번에 바꾸면 어떤 조건에서 차이가 났는지 알기 어려워요.</p></div>
+  </div>
+</section>
+</article>
