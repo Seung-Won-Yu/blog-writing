@@ -98,6 +98,24 @@ class DailyGuardTests(unittest.TestCase):
                  ("2026-08-01", "recent_render_family")],
             )
 
+    def test_a_draft_deleted_with_its_post_still_takes_its_turn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            older = self.rotation_source(
+                "이전 글", "https://example.com/a", "decision_guide",
+                "ink_drawing", ["comparison", "evidence"],
+            )
+            current = self.rotation_source(
+                "현재 글", "https://example.net/b", "decision_guide",
+                "flat_illustration", ["flow", "conditional"],
+            )
+            self.write_json(root / "data/days/2026-08-03.json", older)
+            found = lambda: [d["reason"] for d in find_recent_draft_duplicates("2026-08-05", current, root=root)]
+            self.assertIn("recent_article_shape", found())
+            self.write_json(root / "config/tistory_removed_posts.json", {"posts": [
+                {"url": "https://won0322.tistory.com/2", "title": "삭제한 글", "removed_on": "2026-12-23", "draft_id": "2026-08-04"}]})
+            self.assertNotIn("recent_article_shape", found())
+
     def test_future_drafts_rotate_cover_render_family(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

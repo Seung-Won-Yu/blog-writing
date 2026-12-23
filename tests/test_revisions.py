@@ -25,7 +25,7 @@ class ArticleRevisionTests(unittest.TestCase):
 const assert = require('node:assert/strict');
 const posts = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 assert.deepEqual(posts.filter(p => p.illustration).map(p => p.id).sort((a,b) => a-b),
-  [110,111,112,114,115,117,118,119,120,124,125,128,195]);
+  [110,117,118,119,125,128,195]);
 for (const record of posts) {
   const {illustration, ...post} = record;
   const ad = '<figure data-ad-vendor="adfit"></figure>';

@@ -270,6 +270,13 @@ def _tistory_posts_removed_after(publish_date, root=ROOT):
     }
 
 
+def _removed_draft_ids(root=ROOT):
+    """Drafts deleted together with their post. They still took a turn in the rotation."""
+    data = _read_json(Path(root) / "config" / "tistory_removed_posts.json")
+    posts = data.get("posts") if isinstance(data, dict) else None
+    return {post["draft_id"] for post in posts or [] if isinstance(post, dict) and post.get("draft_id")}
+
+
 def _read_json(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -614,6 +621,7 @@ def find_recent_draft_duplicates(
     nearest_shape_checked = False
     nearest_logic_checked = False
     recent_all_imagegen = []
+    removed_drafts = _removed_draft_ids(root)
 
     def previous_ids():
         suffix = {
@@ -633,6 +641,10 @@ def find_recent_draft_duplicates(
         previous_identity = resolve_draft_identity(previous_draft_id)
         previous = _read_json(Path(root) / previous_identity.source)
         if not isinstance(previous, dict):
+            if previous_draft_id in removed_drafts:
+                previous_sources_seen += 1
+                nearest_shape_checked = nearest_logic_checked = True
+                recent_all_imagegen.append(False)
             continue
         if identity.content_type == "automation_case":
             previous_meta = _read_json(

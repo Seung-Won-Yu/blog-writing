@@ -132,6 +132,12 @@ class SpendingTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
 
+    def test_a_removed_post_is_not_suggested_again(self):
+        row = lambda k: {"keyword": k, "topic": "life", "condition": True}
+        found = {"candidates": [row("Java JSON 파싱"), row("전자레인지 뚜껑 덮는 이유")]}
+        with patch.object(cloud.google, "run", return_value=found), patch.object(cloud, "past_queries", return_value=[]):
+            self.assertEqual(["전자레인지 뚜껑 덮는 이유"], [r["keyword"] for r in cloud.candidates(ROOT, TUE)])
+
     def test_no_candidates_and_a_skipped_day_cost_nothing(self):
         with patch.object(cloud, "ask") as paid, patch.object(cloud, "candidates", return_value=[]):
             with self.assertRaises(writer.WriterError) as stop:

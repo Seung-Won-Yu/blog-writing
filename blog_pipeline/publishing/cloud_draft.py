@@ -128,6 +128,11 @@ def public_posts(root):
             if p.get("title") and not p.get("title_pending")]
 
 
+def removed_titles(root):
+    """Subjects we took down on purpose. Their drafts are gone, so the titles stand in for them."""
+    return [p["title"] for p in writer.read(root / "config/tistory_removed_posts.json")["posts"]]
+
+
 def overlaps(phrase, known):
     return any(daily_guard._primary_queries_overlap(phrase, other) for other in known)
 
@@ -135,7 +140,7 @@ def overlaps(phrase, known):
 def candidates(root, day, limit=30):
     """Phrases that Google completes today, two follow-up themes first."""
     found = google.run("life", dt.date.fromisoformat(day), root)
-    known = [*past_queries(root, day), *(title for _, title in public_posts(root))]
+    known = [*past_queries(root, day), *(title for _, title in public_posts(root)), *removed_titles(root)]
     first = google.followup_topics(root, dt.date.fromisoformat(day), "life")
     rows = []
     for row in found.get("candidates", []):
