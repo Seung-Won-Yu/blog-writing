@@ -1299,41 +1299,6 @@ def _story_image(day, index, font_path, bold_font_path):
     return image
 
 
-def _flow(day, font_path, bold_font_path):
-    image = Image.new("RGB", (1200, 675), PAPER)
-    draw = ImageDraw.Draw(image)
-    visual = resolve_visual(day)
-    kicker_font = _font(bold_font_path, 20)
-    heading_font = _font(bold_font_path, 40)
-    number_font = _font(bold_font_path, 20)
-    label_font = _font(bold_font_path, 27)
-
-    draw.rectangle((0, 0, 1200, 11), fill=GREEN)
-    draw.text((72, 48), "THREE SCENES", font=kicker_font, fill=GREEN)
-    draw.text((72, 86), "오늘의 세 장면", font=heading_font, fill=INK)
-
-    fills = ("#E7F0EB", "#F4E8CD", "#E7ECE9")
-    accents = (GREEN, ORANGE, GOLD)
-    card_width = 320
-    card_top = 166
-    card_bottom = 610
-    for index, story in enumerate(visual["stories"][:3]):
-        left = 72 + index * 344
-        right = left + card_width
-        draw.rounded_rectangle((left, card_top, right, card_bottom), radius=20, fill=fills[index], outline=LINE, width=2)
-        draw.text((left + 24, card_top + 22), f"0{index + 1}", font=number_font, fill=accents[index])
-        icon_box = (left + 44, card_top + 86, right - 44, card_top + 314)
-        draw_motif(draw, story["motif"], icon_box, foreground=GREEN_DARK, accent=accents[index], muted=GREEN)
-        draw.line((left + 28, card_top + 340, right - 28, card_top + 340), fill="#C9D2CD", width=2)
-        label_lines = wrap_text_by_pixels(draw, story["label"], label_font, card_width - 56, 2)
-        _draw_multiline(draw, label_lines, (left + 28, card_top + 363), label_font, INK, line_gap=6)
-        if index < 2:
-            arrow_y = (card_top + card_bottom) // 2
-            draw.line((right + 7, arrow_y, right + 25, arrow_y), fill=GREEN, width=4)
-            draw.polygon([(right + 25, arrow_y - 7), (right + 35, arrow_y), (right + 25, arrow_y + 7)], fill=GREEN)
-    return image
-
-
 def generate_editorial_images(
     draft_id,
     day,

@@ -296,6 +296,3 @@ def guide_draft_id(day_id):
     return f"{publish_date}-guide"
 
 
-def project_draft_id(day_id):
-    publish_date = date.fromisoformat(str(day_id)).isoformat()
-    return f"{publish_date}-project"

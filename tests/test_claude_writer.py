@@ -55,6 +55,17 @@ def answer(images, title):
     }
 
 
+def correction(**changes):
+    return {"fields": [], "blocks": [], "quotes": [], "quick_summary": [], "needs": [], "model": "claude-opus-5-6", **changes}
+
+
+def everything(reply):
+    """A correction that happens to replace the whole copy."""
+    return correction(fields=[{"name": k, "text": reply[k]} for k in [*writer.COPY, "blurb"]],
+                      blocks=[{"number": i, "new": reply["content"] if i == 1 else []} for i in range(1, 80)],
+                      quotes=[{"name": k, "text": v} for k, v in reply["quotes"].items()], quick_summary=reply["quick_summary"])
+
+
 class ClaudeWriterTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -77,9 +88,22 @@ class ClaudeWriterTests(unittest.TestCase):
         self.editorial = editorial.start()
         self.addCleanup(editorial.stop)
 
+    def replying(self, replies):
+        """Stand in for the paid call. A correction gets the reply in the shape that a correction has."""
+        left = list(replies)
+
+        def reply(root, draft, user, form, **hooks):
+            r = left.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            r = copy.deepcopy(r)
+            return everything(r) if "fields" in form["properties"] and "fields" not in r else r
+
+        return mock.patch.object(writer, "request", side_effect=reply)
+
     def run_writer(self, *args, replies=()):
         out = io.StringIO()
-        with mock.patch.object(writer, "request", side_effect=[r if isinstance(r, Exception) else copy.deepcopy(r) for r in replies]) as request, \
+        with self.replying(replies) as request, \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             code = writer.main([*args, "--root", str(self.root)])
         return code, out.getvalue(), request
@@ -116,8 +140,7 @@ class ClaudeWriterTests(unittest.TestCase):
         self.assertEqual(self.source.read_bytes(), before)
 
     def run_strict(self, *replies):
-        with mock.patch.object(writer, "request", side_effect=[copy.deepcopy(r) for r in replies]) as request, \
-                contextlib.redirect_stdout(io.StringIO()):
+        with self.replying(replies) as request, contextlib.redirect_stdout(io.StringIO()):
             try:
                 writer.run(self.root, DAY, strict=True)
                 return None, request
@@ -142,6 +165,45 @@ class ClaudeWriterTests(unittest.TestCase):
         self.assertTrue(any(quote in b["text"] for b in blocks))
         one = [block("p", text="끝나지 않는 문장 " * 30)]
         self.assertEqual(writer.split_long(one, {}), one)
+
+    def test_a_correction_changes_only_what_it_returns(self):
+        self.editorial.side_effect = lambda source, _: ["quality_editorial"] if len(source["editorial"]["closing"]) < 100 else []
+        closing = "앞면이 똑같아 고르지 못하던 두 대였습니다. " * 4 + "가방 속 두 대를 뒤집어 정격 용량을 나란히 놓으면 어느 쪽을 챙길지 보여요."
+        error, request = self.run_strict(self.good, correction(fields=[{"name": "closing", "text": closing}]))
+        self.assertIsNone(error)
+        user, form = request.call_args_list[1].args[2:]
+        self.assertIn("closing는 공백 포함 100~1000자여야 합니다", user)
+        self.assertIn(f"[1] {json.dumps({'t': 'p', 'text': self.good['content'][0]['text']}, ensure_ascii=False)}", user)
+        self.assertNotIn("headline", form["properties"])
+        kept = writer.read(self.root / writer.OUT / f"{DAY}.json")
+        self.assertEqual({**kept, "closing": ""}, {**self.good, "closing": ""})
+        self.assertEqual(kept["closing"], closing)
+
+    def test_a_correction_can_replace_split_and_drop_blocks(self):
+        one, two, three = (block("p", text=t) for t in ("첫째예요.", "둘째예요.", "셋째예요."))
+        old = {**self.good, "content": [one, two, three], "needs": ["전압 확인"]}
+        fixed = writer.patched(old, correction(blocks=[{"number": 1, "new": [three, one]}, {"number": 2, "new": []}, {"number": 9, "new": [two]}, {"number": 1, "new": [two]}],
+                                               quick_summary=["한 문장만 고쳤어요."],
+                                               fields=[{"name": "bridge", "text": " "}], needs=["전압 확인", "출력 확인"]))
+        self.assertEqual(fixed["content"], [three, one, two, three, two])  # nothing that was paid for is lost
+        self.assertEqual(fixed["quick_summary"], old["quick_summary"])
+        self.assertEqual((fixed["bridge"], fixed["quotes"]), (old["bridge"], old["quotes"]))
+        self.assertEqual(fixed["needs"], ["전압 확인", "출력 확인"])
+
+    def test_a_quote_with_a_few_other_letters_is_put_back_without_a_paid_call(self):
+        self.good["quotes"].update(after="다른 모델은 똑같은 조건에서 30Wh입니다", step2="정격 용량에 전압을 곱해요")
+        healed = writer.heal(self.good)["quotes"]
+        self.assertEqual(healed["after"], "다른 모델은 같은 조건에서 30Wh입니다.")
+        self.assertEqual(healed["step2"], self.good["content"][-4]["items"][1])
+        self.good["quotes"]["after"] = "다른 모델은 같은 조건에서 32Wh입니다"  # another number is another claim
+        self.assertEqual(writer.heal(self.good)["quotes"]["after"], self.good["quotes"]["after"])
+        error, request = self.run_strict(answer(list(writer.visuals(writer.read(self.source))), self.title))
+        self.assertEqual((error, request.call_count), (None, 1))
+
+    def test_the_form_states_how_long_each_field_may_be(self):
+        fields = writer.schema("practical", {"closing": (100, 1000)})["properties"]
+        self.assertIn("100~1000자", fields["closing"]["description"])
+        self.assertIn("35~110자", fields["opening"]["description"])
 
     def test_the_action_is_the_end_of_the_closing_and_is_printed_once(self):
         end = "가방 속 두 대를 뒤집어 정격 용량을 나란히 놓으면 어느 쪽을 챙길지 보여요."
@@ -265,7 +327,7 @@ class ClaudeWriterTests(unittest.TestCase):
         usage.parent.mkdir(parents=True, exist_ok=True)
         usage.write_text("header\n" + f"now,{DAY},m,1,1,0.1,end_turn\n" * writer.MAX_CALLS, encoding="utf-8")
         with mock.patch.object(writer, "client") as client, self.assertRaises(writer.WriterError) as caught:
-            writer.request(self.root, DAY, "x", "practical")
+            writer.request(self.root, DAY, "x", writer.schema("practical"))
         self.assertIn("CALL_LIMIT", str(caught.exception))
         client.assert_not_called()
 
@@ -282,7 +344,7 @@ class ClaudeWriterTests(unittest.TestCase):
         stream.current_message_snapshot = half
         with mock.patch.object(writer, "client", return_value=api), contextlib.redirect_stdout(io.StringIO()), \
                 self.assertRaises(writer.WriterError) as caught:
-            writer.request(self.root, DAY, "x", "practical", guard, paid)
+            writer.request(self.root, DAY, "x", writer.schema("practical"), guard, paid)
         self.assertIn("API_ERROR", str(caught.exception))
         guard.assert_called_once()
         self.assertAlmostEqual(0.004, paid.call_args.args[0])

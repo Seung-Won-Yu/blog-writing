@@ -5,7 +5,7 @@ This step sends that material to the Claude API (paid), checks the returned copy
 against the same quoting rules, and only then replaces the draft's prose. The proof
 record quotes the finished article, never the other way round.
 
-  run ID [--note TEXT]  pack, write and apply. A note revises the last copy.
+  run ID [--note TEXT]  pack, write and apply. A note corrects the last copy.
   pack ID | apply ID    single steps, without an API call
   restore ID            put the Codex draft's prose back
   key-check             confirm that a key is available (no charge)
@@ -14,6 +14,7 @@ Exit codes: 0 applied, 3 no key, 4 the API call failed or gave no copy, 5 copy s
 """
 import argparse
 import datetime as dt
+import difflib
 import json
 import os
 import re
@@ -66,6 +67,11 @@ KEEP = {"h": ("text",), "p": ("text",), "ul": ("items",), "table": ("caption", "
 PARAGRAPH = 220  # longest paragraph the reading rules accept, spaces included
 MEASURED = {"quality_editorial", "quality_readability", "quality_reader_access"}  # reported with the exact place and size
 COPY = ("headline", "meta_description", "opening", "bridge", "story_heading", "closing")
+CORRECT = """## 돌려줄 것
+글 전체를 다시 쓰지 않고 의견과 관련된 곳만 돌려줍니다. 돌려주지 않은 곳은 지난 원고가 그대로 남습니다.
+- fields: 고친 칸만. blocks: 고친 번호만, 번호마다 한 번. new에는 그 자리에 들어갈 블록을 통째로 차례대로 적습니다. 블록을 나누거나 더할 때는 여러 개를 적고, 지울 때는 비웁니다.
+- 고친 문장이 quotes에 있던 구절이면 quotes도 새 문장에서 글자 그대로 옮깁니다. quick_summary는 고칠 때만 세 문장을 모두 적습니다. needs에는 새로 생긴 것만 적습니다.
+- 고친 자리가 앞뒤 문단과 말이 이어지는지 확인합니다."""
 
 
 class WriterError(Exception):
@@ -90,12 +96,26 @@ def quotes_for(track):
     return {**QUOTES, **IT_QUOTES} if track == "it" else QUOTES
 
 
-def schema(track):
-    block = obj({"t": {"type": "string", "enum": list(KEEP)}, "text": TEXT, "items": arr(TEXT), "caption": TEXT,
-                 "headers": arr(TEXT), "rows": arr(arr(TEXT)), "language": TEXT, "image": TEXT,
+def schema(track, lengths=None):
+    """The whole article. Each field says how long it may be, because that is where a wrong length is written."""
+    say = lambda text: {**TEXT, "description": text}
+    block = obj({"t": {"type": "string", "enum": list(KEEP)}, "text": say(f"문단이면 공백 포함 {PARAGRAPH}자 이내"), "items": arr(TEXT),
+                 "caption": TEXT, "headers": arr(TEXT), "rows": arr(arr(TEXT)), "language": TEXT, "image": TEXT,
                  "reusable": {"type": "boolean"}})
-    return obj({**{key: TEXT for key in COPY}, "blurb": TEXT, "content": arr(block), "quick_summary": arr(TEXT),
-                "quotes": obj({key: TEXT for key in quotes_for(track)}), "needs": arr(TEXT)})
+    room = {**(lengths or {}), **LIMITS}
+    fields = {key: say("공백 포함 {}~{}자".format(*room[key])) if key in room else TEXT for key in COPY}
+    return obj({**fields, "blurb": TEXT, "content": arr(block), "quick_summary": arr(say("20~110자 문장. 모두 세 개")),
+                "quotes": obj({key: say("본문 한 문단 안에 있는 구절을 글자 그대로") for key in quotes_for(track)}), "needs": arr(TEXT)})
+
+
+def fix_schema(track, lengths=None):
+    """Only what changes. A correction that returns the whole article costs as much as a new one and can break what was right."""
+    whole = schema(track, lengths)["properties"]
+    name = lambda options: {"type": "string", "enum": list(options)}
+    return obj({"fields": arr(obj({"name": name([*COPY, "blurb"]), "text": TEXT})),
+                "blocks": arr(obj({"number": {"type": "integer"}, "new": whole["content"]})),
+                "quotes": arr(obj({"name": name(quotes_for(track)), "text": TEXT})),
+                "quick_summary": whole["quick_summary"], "needs": arr(TEXT)})
 
 
 def read(path):
@@ -256,8 +276,8 @@ def parsed(r, code):
         raise BadForm(4, f"{code}: 답이 정해진 형식이 아닙니다.") from None
 
 
-def request(root, draft, user, track, guard=None, paid=None):
-    """One written answer. Record what each call cost before looking at it, and ask once more when only the form is wrong."""
+def request(root, draft, user, form, guard=None, paid=None):
+    """One answer in the given form. Record what each call cost before looking at it, and ask once more when only the form is wrong."""
     def log(usd, r, note):
         path = root / USAGE
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -276,7 +296,7 @@ def request(root, draft, user, track, guard=None, paid=None):
         if guard:
             guard()
         r = send(client(), log, max_tokens=32000, system=(root / STYLE).read_text(encoding="utf-8"), messages=[{"role": "user", "content": user}],
-                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema(track)}})
+                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": form}})
         try:
             return {**parsed(r, "NO_COPY 원고를 받지 못했습니다"), "model": r.model}
         except BadForm:
@@ -308,6 +328,33 @@ def completion(blocks, answer):
     wanted = sentence(answer, answer["quotes"]["success"])
     options = [wanted, *re.split(r"(?<=[.!?])\s+", answer["closing"]), answer["closing"]]
     return next((s for s in options if 30 <= len(s) <= 220 and any(s in x for x in [answer["closing"], *tail])), wanted)
+
+
+def heal(answer):
+    """Put a quote back on the sentence it was taken from when a few letters differ. Free, and every number has to match."""
+    blocks, quotes = answer["content"], dict(answer["quotes"])
+    parts = lambda texts: [s for t in texts for s in re.split(r"(?<=[.!?])\s+", " ".join(t.split())) if len(compact(s)) > 5]
+    items, prose = [x for b in blocks for x in b["items"]], [b["text"] for b in blocks if b["t"] == "p"]
+    pools = {"decision": [answer["opening"]], "evidence": [*prose, *items], "step1": items, "step2": items}
+    numbers = lambda text: re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))
+    shared = lambda quote, text: sum(m.size for m in difflib.SequenceMatcher(None, quote, text, autojunk=False).get_matching_blocks() if m.size > 2)
+    for key, quote in quotes.items():
+        pool, wanted = pools.get(key, [*prose, *items, answer["opening"], answer["blurb"], answer["closing"]]), compact(quote)
+        shown = [*pool, *(" ".join(r) for b in blocks for r in b["rows"]), *(b["caption"] for b in blocks)]
+        if len(wanted) < 6 or any(excerpt_pattern(wanted).search(compact(t)) for t in shown):
+            continue
+        near = [s for s in parts(pool) if set(numbers(quote)) <= set(numbers(s)) and s not in quotes.values()]
+        best = max(near, key=lambda s: shared(wanted, compact(s)), default="")
+        if best and shared(wanted, compact(best)) >= 0.8 * len(wanted):
+            quotes[key] = best
+    if not steps_list(blocks, quotes):  # two steps of one list: the one that was named and the one next to it
+        for b in blocks:
+            named = [i for i, x in enumerate(b["items"]) if any(compact(quotes[k]) in compact(x) for k in ("step1", "step2") if quotes[k].strip())]
+            if named and len(b["items"]) > 1:
+                i = min(named[0], len(b["items"]) - 2)
+                quotes.update(step1=b["items"][i], step2=b["items"][i + 1])
+                break
+    return {**answer, "quotes": quotes}
 
 
 def split_long(blocks, quotes):
@@ -535,7 +582,29 @@ def apply(root, draft):
 
 
 def tidy(answer):
+    """Everything that can be put right without another paid call."""
+    answer = heal({**answer, "quick_summary": answer["quick_summary"][:3]})
     return {**answer, "content": split_long(answer["content"], answer["quotes"])}
+
+
+def numbered(answer):
+    """The copy as it goes back for corrections: one numbered block per line, without the empty cells."""
+    line = lambda value: json.dumps(value, ensure_ascii=False)
+    rows = [f"{key}: {answer[key]}" for key in [*COPY, "blurb"]]
+    rows += [f"[{i}] {line({k: v for k, v in b.items() if v})}" for i, b in enumerate(answer["content"], 1)]
+    return "\n".join([*rows, f"quick_summary: {line(answer['quick_summary'])}", f"quotes: {line(answer['quotes'])}"])
+
+
+def patched(answer, fix):
+    """The last copy with the returned corrections. Whatever is not mentioned stays exactly as it was."""
+    new, last = {}, len(answer["content"])
+    for row in fix["blocks"]:  # a repeated number continues the same place, and a number past the end adds to it
+        new.setdefault(min(row["number"], last + 1), []).extend(row["new"])
+    filled = lambda rows: {row["name"]: row["text"] for row in rows if row["text"].strip()}
+    return {**answer, **filled(fix["fields"]), "quotes": {**answer["quotes"], **filled(fix["quotes"])},
+            "content": [b for i, old in enumerate(answer["content"], 1) for b in new.get(i, [old])] + new.get(last + 1, []),
+            "quick_summary": fix["quick_summary"] if len(fix["quick_summary"]) >= 3 else answer["quick_summary"],
+            "needs": list(dict.fromkeys([*answer["needs"], *fix["needs"]])), "model": fix.get("model") or answer.get("model")}
 
 
 def run(root, draft, note="", strict=False, **hooks):
@@ -551,22 +620,24 @@ def run(root, draft, note="", strict=False, **hooks):
     if not note:
         packed = pack(root, draft)
     base = packed.read_text(encoding="utf-8")
-    revise = lambda old, text: (f"{base}\n\n## 지난 원고\n{json.dumps(old, ensure_ascii=False)}\n\n## 검토 의견\n{text}\n"
-                                "의견과 관련된 곳만 고치고 나머지는 그대로 둡니다.")
-    user = revise(read(last), note) if note else base
-    usable = None
+    lengths = {k: v for k, v in editorial_length_rules(source).items() if k in COPY}
+    old, text, usable = (read(last), note, None) if note else (None, "", None)
     left = root / OUT / f"{draft}.rejected.json"
     if strict and not note and unchanged and left.exists():  # paid for in an earlier run, so start from it
         answer = tidy(read(left))
         found = problems(draft, source, proof, answer, strict)
         print("지난 실행에서 멈춘 원고를 이어서 고칩니다." if found else "지난 실행의 원고가 검사를 통과해 새로 쓰지 않습니다.")
-        user, usable = (revise(answer, "\n".join(found)), None) if found else (user, answer)
+        old, text, usable = (answer, "\n".join(found), None) if found else (None, "", answer)
     for attempt in range(3 if strict else 2):  # no editor follows on GitHub, so it gets one more try
         if usable and not attempt:
             answer = usable
             break
         try:
-            answer = tidy(request(root, draft, user, proof["track"], **hooks))
+            if old:
+                user = f"{base}\n\n## 지난 원고\n{numbered(old)}\n\n## 검토 의견\n{text}\n\n{CORRECT}"
+                answer = tidy(patched(old, request(root, draft, user, fix_schema(proof["track"], lengths), **hooks)))
+            else:
+                answer = tidy(request(root, draft, base, schema(proof["track"], lengths), **hooks))
             found = problems(draft, source, proof, answer, strict)
         except WriterError:
             if not usable:
@@ -579,7 +650,7 @@ def run(root, draft, note="", strict=False, **hooks):
         if not found:
             break
         print("다시 고칠 점: " + " / ".join(found))
-        user = revise(answer, "\n".join([note, *found]).strip())
+        old, text = answer, "\n".join([note, *found]).strip()
     else:
         save(left, answer)
         raise WriterError(5, "COPY_REJECTED 원고는 바꾸지 않았습니다. " + " / ".join(found))

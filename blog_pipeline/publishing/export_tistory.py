@@ -14,11 +14,9 @@ usage:
 """
 import argparse
 import datetime
-import glob
 import hashlib
 import html
 import json
-import os
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -48,8 +46,6 @@ GUIDES_DIR = HERE / "data" / "guides"
 PROJECT_LOGS_DIR = HERE / "data" / "project_logs"
 OUT_DIR = HERE / "docs" / "tistory"
 
-DEFAULT_BLOG_URL = "https://won0322.tistory.com"
-DEFAULT_CATEGORY = category_for_content_type("daily_news")
 DEFAULT_TAGS = ["AI", "IT뉴스", "개발뉴스", "정처기", "개발용어", "데일리다이제스트"]
 REFERENCE_KIND_LABELS = {
     "official": "공식",
@@ -132,11 +128,6 @@ def source_date_label(value):
     return f"{published.year}. {published.month}. {published.day}"
 
 
-def slugify(text):
-    text = re.sub(r"[^0-9A-Za-z가-힣._-]+", "-", text.strip())
-    return re.sub(r"-{2,}", "-", text).strip("-") or "daily-digest"
-
-
 def day_files():
     return sorted(DAYS_DIR.glob("*.json"))
 
@@ -181,14 +172,6 @@ def draft_files(
         for path in project_root.glob("*.json")
     )
     return sorted(discovered, key=lambda item: item[0].draft_id)
-
-
-def load_day(day_id):
-    path = DAYS_DIR / f"{day_id}.json"
-    if not path.exists():
-        raise SystemExit(f"day not found: {path}")
-    with path.open("r", encoding="utf-8") as f:
-        return json.load(f)
 
 
 def load_draft(draft_id):
@@ -336,36 +319,6 @@ def trim_text(text, limit):
     if len(value) <= limit:
         return value
     return value[: limit - 1].rstrip() + "…"
-
-
-def title_keyword(text, limit=28):
-    value = plain(text)
-    if " - " in value:
-        left, right = value.split(" - ", 1)
-        if len(left) <= 18:
-            value = right
-
-    korean_terms = re.findall(r"[가-힣][가-힣0-9]*", value)
-    if korean_terms:
-        korean = " ".join(korean_terms[:5])
-        return trim_text(korean, limit)
-
-    english_terms = []
-    for term in re.findall(r"[A-Za-z][A-Za-z0-9+._/-]*", value):
-        normalized = term.strip(".,:;()[]{}")
-        if len(normalized) < 2:
-            continue
-        if normalized.lower() in {"the", "and", "with", "for", "from"}:
-            continue
-        if normalized not in english_terms:
-            english_terms.append(normalized)
-    if english_terms:
-        return " ".join(english_terms[:3])
-
-    value = re.split(r"[,·:;|()]", value)[0].strip()
-    if len(value) > limit:
-        return value[:limit].rstrip()
-    return value
 
 
 def build_title_candidates(day):

@@ -126,10 +126,11 @@ class ResearchTests(unittest.TestCase):
     def test_notes_are_corrected_without_tools_until_they_pass(self):
         root, bad = Path(tempfile.mkdtemp()), notes(1)
         bad["steps"] = ["짧음"]
-        answers, seen = [bad, bad, notes(1)], []
+        answers, seen, asked = [bad, {"steps": ["짧음"]}, {"steps": notes(1)["steps"]}], [], []
 
         def ask(root, day, step, **options):
             seen.append((step, bool(options.get("tools"))))
+            asked.append(options)
             return answers.pop(0), []
 
         with patch.object(cloud, "ask", ask), patch.object(cloud, "candidates", return_value=ROWS * 3), \
@@ -142,6 +143,46 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(found, cloud.research(root, TUE))
         self.assertEqual([("조사", True), ("조사 고치기", False), ("조사 고치기", False)], seen)
         self.assertEqual(3, len(found["steps"]))
+        self.assertEqual(["steps"], list(asked[1]["schema"]["properties"]))  # the rest is neither sent back nor paid for
+        self.assertNotIn("이미 있는 글", asked[1]["content"])
+        self.assertEqual({**notes(1), "steps": 0}, {**found, "steps": 0})
+
+    def test_only_the_named_fields_are_written_again(self):
+        fields = cloud.research_schema(1)["properties"]
+        self.assertEqual(["cover", "panels"], cloud.faulty(fields, ["cover.steps는 8~60자여야 합니다.", "panels 2.claim는 20~70자여야 합니다."]))
+        self.assertEqual(["references", "official_url", "facts"], cloud.faulty(fields, self.problems(TUE, proof={**PROOF, "opened": URLS[:2]})))
+        for text in ("keyword는 후보 검색어여야 합니다.", cloud.ADVICE["similar_primary_query"] + " (similar_primary_query)", "이름 없는 문제"):
+            self.assertIsNone(cloud.faulty(fields, ["steps가 짧습니다.", text]))
+
+    def test_dependent_fields_come_back_together(self):
+        fields = cloud.research_schema(3)["properties"]
+        found = {**notes(3), "subject_terms": ["보조배터리", "배터리 상자"]}
+        asked = cloud.faulty(fields, self.problems(THU, lambda n: n.update(subject_terms=found["subject_terms"])))
+        self.assertEqual({"subject_terms", "reader_question", "cover", "panels", "run"}, set(asked))
+        self.assertEqual({"references", "official_url", "facts"}, set(cloud.faulty(fields, ["references는 3~5개여야 합니다. 지금 2개입니다."])))
+        self.assertEqual(["cover"], cloud.faulty(fields, ["cover의 claim에 subject_terms 가운데 하나가 들어가야 합니다."]))
+        self.assertEqual(["run"], cloud.faulty(fields, ["run의 title은 6~20자, claim은 subject_terms가 들어간 20~70자 문장이어야 합니다."]))
+
+    def test_every_correction_names_its_fields(self):
+        fields = cloud.research_schema(1)["properties"]
+        for code, text in cloud.ADVICE.items():
+            if code != "similar_primary_query":
+                self.assertTrue(cloud.faulty(fields, [text]), code)
+
+    def test_a_line_that_only_has_to_go_costs_nothing(self):
+        found = notes(3)
+        found["facts"] = [{"text": f"사실 {i}", "url": URLS[0]} for i in range(6)] + [{"text": "목록에 없는 자료의 사실", "url": ASK}]
+        found["tags"] = [f"말 {i}" for i in range(9)]
+        found["entities"] = ["시크릿 모드", *found["entities"]]
+        with patch.object(cloud, "recent_entities", return_value={"시크릿 모드"}):
+            self.assertEqual(3, len(cloud.research_problems(ROOT, THU, found, PROOF, ROWS)))
+            kept = cloud.trim(ROOT, THU, found, PROOF)
+            self.assertEqual([], cloud.research_problems(ROOT, THU, kept, PROOF, ROWS))
+            self.assertEqual((6, 6, notes(3)["entities"]), (len(kept["facts"]), len(kept["tags"]), kept["entities"]))
+            few = {**found, "facts": found["facts"][-6:]}  # five would be too few, so Claude has to look again
+            self.assertEqual(few["facts"], cloud.trim(ROOT, THU, few, PROOF)["facts"])
+            unread = cloud.trim(ROOT, THU, notes(3), {**PROOF, "opened": URLS[1:]})
+            self.assertEqual(notes(3)["references"], unread["references"])  # the official page is not dropped
 
     def test_tool_blocks_become_evidence(self):
         blocks = [

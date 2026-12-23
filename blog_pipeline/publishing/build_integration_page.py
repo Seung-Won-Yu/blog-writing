@@ -16,7 +16,6 @@ from .build_copy_page import desk_file, desk_header, esc, json_for_script
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "data" / "integrated_posts"
 OUT_PATH = ROOT / "docs" / "integration.html"
-POSTS_PATH = CONTENT_DIR / "posts.json"
 IMAGE_MARKER = "<!-- TISTORY_IMAGE_TAG -->"
 AD_MARKER = "<!-- ADFIT_TAG -->"
 

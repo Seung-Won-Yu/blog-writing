@@ -20,9 +20,6 @@ TISTORY_DIR = DOCS_DIR / "tistory"
 PREVIEW_DIR = DOCS_DIR / "preview"
 OUT_PATH = DOCS_DIR / "index.html"
 SKIN_CSS_PATH = ROOT / "design" / "tistory" / "style.css"
-EDITOR_GUIDE_URL = (
-    "https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/DAILY_EDITOR.md"
-)
 
 
 def desk_file(name):

@@ -37,7 +37,7 @@ WORK = Path(".local-drafts/cloud")
 WORKFLOW = "github-cloud-draft"
 TERM = re.compile(r"[가-힣A-Za-z0-9]{2,}")
 NUMBER = re.compile(r"(?<![A-Za-z0-9_.])-?\d+(?:\.\d+)?")
-REPAIRS = 3  # corrections without tools, about $0.15 to $0.25 each
+REPAIRS = 3  # corrections without tools. Only the wrong fields come back
 MAX_USD = 5.0  # no further paid request once one draft has cost this much
 PICTURES_USD = 1.5  # kept back for the pictures, so a second reading never uses up their share
 SHAPES = ("research_interpretation", "decision_guide")
@@ -209,30 +209,41 @@ def recent_entities(root, day):
     return names
 
 
+def listed(items):
+    return "".join(f"- {x}\n" for x in items)
+
+
+def posts_list(root):
+    return "\n## 이미 있는 글(제목 주소)\n" + listed(f"{title} {url}" for url, title in public_posts(root))
+
+
 def brief(root, day, rows):
+    text = f"# 오늘 자료\n날짜 {day}\n\n## 후보 검색어(오늘 구글 자동완성에서 확인)\n"
+    text += listed(f"{r['keyword']} ({r['topic']}{', 반응 있던 글의 후속' if r['followup'] else ''})" for r in rows)
+    return text + posts_list(root) + conditions(root, day)
+
+
+def conditions(root, day):
+    """What the notes of this weekday must look like. Corrections need this part again, not the list of 100 posts."""
     weekday = dt.date.fromisoformat(day).weekday()
     toon = weekday == 1
-    line = lambda items: "".join(f"- {x}\n" for x in items)
-    text = f"# 오늘 자료\n날짜 {day}\n\n## 후보 검색어(오늘 구글 자동완성에서 확인)\n"
-    text += line(f"{r['keyword']} ({r['topic']}{', 반응 있던 글의 후속' if r['followup'] else ''})" for r in rows)
-    text += "\n## 이미 있는 글(제목 주소)\n" + line(f"{title} {url}" for url, title in public_posts(root))
-    text += "\n## 최근 사흘에 쓴 소재(entities에 넣지 않기)\n" + line(sorted(recent_entities(root, day)) or ["없음"])
+    text = "\n## 최근 사흘에 쓴 소재(entities에 넣지 않기)\n" + listed(sorted(recent_entities(root, day)) or ["없음"])
     text += "\n## 이 요일의 조건\n"
     if toon:
-        text += line(["네 컷 만화로 원리를 설명하는 글입니다. 본문 그림은 컷마다 하루가 나오고 말풍선이 하나 있습니다.",
-                      "`texts`에는 하루의 말풍선 대사 하나만 넣습니다. 6~16자의 짧은 말입니다.",
-                      "`run`은 필요할 때만 씁니다. `points`는 비워도 됩니다."])
+        text += listed(["네 컷 만화로 원리를 설명하는 글입니다. 본문 그림은 컷마다 하루가 나오고 말풍선이 하나 있습니다.",
+                        "`texts`에는 하루의 말풍선 대사 하나만 넣습니다. 6~16자의 짧은 말입니다.",
+                        "`run`은 필요할 때만 씁니다. `points`는 비워도 됩니다."])
     else:
-        text += line(["흔한 믿음 하나를 실제로 확인해 어디까지 맞는지 가르는 글입니다.",
-                      "`run`이 꼭 있어야 합니다. 코드 실행 도구로 계산하거나 실험하고, 비교한 값 3~6개를 `points`에 넣습니다. 이 값으로 도표를 그립니다. 값의 이름은 12자 안쪽입니다.",
-                      "프로그램이 마지막에 `이름 값`을 한 줄에 하나씩 출력하게 하세요. `points`의 이름과 값은 그 줄과 같아야 합니다. 반올림도 프로그램에서 합니다.",
-                      "`texts`에는 그림 안 물건에 붙일 한글 이름표 2~4개를 넣습니다. 이름표는 2~8자입니다."])
-    text += line(f"그림 {i}: {what}" for i, (_, _, what) in enumerate(PANELS[weekday], 1))
-    text += "\n## 개수\n" + line(f"{k}: {low}개" if low == high else f"{k}: {low}~{high}개" for k, (low, high) in counts(weekday).items())
-    text += line(["steps의 한 항목은 15~120자", "glossary의 meaning은 20~110자", "related의 reason은 25~75자이고 주소는 위 목록에서 고르기",
-                  "table의 title은 6~30자이고 headers는 두 칸, rows는 3~5줄",
-                  "subject_terms는 keyword나 reader_question에 글자 그대로 있는 2자 이상의 물건·기능 이름",
-                  "references 가운데 적어도 하나는 published_on이 있어야 함"])
+        text += listed(["흔한 믿음 하나를 실제로 확인해 어디까지 맞는지 가르는 글입니다.",
+                        "`run`이 꼭 있어야 합니다. 코드 실행 도구로 계산하거나 실험하고, 비교한 값 3~6개를 `points`에 넣습니다. 이 값으로 도표를 그립니다. 값의 이름은 12자 안쪽입니다.",
+                        "프로그램이 마지막에 `이름 값`을 한 줄에 하나씩 출력하게 하세요. `points`의 이름과 값은 그 줄과 같아야 합니다. 반올림도 프로그램에서 합니다.",
+                        "`texts`에는 그림 안 물건에 붙일 한글 이름표 2~4개를 넣습니다. 이름표는 2~8자입니다."])
+    text += listed(f"그림 {i}: {what}" for i, (_, _, what) in enumerate(PANELS[weekday], 1))
+    text += "\n## 개수\n" + listed(f"{k}: {low}개" if low == high else f"{k}: {low}~{high}개" for k, (low, high) in counts(weekday).items())
+    text += listed(["steps의 한 항목은 15~120자", "glossary의 meaning은 20~110자", "related의 reason은 25~75자이고 주소는 위 목록에서 고르기",
+                    "table의 title은 6~30자이고 headers는 두 칸, rows는 3~5줄",
+                    "subject_terms는 keyword나 reader_question에 글자 그대로 있는 2자 이상의 물건·기능 이름",
+                    "references 가운데 적어도 하나는 published_on이 있어야 함"])
     return text
 
 
@@ -273,8 +284,9 @@ def ask(root, day, step, *, system, content, schema, tools=(), effort="medium", 
 
     `keep` is a file for the raw blocks, so that paid tool results survive a later failure."""
     def paid(usd, r, note):
-        searches = writer.price(r.usage)[1]
-        spend(root, day, step, usd, f"{r.model} 입력 {r.usage.input_tokens} 출력 {r.usage.output_tokens} 검색 {searches} {note}".strip())
+        searches, cached = writer.price(r.usage)[1], [getattr(r.usage, f"cache_{k}_input_tokens", None) or 0 for k in ("creation", "read")]
+        kept = f" 캐시 쓰기 {cached[0]} 읽기 {cached[1]}" if any(cached) else ""
+        spend(root, day, step, usd, f"{r.model} 입력 {r.usage.input_tokens}{kept} 출력 {r.usage.output_tokens} 검색 {searches} {note}".strip())
 
     messages, blocks, extra, again = [{"role": "user", "content": content}], [], {}, not tools
     if tools:
@@ -324,7 +336,7 @@ def research_problems(root, day, found, proof, rows):
     sizes(found, BOUNDS)
     sizes(found["cover"], COVER, "cover.")
     for i, panel in enumerate(found["panels"], 1):
-        sizes(panel, PANEL, f"panels {i}의 ")
+        sizes(panel, PANEL, f"panels {i}.")
     for key, (low, high) in counts(weekday).items():
         if not low <= len(found[key]) <= high:
             bad.append(f"{key}는 {low}~{high}개여야 합니다. 지금 {len(found[key])}개입니다.")
@@ -335,9 +347,9 @@ def research_problems(root, day, found, proof, rows):
     kinds = {r["kind"] for r in found["references"]}
     unread = [u for u in links if u not in proof["opened"]]
     if unread:
-        bad.append(f"열어서 읽지 않은 참고 자료입니다. 빼거나 읽은 페이지로 바꾸세요: {', '.join(unread)}")
+        bad.append(f"references에 열어서 읽지 않은 자료가 있습니다. 빼거나 읽은 페이지로 바꾸고 facts와 official_url도 맞추세요: {', '.join(unread)}")
     if len(set(links)) != len(links) or not kinds & {"official", "documentation"} or not kinds & {"independent", "research", "reference"}:
-        bad.append("references에는 서로 다른 공식 자료와 독립 자료가 각각 있어야 합니다.")
+        bad.append("references에는 서로 다른 공식 자료와 독립 자료가 각각 있어야 합니다. 바꾸면 facts도 맞추세요.")
     official = [r["url"] for r in found["references"] if r["kind"] in ("official", "documentation")]
     hosts = [evidence_host(found[k]) for k in ("official_url", "question_url")]
     if found["official_url"] not in official or None in hosts or hosts[0] == hosts[1]:
@@ -399,11 +411,59 @@ def research_problems(root, day, found, proof, rows):
         if not 6 <= len(run["title"]) <= 20 or not 20 <= len(run["claim"]) <= 70 or not any(t in compact(run["claim"]) for t in terms):
             bad.append("run의 title은 6~20자, claim은 subject_terms가 들어간 20~70자 문장이어야 합니다.")
         if any(p["value"] < 0 for p in points):
-            bad.append("points의 값은 0 이상이어야 합니다.")
+            bad.append("run의 points 값은 0 이상이어야 합니다.")
         lost = [p["label"] for p in points if not measured(p, run["output"])]
         if lost:
             bad.append(f"points의 이름과 값은 run.output의 같은 줄에 있어야 합니다: {', '.join(lost)}")
     return bad
+
+
+def trim(root, day, found, proof):
+    """Leave out what the rules do not accept, as long as enough remains. Asking Claude to delete one line costs a whole answer."""
+    found = {**found}
+
+    def keep(key, fits, same=lambda x: str(x).strip().casefold()):
+        low, high = counts(dt.date.fromisoformat(day).weekday())[key]
+        rows = {}
+        for x in filter(fits, found[key]):
+            rows.setdefault(same(x), x)
+        if len(rows) >= low:
+            found[key] = list(rows.values())[:high]
+
+    before = found["references"]
+    keep("references", lambda r: r["url"] in proof["opened"] and r["url"].startswith("https://"), lambda r: r["url"])
+    links, kinds = {r["url"] for r in found["references"]}, {r["kind"] for r in found["references"]}
+    if found["official_url"] not in links or not kinds & {"official", "documentation"} or not kinds & {"independent", "research", "reference"}:
+        found["references"], links = before, {r["url"] for r in before}
+    corpus, recent, posts = compact(found["keyword"] + found["reader_question"]), recent_entities(root, day), {u.rstrip("/") for u, _ in public_posts(root)}
+    keep("facts", lambda f: f["url"] in links, lambda f: f["text"])
+    keep("entities", lambda e: len(e.strip()) > 1 and e.strip().casefold() not in recent)
+    keep("tags", lambda t: t.strip())
+    keep("subject_terms", lambda t: len(compact(t)) > 1 and compact(t) in corpus and compact(t) not in rules.GENERIC_VISUAL_SUBJECT_TERMS, compact)
+    keep("update_triggers", lambda t: len(t.strip()) > 3)
+    keep("glossary", lambda g: 2 <= len(g["term"]) <= 30 and 15 <= len(g["meaning"]) <= 120, lambda g: g["term"])
+    keep("related", lambda r: r["url"].rstrip("/") in posts and 25 <= len(r["reason"]) <= 79 and not rules.unnatural_phrases(r["reason"]),
+         lambda r: r["url"].rstrip("/"))
+    return found
+
+
+# Fields that have to follow when this one changes, or the next check fails on them.
+FOLLOW = {"subject_terms": ("reader_question", "cover", "panels", "run"), "references": ("official_url", "facts")}
+
+
+def faulty(fields, bad):
+    """The fields to write again: the named ones and those that depend on them.
+
+    None when only complete notes help, because another keyword changes everything."""
+    names = set()
+    for text in bad:
+        named = {k for k in fields if re.search(rf"(?<![A-Za-z_.]){k}(?![A-Za-z_])", text)}
+        if not named or text.startswith("keyword") or "similar_primary_query" in text:
+            return None
+        if re.search("subject_terms(?: 가운데|가 들어간)", text):  # the terms are right, the sentence has to use one
+            named.discard("subject_terms")
+        names |= named.union(*(FOLLOW.get(k, ()) for k in named))
+    return [k for k in fields if k in names - {"keyword", "verdict", "skip_reason"}]
 
 
 def measured(point, output):
@@ -481,16 +541,21 @@ def research(root, day):
         found, proof = state["notes"], state["proof"]
         if found["verdict"] == "skip":
             return skip(folder, f"SKIPPED 알맞은 글감이 없어 쓰지 않았습니다. {found['skip_reason']}")
+        found = trim(root, day, found, proof)
         bad = research_problems(root, day, found, proof, rows) or rule_problems(root, day, assemble(root, day, found)[0])
         if not bad:
             break
         if state["repairs"] >= REPAIRS:
             raise writer.WriterError(5, "RESEARCH_REJECTED " + " / ".join(bad))
         print("조사 자료를 다시 고칩니다: " + " / ".join(bad))
-        fix = (f"{request}\n\n## 지난 조사 결과\n{json.dumps(found, ensure_ascii=False)}{notebook(proof)}"
-               + "\n\n## 고칠 점\n" + "\n".join(bad) + "\n\n새로 조사하지 말고 위 자료 안에서 고칠 점만 바로잡습니다.")
-        found, _ = ask(root, day, "조사 고치기", system=system, content=fix, schema=schema)
-        state = {"repairs": state["repairs"] + 1, "notes": found, "proof": proof}
+        fields = faulty(schema["properties"], bad)
+        asked = f"# 오늘 자료\n날짜 {day}\n{posts_list(root) if 'related' in fields else ''}{conditions(root, day)}" if fields else request
+        fix = (f"{asked}\n\n## 지난 조사 결과\n{json.dumps(found, ensure_ascii=False)}{notebook(proof)}"
+               + "\n\n## 고칠 점\n" + "\n".join(bad) + "\n\n새로 조사하지 말고 위 자료 안에서 고칠 점만 바로잡습니다."
+               + (f" 다시 적을 칸은 {', '.join(fields)}입니다. 나머지는 지난 결과가 그대로 남습니다." if fields else ""))
+        fixed, _ = ask(root, day, "조사 고치기", system=system, content=fix,
+                       schema=writer.obj({k: schema["properties"][k] for k in fields}) if fields else schema)
+        state = {"repairs": state["repairs"] + 1, "notes": {**found, **fixed}, "proof": proof}
         say(progress, state)
     total = sum(found["scores"].values())
     if total < rules.SELECTION_EVALUATION_POLICIES[lane_of(weekday)]["threshold"]:
@@ -610,16 +675,16 @@ ADVICE = {
     "quality_editorial": "audience_problem, reader_takeaway, why_now를 정해진 길이로 쓰고 entities는 서로 다른 2자 이상의 이름으로 적으세요.",
     "quality_tags": "tags에 서로 다른 구체적인 말을 더 넣으세요. 'IT', '꿀팁'처럼 넓은 말은 세지 않습니다.",
     "quality_search_metadata": "entities와 tags에 검색어와 같은 낱말이 들어간 말을 넣으세요.",
-    "quality_reference_mix": "references에 서로 다른 공식 자료와 독립 자료가 3개 이상 필요합니다.",
-    "quality_source_freshness": "published_on은 발행일보다 늦을 수 없습니다.",
-    "quality_weekly_visual": "그림 설명과 subject_terms에 검색어의 구체적인 이름을 넣으세요.",
+    "quality_reference_mix": "references에 서로 다른 공식 자료와 독립 자료가 3개 이상 필요합니다. 바꾸면 facts도 맞추세요.",
+    "quality_source_freshness": "references의 published_on은 발행일보다 늦을 수 없습니다.",
+    "quality_weekly_visual": "cover와 panels의 claim, 그리고 subject_terms에 검색어의 구체적인 이름을 넣으세요.",
     "quality_visual_roles": "cover와 panels의 label을 서로 다른 낱말로 쓰세요.",
     "quality_visual_variety": "cover의 composition_type을 물건 하나가 크게 보이는 구도로 바꾸세요. 표, 카드, 흐름도 구도는 쓰지 않습니다.",
     "quality_reader_access": "glossary에 이 글의 핵심 용어를 넣고, reader_takeaway와 answer에 검색어를 넣으세요.",
     "same_topic_key": "이미 쓴 topic_key입니다. 이 글만의 질문이 드러나는 이름으로 바꾸세요.",
     "similar_primary_query": "이미 쓴 검색어와 겹칩니다. 같은 조사 자료로 답할 수 있는 다른 후보 검색어를 고르세요. 없으면 verdict를 skip으로 하세요.",
     "recent_entity": "최근 사흘에 쓴 소재가 entities에 있습니다. 더 구체적인 이름으로 바꾸세요.",
-    "same_url": "최근 글의 대표 출처와 같은 주소입니다. references에서 그 자료를 빼거나, 날짜를 확인한 다른 자료의 published_on을 적으세요.",
+    "same_url": "최근 글의 대표 출처와 같은 주소입니다. references에서 그 자료를 빼고 facts도 맞추거나, 날짜를 확인한 다른 자료의 published_on을 적으세요.",
 }
 
 
