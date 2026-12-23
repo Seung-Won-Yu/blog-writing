@@ -1,149 +1,150 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">Agent Skills는 매번 반복하는 확인 순서를 파일로 적어 두고 다시 쓰게 해 줘요. 이번에만 필요한 요청은 프롬프트에, 외부 도구 연결은 MCP에 맡기면 역할이 나뉩니다.</p>
-<p class="digest-bridge" data-ke-size="size16">댓글을 한참 썼는데 저장에 실패하면서 글이 통째로 사라졌어요. 다음 코드 리뷰 때도 &ldquo;저장에 실패해도 입력한 글이 남는지 봐 줘&rdquo;라고 매번 붙여 넣어야 할까요?</p>
-<p class="digest-bridge" data-ke-size="size16">댓글 폼은 이번에만 봐도 되지만 같은 실수는 문의 폼이나 주문서에서도 생겨요. 이렇게 반복해서 확인할 일을 작은 스킬 하나로 만들어 보겠습니다.</p>
+<p class="digest-lead" data-ke-size="size16">Agent Skills는 매번 반복하는 확인 순서를 파일로 적어 두고 다시 쓰게 해 줘요. 이번에만 필요한 요청은 프롬프트에, 외부 도구를 잇는 일은 MCP에 맡기면 셋의 역할이 나뉩니다.</p>
+<p class="digest-bridge" data-ke-size="size16">말로만 나누면 헷갈리니 버그 하나로 따라가 볼게요. 댓글을 한참 썼는데 저장에 실패하면서 글이 통째로 사라지는 버그입니다. 어떤 코드가 글을 지우는지 브라우저에서 직접 돌려 보고, 그때 알게 된 확인 순서를 스킬 하나로 옮겨 보겠습니다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-업무지도-대표.webp" alt="지침 카드와 참고자료가 든 Agent Skills 폴더가 코드 리뷰&middot;문서&middot;배포&middot;보고서 결과에 연결된 장면" width="1200" height="630" /></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">댓글 폼에서 주문서로 옮겨 가도 쓸 수 있는 문장</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">&ldquo;댓글 컴포넌트를 읽어 줘&rdquo;에서 &lsquo;댓글&rsquo;을 &lsquo;주문서&rsquo;로 바꾸면 매번 다른 요청이 됩니다. 반면 &ldquo;저장이 실패한 뒤에도 입력값이 남는지 확인해 줘&rdquo;는 어느 쪽에 붙여도 뜻이 통하죠.</p>
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 Agent Skills 명세와 GitHub 공식 문서 기준</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">이번 요청에서 다음에도 쓸 문장만 골라요</h4>
-<p data-ke-size="size16">저는 오늘 볼 파일 이름만 이번 요청에 적고, 실패 뒤에 입력값을 확인하는 순서는 스킬에 둡니다. 늘 지켜야 하는 &ldquo;파일 수정 전에는 허락을 받아&rdquo; 같은 규칙은 이 리뷰를 하지 않을 때도 적용돼야 하고요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 리뷰 요청을 네 곳에 나눠 보면">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>같은 리뷰 요청을 네 곳에 나눠 보면</caption>
+<p data-ke-size="size16">“저장에 실패해도 입력한 글이 남는지 봐 줘.” 댓글 폼을 고친 날 에이전트에게 이렇게 부탁했다고 해 볼게요. 다음 주에 문의 폼을 고칠 때도, 그다음 달에 주문서를 고칠 때도 같은 문장을 또 붙여 넣게 됩니다. 바뀌는 건 볼 파일뿐이고 확인하는 순서는 그대로예요.</p>
+<p data-ke-size="size16">그래서 이 부탁은 둘로 쪼갤 수 있습니다. ‘댓글 폼’은 오늘만 맞는 말이니 프롬프트에 남기고, ‘실패한 뒤에 글이 남는지 본다’는 어느 폼에 붙여도 맞는 말이니 스킬로 옮겨요. 나머지 둘의 자리도 같은 방법으로 정해집니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="같은 리뷰를 네 곳에 나눠 담으면">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>같은 리뷰를 네 곳에 나눠 담으면</caption>
 <thead>
 <tr>
-<th scope="col">어디에 둘까</th>
-<th scope="col">댓글 화면이라면</th>
+<th style="white-space: nowrap !important;" scope="col">어디에</th>
+<th style="white-space: nowrap !important;" scope="col">무엇을</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>프롬프트</td>
-<td>오늘 바뀐 댓글 폼을 지정해요.</td>
+<td style="white-space: nowrap !important;">프롬프트</td>
+<td>오늘 바뀐 댓글 폼을 봐 달라는 요청</td>
 </tr>
 <tr>
-<td>상시 지침</td>
-<td>모든 리뷰에서 파일 수정은 보류해요.</td>
+<td style="white-space: nowrap !important;">상시 지침</td>
+<td>무슨 일을 하든 지킬 규칙. “허락 없이 파일을 고치지 않기” 같은 것</td>
 </tr>
 <tr>
 <td>Agent Skill</td>
-<td>저장 실패와 재시도를 검사하는 순서를 적어요.</td>
+<td>저장 실패와 재시도를 확인하는 순서</td>
 </tr>
 <tr>
-<td>MCP</td>
-<td>권한을 받은 이슈 관리 도구에서 관련 기록을 읽을 때 쓸 수 있어요.</td>
+<td style="white-space: nowrap !important;">MCP</td>
+<td>이슈 관리 도구처럼 밖에 있는 자료를 읽어 오는 연결</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p data-ke-size="size16">상시 지침과 스킬은 둘 다 미리 적어 두는 글이라 헷갈리기 쉬워요. GitHub 문서는 거의 모든 작업에 필요한 짧은 규칙은 상시 지침에, 관련 있을 때만 꺼내 볼 자세한 절차는 스킬에 두라고 권합니다. MCP는 성격이 아예 달라요. 이슈를 읽어 올 길은 터 주지만, 읽고 나서 무엇을 의심할지는 알려 주지 않습니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-선택지도.webp" alt="프롬프트&middot;상시 지침&middot;Agent Skill&middot;MCP를 요청 범위와 용도로 비교한 선택 지도" width="1200" height="630" />
-<figcaption>매번 달라지는 요청과 반복할 절차를 분리해요. 외부 도구 연결은 따로 정하면 돼요.</figcaption>
+<figcaption>매번 달라지는 요청과 반복할 절차를 먼저 나누고, 외부 연결은 따로 정하면 돼요.</figcaption>
 </figure>
-<p data-ke-size="size16">MCP는 외부 도구나 자료를 에이전트와 연결하는 데 쓰는 규약이에요. 이슈를 읽는 연결이 있어도 무슨 버그를 찾을지 정해 주지는 않아요. 반대로 아래 스킬은 외부 이슈 관리 시스템이 없어도 쓸 수 있어요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">파일 하나로 시작하는 저장 실패 리뷰</h4>
-<p data-ke-size="size16">Agent Skills 명세에 맞춰 review-save라는 폴더에 SKILL.md를 만드세요. 첫 줄의 구분선부터 복사하면 됩니다. 아래는 읽기 전용 리뷰에 맞춰 제가 작성한 예시예요.</p>
-<pre class="digest-code-block language-markdown"><code>---
-name: review-save
-description: &gt;-
-  입력 폼에서 저장 실패와
-  재시도 동작을 검토할 때 쓴다.
----
-# 저장 실패 리뷰
-지정한 변경분과 테스트만 읽는다.
-파일을 수정하지 않는다.
-실제 서비스에 요청하지 않는다.
-1. 저장 성공 전에 입력을 지우나?
-2. 실패 뒤 원문이 남는가?
-3. 재시도 때 중복 등록될 수 있나?
-4. 근거가 없으면 미확인으로 적고
-   필요한 테스트를 제안한다.
-아래 순서로 보고한다.
-관찰 내용 / 파일과 줄 / 확인할 일</code></pre>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-공식명세.webp" alt="Agent Skills 공식 명세에서 SKILL.md와 scripts&middot;references&middot;assets 디렉터리 구조가 보이는 화면" width="1200" height="630" />
-<figcaption>명세에서 필수인 파일은 SKILL.md예요. 이 예시에는 실행 스크립트가 필요 없어요.</figcaption>
-</figure>
-<p data-ke-size="size16">이름은 폴더 이름과 맞추고, 설명에는 언제 이 스킬을 꺼낼지 적어요. GitHub Copilot을 쓴다면 프로젝트 안의 .github/skills/review-save/SKILL.md가 한 예예요. 다른 도구에서는 지원 경로와 활성화 방법을 먼저 확인하세요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">글이 사라지는 코드를 직접 돌려 봤어요</h4>
+<p data-ke-size="size16">스킬에 적을 순서를 정하려면 버그가 어떻게 생기는지부터 알아야 합니다. 저장 단추를 누르면 0.3초 뒤에 응답이 오는 댓글 폼을 만들고, 입력창을 비우는 시점만 세 가지로 바꿔 Chromium 156에서 돌려 봤어요. 표의 둘째 댓글은 첫 댓글의 응답을 기다리는 동안 이어서 쓴 글입니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="입력창에 남은 글">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>입력창에 남은 글</caption>
+<thead>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">비우는 시점</th>
+<th style="white-space: nowrap !important;" scope="col">실패하면</th>
+<th style="white-space: nowrap !important;" scope="col">둘째 댓글</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap !important;">누르자마자</td>
+<td style="white-space: nowrap !important;">사라짐</td>
+<td style="white-space: nowrap !important;">남음</td>
+</tr>
+<tr>
+<td>저장에 성공한 뒤</td>
+<td style="white-space: nowrap !important;">남음</td>
+<td style="white-space: nowrap !important;">사라짐</td>
+</tr>
+<tr>
+<td>성공했고 그사이 글이 안 바뀌었을 때</td>
+<td style="white-space: nowrap !important;">남음</td>
+<td style="white-space: nowrap !important;">남음</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">누르자마자 비우는 코드는 예상대로 글을 잃었습니다. 뜻밖인 쪽은 두 번째예요. ‘성공한 뒤에 비운다’로 고치면 끝난 것 같은데, 응답을 기다리는 사이 다음 댓글을 쓰기 시작한 사람의 글을 지웠어요. 그리고 세 가지 모두 단추를 두 번 누르면 저장 요청이 두 번 갔습니다.</p>
+<p data-ke-size="size16">돌려 보고 나니 확인할 질문이 넷으로 정리됐어요. 성공하기 전에 비우는지, 실패한 뒤 글이 남는지, 기다리는 동안 쓴 글을 지우지 않는지, 요청이 두 번 가지 않는지. 이 네 줄이 스킬의 본문이 됩니다.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">설명 한 줄을 바꾸면 어떤 차이가 생길까요?</h4>
-<p data-ke-size="size16">&ldquo;프런트엔드 품질 개선&rdquo;이라고만 쓰면 글자 색을 고치는 일에도 이 스킬이 어울려 보여요. 위 예시에서는 입력 폼과 저장 실패라는 두 조건을 설명에 넣었어요. 스킬을 고르는 단서가 되기 때문이에요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-점진적공개.webp" alt="Agent Skills가 목록&middot;지침&middot;자료를 필요한 순서대로 여는 점진적 공개 구조" width="1200" height="630" />
-<figcaption>이름과 설명을 먼저 보고, 작업에 맞으면 본문과 필요한 자료를 읽는 구조예요.</figcaption>
+<h4 class="digest-subheading" data-ke-size="size20">파일 하나로 만드는 저장 실패 리뷰</h4>
+<p data-ke-size="size16"><code>review-save</code>라는 폴더를 만들고 그 안에 <code>SKILL.md</code>를 넣으면 스킬 하나가 됩니다. 명세가 요구하는 파일은 이것뿐이에요. 아래는 코드를 읽기만 하는 리뷰에 맞춰 쓴 예시입니다.</p>
+<pre class="digest-code-block language-text"><code>---
+name: review-save
+description: &gt;-
+  댓글·문의·주문서 같은 입력 폼에서
+  저장 실패와 재시도를 검토할 때 쓴다.
+---
+# 저장 실패 리뷰
+지정한 변경분과 테스트만 읽는다.
+파일을 고치지 않는다.
+실제 서비스에 요청하지 않는다.
+1. 저장에 성공하기 전에 입력을 지우나?
+2. 실패한 뒤 쓴 글이 남는가?
+3. 기다리는 동안 새로 쓴 글을 지우나?
+4. 두 번 누르면 요청이 두 번 가나?
+근거가 되는 파일과 줄을 적는다.
+코드에서 못 찾으면 "미확인"으로 남기고
+필요한 테스트를 제안한다.</code></pre>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-공식명세.webp" alt="Agent Skills 공식 명세에서 SKILL.md와 scripts&middot;references&middot;assets 디렉터리 구조가 보이는 화면" width="1200" height="630" />
+<figcaption>명세에서 꼭 필요한 파일은 SKILL.md 하나예요. 나머지 폴더는 필요할 때 더합니다.</figcaption>
 </figure>
-<p data-ke-size="size16">긴 체크리스트가 생기면 references에 예외 사례를 모아 두세요. 매번 같은 형식으로 보고해야 한다면 assets에 예시를 두어도 좋아요. scripts는 검토한 코드를 반복 실행할 필요가 생겼을 때 추가해도 충분해요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">잘 만든 스킬인지 세 가지 요청으로 확인해 봐요</h4>
+<p data-ke-size="size16">맨 위 <code>---</code> 사이에 적는 두 항목에는 규칙이 있어요. 이름은 영문 소문자와 숫자, 하이픈으로 64자까지 쓰고 폴더 이름과 같아야 합니다. 설명은 1,024자까지이고, 무엇을 하는지와 언제 쓰는지를 함께 적으라고 되어 있어요.</p>
+<p data-ke-size="size16">이 폴더를 둘 자리는 도구마다 다릅니다. GitHub Copilot은 저장소의 <code>.github/skills</code>, <code>.claude/skills</code>, <code>.agents/skills</code>를 읽고, Claude Code는 <code>.claude/skills</code>를 읽어요. 두 도구를 함께 쓰는 팀이라면 <code>.claude/skills/review-save</code> 한 곳에만 두어도 양쪽이 같은 파일을 보게 됩니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">설명 한 줄로 꺼낼지 말지가 정해져요</h4>
+<p data-ke-size="size16">파일을 만들어 두었다고 에이전트가 늘 본문을 읽는 건 아닙니다. 처음에는 모든 스킬의 이름과 설명만 읽어 둬요. 명세는 이 분량을 스킬 하나에 100토큰쯤으로 잡습니다. 지금 일과 맞는다고 판단하면 그제야 본문을 읽고, 딸린 자료는 본문이 가리킬 때 열어요. 스킬이 열 개로 늘어도 평소 대화가 그만큼 무거워지지 않는 이유입니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-08-28-automation/Agent-Skills-점진적공개.webp" alt="Agent Skills가 목록&middot;지침&middot;자료를 필요한 순서대로 여는 점진적 공개 구조" width="1200" height="630" />
+<figcaption>이름과 설명을 먼저 보고, 작업에 맞으면 본문과 필요한 자료를 차례로 읽어요.</figcaption>
+</figure>
+<p data-ke-size="size16">바꿔 말하면 설명이 흐릿한 스킬은 엉뚱한 때에 열리거나 아예 열리지 않아요. “프런트엔드 품질 개선”이라고만 적으면 단추 색을 고치는 일에도 어울려 보이죠. 위 예시가 ‘입력 폼’과 ‘저장 실패’를 설명에 함께 적어 둔 것도 그래서입니다.</p>
+<p data-ke-size="size16">만든 뒤에는 요청 세 가지를 던져 보면 설명이 제 몫을 하는지 드러나요.</p>
 <ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>&ldquo;댓글 저장에 실패할 때 입력값이 남는지 검토해 줘.&rdquo; 관련 변경분과 테스트를 근거로 드나요?</li>
-<li>&ldquo;댓글 버튼 색상을 설명해 줘.&rdquo; 저장 실패 점검까지 불필요하게 시작하나요?</li>
-<li>&ldquo;저장 로직을 볼 수 없는 화면 캡처만 있어.&rdquo; 확인할 수 없는 부분을 밝혀 두나요?</li>
+<li>“댓글 저장에 실패할 때 글이 남는지 봐 줘.” 스킬이 열리고, 파일과 줄을 근거로 드는지</li>
+<li>“댓글 단추 색을 설명해 줘.” 이때는 열리지 않는지</li>
+<li>“화면 캡처밖에 없어.” 모르는 부분을 미확인으로 남기는지</li>
 </ul>
-<p data-ke-size="size16">예를 들어 코드가 저장 요청을 보낸 직후 입력을 지운다면 실패했을 때 복구하는 곳도 찾아봐야 해요. 그 부분을 읽기 전에 &ldquo;글이 사라진다&rdquo;고 단정하면 리뷰를 받는 사람에게 또 하나의 확인 작업이 생깁니다.</p>
-<blockquote class="digest-evidence-quote" data-ke-style="style1">리뷰 결과 예시 &mdash; 요청 직후 입력을 비워요. 실패 처리 코드는 제공된 변경분에 없어요. 오류 뒤 원문이 복원되는지 확인할 테스트가 필요해요.</blockquote>
-<p data-ke-size="size16">이 문장은 기대하는 답의 예시예요. 특정 모델에서 스킬이 자동으로 선택됐다는 실행 기록은 아니에요. 실제로는 같은 조건에서 스킬을 켜기 전후에 지적한 근거와 빠뜨린 항목을 비교해 보세요.</p>
-<p data-ke-size="size16">마지막으로 결과에 적힌 줄을 직접 열어 보세요. 입력창을 비우는 줄을 정확히 짚었더라도 그 줄이 성공했을 때만 실행되는지 확인해야 해요. 그 조건을 읽지 못했다면 리뷰 결과를 보류합니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">스킬이 매번 호출되는데 결과는 여전히 뻔하다면</h4>
-<p data-ke-size="size16">이번엔 설명을 그대로 두고 입력을 바꿔 보세요. &ldquo;저장 버튼을 봐 줘&rdquo;라고만 쓰면 에이전트는 버튼이 있는 파일만 읽고 끝낼 수 있어요. 어떤 함수가 서버 응답을 기다리는지, 어떤 테스트가 실패를 흉내 내는지 찾을 단서가 빠져 있거든요.</p>
-<p data-ke-size="size16">작은 실습으로 댓글을 지우는 동작을 저장 성공 뒤에 둔 코드와, 요청 직후에 둔 코드를 두 사본에 따로 적어 보세요. 다른 부분은 같게 두고 같은 요청을 건네요. 두 사본에 같은 경고를 내놓으면 지적이 그럴듯해 보여도 이번 차이는 놓친 거예요.</p>
-<p data-ke-size="size16">다만 성공 뒤에 지우는 코드에서도 문제가 생길 수 있어요. 응답을 기다리는 사이 사용자가 다음 댓글을 쓰기 시작했다면 어떤 초안이 지워질까요? 이 질문이 팀에서 실제로 반복될 때 비로소 다음 점검 항목으로 옮기는 게 좋아요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">다른 사람이 만든 스킬이라면 설치 전에 볼 것</h4>
-<p data-ke-size="size16">GitHub와 Anthropic의 안내에도 외부 스킬의 지침과 실행 파일을 검토하라는 내용이 있어요. 리뷰용으로 보이는 폴더에 외부 전송이나 배포 명령까지 들어 있다면 어떤 입력을 어디로 보내는지 확인하기 전에는 실행하지 마세요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="스킬을 가져오기 전에 볼 세 곳">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>스킬을 가져오기 전에 볼 세 곳</caption>
-<thead>
-<tr>
-<th scope="col">위치</th>
-<th scope="col">확인할 내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SKILL.md</td>
-<td>요청 범위를 벗어나는 지시가 있나요?</td>
-</tr>
-<tr>
-<td>참조 파일</td>
-<td>본문이 가리키는 문서도 검토할 수 있나요?</td>
-</tr>
-<tr>
-<td>실행 파일</td>
-<td>읽거나 바꾸는 경로와 외부 연결을 설명할 수 있나요?</td>
-</tr>
-</tbody>
-</table>
+<p data-ke-size="size16">저는 이 글에서 댓글 코드만 돌려 봤고, 스킬이 자동으로 골라지는지는 시험하지 않았어요. 모델과 도구에 따라 달라지니 쓰는 환경에서 직접 물어보는 편이 정확합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">남이 만든 스킬은 읽어 보고 가져와요</h4>
+<p data-ke-size="size16">스킬에는 글과 함께 실행 파일도 담을 수 있어서 가져올 때 조심할 것이 있습니다. GitHub는 공개된 스킬을 검증하지 않으며 숨은 지시나 악성 스크립트가 들어 있을 수 있다고 적어 두었어요. 스킬 327개를 살펴본 2026년 연구도 실행할 때뿐 아니라 저장소에 올라오고, 검색되고, 골라지는 단계마다 취약점이 생긴다고 보고했습니다.</p>
+<p data-ke-size="size16">볼 곳은 세 군데예요. SKILL.md에 부탁하지 않은 일을 시키는 문장이 있는지, 본문이 가리키는 문서를 직접 열어 볼 수 있는지, 실행 파일이 어떤 폴더를 건드리고 어디로 연결하는지입니다. <code>allowed-tools</code>에 <code>shell</code>이나 <code>bash</code>가 적혀 있다면 묻지 않고 명령을 실행하게 해 달라는 뜻이니 한 번 더 멈춰서 봐요.</p>
+<p data-ke-size="size16">우리가 쓴 “파일을 고치지 않는다”도 마찬가지로 부탁일 뿐입니다. 정말 못 고치게 하려면 도구의 권한 설정에서 막아야 해요.</p>
 </div>
-<p data-ke-size="size16">문서에 &ldquo;읽기 전용&rdquo;이라고 쓰더라도 실제 권한은 실행 환경에서 결정돼요. 처음에는 민감한 정보가 없는 예제 저장소에서 필요한 읽기 권한만 주고 확인하세요.</p>
-</div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">댓글을 쓰던 사람에게 중요한 건 에이전트가 스킬을 읽었느냐보다 &lsquo;다시 시도&rsquo;를 눌렀을 때 긴 글을 처음부터 안 써도 되느냐겠죠. 주문서에서도 같은 질문이 통한다면 그 부분이 스킬로 남길 만한 리뷰 기준이에요. 다음엔 &ldquo;주문서 저장 실패를 검토해 줘&rdquo;와 &ldquo;주문서 파일이 어디 있어?&rdquo;를 각각 물어보세요. 언제 이 검토를 건너뛰어야 하는지도 드러납니다.</p>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
 <li><a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills Specification</a><span>공식</span></li>
 <li><a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills" target="_blank" rel="noopener">About agent skills</a><span>공식</span></li>
 <li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills" target="_blank" rel="noopener">Adding agent skills for GitHub Copilot</a><span>공식</span></li>
-<li><a href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener">Introducing the Codex app</a><span>공식</span></li>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Extend Claude with skills</a><span>공식</span></li>
 <li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a><span>공식</span></li>
 <li><a href="https://arxiv.org/abs/2607.13987" target="_blank" rel="noopener">Agent Skill Security: Threat Models, Attacks, Defenses, and Evaluation</a><span>연구</span></li>
 </ul>
+</section>
+</div>
 </section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/222"><b>AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래</b><span>지시를 분리했는데도 예전 요구를 따른다면 대화에 남겨 둔 정보를 정리해 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/222"><b>AI 코딩 에이전트가 자꾸 엇나갈 때: 컨텍스트 선택 기준 4갈래</b><span>지시를 나눠 담았는데도 예전 요구를 따른다면 대화에 남은 정보를 정리할 차례예요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">댓글을 쓰던 사람에게 중요한 건 ‘다시 시도’를 눌렀을 때 긴 글이 그대로 있느냐예요. 스킬은 그 질문을 다음 폼에서도 잊지 않게 해 주는 메모입니다. 같은 부탁을 두 번째로 붙여 넣고 있다면, 그 문장에서 오늘만 맞는 말을 지워 보세요. 남은 문장이 스킬로 옮길 만한 후보예요.</p>
 </section>
 </article>

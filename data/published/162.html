@@ -36,7 +36,8 @@
 <div class="case"><b>먼저 보는 결론</b>
 <p data-ke-size="size16">TypeScript 7은 Microsoft가 컴파일러와 언어 서비스를 Go로 옮긴 네이티브 구현이다. 이 글에서는 <code>tsc</code>로 타입 검사만 하는 패키지와 Vue처럼 별도 도구를 거쳐 템플릿까지 검사하는 패키지를 나눠 살펴본다. 두 패키지가 같은 저장소에 있어도 전환 시점은 달라질 수 있다.</p>
 </div>
-<figure style="margin: 2em 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/162-typecheck-time.webp" alt="타입 검사 시간 막대그래프. VS Code는 77.8초에서 7.5초, TypeORM은 17.5초에서 1.3초, Playwright는 11.1초에서 1.1초, date-fns는 6.5초에서 0.7초로 줄었다. Microsoft가 공개한 측정값이다." width="1200" height="900" loading="lazy" /></figure><nav class="toc" aria-label="목차"><b>목차</b>
+<figure style="margin: 2em 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/162-typecheck-time.webp" alt="타입 검사 시간 막대그래프. VS Code는 77.8초에서 7.5초, TypeORM은 17.5초에서 1.3초, Playwright는 11.1초에서 1.1초, date-fns는 6.5초에서 0.7초로 줄었다. Microsoft가 공개한 측정값이다." width="1200" height="900" /></figure>
+<nav class="toc" aria-label="목차"><b>목차</b>
 <ol style="list-style-type: decimal;" data-ke-list-type="decimal">
 <li>Go 포팅이 빨라진 이유와 벤치마크 해석</li>
 <li>TypeScript 6과 7의 역할</li>
@@ -91,7 +92,7 @@
 </div>
 <h2 data-ke-size="size26">2. TypeScript 7은 6의 동작을 기준으로 이어진다</h2>
 <p data-ke-size="size16">TypeScript 7은 TypeScript 6의 타입 검사와 명령행 동작에 맞춰 설계됐다. 6에서 폐기된 옵션은 7에서 오류가 될 수 있고, <code>strict</code>와 모듈&middot;타깃 기본값 변화도 확인해야 한다. 먼저 TypeScript 6에서 경고와 폐기 설정을 정리하면 전환 폭을 줄일 수 있다.</p>
-<figure style="margin: 2em 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/162-migration-steps.webp" alt="TypeScript 7로 옮기는 순서 다섯 단계. 6에서 먼저 정리하고, 7 검사를 나란히 추가하고, 1~2주 기록한 뒤, 차이 없는 패키지부터 전환하고, 문제가 생기면 되돌린다." width="1200" height="960" loading="lazy" /></figure>
+<figure style="margin: 2em 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/162-migration-steps.webp" alt="TypeScript 7로 옮기는 순서 다섯 단계. 6에서 먼저 정리하고, 7 검사를 나란히 추가하고, 1~2주 기록한 뒤, 차이 없는 패키지부터 전환하고, 문제가 생기면 되돌린다." width="1200" height="960" /></figure>
 <div class="table-wrap">
 <table data-ke-align="alignLeft">
 <thead>
@@ -192,5 +193,5 @@ npx tsc --noEmit</code></pre>
 <li><a href="https://github.com/microsoft/typescript-go" target="_blank" rel="noopener">Microsoft TypeScript Go 저장소</a></li>
 <li><a href="https://github.com/microsoft/typescript-go/blob/main/CHANGES.md" target="_blank" rel="noopener">TypeScript 7 의도된 변경 사항</a></li>
 </ul>
-<p class="source-list" data-ke-size="size16">확인 기준일: 2026년 7월 28일. 기존 글의 AI 논문 목록과 Oracle 서버 내용은 TypeScript 전환과 직접 관련이 없어 보존하지 않았다.</p>
+<p class="source-list" data-ke-size="size16">확인 기준일: 2026년 7월 28일.</p>
 </article>

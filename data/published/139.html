@@ -1,82 +1,126 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">내가 쓴 Copilot AI Credits는 GitHub 오른쪽 위 프로필 사진에서 Copilot settings를 열면 Usage this cycle에 나와요. 320만 보이면 이번 결제 주기에 쓴 양이고, 320 / 1,000으로 보이면 뒤의 1,000이 내 개인 한도입니다.</p>
-<p class="digest-bridge" data-ke-size="size16">그런데 개인 한도가 680 남았는데도 요청이 막히거나, 지난주와 똑같이 썼는데 청구액만 늘 때가 있어요. 개인 한도, 팀이 함께 쓰는 포함량, 추가 요금이 서로 다른 단계에서 계산되기 때문이에요.</p>
+<p class="digest-lead" data-ke-size="size16">내가 쓴 Copilot AI Credits는 GitHub 오른쪽 위 프로필 사진에서 Copilot settings를 열면 Usage 아래에 나와요. 320만 보이면 이번 달에 쓴 양이고, 320 / 1,000으로 보이면 뒤의 1,000이 회사가 정해 둔 내 개인 한도입니다.</p>
+<p class="digest-bridge" data-ke-size="size16">그런데 개인 한도가 680이나 남았는데 요청이 막히거나, 지난주와 똑같이 썼는데 청구액만 늘 때가 있어요. 개인 한도, 팀이 함께 쓰는 포함량, 추가 요금이 서로 다른 단계에서 계산되기 때문이에요. 요청 하나가 그 단계를 어떤 순서로 지나는지 따라가면 두 경우가 모두 설명됩니다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-21/깃허브-코파일럿-AI크레딧-결제주기-대표.webp" alt="예산이 없는 경우와 개인 예산이 있는 경우의 GitHub Copilot AI Credits 표시 비교" width="1200" height="630" /></figure>
 <h2 class="digest-news-heading" data-ke-size="size26">320을 썼다는 말과 680이 남았다는 말은 달라요</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
+<p class="digest-source" data-ke-size="size16">2026년 12월 23일 GitHub 공식 문서 기준</p>
 <div class="digest-full-content">
-<p data-ke-size="size16">회사에서 Copilot Business나 Enterprise를 받아 쓴다면 라이선스를 받은 계정으로 로그인했는지부터 확인하세요. 개인 요금제를 직접 결제했다면 메뉴가 달라요. 설정의 Billing and licensing에서 AI usage를 열면 됩니다.</p>
+<p data-ke-size="size16">회사에서 Copilot Business나 Enterprise를 받아 쓴다면, 라이선스를 받은 계정으로 로그인했을 때 <code>Usage this cycle</code>이라는 칸이 보입니다. 여기에 적히는 숫자는 두 가지 모양이에요.</p>
 <div class="digest-table-wrap" tabindex="0" role="region" aria-label="화면에 보이는 숫자로 알 수 있는 것">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>화면에 보이는 숫자로 알 수 있는 것</caption>
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>화면에 보이는 숫자로 알 수 있는 것</caption>
 <thead>
-<tr><th scope="col">화면 표시</th><th scope="col">알 수 있는 것</th></tr>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">화면 표시</th>
+<th style="white-space: nowrap !important;" scope="col">알 수 있는 것</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>320 AI credits used</td><td>이번 결제 주기에 320을 썼어요. 남은 양은 이 숫자로 알 수 없어요.</td></tr>
-<tr><td>320 / 1,000 AI credits used</td><td>개인 한도 1,000 중 320을 썼어요. 개인 한도로는 680이 남아요.</td></tr>
+<tr>
+<td>320 AI credits used</td>
+<td>이번 달에 320을 썼어요. 남은 양은 이 숫자로 알 수 없어요.</td>
+</tr>
+<tr>
+<td>320 / 1,000 AI credits used</td>
+<td>개인 한도 1,000 중 320을 썼어요. 개인 한도로는 680이 남아요.</td>
+</tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">한도가 보이는 동료도 680을 따로 맡아 둔 것은 아니에요. 팀이 함께 쓰는 포함량이 바닥났고 추가 유료 사용도 꺼져 있다면, 개인 한도가 남아 있어도 요청이 막힐 수 있습니다.</p>
-<p data-ke-size="size16">숫자가 갑자기 작아졌다면 시계를 보세요. 조직의 포함 크레딧은 매월 1일 0시(UTC)에 새로 채워지고, 남은 양은 다음 달로 넘어가지 않아요. 한국 시간으로는 1일 오전 9시라서, 같은 날 오전 8시와 10시에 본 값은 서로 다른 달의 사용량입니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">한도는 세 군데에 따로 걸려요</h4>
-<p data-ke-size="size16">“개발팀은 30달러까지만”이라는 말은 세 가지로 읽힐 수 있어요. 한 사람당 30달러인지, 팀의 추가 요금이 30달러인지, 다른 팀이 낸 몫을 당겨 쓰지 말라는 뜻인지에 따라 설정이 달라집니다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="Copilot 크레딧 한도 세 가지의 차이">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>Copilot 크레딧 한도 세 가지의 차이</caption>
+<p data-ke-size="size16">두 번째 모양이 보여도 680을 내 몫으로 맡아 둔 것은 아니에요. 1,000은 ‘여기까지만 쓰자’고 정한 상한이고, 실제 크레딧은 팀이 함께 쓰는 통에서 나갑니다. 통이 먼저 비고 추가 유료 사용까지 꺼져 있으면, 상한이 남은 사람의 요청도 막혀요.</p>
+<p data-ke-size="size16">개인 요금제를 직접 결제했다면 회사 단계가 없어서 훨씬 단순합니다. 설정의 Billing and licensing에서 AI usage를 열면 포함량과 추가 사용량이 함께 나와요. 12월 문서 기준으로 한 달 포함량은 Pro가 1,500크레딧, Pro+가 7,000크레딧, Max가 20,000크레딧입니다.</p>
+<p data-ke-size="size16">어느 쪽이든 숫자가 갑자기 작아졌다면 달이 바뀐 거예요. 포함 크레딧은 매월 1일 0시(UTC)에 새로 채워지고, 남은 양은 넘어가지 않습니다. 한국 시간으로는 1일 오전 9시라서, 같은 날 오전 8시와 10시에 본 값은 서로 다른 달의 사용량이에요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">요청 하나가 지나는 세 단계</h4>
+<p data-ke-size="size16">회사 계정으로 채팅을 한 번 보내면 GitHub는 먼저 내 개인 한도를 봅니다. 한도에 닿았으면 여기서 바로 멈춰요. 통과하면 팀이 함께 쓰는 포함량에서 크레딧을 꺼내고, 포함량이 비었을 때에야 추가 요금 단계로 넘어갑니다. 그 끝에는 비용 센터(부서별로 비용을 나눠 보려고 묶은 단위)나 조직의 예산이 있어요.</p>
+<p data-ke-size="size16">세 단계는 막는 대상도, 한도에 닿았을 때의 반응도 다릅니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="Copilot 크레딧이 지나는 세 단계">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>Copilot 크레딧이 지나는 세 단계</caption>
 <thead>
-<tr><th scope="col">한도</th><th scope="col">막는 것</th><th scope="col">한도에 닿으면</th></tr>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">단계</th>
+<th style="white-space: nowrap !important;" scope="col">한도에 닿으면</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>개인별 예산</td><td>한 사람이 쓰는 전체 양. 포함량을 쓸 때부터 셈</td><td>항상 멈춤</td></tr>
-<tr><td>비용 센터의 포함량 한도</td><td>팀이 가져다 쓰는 포함 크레딧. 배정된 라이선스로 GitHub가 자동 계산</td><td>차단과 유료 전환 중 선택</td></tr>
-<tr><td>비용 센터·조직 예산</td><td>포함량을 다 쓴 뒤의 추가 요금</td><td>중지 설정을 켰을 때만 멈춤</td></tr>
+<tr>
+<td>1. 개인별 예산</td>
+<td>그 사람만 멈춰요. 포함량을 쓰는 동안에도 셉니다.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">2. 팀 포함량</td>
+<td>유료 사용이 켜져 있으면 요금으로 넘어가고, 꺼져 있으면 막혀요.</td>
+</tr>
+<tr>
+<td>3. 비용 센터·조직 예산</td>
+<td>중지 설정을 켰을 때만 멈춰요. 꺼져 있으면 요금이 계속 쌓여요.</td>
+</tr>
 </tbody>
 </table>
 </div>
+<p data-ke-size="size16">비용 센터를 쓰는 회사라면 두 번째 단계에 한도가 하나 더 붙기도 합니다. 한 부서가 포함량을 몰아 쓰지 않도록, 그 부서에 배정된 라이선스만큼만 꺼내 쓰게 하는 한도예요. 여기에 닿았을 때 막을지 유료로 넘길지는 관리자가 고릅니다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-07-25/AI크레딧풀-비용센터예산-비교.webp" alt="포함 AI 크레딧 풀 한도와 비용센터 예산이 각각 막는 사용 단계가 다른 것을 보여 주는 흐름도" width="1200" height="630" />
-<figcaption>포함 크레딧을 나누는 한도가 먼저 걸리고, 비용 센터 예산은 그 뒤의 추가 사용에 적용돼요.</figcaption>
+<figcaption>포함량을 나누는 한도가 먼저 걸리고, 비용 센터 예산은 그 뒤의 추가 사용에 적용돼요.</figcaption>
 </figure>
-<p data-ke-size="size16">한 사람에게 예산이 여러 개 걸리면 그 사람에게 직접 정한 값이 먼저예요. 팀원 여섯 명에게 30달러씩 적용했는데 한 명에게 10달러를 따로 정했다면 그 사람은 10달러에서 멈춥니다. 두 금액이 더해지지는 않아요. 회사 전체 예산이 1달러만 남았다면 개인 예산이 5달러 남아 있어도 회사 쪽에서 먼저 막혀요.</p>
-<p data-ke-size="size16">팀의 포함량은 라이선스 수로 어림할 수 있어요. 2026년 12월 GitHub 문서 기준으로 Business는 한 자리에 월 1,900크레딧, Enterprise는 3,900크레딧입니다. Business 4명과 Enterprise 2명이라면 7,600 + 7,800으로 15,400이에요. 계약이 다르면 관리 화면의 값을 따르세요.</p>
+<p data-ke-size="size16">그래서 “개발팀은 30달러까지만”이라는 말은 설정하기 전에 한 번 더 물어봐야 합니다. 한 사람이 30달러라면 1단계, 팀의 추가 요금이 30달러라면 3단계에 거는 값이거든요. 한 사람에게 예산이 여러 개 걸리면 더하지 않고 그 사람에게 직접 정한 값이 이깁니다. 모두에게 30달러를 주고 한 명만 10달러로 따로 정했다면, 그 사람은 10달러에서 멈춰요.</p>
+<p data-ke-size="size16">팀의 포함량은 라이선스 수로 어림할 수 있습니다. 한 사람당 Business는 월 1,900크레딧, Enterprise는 3,900크레딧이에요. Business 4명과 Enterprise 2명이라면 7,600과 7,800을 더해 15,400크레딧입니다. 회사 계약이 다르면 관리 화면의 값이 맞아요.</p>
+</div>
+</div>
+</section>
 <!-- AD -->
+<section class="digest-lead-continuation">
+<div class="digest-news-copy">
+<div class="digest-full-content">
 <h4 class="digest-subheading" data-ke-size="size20">똑같이 1,000크레딧을 썼는데 6달러가 나왔다면</h4>
-<p data-ke-size="size16">청구 담당자라면 사용량 보고서에서 금액 열 세 개를 나란히 보세요. 1크레딧은 0.01달러라서 1,000크레딧은 10달러예요. 아래는 읽는 법을 보여 주려고 만든 예시입니다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="사용량이 같은 두 주의 청구액 비교 예시">
-<table class="digest-compact-table" data-ke-align="alignLeft"><caption>사용량이 같은 두 주의 청구액 비교 예시</caption>
+<p data-ke-size="size16">단계를 알고 나면 청구액이 들쭉날쭉한 이유도 보입니다. 1크레딧은 0.01달러라서 1,000크레딧은 10달러예요. 포함량에서 나간 만큼은 할인으로 빠지고, 포함량이 빈 뒤에 쓴 만큼만 청구액으로 남습니다. 사용량 보고서의 금액 열 세 개를 나란히 놓으면 이런 모양이에요. 읽는 법을 보여 주려고 만든 숫자입니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="사용량이 같은 두 주의 보고서 예시">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>사용량이 같은 두 주의 보고서 예시</caption>
 <thead>
-<tr><th scope="col">보고서 열</th><th scope="col">지난주</th><th scope="col">이번 주</th></tr>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">보고서 열</th>
+<th style="white-space: nowrap !important;" scope="col">지난주</th>
+<th style="white-space: nowrap !important;" scope="col">이번 주</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>사용량</td><td>1,000크레딧</td><td>1,000크레딧</td></tr>
-<tr><td>gross_amount (원래 금액)</td><td>10달러</td><td>10달러</td></tr>
-<tr><td>discount_amount (빠진 금액)</td><td>10달러</td><td>4달러</td></tr>
-<tr><td>net_amount (청구 대상)</td><td>0달러</td><td>6달러</td></tr>
+<tr>
+<td>gross_amount (원래 금액)</td>
+<td style="white-space: nowrap !important;">10달러</td>
+<td style="white-space: nowrap !important;">10달러</td>
+</tr>
+<tr>
+<td>discount_amount (빠진 금액)</td>
+<td style="white-space: nowrap !important;">10달러</td>
+<td style="white-space: nowrap !important;">4달러</td>
+</tr>
+<tr>
+<td>net_amount (청구 대상)</td>
+<td style="white-space: nowrap !important;">0달러</td>
+<td style="white-space: nowrap !important;">6달러</td>
+</tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">쓴 양은 그대로이고 빠진 금액이 10달러에서 4달러로 줄었어요. 팀이 함께 쓰는 포함량이 주중에 바닥났다면 이런 모양이 됩니다. 다만 다른 할인도 같은 열에 들어가므로 이 표만 보고 누가 먼저 다 썼는지는 알 수 없어요. 반대로 빠진 금액이 같고 원래 금액이 올랐다면 그때 사용량과 모델을 살펴보면 됩니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">예산을 정했는데도 요금이 계속 늘어난다면</h4>
-<p data-ke-size="size16">Business와 Enterprise는 포함량을 넘긴 유료 사용이 기본으로 켜져 있어요. 예산 금액만 적어 두면 한도에 닿았을 때 알림만 오고 요금은 계속 쌓입니다. 비용 센터나 조직 예산에서 멈추게 하려면 <code>Stop usage when budget limit is reached</code>를 따로 켜야 해요. 이 항목은 기본으로 꺼져 있습니다.</p>
-<p data-ke-size="size16">추가 요금을 한 푼도 원하지 않는다면 관리자가 AI credits paid usage 정책을 끄면 됩니다. 이때는 포함량이 떨어지는 순간 팀 전체의 채팅과 에이전트 요청이 막히므로 언제쯤 떨어지는지 먼저 계산해 두세요. 개인별 예산에는 중지 항목이 없어요. 닿으면 항상 멈춥니다.</p>
+<p data-ke-size="size16">쓴 양은 두 주가 같습니다. 이번 주에는 4달러어치만 포함량에서 나갔고, 나머지 6달러어치는 포함량이 빈 뒤에 썼다고 읽을 수 있어요. 다만 다른 할인도 같은 열에 들어가므로 이 표만 보고 누가 포함량을 많이 썼는지까지는 알 수 없습니다.</p>
+<p data-ke-size="size16">반대로 빠진 금액은 그대로인데 원래 금액이 올랐다면 사용량 자체가 늘어난 거예요. 크레딧은 주고받은 토큰 수와 모델 단가로 계산하니, 더 비싼 모델로 바꿨거나 대화가 길어지지 않았는지를 봅니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">예산을 정했는데도 요금이 계속 늘어나는 이유</h4>
+<p data-ke-size="size16">설정을 해 두고도 놓치기 쉬운 곳이 세 번째 단계예요. Business와 Enterprise는 포함량을 넘긴 유료 사용이 처음부터 켜져 있습니다. 게다가 비용 센터나 조직 예산에 금액을 적어도, 그것만으로는 요금이 멈추지 않아요. 멈추게 하려면 <code>Stop usage when budget limit is reached</code>를 켜야 하는데, 이 항목은 꺼진 채로 시작합니다.</p>
+<p data-ke-size="size16">추가 요금을 한 푼도 원하지 않는다면 관리자가 <code>AI credits paid usage</code> 정책을 끄는 방법도 있습니다. 대신 포함량이 떨어지는 순간 팀 전체의 채팅과 에이전트 요청이 다음 달 1일까지 막혀요. 지난달 보고서에서 포함량이 며칠쯤 바닥났는지 보고 정하는 편이 덜 당황스럽습니다.</p>
 <h4 class="digest-subheading" data-ke-size="size20">요청이 막힌 날 관리자에게 보낼 내용</h4>
+<p data-ke-size="size16">이제 막혔을 때 어느 단계인지 짚어 볼 수 있어요. 나 혼자 막혔다면 개인별 예산일 가능성이 크고, 팀원이 함께 막혔다면 포함량과 유료 사용 정책 쪽입니다. 관리자에게는 이 세 가지를 보내면 되묻는 일이 줄어요.</p>
 <ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
 <li>화면에 나온 안내 문구와 막힌 시각</li>
 <li>그때 보인 숫자. 320만 보였는지, 320 / 1,000처럼 한도까지 보였는지</li>
-<li>로그인한 계정과 결제 주기. 매월 1일이라면 오전 9시 전인지 후인지</li>
+<li>로그인한 계정. 매월 1일이라면 오전 9시 전인지 후인지</li>
 </ul>
-<p data-ke-size="size16">나 혼자 막혔다면 개인별 예산을, 팀원이 함께 막혔다면 포함량과 유료 사용 정책을 먼저 확인하게 돼요. 코드 자동 완성은 AI 크레딧으로 계산하지 않아서 한도에 닿아도 계속 나와요. 자동 완성까지 멈췄다면 한도보다 로그인이나 GitHub 장애 공지를 먼저 보세요. IDE에서 본 숫자가 웹과 다르면 오래된 Copilot 확장이 사용량을 잘못 보여 줄 수 있으니 웹 화면을 기준으로 삼으면 됩니다.</p>
+<p data-ke-size="size16">코드 자동 완성은 크레딧을 쓰지 않아서 한도에 닿아도 계속 나옵니다. 자동 완성까지 멈췄다면 한도보다 로그인이나 GitHub 장애 공지를 먼저 볼 일이에요. 편집기에서 본 숫자가 웹과 다를 때는 오래된 Copilot 확장이 사용량을 잘못 보여 주기도 하니 웹 화면을 기준으로 삼습니다.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">내 화면으로 답할 수 있는 것은 ‘얼마나 썼나’까지예요. ‘얼마나 더 쓸 수 있나’는 팀 포함량과 유료 사용 설정까지 봐야 하고, ‘얼마가 청구되나’는 보고서의 마지막 금액 열에 있어요. 팀 예산을 적을 때 ‘한 사람당’인지 ‘팀 전체 추가 요금’인지 한마디만 붙여도 엉뚱한 한도를 거는 일은 줄어듭니다.</p>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals" target="_blank" rel="noopener">개인 요금제의 사용량 기반 과금</a><span>공식 문서</span></li>
 <li><a href="https://docs.github.com/en/copilot/how-tos/manage-and-track-spending/monitor-ai-usage" target="_blank" rel="noopener">내 AI 크레딧 사용량 확인</a><span>공식 문서</span></li>
 <li><a href="https://docs.github.com/en/copilot/concepts/billing/budgets-for-usage-based-billing" target="_blank" rel="noopener">예산과 크레딧 한도 적용 순서</a><span>공식 문서</span></li>
 <li><a href="https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises" target="_blank" rel="noopener">조직과 엔터프라이즈의 사용량 기반 과금</a><span>공식 문서</span></li>
@@ -86,12 +130,17 @@
 <li><a href="https://www.itpro.com/software/development/github-copilot-pricing-changes-usage-based-billing-explained" target="_blank" rel="noopener">GitHub Copilot pricing changes explained</a><span>독립 자료</span></li>
 </ul>
 </section>
+</div>
+</section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/232"><b>Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준</b><span>같은 작업에 크레딧을 덜 쓰고 싶다면 모델을 고르는 기준부터 살펴보세요.</span></a></li>
-<li><a href="https://won0322.tistory.com/205"><b>AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지</b><span>크레딧을 줄인 뒤 검토와 재작업까지 줄었는지 확인할 지표를 골라 보세요.</span></a></li>
+<li><a href="https://won0322.tistory.com/232"><b>Copilot Auto는 비싼 모델만 고를까? 새 3단계를 쓰는 기준</b><span>같은 작업에 크레딧을 덜 쓰고 싶다면 모델을 고르는 기준부터 살펴볼 만해요.</span></a></li>
+<li><a href="https://won0322.tistory.com/205"><b>AI 코딩 생산성 지표 측정 기준: 토큰 사용량 대신 볼 5가지</b><span>크레딧을 줄인 뒤 검토와 재작업까지 줄었는지 확인할 지표를 다뤘어요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">내 화면이 알려 주는 것은 ‘얼마나 썼나’까지예요. ‘얼마나 더 쓸 수 있나’는 팀 포함량과 유료 사용 설정을, ‘얼마가 청구되나’는 보고서의 마지막 금액 열을 봐야 답이 나옵니다. 다음에 팀 예산을 이야기할 때 ‘한 사람당’인지 ‘팀 전체 추가 요금’인지 한마디만 붙여 보세요. 같은 30달러가 엉뚱한 단계에 걸리는 일을 막을 수 있어요.</p>
 </section>
 </article>
