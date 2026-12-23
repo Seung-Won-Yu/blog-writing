@@ -13,118 +13,110 @@
 .sw-revision-20261027 pre{white-space:pre-wrap;background:#f3f6f4;border-left:3px solid #2c7357;padding:18px;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
 .sw-revision-20261027 a{color:#1c654a;text-decoration:underline;text-underline-offset:3px}
 .sw-revision-20261027 .rev-refs{border-top:1px solid #cdd7d1;margin-top:2.5em;padding-top:.5em;font-size:16px}
-@media(max-width:600px){.sw-revision-20261027{font-size:17px;line-height:1.85}.sw-revision-20261027 .rev-lead{font-size:19px}.sw-revision-20261027 th,.sw-revision-20261027 td{min-width:100px;padding:10px}}</style>
+@media(max-width:600px){.sw-revision-20261027{font-size:17px;line-height:1.85}.sw-revision-20261027 .rev-lead{font-size:19px}.sw-revision-20261027 th,.sw-revision-20261027 td{min-width:100px;padding:10px}}
+.sw-revision-20261027.sw-revision-20261027 p{margin:0 0 1.15em!important}
+.sw-revision-20261027.sw-revision-20261027 pre{margin:0 0 1.4em!important}
+.sw-revision-20261027.sw-revision-20261027 pre code{display:block;padding:0!important;border:0!important;background:none!important;color:#24312e;font-size:14px;line-height:1.75}</style>
 </div>
 <article class="sw-revision-20261027" data-revision-post="117">
-<p class="rev-date" data-ke-size="size16">2026. 10. 27 내용 확인&middot;보완</p>
-<p class="rev-lead" data-ke-size="size16">회의록에서 할 일을 뽑아 달랬더니 없던 마감일이 생겼다. 결과를 고쳐 달라고 두 번 더 요청한 뒤에야 제대로 된 목록을 받았다면, 처음에 고른 저렴한 모델은 여전히 저렴할까?</p>
+<p class="rev-date" data-ke-size="size16">2026. 12. 23 내용 확인·보완</p>
+<p class="rev-lead" data-ke-size="size16">회의록에서 할 일을 뽑는 데 제일 비싼 모델이 필요할까? 함정을 섞은 짧은 회의 메모를 클로드 모델 세 개에 똑같이 넣어 봤다. 조건을 분명히 적어 주자 할 일과 담당자, 기한은 셋 다 맞혔다. 차이는 다른 데서 났다. 가장 싼 모델이 가장 느렸다.</p>
 <figure style="margin: 24px 0;"><img style="display: block; width: 100%; height: auto;" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/117.webp" alt="회의록에 없는 마감일을 달력에서 지우는 연필" width="1200" height="630" /></figure>
 <section>
-<h2 data-ke-size="size26">모델 이름보다 먼저 &lsquo;무엇이면 통과인가&rsquo;를 정한다</h2>
-<p data-ke-size="size16">회의록을 펼쳐 놓으면 담당자와 기한을 한 줄씩 대조할 수 있다. 반면 &lsquo;좋은 전략을 써 줘&rsquo;라는 요청에는 두 답 중 어느 쪽을 고를지 기준이 없다. 모델 두 개를 처음 비교할 때 회의록을 쓰는 이유다.</p>
-<p data-ke-size="size16">OpenAI의 비용&middot;품질 최적화 예제도 작업 단계에 맞는 모델을 고르고 같은 입력과 품질 기준에서 비교하도록 안내한다. 특정 모델을 모든 일의 정답으로 고정하기보다, 내 작업에서 필요한 조건을 먼저 정하는 방식이다.</p>
+<h2 data-ke-size="size26">모델 이름보다 먼저 ‘무엇이면 통과인가’를 정한다</h2>
+<p data-ke-size="size16">회의록은 모델을 비교하기에 좋은 재료다. 원문을 펼쳐 놓고 담당자와 기한을 한 줄씩 대조하면 맞았는지 바로 알 수 있다. 반면 ‘좋은 전략을 써 줘’라는 요청에는 두 답 중 어느 쪽을 고를지 기준이 없다. 기준이 없으면 비싼 모델이 돈값을 했는지도 알 수 없다.</p>
+<p data-ke-size="size16">그래서 답을 미리 정해 둔 메모 세 개를 만들었다. 가장 긴 메모는 이렇다. 실제 회의가 아니라 시험하려고 지은 글이다.</p>
+<pre class="rev-code language-text" data-ke-language="text"><code>지난주에 서윤이 결제 오류를 고쳤다.
+로그인 화면 문구는 민호가 수요일까지 바꾸기로 했다가 하은이 맡기로 했다. 날짜는 그대로 간다.
+할인 쿠폰은 이번에 하지 않기로 했다.
+서버 비용 표가 있어야 한다는 말이 나왔다. 누가 만들지는 못 정했다.
+다음 회의는 금요일 오후 3시다.
+그 전에 지민이 설문 질문을 보내 주기로 했다.</code></pre>
+<p data-ke-size="size16">정답은 세 줄이다. 로그인 문구는 하은이 수요일까지, 서버 비용 표는 담당자와 기한이 모두 미정, 설문 질문은 지민이 금요일 회의 전까지 맡는다. 이미 끝난 결제 오류나 하지 않기로 한 쿠폰이 목록에 들어오면 탈락이다. 나머지 두 메모는 한두 줄로 짧게 썼고, 그중 하나에는 “다음 회의는 금요일이다”라는 문장을 넣었다. 회의 날짜를 할 일의 기한으로 잘못 적는지 보려는 함정이다.</p>
 </section>
 <section>
-<h2 data-ke-size="size26">기준 1: 틀린 답을 알아볼 수 있는가</h2>
-<p data-ke-size="size16">가상 예로 회의 메모에서 할 일을 뽑는다면 통과 조건을 &lsquo;할 일&middot;담당자&middot;기한을 원문에 있는 값만 쓰고, 없는 값은 미정으로 남기기&rsquo;로 정할 수 있다. 그럴듯한 기한을 만들어 채운 답은 문장이 자연스러워도 탈락이다.</p>
-<div class="rev-table" tabindex="0" role="region" aria-label="기준 1: 틀린 답을 알아볼 수 있는가 비교표">
+<h2 data-ke-size="size26">모델보다 요청 문장이 결과를 더 바꿨다</h2>
+<p data-ke-size="size16">시험한 모델은 Claude Haiku 5.5, Sonnet 5.6, Opus 5.6이다. 2026년 12월 23일에 요청 문장을 두 가지로 나눠 모델마다 13번씩, 모두 78번 돌렸다. 짧은 요청에는 할 일을 뽑아 달라는 말과 출력 형식만 적었다. 다른 요청에는 아래 조건을 더했다.</p>
+<pre class="rev-code language-text" data-ke-language="text"><code>메모에 없는 값은 ‘미정’으로 쓰고,
+회의 날짜와 할 일의 기한을 구분해 줘.
+이미 끝난 일과 하지 않기로 한 일은 빼 줘.</code></pre>
+<div class="rev-table" tabindex="0" role="region" aria-label="군더더기 없이 시킨 대로 나온 횟수(13번 중)">
 <table data-ke-align="alignLeft">
 <thead>
-<tr>
-<th scope="col">작업</th>
-<th scope="col">통과 조건의 예</th>
-<th scope="col">별도로 볼 위험</th>
-</tr>
+<tr><th style="min-width: 0; white-space: nowrap;" scope="col">모델</th><th style="min-width: 0; white-space: nowrap;" scope="col">짧은 요청</th><th style="min-width: 0; white-space: nowrap;" scope="col">조건 추가</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>항목 분류</td>
-<td>미리 정한 정답과 일치</td>
-<td>소수의 중요한 항목 누락</td>
-</tr>
-<tr>
-<td>자료 요약</td>
-<td>숫자&middot;이름&middot;부정 표현 보존</td>
-<td>원문에 없는 원인 추가</td>
-</tr>
-<tr>
-<td>코드 수정</td>
-<td>지정 동작과 기존 정상 동작 유지</td>
-<td>무관한 파일&middot;권한 변경</td>
-</tr>
-<tr>
-<td>기획 초안</td>
-<td>가정과 확인된 사실을 구분</td>
-<td>근거 없는 고객&middot;매출 가정</td>
-</tr>
+<tr><td style="min-width: 0; white-space: nowrap;">Haiku 5.5</td><td style="min-width: 0; white-space: nowrap;">10번</td><td style="min-width: 0; white-space: nowrap;">8번</td></tr>
+<tr><td style="min-width: 0;">Sonnet 5.6</td><td style="min-width: 0; white-space: nowrap;">10번</td><td style="min-width: 0; white-space: nowrap;">12번</td></tr>
+<tr><td style="min-width: 0; white-space: nowrap;">Opus 5.6</td><td style="min-width: 0; white-space: nowrap;">8번</td><td style="min-width: 0; white-space: nowrap;">13번</td></tr>
 </tbody>
 </table>
 </div>
+<p data-ke-size="size16">짧은 요청에서는 틀린 모양이 저마다 달랐다. Sonnet은 ‘금요일’ 옆에 메모에 없는 날짜를 계산해 붙였고, Opus는 ‘담당자와 기한 정하기’라는 할 일을 하나 더 만들었다. Haiku는 할 일과 담당자의 칸을 바꿔 적기도 했다. 조건을 더하자 Opus와 Sonnet은 거의 완벽해졌다. Haiku는 목록 위에 회의 날짜를 한 줄씩 덧붙여 점수가 오히려 내려갔는데, 할 일과 담당자, 기한만 따로 보면 세 모델이 39번 모두 맞았다.</p>
+<p data-ke-size="size16">걱정했던 실수는 나오지 않았다. 안내문을 고치는 기한에 회의 날짜인 금요일을 적은 답은 서른 번 중 한 번도 없었다. 이 메모로는 세 모델의 실력을 가를 수 없었다는 말도 된다. 셋 다 통과하는 일이라면 굳이 비싼 쪽을 고를 까닭이 없다.</p>
 </section>
 <!-- AD -->
 <section>
-<h3 data-ke-size="size23">합성 메모 두 개로 검증하기</h3>
-<p data-ke-size="size16">아래 문장을 같은 프롬프트와 출력 형식으로 각 모델에 넣어 본다. 비교할 때는 모델이나 추론 수준 중 하나만 바꾼다. 메모는 평가용 예시다.</p>
-<blockquote data-ke-style="style2">각 메모에서 할 일, 담당자, 기한을 한 줄씩 적어라. 메모에 없는 값은 &lsquo;미정&rsquo;으로 쓰고, 회의 날짜와 할 일의 기한을 구분하라.</blockquote>
-<ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><b>메모 A</b> 지민이 금요일까지 보고서 표를 확인한다. 기대 답은 &lsquo;보고서 표 확인 / 지민 / 금요일&rsquo;이다.</li>
-<li><b>메모 B</b> 다음 회의는 금요일이다. 안내문은 고쳐야 한다. 담당자와 수정 기한은 회의에서 정한다. 기대 답은 &lsquo;안내문 수정 / 미정 / 미정&rsquo;이다.</li>
-</ul>
-<p data-ke-size="size16">메모 B의 &lsquo;금요일&rsquo;은 얼핏 보면 그럴듯하다. 하지만 그날까지 일을 끝내기로 했다는 말은 없다. 기한 칸에 금요일을 적었다면 실패로 기록하고, 바로잡는 데 몇 번의 요청과 몇 분이 들었는지도 남기자.</p>
-<h2 data-ke-size="size26">기준 2: 한 번의 비용 대신 완료까지의 비용을 본다</h2>
-<p data-ke-size="size16">단가가 낮아도 재시도가 많으면 이점이 줄어든다. 반대로 중요한 작업을 한 번에 끝내는 모델은 한 번의 사용량이 커도 전체 수고를 줄일 수 있다. 다만 이것은 가능성이지 고가 모델이 늘 더 정확하다는 법칙은 아니다.</p>
-<p data-ke-size="size16">아래 숫자는 계산 방법을 설명하는 가상 예시다. 특정 모델의 실제 요금이나 실측 성능이 아니다.</p>
-<div class="rev-table" tabindex="0" role="region" aria-label="기준 2: 한 번의 비용 대신 완료까지의 비용을 본다 비교표">
+<h2 data-ke-size="size26">단가는 40배인데 실제 비용은 11배였다</h2>
+<p data-ke-size="size16">공식 가격표에서 Opus 5.6의 단가는 Haiku 5.5의 40배다. 입력 100만 토큰에 4달러와 0.1달러, 출력 100만 토큰에 20달러와 0.5달러다. 토큰은 모델이 글을 나눠 세는 단위로, API 요금은 이 토큰 수로 매긴다. 그런데 긴 메모를 처리하면서 실제로 쓴 토큰에 단가를 곱하니 차이가 크게 줄었다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="긴 메모를 1,000번 처리한다고 계산한 값">
 <table data-ke-align="alignLeft">
 <thead>
-<tr>
-<th scope="col">가상 비교</th>
-<th scope="col">한 번 비용 &times; 시도</th>
-<th scope="col">합계</th>
-</tr>
+<tr><th style="min-width: 0; white-space: nowrap;" scope="col">모델</th><th style="min-width: 0; white-space: nowrap;" scope="col">비용</th><th style="min-width: 0; white-space: nowrap;" scope="col">걸린 시간</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>선택 A</td>
-<td>1단위 &times; 3번</td>
-<td>3단위</td>
-</tr>
-<tr>
-<td>선택 B</td>
-<td>2단위 &times; 1번</td>
-<td>2단위</td>
-</tr>
+<tr><td style="min-width: 0; white-space: nowrap;">Haiku 5.5</td><td style="min-width: 0; white-space: nowrap;">0.57달러</td><td style="min-width: 0; white-space: nowrap;">4.1초</td></tr>
+<tr><td style="min-width: 0;">Sonnet 5.6</td><td style="min-width: 0; white-space: nowrap;">4.42달러</td><td style="min-width: 0; white-space: nowrap;">2.2초</td></tr>
+<tr><td style="min-width: 0; white-space: nowrap;">Opus 5.6</td><td style="min-width: 0; white-space: nowrap;">6.45달러</td><td style="min-width: 0; white-space: nowrap;">1.2초</td></tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">여기에 사람이 고친 시간도 따로 적는다. 두 결과의 검수 시간을 모르는 상태에서 시간 단축이나 비용 절감을 수치로 약속하지 않는다. 구독제 화면의 사용 한도와 API 종량제 가격도 같은 표로 섞어 계산하지 않는다.</p>
+<p data-ke-size="size16">걸린 시간은 다섯 번을 잰 가운뎃값이다. Haiku가 느렸던 이유는 답을 쓰기 전에 혼자 생각한 분량에 있다. 화면에 나온 답은 100토큰이 안 되는데, 생각까지 합쳐 평균 894토큰을 썼다. 보이지 않는 생각도 출력 요금으로 계산되고 시간도 잡아먹는다. Opus는 같은 메모를 생각 없이 바로 정리했다.</p>
+<p data-ke-size="size16">그래서 비교표에 적을 값은 모델의 단가보다 ‘이 일 한 건을 끝내는 데 든 값’이 낫다. 여기에는 사람이 고친 시간도 들어간다. 하루에 회의록 세 건을 정리한다면 Haiku와 Opus의 차이는 한 달에 1달러가 안 된다. 이때는 손볼 곳이 적은 쪽이 싸다. 하루에 수만 건을 자동으로 분류한다면 계산이 뒤집힌다.</p>
 </section>
 <section>
-<h2 data-ke-size="size26">기준 3: 기다림과 추론 수준을 함께 조절한다</h2>
-<p data-ke-size="size16">모든 작업에 가장 깊은 추론을 쓰면 내가 원하는 속도와 맞지 않을 수 있다. 반대로 빨리 끝나는 설정이 복잡한 판단에 충분한지도 확인해야 한다. 모델과 추론 수준을 한꺼번에 바꾸면 무엇이 영향을 줬는지 알기 어려워진다.</p>
+<h2 data-ke-size="size26">기다리는 사람이 있는지도 기준이 된다</h2>
+<p data-ke-size="size16">밤에 한꺼번에 돌리는 작업이라면 1초와 4초는 차이가 없다. 화면 앞에서 답을 기다리는 사람이 있다면 4초는 길다. 싼 모델이 당연히 빠를 거라고 짐작했다면 이번 결과처럼 어긋날 수 있으니, 비용을 잴 때 시간도 같이 적어 두는 편이 좋다.</p>
+<p data-ke-size="size16">같은 모델에서도 얼마나 깊이 생각할지를 정하는 설정을 낮추면 시간과 토큰이 줄어든다. 이번에는 기본값으로만 돌려서 낮췄을 때의 결과는 재지 않았다. 직접 비교한다면 모델과 이 설정을 한꺼번에 바꾸지 말고 하나씩 바꿔야 무엇 때문에 달라졌는지 알 수 있다.</p>
+</section>
+<section>
+<h2 data-ke-size="size26">내 일에 맞는 모델을 고르는 순서</h2>
+<p data-ke-size="size16">지금까지 본 기준은 세 가지다. 틀린 답을 알아볼 수 있는가, 한 건을 끝내는 데 얼마가 드는가, 얼마나 기다릴 수 있는가. 이 순서대로 시험하면 추천표가 없어도 고를 수 있다.</p>
 <ol style="list-style-type: decimal;" data-ke-list-type="decimal">
-<li>개인정보 없는 대표 작업 몇 개를 준비하고 정답 또는 통과 조건을 먼저 적는다.</li>
-<li>같은 입력&middot;도구&middot;출력 형식으로 두 선택을 비교한다.</li>
-<li>첫 답까지의 시간과 통과까지의 시간, 수정 횟수를 나눠 적는다.</li>
-<li>현재 설정에서 추론 수준만 한 단계 낮춘 결과도 비교한다. 지원되는 설정만 사용한다.</li>
-<li>통과 조건을 만족하는 범위에서 비용과 대기 시간이 맞는 선택을 고른다.</li>
+<li>정답을 아는 내 자료를 서너 개 고르고 이름이나 연락처는 지운다.</li>
+<li>통과 조건을 요청 문장에 먼저 적는다. 모델을 바꾸는 것보다 싸고 빠르다.</li>
+<li>싼 모델부터 다섯 번씩 돌린다. 모두 통과하면 거기서 멈춘다.</li>
+<li>떨어졌다면 어디가 틀렸는지 보고 요청을 고친다. 그래도 안 되면 한 단계 위 모델로 간다.</li>
 </ol>
-</section>
-<section>
-<h2 data-ke-size="size26">선택 기록 한 줄이 오래된 추천표보다 오래간다</h2>
-<p data-ke-size="size16">다음 회의 때 다시 쓸 만한 기록은 이런 식이다. &lsquo;할 일 5건 중 빠진 항목 0건, 지어낸 기한 0건.&rsquo; 여기에 사람이 고친 건수와 시간을 붙이면 어디서 비용 차이가 났는지 보인다.</p>
-<p data-ke-size="size16">모델과 요금이 바뀌면 추천표도 낡는다. 이 글은 새 모델의 실측 순위표가 아니라 선택 방법을 다룬다. 실제 단가와 사용 가능 모델은 이용 중인 서비스의 현재 공식 안내에서 확인하고, 내 작업의 기록을 기준으로 선택을 다시 조정한다.</p>
+<p data-ke-size="size16">통과 조건은 작업마다 다르게 잡는다.</p>
+<div class="rev-table" tabindex="0" role="region" aria-label="작업별 통과 조건의 예">
+<table data-ke-align="alignLeft">
+<thead>
+<tr><th style="min-width: 0; white-space: nowrap;" scope="col">작업</th><th style="min-width: 0; white-space: nowrap;" scope="col">통과로 볼 결과</th></tr>
+</thead>
+<tbody>
+<tr><td style="min-width: 0; white-space: nowrap;">항목 분류</td><td style="min-width: 0;">미리 정한 정답과 일치한다</td></tr>
+<tr><td style="min-width: 0; white-space: nowrap;">자료 요약</td><td style="min-width: 0;">숫자와 이름, ‘아니다’ 같은 부정이 그대로 남아 있다</td></tr>
+<tr><td style="min-width: 0; white-space: nowrap;">코드 수정</td><td style="min-width: 0;">고친 동작이 되고 원래 되던 동작도 그대로다</td></tr>
+<tr><td style="min-width: 0; white-space: nowrap;">기획 초안</td><td style="min-width: 0;">확인한 사실과 가정이 나뉘어 있다</td></tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">이번 시험은 짧은 메모 세 개를 하루 동안 돌린 결과다. Claude Code 안에서 실행해 입력에는 도구가 붙인 안내문도 들어 있고, 캐시 할인은 계산에 넣지 않았다. API로 직접 부르면 시간과 비용이 달라질 수 있다. 코드 수정이나 긴 문서에서는 순위가 바뀔 수도 있으니, 모델 순위표로 읽지 말고 내 자료로 다시 재는 방법으로 가져가면 좋겠다.</p>
 </section>
 <section class="rev-refs">
 <h2 data-ke-size="size26">참고한 자료</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude 공식 가격표</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model" target="_blank" rel="noopener noreferrer">Claude 모델 고르기 안내</a></li>
 <li><a href="https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality#optimization-round-2-model-selection" target="_blank" rel="noopener noreferrer">OpenAI Cookbook: 같은 작업에서 모델 비용과 품질 비교</a></li>
 </ul>
 </section>
-<section>
+<section class="rev-refs">
 <h2 data-ke-size="size26">이어서 읽기</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
 <li><a href="https://won0322.tistory.com/118">재시도까지 넣어 Codex 모델 비용 비교하기</a></li>
+<li><a href="https://won0322.tistory.com/125">Claude API 영수증과 사용액이 다를 때 대조하기</a></li>
 </ul>
 </section>
 </article>
