@@ -31,7 +31,7 @@ jobs:
       BLOG_FONT_PATH: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -66,6 +66,16 @@ jobs:
           path: docs
 
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # GitHub sometimes cannot find the upload made a second earlier.
+      - name: Wait before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - id: again
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Verify the public handoff page
@@ -73,7 +83,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 -m blog_pipeline.publishing.pages_smoke \
-            --url "${{ steps.deployment.outputs.page_url }}" \
+            --url "${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}" \
             --expected-file docs/index.html \
             --cache-key "${{ github.sha }}"
 
@@ -81,7 +91,7 @@ jobs:
         if: always()
         run: |
           echo "## GitHub Pages handoff" >> "$GITHUB_STEP_SUMMARY"
-          echo "- deployment: ${{ steps.deployment.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- deployment: ${{ steps.deployment.outcome }} / second attempt: ${{ steps.again.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- public verification: ${{ steps.public-verify.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           if [[ "${{ steps.public-verify.outcome }}" != "success" ]]; then
             echo "- status: REMOTE_PUSHED_VERIFY_PENDING" >> "$GITHUB_STEP_SUMMARY"

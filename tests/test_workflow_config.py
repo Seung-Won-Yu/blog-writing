@@ -1,4 +1,7 @@
 import hashlib
+import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -156,6 +159,21 @@ class WorkflowConfigTests(unittest.TestCase):
         self.assertLess(
             workflow.index(guard), workflow.index("actions/upload-pages-artifact@v5")
         )
+
+    def test_saved_drafts_match_the_current_export_format(self):
+        """The deployment stops on stale drafts, so catch them before a push."""
+        done = subprocess.run([sys.executable, "-m", "blog_pipeline.publishing.daily_guard", "--all-publish-ready"],
+                              cwd=ROOT, capture_output=True, text=True)
+        # The deployment rebuilds previews by itself, so an old preview alone does not count.
+        stale = {f["draft_id"]: f["reasons"] for f in json.loads(done.stdout)["failures"]
+                 if set(f["reasons"]) - {"stale_preview_artifact"}}
+        self.assertEqual(stale, {}, "export_tistory --draft-id로 다시 만들 원고가 있습니다.")
+
+    def test_pages_deploy_is_tried_twice(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+
+        self.assertEqual(workflow.count("uses: actions/deploy-pages@v5"), 2)
+        self.assertEqual(workflow.count("if: steps.deployment.outcome == 'failure'"), 2)
 
     def test_github_does_not_collect_or_write_articles(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

@@ -7,6 +7,7 @@ import re
 import time
 from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -17,6 +18,9 @@ from .collect_news import fetch_url
 BLOG_URL = "https://won0322.tistory.com"
 SITEMAP_URL = f"{BLOG_URL}/sitemap.xml"
 POST_PATH_RE = re.compile(r"/(\d+)")
+# Tistory blocks an address that opens many pages in a short time (HTTP 429).
+TITLE_LOOKUPS = 10
+TITLE_PAUSE = 2
 
 
 def parse_public_posts(xml_text, *, blog_url=BLOG_URL):
@@ -47,6 +51,7 @@ def _sync_titles(posts, previous_posts, fetch_title):
     """Reuse confirmed titles. Retry missing or stale entries on the next run."""
     previous = {item.get("url"): item for item in previous_posts}
     deadline = time.monotonic() + 45
+    lookups = TITLE_LOOKUPS
     # A bulk edit can exhaust the lookup budget. Fill missing titles first,
     # newest ID first within each group, without changing the catalog order.
     def priority(post):
@@ -58,11 +63,16 @@ def _sync_titles(posts, previous_posts, fetch_title):
             post["title"] = old["title"]
         if post.get("title") and old.get("lastmod") == post["lastmod"] and not old.get("title_pending"):
             continue
-        if fetch_title and time.monotonic() < deadline:
+        if fetch_title and lookups and time.monotonic() < deadline:
+            if lookups < TITLE_LOOKUPS:
+                time.sleep(TITLE_PAUSE)
+            lookups -= 1
             try:
                 title = fetch_title(post["url"]).strip()
-            except (OSError, ValueError, HTTPException):
+            except (OSError, ValueError, HTTPException) as error:
                 title = ""
+                if isinstance(error, HTTPError) and error.code in (403, 429):
+                    lookups = 0
             if title:
                 post["title"] = title
                 continue
@@ -128,8 +138,19 @@ def main(argv=None):
             previous = None
     from ..publishing.public_article import fetch_article
 
+    try:
+        sitemap = fetch_url(args.sitemap_url, max_attempts=1)
+        ET.fromstring(sitemap)
+    except (OSError, HTTPException, ET.ParseError) as error:
+        if not (isinstance(previous, dict) and previous.get("posts")):
+            raise
+        # The saved list is enough to pick related posts, so a block must not stop the draft.
+        print(f"Tistory에 접속하지 못해 저장된 목록을 씁니다: {len(previous['posts'])}건 / "
+              f"{previous.get('synced_at', '')} / {getattr(error, 'code', type(error).__name__)}")
+        return 0
+
     catalog = build_catalog(
-        fetch_url(args.sitemap_url),
+        sitemap,
         previous=previous,
         allow_shrink=args.allow_shrink,
         fetch_title=lambda url: fetch_article(url)["title"],

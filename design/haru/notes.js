@@ -342,7 +342,7 @@
     if (!field || !results) return;
     const more = make('div', 'hn-more');
     results.after(more);
-    // 저장소가 매일 맞추는 공개 글 목록을 처음 검색할 때 한 번만 받는다. 티스토리에는 요청하지 않는다.
+    // 화·목 글을 만들 때 맞추는 공개 글 목록을 처음 검색할 때 한 번만 받는다. 티스토리에는 요청하지 않는다.
     let posts;
     const load = () => posts ||= fetch('https://cdn.jsdelivr.net/gh/Seung-Won-Yu/blog-writing@main/config/tistory_public_posts.json')
       .then(r => r.ok ? r.json() : {posts: []}).then(d => d.posts.slice().reverse()).catch(() => []);
