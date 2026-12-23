@@ -48,9 +48,9 @@
   "before_ad_html": "docs/tistory/2026-08-22-automation-before-ad.html",
   "after_ad_html": "docs/tistory/2026-08-22-automation-after-ad.html",
   "adfit_html": "docs/tistory/2026-08-22-automation-adfit.html",
-  "source_sha256": "51e1d55fd66baaae7625a598ccf02d59782fd1ddea9d329dc7eafd3901cffd3c",
-  "html_sha256": "f5ba5fbee2957b63ab0b03ea9873e120c602c869153294a7a6b988f7f431b871",
-  "adfit_sha256": "5b6f945353bc915bbed4e7a190c16b2fd5f26b06dc02d550724d0d988fb531cd",
+  "source_sha256": "cd26dca6d230621507044e90aba34c46b36761e344d4bb977b6348b88133b3a3",
+  "html_sha256": "301ea43dc38f66b27f9e8489ca5ac903150bb13bb01b4d972c7741f56e3f3806",
+  "adfit_sha256": "c6cb48a13ded7cf2c218d50feb06873d9f738c39371fdf1f5a48639d94ed7d48",
   "image_assets": [
     {
       "kind": "cover",
