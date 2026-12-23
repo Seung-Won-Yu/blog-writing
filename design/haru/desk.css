@@ -289,7 +289,7 @@ html .dk-post #wrap #article-view .daily-digest-post :is(.digest-project-aid,.di
 /* 12월 24일 글부터 30초 요약이 없고 용어 풀이만 남는다. 참고한 자료와 같은 무게로 놓는다 */
 html .dk-post #wrap #article-view .daily-digest-post .digest-project-aid[aria-label="용어 풀이"] {padding-top:0 !important; border-top:0 !important}
 html .dk-post #wrap #article-view .daily-digest-post .digest-project-aid[aria-label="용어 풀이"] .digest-project-glossary {margin-top:0 !important; padding-bottom:0 !important; border-bottom:0 !important}
-html .dk-post #wrap #article-view .digest-project-glossary span {word-break:keep-all}
+html .dk-post #wrap #article-view .digest-project-glossary :is(div,span) {word-break:keep-all; overflow-wrap:anywhere}
 html .dk-post #wrap #article-view .daily-digest-post p > a:not([class]) {color:var(--dk-green) !important; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px}
 html .dk-post #wrap #article-view .daily-digest-post :is(.digest-reference-list,.digest-related-posts ul) > li:last-child {border-bottom:0 !important}
 
@@ -471,3 +471,5 @@ html .dk-post #wrap #article-view .daily-digest-post details.digest-code-details
 /* 홈 목록 아래 줄: 바닥글의 위로 가기와 겹치는 링크는 빼고 왼쪽에 맞춘다 */
 #wrap #haru .hr-shortcuts > a[href="#haru-start"], #wrap #content .hr-shortcuts > a[href="#haru-start"] {display:none}
 #wrap #haru .hr-shortcuts, #wrap #content .hr-shortcuts {justify-content:flex-start; gap:4px 28px}
+/* 자체 여백을 가진 옛 글도 다른 글과 같은 왼쪽 선에서 시작한다 */
+.dk-post #wrap #article-view .sequence-model-post {max-width:none; margin:0; padding-inline:0}

@@ -1,51 +1,28 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">브라우저 탭을 몇 개 닫았더니 문서 창이 다시 부드럽게 움직인다. 그런데 영상 내보내기는 탭을 전부 닫아도 똑같이 오래 걸린다. 같은 컴퓨터에서 생긴 두 가지 불편을 RAM만 늘려서 함께 해결할 수 있을까? 느려지는 순간에 어떤 부품이 바쁜지 살펴보자.</p>
+<p class="digest-lead" data-ke-size="size16">RAM은 작업 공간이 모자랄 때 늘리는 것이 도움이 될 수 있다. 탭을 몇 개 닫았더니 멈칫하던 창이 부드러워졌다면 늘려 볼 만하고, 전부 닫아도 똑같이 느린 일이라면 RAM을 사도 그대로일 가능성이 크다.</p>
+<p class="digest-bridge" data-ke-size="size16">브라우저 탭을 몇 개 닫았더니 문서 창이 다시 부드럽게 움직인다. 그런데 영상 내보내기는 탭을 전부 닫아도 똑같이 오래 걸린다. 한 컴퓨터에서 생긴 두 가지 불편인데 왜 하나만 나아졌을까? 두 일이 컴퓨터 안에서 무엇을 기다리는지 따라가 보면, 지금 RAM을 사야 할지도 가려진다.</p>
 </section>
 <figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-08/RAM-넓어진작업공간.webp" alt="RAM 공간이 부족할 때 늘리면 도움이 되지만 다른 느림까지 모두 해결하지는 않는다 &mdash; 넘친 작업함과 넓어진 RAM 공간 옆에 그대로 있는 처리 장치" width="1200" height="630" /></figure>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">궁금한 IT 원리</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>RAM이 부족해 자료를 옮기느라 기다릴 때만 증설이 도움이 될 수 있다.</li>
-<li>느린 순간의 메모리 압력&middot;CPU&middot;디스크를 함께 보고, 불필요한 앱을 닫기 전후를 비교한다.</li>
-<li>RAM 사용률이나 앱 종료 뒤의 변화 하나만으로 원인과 필요한 용량을 확정할 수 없다.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">먼저 알아둘 말</h3>
-<div>RAM실행 중인 프로그램과 자료를 담는 작업 공간. 일반적인 PC에서는 전원이 꺼지면 담긴 내용이 유지되지 않는다.</div>
-<div>메모리 압력macOS가 현재 메모리로 작업을 얼마나 효율적으로 처리하는지 보여 주는 상태.</div>
-<div>스왑운영체제가 메모리 내용을 저장장치에 옮겨 보관하는 데 사용하는 공간. RAM과 같은 속도의 공간은 아니다.</div>
-</div>
-</section>
-<h2 class="digest-news-heading" data-ke-size="size26">원리를 쉽게 풀어보면</h2>
+<h2 class="digest-news-heading" data-ke-size="size26">문서 창은 왜 탭을 닫자 나아졌을까</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">RAM은 작업 공간이 모자랄 때 늘리는 것이 도움이 될 수 있다. 하지만 느림의 원인을 메모리 사용률 하나로 단정하지 않고 다른 자원과 함께 확인한다.</p>
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">공간이 부족할 때 늘리면 도움이 된다</h4>
-<p data-ke-size="size16">RAM을 늘렸을 때 가장 설명하기 쉬운 이득은 동시에 펼쳐 둘 수 있는 자료가 많아진다는 것이다. 여러 앱이 쓸 자료를 가까운 작업 공간에 유지할 수 있다면, 필요한 내용을 저장장치에서 가져오는 일을 줄일 여지가 생긴다.</p>
-<p data-ke-size="size16">이것을 &ldquo;RAM 두 배면 모든 작업이 두 배 빨라진다&rdquo;로 바꾸면 틀린 설명이 된다. 용량은 자료를 담을 수 있는 크기다. 자료를 계산하는 능력이나 저장장치에서 읽는 속도와는 구분해야 한다. Open University도 실행 중인 명령&middot;자료를 담는 주기억장치와 파일을 보관하는 보조기억장치를 나누어 설명한다.</p>
-<p data-ke-size="size16">다음 두 장면은 원리를 설명하기 위한 가상 예시다. 실제 기기를 측정한 결과나 성능 비교 수치가 아니다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>문서&middot;회의&middot;여러 웹페이지를 함께 열었을 때 창을 오갈 때마다 기다린다. 작업 자료를 담을 공간이 부족하다면 RAM 증설이 이 기다림을 줄일 수 있다.</li>
-<li>앱 하나만 실행해도 계산이 오래 걸린다. 현재 자료가 이미 메모리에 들어간 상태라면, 빈 공간을 더 마련하는 것만으로 계산 작업이 반드시 빨라지는 것은 아니다.</li>
-</ul>
-<p data-ke-size="size16">같은 &ldquo;느리다&rdquo;라도 어디에서 기다리는지가 다르다. Microsoft는 성능 문제를 살필 때 메모리뿐 아니라 계산 장치와 디스크 사용을 함께 보도록 안내한다. 아래 확인은 구매 결론을 내리는 시험이 아니라, 조사할 원인을 좁히는 첫 관찰이다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">평소 작업에서 1분만 먼저 확인하기</h4>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>작업 내용을 저장한 뒤, 평소 느려지는 작업을 그대로 실행한다. 일부러 탭을 수백 개 열어 부하를 만들 필요는 없다.</li>
-<li>Windows에서는 <code>Ctrl + Shift + Esc</code>로 작업 관리자를 열고 성능 탭의 메모리&middot;CPU&middot;디스크를 본다. Mac에서는 활성 상태 보기의 메모리 탭에서 메모리 압력을 본다.</li>
-<li>멈칫한 순간에 무엇이 바뀌는지 적는다. RAM 사용률 한 숫자보다, 같은 작업을 할 때 반복되는 지연과 자원 상태를 함께 기록한다.</li>
-<li>저장한 뒤 사용하지 않는 앱만 정상적으로 닫고 같은 작업을 다시 해 본다. 이름을 모르는 시스템 프로세스를 강제로 종료하지 않는다.</li>
-</ul>
-<p data-ke-size="size16">Mac의 녹색 메모리 압력은 메모리를 효율적으로 사용하는 상태를 뜻한다. 노란색은 추가 RAM이 필요해질 수 있다는 신호이고, 빨간색은 Apple 문서에서 RAM이 더 필요한 상태로 설명한다. 다만 한순간의 색만으로 특정 부품을 사야 한다고 판단하지 말고, 평소 작업에서 반복되는지 확인한다.</p>
-<p data-ke-size="size16">앱을 닫은 뒤 나아졌다면 동시에 실행하던 작업의 부담이 줄었다는 단서는 얻는다. 그러나 그 앱은 메모리 외에 계산&middot;디스크 작업도 하고 있었을 수 있다. 이 전후 비교만으로 RAM이 유일한 원인이라고 확정할 수는 없다. 이 판단 경계는 공식 문서의 여러 자원 관찰 원칙을 연결한 이 글의 해석이다.</p>
+<p data-ke-size="size16">RAM은 지금 쓰는 프로그램과 자료를 펼쳐 두는 작업대다. 문서와 회의 창, 웹페이지 열 개를 함께 켜 두면 그 자료가 모두 작업대에 올라온다. 자리가 모자라면 운영체제는 당장 쓰지 않는 것을 저장장치로 옮겨 두었다가, 내가 그 창을 다시 누를 때 가져온다. 이렇게 옮겨 두는 자리를 스왑이라고 부른다.</p>
+<p data-ke-size="size16">창을 바꿀 때마다 멈칫한 건 이 왕복을 기다린 시간일 수 있다. 저장장치는 RAM보다 느려서, <a href="https://blogs.windows.com/msedgedev/2020/11/11/how-microsoft-edge-and-other-applications-manage-memory/" target="_blank" rel="noopener">Microsoft Edge 개발팀</a>도 RAM이 모자라 자료를 자꾸 옮기게 되면 브라우저뿐 아니라 다른 앱까지 느려질 수 있다고 설명한다. 탭을 닫자 문서 창이 나아졌다면, 작업대에 빈자리가 생겨 왕복이 줄었다고 볼 만하다. RAM을 늘려서 얻는 것도 바로 그 빈자리다.</p>
+<p data-ke-size="size16">영상 내보내기는 사정이 다르다. 필요한 자료가 이미 작업대에 다 올라와 있다면, 남은 시간은 장면을 하나씩 계산하는 데 쓰인다. 작업대를 두 배로 넓혀도 손이 빨라지지는 않는다. “RAM 두 배면 두 배 빨라진다”는 말이 맞지 않는 이유다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-08/RAM-공간부족-다른병목.webp" alt="RAM 공간이 부족할 때의 지연과 계산 장치의 다른 병목은 같은 느림이 아니다 &mdash; 한쪽은 RAM에서 자료가 넘치고 다른 쪽은 CPU가 처리 중인 설명도" width="1200" height="630" />
-<figcaption>RAM 공간이 부족할 때의 지연과 계산 장치의 다른 병목은 같은 느림이 아니다 &mdash; 설명용 그림이며 실제 측정 결과가 아니다.</figcaption>
+<figcaption>왼쪽은 자료를 둘 자리가 모자라 기다리고, 오른쪽은 자리가 있어도 계산이 끝나기를 기다린다.</figcaption>
 </figure>
-<p data-ke-size="size16">운영체제는 각 프로그램이 필요로 하는 메모리를 관리한다. 가까운 공간에 모든 내용을 계속 둘 수 없으면, 일부 내용을 저장장치로 옮겨 두었다가 필요할 때 다시 가져올 수 있다. Microsoft Edge 개발팀은 이런 왕복이 계속되면 브라우저와 다른 앱의 성능에 영향을 줄 수 있다고 설명한다.</p>
-<p data-ke-size="size16">RAM이 부족한 상황에서 용량을 늘리는 이득은 이 왕복을 줄이는 데서 나온다. 탭을 바꿀 때 필요한 자료를 가까운 곳에 유지할 여지가 커지는 것이다. 반대로 이미 가까운 곳에 필요한 자료가 있는 작업이라면, 공간 증가만으로 줄일 왕복이 많지 않을 수 있다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">사기 전에 1분만, 느린 순간을 다시 만들어 보기</h4>
+<p data-ke-size="size16">내 컴퓨터가 어느 쪽인지는 느려지는 순간을 봐야 안다. 하던 일을 저장하고, 평소 답답했던 작업을 그대로 다시 해 보자. 일부러 탭을 수백 개 열 필요는 없다.</p>
+<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>Windows에서는 <code>Ctrl + Shift + Esc</code>로 작업 관리자를 열고 ‘성능’ 탭에서 메모리와 CPU, 디스크를 본다.</li>
+<li>Mac에서는 ‘활성 상태 보기’를 열고 ‘메모리’ 탭 아래쪽의 ‘메모리 압력’ 그래프를 본다.</li>
+<li>멈칫한 순간에 어느 쪽이 함께 치솟는지 적고, 쓰지 않는 앱을 닫은 뒤 같은 작업을 한 번 더 한다.</li>
+</ul>
+<p data-ke-size="size16">Mac의 메모리 압력은 색으로 읽으면 된다. <a href="https://support.apple.com/guide/activity-monitor/check-if-your-mac-needs-more-ram-actmntr34865/mac" target="_blank" rel="noopener">Apple 설명</a>에 따르면 녹색은 RAM을 효율적으로 쓰고 있다는 뜻, 노란색은 앞으로 RAM이 더 필요해질 수 있다는 뜻, 빨간색은 지금 더 필요하다는 뜻이다. 한 번 노랗게 변했다고 주문부터 할 일은 아니고, 평소 하는 작업에서 자꾸 그 색이 나오는지를 본다.</p>
+<p data-ke-size="size16">앱을 닫고 나아졌을 때도 한 번 더 의심해 볼 게 있다. 그 앱이 메모리만 쓰고 있었던 건 아니기 때문이다. 뒤에서 동영상을 재생하거나 파일을 옮기고 있었다면 CPU나 디스크가 한가해져서 빨라졌을 수도 있다. 그래서 세 가지를 나란히 놓고 본다.</p>
 </div>
 </div>
 </section>
@@ -54,61 +31,51 @@
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">책상 비유에도 한계가 있다</h4>
-<p data-ke-size="size16">책상 비유에도 한계는 있다. 운영체제가 자료를 배치하는 방식은 책을 통째로 옮기는 것보다 복잡하다. macOS는 사용하지 않는 앱의 메모리를 압축하기도 하고, 남는 메모리에 파일을 임시로 보관하기도 한다. 따라서 &ldquo;사용 중&rdquo;이라는 표시에는 열린 창 수만으로 설명되지 않는 내용이 들어간다.</p>
-<p data-ke-size="size16">이 글의 구분 기준은 기다리는 원인 &rarr; 관찰할 단서 &rarr; 아직 내릴 수 없는 결론이다. 증설의 효과를 미리 약속하지 않고, 다음 확인 대상을 정하는 데 쓴다.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="느린 장면에서 먼저 구분할 단서">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>느린 장면에서 먼저 구분할 단서</caption>
+<h4 class="digest-subheading" data-ke-size="size20">세 가지 중 무엇이 함께 바빠졌나</h4>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="어디가 느린지에 따라 먼저 볼 곳">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>어디가 느린지에 따라 먼저 볼 곳</caption>
 <thead>
 <tr>
-<th scope="col">기다리는 장면</th>
-<th scope="col">먼저 볼 단서</th>
-<th scope="col">이 단서만으로는 모르는 것</th>
+<th scope="col">느린 순간</th>
+<th scope="col">함께 볼 것</th>
+<th scope="col">아직 모르는 것</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>앱을 많이 켰을 때 전환이 느림</td>
-<td>지연과 메모리 압력이 함께 반복되는가</td>
-<td>정확히 몇 GB가 필요한가</td>
+<td>앱을 많이 켰을 때 창 전환</td>
+<td>메모리 압력이 같이 오르는지</td>
+<td>몇 GB를 사야 하는지</td>
 </tr>
 <tr>
-<td>한 작업의 계산이 오래 걸림</td>
-<td>CPU 활동과 지연이 겹치는가</td>
-<td>RAM이 충분하다는 확정</td>
+<td>영상 내보내기 같은 계산</td>
+<td>CPU가 계속 바쁜지</td>
+<td>RAM까지 넉넉한지</td>
 </tr>
 <tr>
-<td>파일을 열거나 저장할 때 느림</td>
-<td>디스크 활동과 지연이 겹치는가</td>
-<td>디스크 자체가 유일한 원인인가</td>
+<td>파일을 열고 저장할 때</td>
+<td>디스크가 계속 바쁜지</td>
+<td>디스크만 문제인지</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p data-ke-size="size16">표의 마지막 칸이 비어 있지 않은 건, 단서 하나로 끝나는 경우가 드물어서다. 창 전환이 느릴 때 메모리 압력이 올라갔다면 RAM 쪽을 의심할 근거는 생겼지만, 8GB를 더할지 16GB를 더할지까지 알려 주지는 않는다. 둘이 한꺼번에 바쁠 수도 있다.</p>
 <figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-08/RAM-1분확인.webp" alt="RAM 증설 전에 평소 작업의 메모리&middot;CPU&middot;디스크를 함께 살피고 앱을 닫기 전후를 비교한다 &mdash; 평소 작업을 실행해 세 자원을 살핀 뒤 앱을 닫기 전후를 기록하는 순서도" width="1200" height="630" />
-<figcaption>RAM 증설 전에 평소 작업의 메모리&middot;CPU&middot;디스크를 함께 살피고 앱을 닫기 전후를 비교한다 &mdash; 설명용 절차이며 실제 측정 결과가 아니다.</figcaption>
+<figcaption>느려지는 작업을 그대로 다시 하면서, 앱을 닫기 전과 후를 비교한다.</figcaption>
 </figure>
-<p data-ke-size="size16">표는 부품 성능을 측정한 결과가 아니라 여러 공식 문서의 관찰 원칙을 재구성한 판단표다. 여러 자원이 동시에 바쁠 수 있으므로 각 행은 서로 배타적인 진단명이 아니다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">RAM이 많이 사용돼도 정상일 수 있다</h4>
-<p data-ke-size="size16">&ldquo;메모리 사용률이 높다&rdquo;와 &ldquo;메모리가 모자라 작업이 지연된다&rdquo;는 같은 말이 아니다. Apple은 사용하지 않는 메모리가 많다고 성능이 반드시 나아지지는 않는다고 설명한다. 중요한 것은 갖고 있는 메모리를 효율적으로 사용하는지다.</p>
-<p data-ke-size="size16">macOS의 캐시된 파일은 남는 메모리에 두었다가 앱을 다시 열 때 활용할 수 있는 자료다. 필요할 때 다른 내용으로 덮어쓸 수 있으므로, 그 공간을 사용한다는 사실 자체가 장애는 아니다. 빈칸을 많이 만드는 것을 성능 개선의 목표로 삼으면 이 이점을 놓치게 된다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>따라서 &ldquo;사용률 80%면 증설&rdquo; 같은 고정선을 이 글에서는 제시하지 않는다. 동일한 사용률이라도 실제로 어떤 자료를 유지하고 있고, 작업 중 저장장치 왕복이 얼마나 일어나는지에 따라 의미가 달라지기 때문이다.</li>
-<li>스왑 사용량이 0이 아니라고 바로 고장이나 RAM 부족으로 판단하는 것도 섣부르다. 저장장치에 보관 중인 양과 지금 자료를 주고받는 빈도는 서로 다른 정보다. Apple의 메모리 압력은 여유 메모리&middot;스왑 빈도&middot;시스템에 고정된 메모리&middot;파일 캐시 등을 함께 반영한다.</li>
-</ul>
-<h4 class="digest-subheading" data-ke-size="size20">먼저 확인해야 할 것은 용량보다 지금의 작업</h4>
-<p data-ke-size="size16">증설을 검토할 만한 근거는 평소 하려는 작업에서 메모리 부담과 지연이 반복되는지다. 다만 앱을 줄여 나아진 경우에는 RAM 이외의 활동도 함께 줄었을 수 있다는 한계를 남겨 둔다.</p>
-<p data-ke-size="size16">반대로 앱 하나만 쓸 때도 계속 느리거나, 메모리 상태가 여유로운데 특정 작업만 지연된다면 다른 원인부터 조사할 이유가 있다. 이 역시 RAM을 충분하다고 인증하는 시험은 아니다. Microsoft의 성능 안내가 여러 원인을 함께 다루는 이유와 연결해 내린 판단이다.</p>
-<p data-ke-size="size16">구매 전에는 기기 제조사 문서에서 메모리를 교체하거나 추가할 수 있는지도 확인해야 한다. Apple 안내는 메모리 슬롯 정보가 나타나지 않으면 해당 Mac에서 업그레이드 가능한 메모리가 제공되지 않는다고 설명한다. 용량을 더 원한다는 것과 현재 기기에 부품을 추가할 수 있다는 것은 별도 조건이다.</p>
-<h4 class="digest-subheading" data-ke-size="size20">더 궁금하다면: 가상 메모리는 RAM의 복제품이 아니다</h4>
-<p data-ke-size="size16">가상 메모리는 프로그램이 쓰는 주소와 실제 메모리 배치를 운영체제가 관리하는 체계다. Windows의 페이지 파일은 이 관리에서 자주 쓰지 않는 수정된 내용을 저장장치에 보관할 수 있게 하는 수단이다. 페이지 파일을 늘리는 것과 물리 RAM을 추가하는 것은 같은 변경이 아니다.</p>
-<p data-ke-size="size16">저장장치에 공간을 확보하면 프로그램이 사용할 내용을 뒷받침하는 데 도움이 될 수 있지만, 저장장치가 RAM과 같은 속도로 바뀌지는 않는다. 자주 필요한 자료를 계속 옮겨 읽는 상황이라면 기다림은 여전히 남을 수 있다.</p>
-<p data-ke-size="size16">따라서 페이지 파일을 끄거나 수동 크기로 고정하는 것을 이 글의 1분 확인에 넣지 않았다. 그런 설정 변경 없이도 평소 작업의 지연과 자원 상태를 함께 관찰할 수 있다. 여기까지 읽었다면 RAM 사용률만 보고 증설을 결정하지 않고, 느린 순간에 함께 변하는 자원과 확인이 더 필요한 원인을 구분해 보자.</p>
+<h4 class="digest-subheading" data-ke-size="size20">RAM 80%라는 숫자에 놀라지 않아도 되는 이유</h4>
+<p data-ke-size="size16">작업 관리자를 열면 가장 먼저 눈에 들어오는 건 사용률이다. 80%라고 적혀 있으면 곧 넘칠 것 같지만, 많이 쓰는 것과 모자라서 기다리는 것은 다른 일이다. Apple은 쓰지 않는 메모리가 많이 남아 있다고 해서 성능이 꼭 좋아지지는 않는다고 설명한다.</p>
+<p data-ke-size="size16">macOS는 남는 메모리에 최근에 쓴 파일을 넣어 둔다. 앱을 다시 열 때 저장장치까지 다녀오지 않으려는 것이고, 다른 앱이 자리를 달라고 하면 그 내용을 덮어쓴다. 작업대가 비어 있기보다 곧 쓸 물건이 놓여 있는 편이 나은 셈이다. <a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac" target="_blank" rel="noopener">활성 상태 보기 설명서</a>를 보면 메모리 압력은 남은 메모리와 스왑이 일어나는 빈도, 시스템이 꼭 붙잡고 있는 메모리, 이렇게 넣어 둔 파일을 모두 합쳐서 그린다.</p>
+<p data-ke-size="size16">스왑 사용량이 0이 아닌 것도 고장은 아니다. 어제 옮겨 두고 한 번도 부르지 않은 자료가 그대로 적혀 있을 수 있다. 신경 쓸 때는 창을 바꿀 때마다 디스크가 바빠지고 그만큼 기다리게 되는 때다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">RAM을 사기로 했다면, 먼저 꽂을 수 있는지</h4>
+<p data-ke-size="size16">평소 작업에서 메모리 압력과 기다림이 함께 되풀이된다면 늘려 볼 만하다. 다만 주문 전에 내 기기가 부품을 받아 주는지부터 봐야 한다. Mac에서는 Option 키를 누른 채 Apple 메뉴를 열어 ‘시스템 정보’로 들어간 뒤 ‘메모리’를 누른다. 메모리 슬롯 화면이 나오지 않으면 그 Mac은 RAM을 바꿀 수 없는 기종이다. 노트북이라면 제조사 설명서에서 교체할 수 있는 모델인지 먼저 찾아본다.</p>
+<p data-ke-size="size16">돈을 들이지 않고 Windows의 페이지 파일을 키우면 되지 않느냐는 말도 있다. 페이지 파일은 RAM에서 밀려난 내용을 받아 두는 저장장치 쪽 자리다. 넓히면 프로그램이 메모리가 모자라 멈추는 일은 줄 수 있지만, 저장장치가 RAM만큼 빨라지지는 않는다. 창을 바꿀 때마다 기다리던 왕복은 그대로 남는다. 자세한 크기 계산은 <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows" target="_blank" rel="noopener">Microsoft 문서</a>에 있고, 원인을 찾는 동안에는 기본 설정을 건드리지 않는 편이 비교하기 쉽다.</p>
 </div>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=109019&sect;ion=3" target="_blank" rel="noopener">Open University &mdash; An introduction to computers and computer systems, Memory</a><span>독립 자료</span></li>
+<li><a href="https://www.open.edu/openlearn/mod/oucontent/view.php?id=109019&amp;section=3" target="_blank" rel="noopener">Open University &mdash; An introduction to computers and computer systems, Memory</a><span>독립 자료</span></li>
 <li><a href="https://support.apple.com/guide/activity-monitor/check-if-your-mac-needs-more-ram-actmntr34865/mac" target="_blank" rel="noopener">Apple &mdash; Check if your Mac needs more RAM</a><span>공식</span></li>
 <li><a href="https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac" target="_blank" rel="noopener">Apple &mdash; View memory usage in Activity Monitor</a><span>공식</span></li>
 <li><a href="https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows" target="_blank" rel="noopener">Microsoft &mdash; Tips to improve PC performance in Windows</a><span>공식</span></li>
@@ -122,11 +89,11 @@
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/241"><b>1TB 용량은 왜 931GB로 보일까? 사라진 공간의 오해</b><span>RAM과 저장장치는 다른 역할이므로 저장장치 용량 표시 원리를 따로 이해하는 기초 글이다.</span></a></li>
-<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>메모리 부족과 달리 오래된 웹 자원 때문에 화면이 깨질 때의 다음 질문이다.</span></a></li>
+<li><a href="https://won0322.tistory.com/241"><b>1TB는 몇 GB일까? 새 SSD가 931GB로 보이는 이유</b><span>RAM 대신 저장장치를 바꾸기로 했다면, 새 SSD의 용량이 적힌 것보다 작게 보이는 까닭도 미리 알아 두자.</span></a></li>
+<li><a href="https://won0322.tistory.com/219"><b>브라우저 캐시 삭제는 왜 깨진 화면을 고칠까?</b><span>느린 게 아니라 화면이 깨져 보인다면 RAM이 아니라 브라우저가 간직한 옛 파일을 볼 차례다.</span></a></li>
 </ul>
 </section>
 <section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">새 메모리를 주문하기 전에 평소 가장 답답한 작업을 한 번만 다시 해 보자. 탭을 닫았을 때 문서 전환이 빨라졌는지, 그 순간 메모리와 디스크 사용량도 함께 내려갔는지 보는 것이다. 영상 내보내기처럼 달라지지 않은 일은 따로 적어 두자. 평소 느린 작업에서 메모리&middot;CPU&middot;디스크 상태를 함께 살피고, 필요 없는 앱을 닫기 전후를 비교한 뒤 증설 여부를 판단한다.</p>
+<p class="digest-closing-copy" data-ke-size="size16">처음의 컴퓨터로 돌아가면, 문서 창은 탭을 닫자 나아졌으니 RAM을 의심할 만하고 영상 내보내기는 탭과 상관없었으니 계산하는 쪽을 봐야 한다. RAM을 사면 앞의 불편은 줄어도 뒤의 기다림은 남는다. 장바구니에 넣기 전에 내가 가장 답답한 일이 둘 중 어느 쪽인지, 오늘 한 번만 다시 해 보자.</p>
 </section>
 </article>

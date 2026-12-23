@@ -628,9 +628,9 @@
       "width": 1200,
       "height": 630,
       "format": "webp",
-      "bytes": 33696,
+      "bytes": 32448,
       "quality": 82,
-      "sha256": "63e69bb36f87eda5adb1c0c6c22ce15b6ab10c9b986d7cd76b24e1a2896fb9b9"
+      "sha256": "20a4dc87571cb1a51e38d81c0eae342dfd67d7517ada907c9cf7039f0a01422f"
     },
     "visual_2": {
       "content_role": "explanation",

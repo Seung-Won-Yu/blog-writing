@@ -22,6 +22,14 @@
   };
 
   const plain = text => (text || '').replace(/\s+/g, '');
+  const soft = el => {                                      // RNN·LSTM·Transformer처럼 붙은 이름은 가운뎃점 뒤에서 줄을 바꾼다. 글자는 그대로
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), found = [];
+    while (walk.nextNode()) found.push(walk.currentNode);
+    for (const n of found) {
+      const parts = n.data.split(/(?<=[^\s·/]{3}[·/])(?=[^\s·/]{3})/);
+      if (parts.length > 1) n.replaceWith(...parts.flatMap((t, i) => i ? [document.createElement('wbr'), t] : [t]));
+    }
+  };
   const later = [];                                         // 새 글의 색과 답을 받은 뒤 다시 칠할 곳
   const know = (id, title, paint) => { if (id && !POSTS[id]) later.push([id, plain(title), paint]); paint(); };
 
@@ -55,6 +63,7 @@
 
   /* 목록: 질문과 그 글의 답 한 줄 */
   const list = [...document.querySelectorAll('#content .post-item')];
+  document.querySelectorAll('.post-cover h1, #content .post-item .title, .related-articles .title').forEach(soft);
   list.forEach(item => {
     const a = item.querySelector('a'), id = idOf(a.getAttribute('href')), text = item.querySelector('.excerpt');
     const topic = item.querySelector('.haru-topic'), date = item.querySelector('.meta');
@@ -199,6 +208,12 @@
   if (post) {
     const id = Number(location.pathname.match(/^\/(\d+)\/?$/)?.[1]), room = document.getElementById('container'), title = cover.querySelector('h1');
     document.body.classList.add('dk-post');
+    const lead = post.querySelector('.digest-news-card'), tail = post.querySelector('.digest-closing, .digest-references, .digest-related-posts');
+    if (lead && tail) for (const aid of post.querySelectorAll('.digest-project-aid')) {   // 옛 글의 요약은 본문을 다 읽은 뒤에 보여 준다. 짧은 용어 풀이는 앞에 둔다
+      if (aid.querySelector('.digest-bullet-list') && aid.compareDocumentPosition(lead) & Node.DOCUMENT_POSITION_FOLLOWING) tail.before(aid);
+      const name = aid.querySelector('.digest-project-glossary h3');
+      if (name && lead.compareDocumentPosition(aid) & Node.DOCUMENT_POSITION_FOLLOWING) name.textContent = '이 글에 나온 말';
+    }
     let art = post.querySelector('.digest-cover-figure');                       // 본문 첫 그림을 제목 옆 장면으로 올린다
     const thumb = cover.getAttribute('style')?.match(/url\((['"]?)(.*?)\1\)/)?.[2];
     if (!art && thumb) { art = make('figure'); const img = make('img'); img.src = thumb; img.alt = ''; art.append(img); cover.after(art); }   // 옛 형식 글은 대표 그림을 쓴다

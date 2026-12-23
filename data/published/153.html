@@ -120,9 +120,9 @@
 <p data-ke-size="size16">문제는 긴 시퀀스를 역전파할 때 같은 연산이 반복된다는 점이다. 기울기가 매우 작아지면 먼 과거 정보가 학습되지 않고, 매우 커지면 학습이 불안정해진다. 기본 RNN이 장기 의존 관계에 약한 이유다.</p>
 <h2 id="sm-lstm" data-ke-size="size26">3. LSTM과 GRU는 정보 통로를 게이트로 조절한다</h2>
 <h3 data-ke-size="size23">LSTM: 셀 상태와 세 종류의 게이트</h3>
-<p data-ke-size="size16">LSTM은 은닉 상태와 별도로 셀 상태를 둔다. 망각 게이트는 이전 기억 중 버릴 부분, 입력 게이트는 새로 저장할 부분, 출력 게이트는 현재 출력으로 드러낼 부분을 조절한다. 덧셈 중심의 셀 상태 경로가 먼 시점까지 기울기를 전달하는 데 도움을 준다.</p>
+<p data-ke-size="size16">LSTM은 은닉 상태와 별도로 셀 상태를 둔다. <a href="https://doi.org/10.1162/neco.1997.9.8.1735" target="_blank" rel="noopener">1997년 첫 논문</a>에는 입력과 출력 게이트만 있었고, 지금 교과서에 나오는 망각 게이트는 <a href="https://doi.org/10.1162/089976600300015015" target="_blank" rel="noopener">2000년 후속 연구</a>에서 더해졌다. 망각 게이트는 이전 기억 중 버릴 부분, 입력 게이트는 새로 저장할 부분, 출력 게이트는 현재 출력으로 드러낼 부분을 조절한다. 덧셈 중심의 셀 상태 경로가 먼 시점까지 기울기를 전달하는 데 도움을 준다.</p>
 <h3 data-ke-size="size23">GRU: 두 게이트로 단순화</h3>
-<p data-ke-size="size16">GRU는 셀 상태와 은닉 상태를 하나로 합치고 업데이트 게이트와 리셋 게이트를 사용한다. LSTM보다 매개변수가 적어 학습과 추론이 가벼울 수 있다. 그러나 어느 구조가 항상 더 정확하다고 단정할 수는 없다. 데이터 길이, 크기, 지연 시간 조건에서 직접 비교해야 한다.</p>
+<p data-ke-size="size16">2014년 <a href="https://arxiv.org/abs/1406.1078" target="_blank" rel="noopener">기계 번역 논문</a>에서 소개된 GRU는 셀 상태와 은닉 상태를 하나로 합치고 업데이트 게이트와 리셋 게이트를 사용한다. LSTM보다 매개변수가 적어 학습과 추론이 가벼울 수 있다. 그러나 어느 구조가 항상 더 정확하다고 단정할 수는 없다. 데이터 길이, 크기, 지연 시간 조건에서 직접 비교해야 한다.</p>
 <div class="sm-table">
 <table data-ke-align="alignLeft">
 <thead>
@@ -157,7 +157,7 @@
 </div>
 <!-- AD -->
 <h2 id="sm-transformer" data-ke-size="size26">4. Transformer는 관련 위치를 직접 찾는다</h2>
-<p data-ke-size="size16">RNN은 시점을 순서대로 통과한다. Transformer의 Self-Attention은 한 층 안에서 각 토큰이 다른 모든 토큰과의 관련성을 계산한다. 학습 시 여러 위치를 병렬로 처리하기 쉽고, 멀리 떨어진 단어도 짧은 계산 경로로 연결된다.</p>
+<p data-ke-size="size16">RNN은 시점을 순서대로 통과한다. 2017년 <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>에서 나온 Transformer는 이 줄서기를 없앴다. Self-Attention은 한 층 안에서 각 토큰이 다른 모든 토큰과의 관련성을 계산한다. 학습 시 여러 위치를 병렬로 처리하기 쉽고, 멀리 떨어진 단어도 짧은 계산 경로로 연결된다.</p>
 <p data-ke-size="size16">입력 표현에 서로 다른 선형 변환을 적용해 Query, Key, Value를 만든다.</p>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
 <li><b>Query(Q):</b> 현재 위치가 찾는 정보</li>
@@ -215,7 +215,7 @@ updated, weights = attention(
 print(updated.shape)  # [4, 12, 64]
 print(weights.shape)  # [4, 12, 12]</code></pre>
 </div>
-<p data-ke-size="size16">실전에서는 Attention 뒤에 잔차 연결과 정규화, 피드포워드 네트워크가 이어진다. 위 코드는 핵심 입력&middot;출력 모양을 확인하기 위한 최소 예제다.</p>
+<p data-ke-size="size16">실전에서는 Attention 뒤에 잔차 연결과 정규화, 피드포워드 네트워크가 이어진다. 두 층이 받는 값과 돌려주는 모양은 PyTorch의 <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html" target="_blank" rel="noopener">GRU</a>, <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html" target="_blank" rel="noopener">MultiheadAttention</a> 문서에 정리돼 있다.</p>
 <h2 id="sm-choice" data-ke-size="size26">8. 어떤 모델을 선택할까</h2>
 <div class="sm-table">
 <table data-ke-align="alignLeft">
