@@ -36,6 +36,12 @@ MIN_COVER_RETAINED_AREA = 0.80
 IMAGE_POLICY_START = dt.date(2026, 7, 16)
 IMAGE_CONTENT_POLICY_START = dt.date(2026, 7, 19)
 QUALITY_STEPS = tuple(range(82, 9, -4))
+# Drawings are saved light: every published picture stays in the git history for good.
+# Below LIGHT_QUALITY_FLOOR the pencil texture smears, so only the hard budget may go lower.
+LIGHT_IMAGE_TARGET = 90 * 1024
+LIGHT_QUALITY_START = 74
+LIGHT_QUALITY_FLOOR = 62
+SHARP_ORIGINS = {"capture", "annotated_capture", "measured_chart"}  # small text must stay crisp
 MIN_CAPTURE_CONTENT_WIDTH_RATIO = 0.18
 
 
@@ -134,8 +140,13 @@ def save_bounded_webp(
     *,
     preserve_full_frame=False,
     target_size=IMAGE_SIZE,
+    light=False,
 ):
-    """Write a bounded WebP without stretching the source proportions."""
+    """Write a bounded WebP without stretching the source proportions.
+
+    ``light`` starts lower and keeps lowering the quality until the drawing meets
+    LIGHT_IMAGE_TARGET, stopping at LIGHT_QUALITY_FLOOR.
+    """
     source = image.convert("RGB")
     if preserve_full_frame:
         contained = ImageOps.contain(
@@ -153,13 +164,16 @@ def save_bounded_webp(
     payload = None
     selected_quality = None
     for quality in QUALITY_STEPS:
+        if light and quality > LIGHT_QUALITY_START:
+            continue
         buffer = io.BytesIO()
         normalized.save(buffer, "WEBP", quality=quality, method=6)
         candidate = buffer.getvalue()
         if len(candidate) <= max_bytes:
             payload = candidate
             selected_quality = quality
-            break
+            if not light or len(candidate) <= LIGHT_IMAGE_TARGET or quality <= LIGHT_QUALITY_FLOOR:
+                break
     if payload is None:
         raise ValueError(
             f"image cannot fit {max_bytes} byte budget at {target_size[0]}x{target_size[1]}"
@@ -290,6 +304,7 @@ def optimize_draft_images(draft_id, *, root=ROOT, preserve_sources=False):
                     staged_target,
                     preserve_full_frame=preserve_full_frame,
                     target_size=target_size,
+                    light=native_policy and asset.get("origin") not in SHARP_ORIGINS,
                 )
                 staged_outputs.append((staged_target, target))
                 digest_path = staged_target

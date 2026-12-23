@@ -4,12 +4,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from blog_pipeline.publishing.optimize_images import (
     IMAGE_FILE_BUDGET,
     IMAGE_SET_BUDGET,
     LEAD_IMAGE_SET_BUDGET,
+    LIGHT_IMAGE_TARGET,
+    LIGHT_QUALITY_FLOOR,
+    LIGHT_QUALITY_START,
     native_target_size,
     _check_all,
     inspect_day_images,
@@ -444,6 +447,18 @@ class OptimizeImagesTests(unittest.TestCase):
 
         self.assertGreater(top[0], top[2])
         self.assertGreater(bottom[2], bottom[0])
+
+    def test_drawings_are_saved_light_and_text_pictures_stay_sharp(self):
+        drawing = Image.effect_noise((1200, 630), 26).convert("RGB").filter(ImageFilter.GaussianBlur(1))
+        with tempfile.TemporaryDirectory() as directory:
+            sharp = save_bounded_webp(drawing, Path(directory) / "a.webp")
+            light = save_bounded_webp(drawing, Path(directory) / "b.webp", light=True)
+            plain = save_bounded_webp(Image.new("RGB", (1200, 630), "#fcfbf7"), Path(directory) / "c.webp", light=True)
+        self.assertEqual(sharp["quality"], 82)
+        self.assertLess(light["bytes"], sharp["bytes"] * 0.85)
+        self.assertTrue(LIGHT_QUALITY_FLOOR <= light["quality"] <= LIGHT_QUALITY_START)
+        self.assertTrue(light["bytes"] <= LIGHT_IMAGE_TARGET or light["quality"] == LIGHT_QUALITY_FLOOR)
+        self.assertEqual(plain["quality"], LIGHT_QUALITY_START)
 
     def _write_day(self, root):
         day_id = "2026-07-16"
