@@ -821,7 +821,7 @@ class DailyGuardTests(unittest.TestCase):
                     "related_posts": [
                         {
                             "title": "관련 1",
-                            "url": "https://won0322.tistory.com/120",
+                            "url": "https://won0322.tistory.com/119",
                         },
                         {
                             "title": "관련 2",
@@ -1108,7 +1108,7 @@ class DailyGuardTests(unittest.TestCase):
                     }
                 ],
                 "related_posts": [
-                    {"title": "관련 글 1", "url": "https://won0322.tistory.com/120"},
+                    {"title": "관련 글 1", "url": "https://won0322.tistory.com/119"},
                     {"title": "관련 글 2", "url": "https://won0322.tistory.com/121"},
                 ],
             }
@@ -1204,7 +1204,7 @@ class DailyGuardTests(unittest.TestCase):
                         }
                     ],
                     "related_posts": [
-                        {"title": "관련 1", "url": "https://won0322.tistory.com/120"},
+                        {"title": "관련 1", "url": "https://won0322.tistory.com/119"},
                         {"title": "관련 2", "url": "https://won0322.tistory.com/121"},
                     ],
                 },
@@ -1377,7 +1377,7 @@ class DailyGuardTests(unittest.TestCase):
                 }
             ],
             "related_posts": [
-                {"title": "관련 1", "url": "https://won0322.tistory.com/120"},
+                {"title": "관련 1", "url": "https://won0322.tistory.com/119"},
                 {"title": "관련 2", "url": "https://won0322.tistory.com/121"},
             ],
         }
@@ -1444,7 +1444,7 @@ class DailyGuardTests(unittest.TestCase):
                 }
             ],
             "related_posts": [
-                {"title": "관련 1", "url": "https://won0322.tistory.com/120"},
+                {"title": "관련 1", "url": "https://won0322.tistory.com/119"},
                 {"title": "관련 2", "url": "https://won0322.tistory.com/121"},
             ],
         }
@@ -1500,7 +1500,7 @@ class DailyGuardTests(unittest.TestCase):
                         }
                     ],
                     "related_posts": [
-                        {"title": "관련 1", "url": "https://won0322.tistory.com/120"},
+                        {"title": "관련 1", "url": "https://won0322.tistory.com/119"},
                         {"title": "관련 2", "url": "https://won0322.tistory.com/121"},
                     ],
                 },

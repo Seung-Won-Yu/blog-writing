@@ -469,7 +469,7 @@ def valid_daily_source(day="2026-07-19"):
             }
         ],
         "related_posts": [
-            {"title": "관련 글 1", "url": "https://won0322.tistory.com/120", "reason": "설정 확인 기준을 이어서 볼 수 있다."},
+            {"title": "관련 글 1", "url": "https://won0322.tistory.com/119", "reason": "설정 확인 기준을 이어서 볼 수 있다."},
             {"title": "관련 글 2", "url": "https://won0322.tistory.com/121", "reason": "업데이트 적용 전후 점검법을 연결해 볼 수 있다."},
         ],
     }
