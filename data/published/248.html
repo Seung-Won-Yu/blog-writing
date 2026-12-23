@@ -1,194 +1,167 @@
 <article class="daily-digest-post" data-digest-version="3">
 <section class="digest-hero" aria-label="글 소개">
-<p class="digest-lead" data-ke-size="size16">PDF에서 글자를 마우스로 골라 복사할 수 있으면 OCR 없이 텍스트를 추출하면 돼요. 드래그했을 때 표나 본문이 사진 한 장처럼 잡힌다면 그 쪽에는 OCR이 필요해요.</p>
-<p class="digest-bridge" data-ke-size="size16">헷갈리는 건 제목은 글자인데 표만 사진인 쪽이에요. 추출은 성공했다고 나오지만 AI는 “충전 시간은 문서에 없습니다”라고 답할 수 있거든요.</p>
+<p class="digest-lead" data-ke-size="size16">PDF에서 글자를 마우스로 골라 복사할 수 있으면 OCR 없이 텍스트를 추출하면 돼요. 드래그했을 때 표나 본문이 사진 한 장처럼 잡힌다면 그 쪽에는 OCR이 필요합니다. OCR은 사진 속 글자 모양을 읽어 문자로 바꾸는 작업이에요.</p>
+<p class="digest-bridge" data-ke-size="size16">까다로운 건 제목은 글자인데 표만 사진인 쪽입니다. 추출은 성공했다고 나오는데, AI에 물어보면 &ldquo;충전 시간은 문서에 없습니다&rdquo;라는 답이 돌아올 수 있거든요. 이런 쪽을 찾아내는 방법부터 AI에 넘기기 전에 볼 것까지 이어 가 볼게요.</p>
 </section>
-<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-텍스트-레이어-대표.webp" alt="PDF 텍스트 추출은 보이는 이미지와 글자 데이터를 구분하는 데서 시작한다" width="1200" height="630"></figure>
-<h2 class="digest-news-heading" data-ke-size="size26">‘제품 사양’ 네 글자만 복사된다면</h2>
+<figure class="digest-cover-figure"><img class="digest-cover-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-텍스트-레이어-대표.webp" alt="PDF 텍스트 추출은 보이는 이미지와 글자 데이터를 구분하는 데서 시작한다" width="1200" height="630" /></figure>
+<h2 class="digest-news-heading" data-ke-size="size26">&lsquo;제품 사양&rsquo; 네 글자만 복사된다면</h2>
 <section id="digest-news-1" class="digest-news-card digest-lead-story">
 <div class="digest-news-copy">
-<p class="digest-blurb" data-ke-size="size16">예를 들어 설명서에는 기본형 90분, 고속형 45분이라고 적혀 있어요. 이 표를 검색할 수 있게 만들려면 글자가 빠진 경우와 읽는 순서가 뒤섞인 경우를 구분해야 합니다.</p>
-<div class="digest-full-content"><div class="digest-table-wrap" tabindex="0" role="region" aria-label="복사해 보고 이렇게 나눠요">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>복사해 보고 이렇게 나눠요</caption>
+<p class="digest-source" data-ke-size="size16">직접 만든 예시 PDF를 실행한 결과와 pypdf&middot;OCRmyPDF 17.15.1 문서 기준 &middot; 2026년 12월 23일 확인</p>
+<div class="digest-full-content">
+<p data-ke-size="size16">PDF에는 글자가 두 가지 모습으로 들어 있어요. 문서 프로그램에서 저장한 PDF에는 문자 데이터가 들어 있고, 종이를 스캔한 PDF에는 글자가 찍힌 사진만 들어 있습니다. 눈에는 비슷해 보여도 컴퓨터가 할 일은 달라요. 문자가 있으면 꺼내면 되고, 사진뿐이면 먼저 읽어야 합니다.</p>
+<p data-ke-size="size16">어느 쪽인지는 한 줄을 복사해 메모장에 붙여 보면 가장 빨리 알 수 있어요.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="한 줄을 복사해 보고 고르기">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>한 줄을 복사해 보고 고르기</caption>
 <thead>
 <tr>
-<th scope="col">페이지에서 확인한 상태</th>
-<th scope="col">먼저 검토할 경로</th>
-<th scope="col">그대로 넘기면 남는 문제</th>
+<th style="word-break: keep-all !important; overflow-wrap: normal !important;" scope="col">복사한 결과</th>
+<th scope="col">다음에 할 일</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>본문이 정확히 복사됨</td>
-<td>기존 텍스트 추출</td>
-<td>단·표의 순서는 별도 확인</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">화면과 같아요</td>
+<td>들어 있는 텍스트를 그대로 추출해요. 표가 있다면 읽는 순서만 따로 봅니다.</td>
 </tr>
 <tr>
-<td>본문이 이미지이고 복사 안 됨</td>
-<td>해당 페이지 OCR</td>
-<td>숫자·고유명사 오인식</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">잡히지 않아요</td>
+<td>글자가 사진으로 들어 있는 쪽이라 OCR이 필요해요.</td>
 </tr>
 <tr>
-<td>복사되지만 화면과 다른 글자</td>
-<td>기존 OCR·인코딩 점검</td>
-<td>잘못된 레이어 재사용</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">제목만 나와요</td>
+<td>본문이나 표가 사진일 수 있어요. 그 부분만 OCR로 읽으면 됩니다.</td>
 </tr>
 <tr>
-<td>제목만 있고 본문은 비어 있음</td>
-<td>본문 이미지 여부 점검</td>
-<td>짧은 텍스트로 전체 성공 오판</td>
+<td style="word-break: keep-all !important; overflow-wrap: normal !important;">글자가 달라요</td>
+<td>예전에 돌린 OCR이 틀렸거나 글자 정보가 깨졌어요. 다시 인식할 쪽입니다.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<h4 class="digest-subheading" data-ke-size="size20">먼저 둘째 쪽에서 한 행만 복사해 보세요</h4>
-<p data-ke-size="size16">메모장에 제품명과 시간이 한 줄로 잘 붙었다면 PDF에 들어 있는 텍스트부터 쓸 수 있어요. 반면 마우스로 드래그해도 표 전체가 사진 한 장처럼 잡힌다면 글자 모양을 읽는 OCR이 필요할 수 있습니다.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>원본 화면에서 모델명과 충전 시간을 한 쌍으로 골라 두세요.</li>
-<li>붙여 넣은 줄에 두 값이 함께 있는지, 프로그램으로 추출한 결과도 같은지 확인하세요.</li>
-<li>본문이 이미지라면 그 쪽만 사본에서 OCR로 처리해 원문과 대조하세요.</li>
-<li>마지막으로 AI에 실제로 전달한 문자열에서 모델명과 숫자가 여전히 붙어 있는지 찾아보세요.</li>
-</ul>
-<p data-ke-size="size16">이 차이는 추출 프로그램을 짤 때도 중요해요. 제목이 문자이고 표만 사진인 페이지라면 ‘추출된 글자가 한 자라도 있는가?’라는 검사에선 성공으로 나옵니다. 정작 알고 싶은 충전 시간은 빠졌는데도요.</p><h4 class="digest-subheading" data-ke-size="size20">쪽마다 글자 수와 그림 수를 세어 봤어요</h4><p data-ke-size="size16">세 쪽짜리 예시 설명서를 만들었어요. 1쪽은 안내 문장, 2쪽은 글자 제목과 사진으로 된 표, 3쪽은 같은 표를 글자로 넣은 쪽이에요. pypdf로 쪽마다 글자와 그림을 세어 보니 이렇게 나왔어요.</p><pre class="digest-code-block language-python"><code>from pypdf import PdfReader
+<p data-ke-size="size16">문제는 셋째 줄이에요. 쪽이 많으면 하나씩 복사해 볼 수 없으니 프로그램으로 걸러야 하는데, 글자가 한 자라도 나왔는지만 검사하면 제목만 있는 쪽도 통과합니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">쪽마다 글자 수와 그림 수를 세어 봤어요</h4>
+<p data-ke-size="size16">정말 통과하는지 보려고 세 쪽짜리 예시 설명서를 만들었어요. 1쪽은 안내 문장, 2쪽은 글자로 쓴 제목과 사진으로 넣은 표, 3쪽은 같은 표를 글자로 넣은 쪽입니다. 표에는 기본형 90분, 고속형 45분이라는 충전 시간이 들어 있어요. Python 라이브러리 pypdf로 쪽마다 글자와 그림을 세어 봤습니다.</p>
+<pre class="digest-code-block language-python"><code>from pypdf import PdfReader
 for number, page in enumerate(PdfReader("manual.pdf").pages, 1):
     text = page.extract_text()
     letters = [c for c in text if c.isprintable() and not c.isspace()]
-    print(number, "글자", len(letters), "그림", len(page.images))</code></pre><div class="digest-table-wrap" tabindex="0" role="region" aria-label="예시 설명서에서 쪽마다 추출한 결과"><table class="digest-compact-table" data-ke-align="alignLeft"><caption>예시 설명서에서 쪽마다 추출한 결과</caption><thead><tr><th scope="col">쪽</th><th scope="col">추출한 글자</th><th scope="col">그림</th><th scope="col">판단</th></tr></thead><tbody><tr><td>1쪽(안내 문장)</td><td>17자</td><td>0개</td><td>그대로 추출</td></tr><tr><td>2쪽(표가 사진)</td><td>4자</td><td>1개</td><td>OCR 필요</td></tr><tr><td>3쪽(표가 글자)</td><td>42자</td><td>0개</td><td>그대로 추출</td></tr></tbody></table></div><p data-ke-size="size16">2쪽에서 나온 네 글자는 ‘제품 사양’뿐이었어요. 글자가 한 자라도 있는지만 검사하면 이 쪽을 놓쳐요. 글자가 유난히 적고 그림이 있는 쪽을 따로 골라 눈으로 확인하세요.</p>
-<p data-ke-size="size16">여기서는 PDF를 텍스트로 바꿔 검색하거나 AI에 전달하는 과정을 다뤄요. 페이지 이미지를 모델이 직접 보는 서비스라면 실제로 전달된 이미지와 해당 서비스의 처리 방식을 따로 확인해야 해요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-텍스트추출-OCR-선택.webp" alt="PDF 텍스트 추출과 OCR은 페이지에 이미 글자 데이터가 있는지에 따라 선택한다." width="1200" height="630">
-<figcaption>PDF 텍스트 추출과 OCR은 페이지에 이미 글자 데이터가 있는지에 따라 선택한다. 생성 도식은 판단을 설명하며 실제 처리 결과가 아니다.</figcaption>
+    print(number, "글자", len(letters), "그림", len(page.images))</code></pre>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="예시 설명서에서 쪽마다 추출한 결과">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>예시 설명서에서 쪽마다 추출한 결과</caption>
+<thead>
+<tr>
+<th style="white-space: nowrap !important;" scope="col">쪽</th>
+<th scope="col">추출한 결과와 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap !important;">1쪽</td>
+<td>안내 문장 17자, 그림 0개. 그대로 추출하면 돼요.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">2쪽</td>
+<td>제목 4자, 그림 1개. 표가 빠졌으니 OCR이 필요해요.</td>
+</tr>
+<tr>
+<td style="white-space: nowrap !important;">3쪽</td>
+<td>제목과 표 42자, 그림 0개. 그대로 추출하면 돼요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-ke-size="size16">2쪽에서 나온 네 글자는 &lsquo;제품 사양&rsquo;이 전부였어요. 정작 알고 싶은 90분과 45분은 없습니다. 1쪽도 17자뿐이라 글자 수만으로는 가르기 어려워요. 글자가 유난히 적으면서 그림이 있는 쪽을 골라 눈으로 보는 편이 실수가 적습니다. 로고만 있는 쪽도 함께 걸리겠지만, 표를 통째로 놓치는 것보다는 나아요.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-텍스트추출-OCR-선택.webp" alt="PDF 텍스트 추출과 OCR은 페이지에 이미 글자 데이터가 있는지에 따라 선택한다." width="1200" height="630" />
+<figcaption>PDF 한 부 안에서도 문자가 들어 있는 쪽은 추출로, 이미지만 있는 쪽은 OCR로 길이 갈려요. 어느 길로 갔든 마지막은 원문 대조입니다. 이해를 돕기 위해 만든 그림이에요.</figcaption>
 </figure>
-<h4 class="digest-subheading" data-ke-size="size20">복사한 글자와 프로그램이 읽은 글자가 다르다면</h4>
-<p data-ke-size="size16">Python 라이브러리 pypdf는 PDF에 저장된 글자 데이터를 읽어요. 스캔 사진의 픽셀만 보고 ‘90분’을 알아내는 기능은 없어요. 이미지뿐인 쪽에서는 추출할 문장이 비어 있을 수 있어요.</p>
-<p data-ke-size="size16">반대로 스캔처럼 보이는데도 글자가 선택될 때가 있어요. 누군가 이미 OCR을 돌려 이미지 뒤에 검색용 글자를 깔아 둔 거예요. 이걸 텍스트 레이어라고 불러요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-pypdf-추출-공식근거.webp" alt="pypdf 공식 문서는 텍스트 추출과 이미지 OCR을 구분한다." width="1200" height="630">
-<figcaption>pypdf 공식 문서는 텍스트 추출과 이미지 OCR을 구분한다. 실제 공식 문서 화면이며 이 글에서 PDF를 처리한 결과 화면은 아니다.</figcaption>
+<h4 class="digest-subheading" data-ke-size="size20">스캔처럼 보이는데 글자가 잡힌다면</h4>
+<p data-ke-size="size16">반대로 누가 봐도 스캔인데 글자가 선택될 때도 있어요. 스캐너나 다른 프로그램이 이미 OCR을 돌려 사진 뒤에 검색용 글자를 깔아 둔 PDF입니다. 이렇게 숨어 있는 글자를 텍스트 레이어라고 불러요.</p>
+<p data-ke-size="size16">pypdf는 이 글자도 꺼내 오지만 맞는지는 알지 못합니다. 문서에도 pypdf는 OCR 프로그램이 아니어서 앞선 OCR의 실수를 찾아낼 수 없다고 적혀 있어요. 화면에는 &lsquo;90분&rsquo;인데 붙여 넣으면 숫자 0 자리에 영문 O가 든 &lsquo;9O분&rsquo;이 나온다고 해 볼게요. 눈으로는 거의 같아도 &lsquo;90&rsquo;으로 검색하면 이 줄은 나오지 않습니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-pypdf-추출-공식근거.webp" alt="pypdf 공식 문서는 텍스트 추출과 이미지 OCR을 구분한다." width="1200" height="630" />
+<figcaption>pypdf 문서에서 OCR과 텍스트 추출을 구분한 대목이에요. pypdf는 OCR 프로그램이 아니라는 문장이 따로 적혀 있습니다. 2026년 10월 16일에 캡처했어요.</figcaption>
 </figure>
-<p data-ke-size="size16">가령 화면에는 ‘90분’이라고 보이는데 메모장에는 ‘9O분’으로 붙습니다. 두 번째 글자가 숫자 0과 닮은 영문 대문자 O라서 ‘90’으로 검색하면 이 줄을 놓쳐요.</p>
-<p data-ke-size="size16">원본의 글자가 이미 정확하다면 페이지를 전부 이미지로 바꿔 다시 읽힐 이유가 적어요. 멀쩡했던 모델명에도 새 오자가 생길 수 있으니까요.</p>
-<p data-ke-size="size16">먼저 복사한 결과와 실제 추출기 출력을 비교하세요. 복사는 정상인데 프로그램에서만 틀린다면 추출 방식이나 글자 인코딩을 먼저 살펴보세요.</p>
-<p data-ke-size="size16">둘 다 비어 있고 표에 해당하는 이미지가 보인다면 그때 인식할 영역을 정해요. 낱장 이미지를 읽는 작업에는 Tesseract를, 여러 쪽 PDF에 검색용 글자를 입히는 작업에는 OCRmyPDF를 검토할 수 있어요.</p>
+<p data-ke-size="size16">그렇다고 모든 PDF를 OCR로 돌리는 것도 답은 아니에요. 멀쩡한 문자를 사진으로 바꿔 다시 읽히면 없던 오자가 생길 수 있습니다. pypdf 문서도 o, O, 0처럼 헷갈리기 쉬운 글자에서는 파일에 적힌 문자를 꺼내는 쪽이 확실히 유리하다고 설명해요.</p>
 </div>
 </div>
 </section>
 <!-- AD -->
-<p data-ke-size="size16">&nbsp;</p>
 <section class="digest-lead-continuation">
 <div class="digest-news-copy">
 <div class="digest-full-content">
-<h4 class="digest-subheading" data-ke-size="size20">OCR을 다시 돌리기 전에 바꿀 것 한 가지</h4>
-<p data-ke-size="size16">설명서에 한글과 영문 모델명이 함께 있다면 선택한 OCR 엔진에 필요한 언어 데이터가 있는지 확인하세요. 영어 데이터만 있는 Tesseract로 2쪽의 한글 표를 읽혀 보니 ‘Mls Ate’처럼 엉뚱한 글자가 나왔어요. 한국어를 지정하자 이번에는 언어 파일이 없다는 오류로 멈췄고요. 설치된 언어는 <code>tesseract --list-langs</code>로 볼 수 있어요.</p>
-<p data-ke-size="size16">Tesseract 품질 안내에는 줄이 기울었을 때 글자 구분이 어려워지는 사례가 나와요. 표의 세로선에 비해 글자가 비스듬하게 찍혔다면 기울기부터 살펴보세요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>원본은 그대로 두고 출력할 PDF 사본을 따로 만드세요.</li>
-<li>언어, 회전, 기울기 중 한 조건만 바꾸고 같은 행을 다시 읽어 보세요.</li>
-<li>숫자가 맞아도 모델명 옆에 붙지 않았다면 표를 따로 확인할 대상으로 남겨 두세요.</li>
-</ul>
-<p data-ke-size="size16">OCRmyPDF는 이미 글자가 있는 PDF를 만나면 기본 설정에서 처리를 멈춰요. 옵션마다 다루는 쪽이 달라요.</p><div class="digest-table-wrap" tabindex="0" role="region" aria-label="OCRmyPDF 옵션 고르기"><table class="digest-data-table" data-ke-align="alignLeft"><caption>OCRmyPDF 옵션 고르기</caption><thead><tr><th scope="col">옵션</th><th scope="col">하는 일</th><th scope="col">맞는 경우</th></tr></thead><tbody><tr><td><code>--mode skip</code></td><td>글자가 있는 쪽은 건너뛰어요</td><td>글자 쪽과 스캔 쪽이 따로 있을 때</td></tr><tr><td><code>--mode redo</code></td><td>보이는 글자는 두고 그림 속 글자를 읽어요</td><td>제목은 글자, 표는 사진인 쪽</td></tr><tr><td><code>--mode force</code></td><td>모든 쪽을 그림으로 바꿔 다시 읽어요</td><td>복사한 글자가 깨져 나올 때</td></tr></tbody></table></div>
-<p data-ke-size="size16">예시의 2쪽은 <code>skip</code>을 쓰면 ‘제품 사양’ 네 글자 때문에 건너뛰어요. 이런 쪽에는 <code>redo</code>를 먼저 검토하세요. 예전 버전에서는 <code>--skip-text</code>, <code>--redo-ocr</code>, <code>--force-ocr</code>라는 이름이었고 지금도 쓸 수 있어요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">이번엔 둘째 쪽을 살렸더니 첫 쪽이 사라졌어요</h4>
-<p data-ke-size="size16">표에서 두 숫자를 잘 읽어 냈더니 이번엔 첫 쪽에 있던 ‘충전 중에는 사용하지 마세요’가 텍스트 파일에서 사라졌어요. 이럴 때는 PDF를 다시 처리하기 전에 어떤 파일을 열었는지부터 봅니다.</p>
-<p data-ke-size="size16">OCRmyPDF가 따로 내보내는 보조 파일을 sidecar라고 해요. 여기에는 OCR로 새로 읽은 내용이 들어가요. 원래부터 글자가 있어서 건너뛴 첫 쪽은 이 파일에 들어가지 않아요.</p>
-<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-sidecar-누락-공식근거.webp" alt="OCRmyPDF 공식 문서는 sidecar에 기존 텍스트 페이지가 포함되지 않을 수 있음을 설명한다." width="1200" height="630">
-<figcaption>OCRmyPDF 공식 문서는 sidecar에 기존 텍스트 페이지가 포함되지 않을 수 있음을 설명한다. 실제 문서 캡처를 근거로 전체 PDF 추출과 OCR 보조 출력을 구분한다.</figcaption>
-</figure>
-<p data-ke-size="size16">첫 쪽은 여전히 PDF에 남아 있을 수 있어요. 보조 파일만 AI에 보내면 새로 살린 표는 전달되지만, 정작 사용 안내를 묻는 질문에는 대답할 근거가 빠져요.</p>
-<p data-ke-size="size16">OCRmyPDF 공식 안내에 따라 기존 글자까지 필요할 때는 처리한 PDF 전체에서 텍스트를 다시 추출하세요. 그다음엔 두 쪽에서 한 문장씩 찾아보면 돼요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>첫 쪽에서 ‘충전 중에는 사용하지 마세요’를 찾아요.</li>
-<li>둘째 쪽에서 ‘기본형’과 ‘90분’이 짝을 이뤘는지 확인해요.</li>
-<li>한쪽이 비었다면 처리 기록에서 건너뛴 쪽과 시간 초과가 난 쪽을 찾아요. 원래 빈 쪽인지도 확인하세요.</li>
-</ul>
-<p data-ke-size="size16">두 쪽 모두 글자가 있다고 해서 안심할 수는 없어요. 이제 메모장에 붙인 표를 위에서 아래로 한번 읽어 보세요.</p>
-<h4 class="digest-subheading" data-ke-size="size20">‘기본형 고속형 90분 45분’으로 읽힌다면</h4>
-<p data-ke-size="size16">예시 설명서의 3쪽을 pdftotext로 뽑아 보니 정말 이렇게 나왔어요. ‘기본형 A-100, 고속형 A-200’이 먼저 나오고 ‘90분, 45분’이 뒤에 따로 모였어요. <code>-layout</code> 옵션을 붙이자 ‘기본형 A-100 90분 320g’이 한 줄로 돌아왔고요.</p><p data-ke-size="size16">글자가 모두 나왔어도 순서가 섞이면 어느 숫자가 어느 모델의 것인지 알 수 없어요. W3C의 PDF7 지침도 OCR 뒤 글자가 빠지지 않았는지와 읽는 순서를 함께 확인하도록 안내해요.</p>
-<p data-ke-size="size16">원본에서 행을 확인한 뒤 ‘기본형 충전 시간 90분’과 ‘고속형 충전 시간 45분’을 한 줄씩 따로 적어 보세요. 줄 하나를 떼어 검색해도 누구의 충전 시간인지 알 수 있어요.</p>
-<div class="digest-table-wrap" tabindex="0" role="region" aria-label="AI에 넘기기 전에 남길 검수 기록">
-<table class="digest-data-table" data-ke-align="alignLeft"><caption>AI에 넘기기 전에 남길 검수 기록</caption>
+<h4 class="digest-subheading" data-ke-size="size20">OCR이 엉뚱한 글자를 내놓을 때 먼저 볼 것</h4>
+<p data-ke-size="size16">OCR이 필요한 쪽을 골랐다면 언어부터 볼 차례예요. 널리 쓰는 OCR 프로그램 Tesseract는 언어 데이터를 따로 설치해야 합니다. 영어 데이터만 있는 상태에서 예시의 2쪽을 읽혀 보니 &lsquo;제품 사양&rsquo; 자리에 &lsquo;Mls Ate&rsquo;가 나왔어요. 한국어를 지정하자 이번에는 언어 파일이 없다는 오류로 멈췄습니다. 설치된 언어는 <code>tesseract --list-langs</code>로 볼 수 있어요.</p>
+<p data-ke-size="size16">더 위험한 건 숫자였습니다. 같은 결과에서 90분은 &lsquo;90%&rsquo;로, 45분은 &lsquo;458&rsquo;로 나왔어요. 한글이 깨진 줄은 금방 눈에 띄지만, 458은 그럴듯한 숫자라 모르고 지나치기 쉽습니다.</p>
+<p data-ke-size="size16">스캔이 기울어진 경우도 있어요. Tesseract 문서는 쪽이 많이 기울면 줄을 나누는 품질이 크게 떨어진다고 설명하고, 해상도는 300dpi 이상일 때 가장 잘 읽는다고 합니다. 언어, 기울기, 해상도를 한꺼번에 바꾸면 무엇이 효과를 냈는지 알 수 없으니, 사본에서 하나씩 바꾸고 같은 줄을 다시 읽어 보는 편이 빨라요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">글자와 사진이 섞인 쪽에서는 옵션이 결과를 바꿔요</h4>
+<p data-ke-size="size16">여러 쪽 PDF에 텍스트 레이어를 입힐 때는 OCRmyPDF라는 도구를 쓸 수 있습니다. 이 도구는 이미 글자가 있는 PDF를 만나면 기본 설정에서는 손대지 않고 멈춰요. 글자가 든 문서를 실수로 덮어쓰지 않으려는 거예요. 섞여 있는 문서라면 어떻게 할지 옵션으로 정해 줘야 합니다.</p>
+<div class="digest-table-wrap" tabindex="0" role="region" aria-label="OCRmyPDF에서 글자가 있는 쪽을 다루는 옵션">
+<table class="digest-data-table" data-ke-align="alignLeft"><caption>OCRmyPDF에서 글자가 있는 쪽을 다루는 옵션</caption>
 <thead>
 <tr>
-<th scope="col">기록 항목</th>
-<th scope="col">확인할 예</th>
-<th scope="col">문제가 남을 때</th>
+<th style="white-space: nowrap !important;" scope="col">옵션</th>
+<th scope="col">하는 일과 맞는 경우</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>본문 완전성</td>
-<td>필수 근거 문장이 존재함</td>
-<td>누락 페이지 재검토</td>
+<td style="white-space: nowrap !important;"><code>--mode skip</code></td>
+<td>글자가 있는 쪽은 통째로 건너뛰어요. 글자 쪽과 스캔 쪽이 따로 있을 때 맞습니다.</td>
 </tr>
 <tr>
-<td>문자 정확성</td>
-<td>제품명·날짜·숫자 대조</td>
-<td>해당 구간 수정·재인식</td>
+<td style="white-space: nowrap !important;"><code>--mode redo</code></td>
+<td>보이는 글자는 두고 사진 속 글자를 읽어요. 제목은 글자, 표는 사진인 쪽에 맞습니다.</td>
 </tr>
 <tr>
-<td>읽기 순서</td>
-<td>단·문단이 화면 순서와 맞음</td>
-<td>레이아웃 처리 검토</td>
-</tr>
-<tr>
-<td>표의 대응</td>
-<td>항목과 수치가 같은 행에 연결됨</td>
-<td>표 추출·수동 확인 분리</td>
+<td style="white-space: nowrap !important;"><code>--mode force</code></td>
+<td>모든 쪽을 그림으로 바꿔 다시 읽어요. 복사한 글자가 깨져 나올 때 씁니다.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p data-ke-size="size16">표가 반복되는 업무라면 행과 열을 구분하는 추출 방식을 따로 검토할 만해요. 가끔 들어오는 두 줄짜리 표라면 원본을 보며 직접 옮기고 한 번 더 대조하는 편이 간단할 수도 있어요.</p>
-<p data-ke-size="size16">추출본이 맞아도 검색 단계에서 한 행만 뽑히면 AI는 다른 모델을 볼 수 없어요. 이때는 인식을 다시 돌려도 AI에 전달되는 문장이 바뀌지 않아요.</p>
-<p data-ke-size="size16">제가 문서 처리 방식을 고를 때 기준으로 삼는 건 그 쪽에서 꼭 찾아야 할 한 문장이에요. ‘기본형 충전 시간 90분’처럼 제품명과 숫자를 묶어 두면 글자가 틀렸는지, 행이 섞였는지도 구별하기 쉽습니다.</p>
+<p data-ke-size="size16">예시의 2쪽에 skip을 쓰면 &lsquo;제품 사양&rsquo; 네 글자 때문에 쪽 전체를 건너뛰게 돼요. 앞에서 글자가 있는지만 검사했을 때와 똑같은 실수가 되풀이되는 겁니다. 이런 쪽에는 redo가 맞아요. <code>--mode</code>는 17.0.0에서 들어온 이름이고, 그전부터 쓰던 <code>--skip-text</code>, <code>--redo-ocr</code>, <code>--force-ocr</code>도 그대로 쓸 수 있습니다.</p>
+<p data-ke-size="size16">표가 많은 문서라면 17.14.0에서 추가된 RapidOCR도 살펴볼 만해요. OCRmyPDF 문서는 숫자와 짧은 표 칸에서는 Tesseract보다 정확할 때가 많다고 소개합니다. 한국어 모델은 처음 쓸 때 따로 내려받아요. OCRmyPDF는 제가 설치해 돌려 보지 않았고, 여기 적은 내용은 문서의 설명을 정리한 것입니다.</p>
+<h4 class="digest-subheading" data-ke-size="size20">OCR 결과 파일에 첫 쪽이 없는 이유</h4>
+<p data-ke-size="size16">OCR을 끝내고 나온 텍스트 파일만 AI에 넘기면 빠지는 내용이 생길 수 있어요. OCRmyPDF가 <code style="white-space: nowrap;">--sidecar</code> 옵션으로 따로 저장하는 파일에는 OCR로 새로 읽은 글자만 들어갑니다. 원래 글자가 있던 쪽의 내용은 여기에 나오지 않아요.</p>
+<p data-ke-size="size16">예시 설명서라면 2쪽의 표는 들어 있는데 1쪽의 &lsquo;충전 중에는 사용하지 마세요&rsquo;는 없는 파일이 되는 거죠. 이 파일만 받은 AI에 &ldquo;충전하면서 써도 되나요?&rdquo;라고 물으면 대답할 근거가 없습니다.</p>
+<figure class="digest-content-figure"><img class="digest-content-image" src="https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-10-16-automation/PDF-sidecar-누락-공식근거.webp" alt="OCRmyPDF 공식 문서는 sidecar에 기존 텍스트 페이지가 포함되지 않을 수 있음을 설명한다." width="1200" height="630" />
+<figcaption>OCRmyPDF 문서의 sidecar 설명이에요. 이미 글자가 있는 쪽의 텍스트는 sidecar에 나오지 않는다고 적혀 있습니다. 2026년 10월 16일에 캡처했고, 12월에 다시 본 문서에도 같은 설명이 있어요.</figcaption>
+</figure>
+<p data-ke-size="size16">첫 쪽이 사라진 건 아니에요. 처리한 PDF 안에는 그대로 있습니다. 그래서 OCRmyPDF 문서도 전체 글자가 필요하면 pdftotext 같은 프로그램으로 PDF에서 뽑으라고 안내해요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">글자는 다 나왔는데 짝이 어긋났다면</h4>
+<p data-ke-size="size16">글자가 빠짐없이 나와도 순서가 섞이면 뜻이 달라져요. 예시의 3쪽을 pdftotext로 뽑아 보니 &lsquo;기본형 A-100, 고속형 A-200&rsquo;이 먼저 나오고 &lsquo;90분, 45분&rsquo;은 그 뒤에 따로 모여 나왔습니다. 표를 눈으로 보는 사람은 옆 칸이 짝인 줄 알지만, 이 텍스트만 받은 AI는 어느 시간이 어느 제품의 것인지 짐작해야 해요. <code>-layout</code> 옵션을 붙이자 &lsquo;기본형 A-100 90분 320g&rsquo;이 한 줄로 돌아왔습니다.</p>
+<p data-ke-size="size16">W3C의 PDF 접근성 기법 PDF7도 OCR을 거친 문서에서 두 가지를 확인하라고 해요. 글자가 모두 변환됐는지, 그리고 읽는 순서가 맞는지입니다. 표가 몇 개뿐이라면 &lsquo;기본형 충전 시간 90분&rsquo;처럼 제품과 값을 한 줄에 직접 적어 두는 방법도 좋아요. 그 줄 하나만 검색돼도 뜻이 통하니까요.</p>
+<h4 class="digest-subheading" data-ke-size="size20">AI에 넘기기 전에 확인할 한 문장</h4>
+<p data-ke-size="size16">모든 글자를 대조할 수는 없으니, 그 문서에서 꼭 찾아야 할 문장을 하나 정해 두는 방법이 현실적이에요. 예시에서는 &lsquo;고속형 충전 시간 45분&rsquo;입니다. 이 문장을 들고 세 곳을 차례로 보면 어디서 잘못됐는지 드러나요.</p>
 <ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>확인한 페이지 번호와 원문 한 줄을 함께 기록해요.</li>
-<li>추출본에서 달라진 글자나 어긋난 행이 있으면 표시해요.</li>
-<li>AI가 받은 문장까지 확인한 뒤에야 어느 단계에서 빠졌는지 적어요.</li>
+<li>PDF 화면에서 제품명과 숫자를 읽어 둬요.</li>
+<li>추출한 텍스트에서 둘이 같은 줄에 붙어 있는지 찾아요. 여기서 없으면 추출이나 OCR 문제입니다.</li>
+<li>AI에 실제로 전달된 문장에서 다시 찾아요. 여기서만 빠졌다면 검색 단계가 그 줄을 고르지 못한 거예요.</li>
 </ul>
-<h4 class="digest-subheading" data-ke-size="size20">다음 설명서에서도 같은 실수를 잡으려면</h4>
-<p data-ke-size="size16">모델명과 시간은 차이를 보여 주려고 만든 값이에요. macOS에서 pypdf 6.9.2, pdftotext 26.04.0, Tesseract 5.5.6으로 예시 PDF 하나를 확인했어요.</p>
-<p data-ke-size="size16">OCRmyPDF는 설치하지 않고 공식 문서의 설명을 정리했어요. 한국어 인식률과 처리 속도는 재지 않았고, 다른 PDF에서는 결과가 달라질 수 있어요.</p>
-<p data-ke-size="size16">한 번 찾아 둔 문제 페이지는 다음에 도구를 바꿀 때도 유용해요. 예전에는 틀렸던 한 줄이 이번에는 어떻게 나오는지 같은 조건에서 비교할 수 있거든요.</p>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>추출기나 언어 데이터를 바꾸면 같은 쪽에서 다시 확인하세요.</li>
-<li>두 단 편집이나 병합 셀이 있는 표는 별도 예시를 골라 읽는 순서를 살펴보세요.</li>
-<li>PDF를 직접 받는 모델로 바꾸면 페이지 이미지와 텍스트 중 무엇을 입력으로 받는지 확인하세요.</li>
-</ul>
+<p data-ke-size="size16">마지막 경우라면 OCR을 다시 돌려도 답은 달라지지 않습니다. 이 확인이 없으면 멀쩡한 추출 결과를 몇 번이고 다시 만들게 돼요. PDF를 텍스트로 바꾸지 않고 통째로 읽는 AI를 쓴다면 봐야 할 것도 달라지는데, 그 이야기는 <a href="https://won0322.tistory.com/258" target="_blank" rel="noopener">Gemini와 Claude에 PDF를 바로 넣을 때</a>에 따로 정리해 두었어요.</p>
+<p data-ke-size="size16">직접 확인한 범위도 적어 둘게요. macOS에서 pypdf 6.9.2, pdftotext 26.04.0, Tesseract 5.5.6으로 예시 PDF 하나를 돌린 결과이고, OCR에는 2쪽을 200dpi 그림으로 바꿔 넣었습니다. 모델명과 시간은 차이를 보이려고 만든 값이에요. 한국어 인식률과 처리 속도는 재지 않았고, 두 단 편집이나 칸을 합친 표에서는 결과가 달라질 수 있습니다.</p>
 </div>
-</div>
-</section>
-<section class="digest-closing">
-<p class="digest-closing-copy" data-ke-size="size16">“기본형은 90분입니다.” 여기까지만 물어보면 두 제품의 시간을 모두 90분으로 저장한 파일도 검사를 통과해요. 제가 기본형을 물어본 뒤에 꼭 고속형도 한 번 더 물어보길 권하는 이유입니다. 그때는 ‘고속형 45분’이 어디까지 잘 따라왔는지 보세요. 추출한 파일에는 그대로 있는데 AI에 보낸 문장에만 빠졌다면, 손볼 곳은 검색 단계입니다.</p>
-</section>
-<section class="digest-project-aid" aria-label="30초 요약">
-<p class="digest-section-label" data-ke-size="size16">업무 효율</p>
-<h2 data-ke-size="size26">30초 요약</h2>
-<ul class="digest-bullet-list" style="list-style-type: disc;" data-ke-list-type="disc">
-<li>PDF에서 복사한 한 줄과 실제 텍스트 추출 결과를 먼저 대조해 보세요.</li>
-<li>OCRmyPDF의 sidecar에는 기존 텍스트가 빠질 수 있어 최종 PDF 전체를 다시 읽어야 해요.</li>
-<li>AI에 전달된 문장에서 모델명과 숫자가 원래 표의 짝을 유지하는지 확인하세요.</li>
-</ul>
-<div class="digest-project-glossary">
-<h3 data-ke-size="size23">용어 풀이</h3>
-<div>OCR이미지에 보이는 글자 모양을 컴퓨터가 쓸 수 있는 문자로 바꾸는 작업이에요.</div>
-<div>텍스트 레이어PDF에서 글자를 검색하거나 복사할 수 있도록 화면과 함께 저장한 문자 데이터예요.</div>
-<div>sidecarOCRmyPDF가 새로 인식한 글자를 따로 저장한 보조 파일이에요.</div>
-</div>
-</section>
 <section class="digest-references" aria-label="참고한 자료">
 <h4 data-ke-size="size20">참고한 자료</h4>
 <ul class="digest-reference-list" style="list-style-type: disc;" data-ke-list-type="disc">
 <li><a href="https://pypdf.readthedocs.io/en/stable/user/extract-text.html" target="_blank" rel="noopener">pypdf: 텍스트 추출과 OCR의 차이</a><span>공식</span></li>
 <li><a href="https://ocrmypdf.readthedocs.io/en/latest/introduction.html" target="_blank" rel="noopener">OCRmyPDF: 텍스트 레이어와 한계</a><span>공식</span></li>
-<li><a href="https://ocrmypdf.readthedocs.io/en/latest/cookbook.html" target="_blank" rel="noopener">OCRmyPDF Cookbook: sidecar·언어·재인식</a><span>공식</span></li>
+<li><a href="https://ocrmypdf.readthedocs.io/en/latest/cookbook.html" target="_blank" rel="noopener">OCRmyPDF Cookbook: sidecar&middot;언어&middot;RapidOCR</a><span>공식</span></li>
 <li><a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html" target="_blank" rel="noopener">Tesseract: 입력 품질과 표 인식의 한계</a><span>공식</span></li>
-<li><a href="https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF7" target="_blank" rel="noopener">W3C PDF7: OCR 뒤 완전성·읽기 순서 확인</a><span>참고 자료</span></li>
-<li><a href="https://ocrmypdf.readthedocs.io/en/latest/advanced.html" target="_blank" rel="noopener">OCRmyPDF: 처리 방식 옵션</a><span>공식</span></li></ul>
+<li><a href="https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF7" target="_blank" rel="noopener">W3C PDF7: OCR 뒤 완전성&middot;읽기 순서 확인</a><span>참고 자료</span></li>
+<li><a href="https://ocrmypdf.readthedocs.io/en/latest/advanced.html" target="_blank" rel="noopener">OCRmyPDF: 처리 방식 옵션</a><span>공식</span></li>
+</ul>
+</section>
+</div>
 </section>
 <section class="digest-related-posts">
 <p class="digest-section-label" data-ke-size="size16">함께 읽기</p>
 <h2 data-ke-size="size26">이어서 보면 좋은 글</h2>
 <ul style="list-style-type: disc;" data-ke-list-type="disc">
-<li><a href="https://won0322.tistory.com/228"><b>AI 코딩 에이전트 검증: ‘테스트 통과’ 뒤 완료를 가르는 기준</b><span>글자가 몇 개 나왔는지만 확인하는 검사처럼, 코드 테스트가 통과해도 놓칠 수 있는 부분을 살펴봐요.</span></a></li>
+<li><a href="https://won0322.tistory.com/228"><b>AI 코딩 에이전트 검증: &lsquo;테스트 통과&rsquo; 뒤 완료를 가르는 기준</b><span>글자가 나왔는지만 보는 검사처럼, 코드에서도 테스트 통과만으로 놓치는 부분을 살펴봐요.</span></a></li>
 </ul>
+</section>
+<section class="digest-closing">
+<p class="digest-closing-copy" data-ke-size="size16">&ldquo;기본형은 90분입니다.&rdquo; 이 답만 확인하면 두 제품을 모두 90분으로 저장한 파일도 통과해요. 고속형까지 한 번 더 물어봐야 45분이 제자리를 찾아왔는지 알 수 있습니다.</p>
 </section>
 </article>
