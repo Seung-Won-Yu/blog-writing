@@ -949,6 +949,8 @@ def build_closing_section(editorial):
     action = plain(editorial.get("action"))
     if not closing and not action:
         return ""
+    if action in closing:  # the closing already ends with it
+        action = ""
     closing_copy = " ".join(value for value in (closing, action) if value)
     return f"""
 <section class="digest-closing">

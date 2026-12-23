@@ -604,7 +604,7 @@ def tags(found):
 
 
 # Reasons that disappear once Claude rewrites the prose, so the notes may still show them.
-PROSE = {*writer.HINTS, "quality_generation", "quality_style", "quality_value_review", "quality_reader_hook"}
+PROSE = {*writer.HINTS, *writer.MEASURED, "quality_generation", "quality_style", "quality_value_review", "quality_reader_hook"}
 # What Claude can change when a house rule still fails.
 ADVICE = {
     "quality_editorial": "audience_problem, reader_takeaway, why_now를 정해진 길이로 쓰고 entities는 서로 다른 2자 이상의 이름으로 적으세요.",
@@ -655,8 +655,16 @@ def written(root, day):
 
 
 def compose(root, day, step, note=""):
-    writer.run(root, day, note, strict=True, guard=lambda: check_budget(root, day),
-               paid=lambda usd, detail: spend(root, day, step, usd, detail))
+    stopped, left = root / WORK / day / "멈춘-원고.md", root / writer.OUT / f"{day}.rejected.json"
+    stopped.unlink(missing_ok=True)
+    try:
+        writer.run(root, day, note, strict=True, guard=lambda: check_budget(root, day),
+                   paid=lambda usd, detail: spend(root, day, step, usd, detail))
+    except writer.WriterError as error:
+        if not note and left.exists():  # kept with the run, so that a person can read what stopped
+            stopped.parent.mkdir(parents=True, exist_ok=True)
+            stopped.write_text(f"{error}\n\n{writer.readable(writer.read(left))}", encoding="utf-8")
+        raise
 
 
 def still_open(state, copy):
@@ -788,6 +796,9 @@ def summary(root, day):
         if d.get("editor_notes"):
             lines += ["- 올리기 전에 볼 곳", *(f"  - {note}" for note in d["editor_notes"])]
     last = root / writer.OUT / f"{day}.json"
+    if (folder / "멈춘-원고.md").exists():
+        lines += ["- 본문이 검사에서 멈췄습니다. Run workflow에서 mode를 run, again을 continue로 두면 이 원고부터 이어서 고칩니다.",
+                  f"  - {(folder / '멈춘-원고.md').read_text(encoding='utf-8').splitlines()[0]}"]
     if (folder / "review.json").exists() and last.exists():
         state = writer.read(folder / "review.json")
         wrong = [r for r in state["problems"] if r["level"] != "check"]

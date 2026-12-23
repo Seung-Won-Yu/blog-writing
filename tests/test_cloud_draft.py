@@ -99,6 +99,30 @@ class ResearchTests(unittest.TestCase):
         with twin("recent_render_family"), self.assertRaises(writer.WriterError):
             cloud.rule_problems(ROOT, TUE, source)
 
+    def test_rules_about_the_prose_do_not_stop_the_notes(self):
+        source, _ = cloud.assemble(ROOT, THU, notes(3))  # its headline and closing are still placeholders
+        codes = {*writer.HINTS, *writer.MEASURED}
+        with patch.object(cloud.rules, "source_authoring_reasons", return_value=sorted(codes)), \
+                patch.object(cloud.daily_guard, "find_recent_draft_duplicates", return_value=[]):
+            self.assertEqual([], cloud.rule_problems(ROOT, THU, source))
+
+    def test_a_stopped_copy_is_kept_with_the_run_and_named_in_the_report(self):
+        root = Path(tempfile.mkdtemp())
+        left = root / writer.OUT / f"{THU}.rejected.json"
+
+        def stop(*args, **options):
+            writer.save(left, {"headline": "멈춘 제목"})
+            raise writer.WriterError(5, "COPY_REJECTED closing는 100자가 필요합니다.")
+
+        with patch.object(writer, "run", stop), patch.object(writer, "readable", lambda answer: answer["headline"]), \
+                self.assertRaises(writer.WriterError):
+            cloud.compose(root, THU, "집필")
+        self.assertIn("멈춘 제목", (root / cloud.WORK / THU / "멈춘-원고.md").read_text(encoding="utf-8"))
+        self.assertIn("COPY_REJECTED closing", cloud.summary(root, THU))
+        with patch.object(writer, "run"):
+            cloud.compose(root, THU, "집필")
+        self.assertNotIn("멈췄습니다", cloud.summary(root, THU))
+
     def test_notes_are_corrected_without_tools_until_they_pass(self):
         root, bad = Path(tempfile.mkdtemp()), notes(1)
         bad["steps"] = ["짧음"]

@@ -10,7 +10,7 @@ record quotes the finished article, never the other way round.
   restore ID            put the Codex draft's prose back
   key-check             confirm that a key is available (no charge)
 
-Exit codes: 0 applied, 3 no key, 4 the API call failed or gave no copy, 5 copy failed the checks twice.
+Exit codes: 0 applied, 3 no key, 4 the API call failed or gave no copy, 5 copy still failed the checks after the last try.
 """
 import argparse
 import datetime as dt
@@ -23,7 +23,7 @@ from pathlib import Path
 from statistics import mean, pstdev
 
 from .draft_identity import resolve_draft_identity
-from .editorial_quality import depth_policy_for, editorial_length_rules, source_authoring_reasons, stock_phrases
+from .editorial_quality import depth_policy_for, editorial_length_rules, reader_access_scores, source_authoring_reasons, stock_phrases
 from .writing import check_copy, compact, excerpt_pattern
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,11 +52,8 @@ LIMITS = {"opening": (35, 110), "bridge": (1, 130)}
 HINTS = {
     "quality_depth": "소제목 수, 본문 길이, 목록과 표가 자료 묶음의 '분량'과 맞아야 합니다.",
     "quality_reader_path": "따라 할 순서는 12~140자 항목 2~5개짜리 목록 하나로 모으고, 다 됐는지 확인하는 문장은 글의 마지막 3분의 1이나 closing에 둡니다.",
-    "quality_reader_access": "일반 독자가 읽기 어렵습니다. 문단과 문장을 짧게 나누고 용어를 풀어 주세요.",
-    "quality_readability": "문단 하나는 공백 포함 220자를 넘지 않아야 합니다.",
     "quality_search_conversion": "headline은 자료의 '검색어'로 시작해야 합니다.",
     "quality_search_metadata": "headline에 검색어와 함께 방법, 이유, 차이, 기준, 확인, 왜, 어떻게 가운데 하나를 넣어 주세요.",
-    "quality_editorial": "headline, meta_description, closing, story_heading의 길이를 자료의 '칸 길이'에 맞춰 주세요.",
     "quality_repetition": "같은 문장이 되풀이됩니다. 한 번만 남겨 주세요.",
     "quality_natural_voice": "보고서 같은 소제목과 '이번 글은' 식의 시작, 한 문장으로 끊긴 구성을 피해 주세요.",
     "quality_toon_contract": "그림은 visual_1부터 번호 순서대로 한 번씩 둡니다.",
@@ -66,6 +63,8 @@ HINTS = {
 TEXT = {"type": "string"}
 KEEP = {"h": ("text",), "p": ("text",), "ul": ("items",), "table": ("caption", "headers", "rows"),
         "code": ("language", "text"), "visual": ("image",), "ad_break": ()}
+PARAGRAPH = 220  # longest paragraph the reading rules accept, spaces included
+MEASURED = {"quality_editorial", "quality_readability", "quality_reader_access"}  # reported with the exact place and size
 COPY = ("headline", "meta_description", "opening", "bridge", "story_heading", "closing")
 
 
@@ -311,6 +310,30 @@ def completion(blocks, answer):
     return next((s for s in options if 30 <= len(s) <= 220 and any(s in x for x in [answer["closing"], *tail])), wanted)
 
 
+def split_long(blocks, quotes):
+    """Break a paragraph that is too long for a phone at the sentence end nearest its middle. Never inside a quote."""
+    kept = [compact(q) for q in quotes.values()]
+    out = []
+    for b in blocks:
+        text = " ".join(b["text"].split()) if b["t"] == "p" else ""
+        ends = [m.start() for m in re.finditer(r"(?<=[.!?]) ", text)]
+        whole = [q for q in kept if q and q in compact(text)]
+        ends = [i for i in ends if all(q in compact(text[:i]) or q in compact(text[i:]) for q in whole)]
+        if len(text) <= PARAGRAPH or not ends:
+            out.append(b)
+            continue
+        i = min(ends, key=lambda i: abs(i - len(text) / 2))
+        out += split_long([{**b, "text": text[:i]}, {**b, "text": text[i + 1:]}], quotes)
+    return out
+
+
+def last_words(answer):
+    """The end of the closing, long enough for the 'action' field. The page prints it once, inside the closing."""
+    parts = re.split(r"(?<=[.!?])\s+", " ".join(answer["closing"].split()))
+    tails = [" ".join(parts[-n:]) for n in range(1, len(parts))]
+    return next((t for t in tails if len(t) >= 30), sentence(answer, answer["quotes"]["reader_check"]))
+
+
 def place_ad(blocks):
     """Move the single ad slot in front of the heading nearest to 40% of the article."""
     blocks = [b for b in blocks if b["t"] != "ad_break"]
@@ -357,13 +380,32 @@ def merge(source, proof, answer):
     if "revisit" in e:
         e["revisit"]["quick_answer"] = answer["opening"]
     if e.get("action"):
-        e["action"] = sentence(answer, q["reader_check"])
+        e["action"] = last_words(answer)
     d["generation"].update(provider=PROVIDER, model=answer.get("model") or MODEL)
     proof.update({k: q[k] for k in PROOF_KEYS}, steps=[q["step1"], q["step2"]])
     proof.update({k: q[k] for k in (IT_QUOTES if proof["track"] == "it" else ("reader_check",))})
     if "story_plan" in proof:
         proof["story_plan"]["evidence"] = q["evidence"]
     return d, proof
+
+
+def measured(source, identity):
+    """Length and layout rules, each with the place and the size, so one rewrite is enough."""
+    e, content = source["editorial"], source["news"][0]["content"]
+    found = []
+    for key, (low, high) in editorial_length_rules(source).items():
+        size = len(" ".join(str(e.get(key) or "").split()))
+        if key in COPY and key not in LIMITS and not low <= size <= high:
+            found.append(f"{key}는 공백 포함 {low}~{high}자여야 합니다. 지금 {size}자입니다.")
+    if not 30 <= len(e.get("action") or "") <= 500:
+        found.append("closing의 마지막 한두 문장이 너무 짧습니다. 합쳐서 30자가 넘게 이어 써 주세요.")
+    for b in content:
+        if b["t"] == "p" and len(" ".join(b["text"].split())) > PARAGRAPH:
+            found.append(f"‘{b['text'][:24]}…’ 문단이 {len(b['text'])}자입니다. 내용은 줄이지 말고 {PARAGRAPH}자 안에서 문장을 끝내 두 문단으로 나눠 주세요.")
+    scores = reader_access_scores(source, identity) or {}
+    if scores.get("public_readability", 10) < 8.5 and not any("문단이" in x for x in found):
+        found.append("소제목이나 그림 없이 문단이 다섯 개 이상 이어지거나, 표가 네 칸을 넘거나, 코드가 20줄을 넘습니다. 그 자리를 나눠 주세요.")
+    return found
 
 
 def problems(draft, source, proof, answer, strict=False):
@@ -402,19 +444,24 @@ def problems(draft, source, proof, answer, strict=False):
             found.append(f"quotes의 {', '.join(same)}가 서로 같은 구절입니다.")
     if not lost and not steps_list(answer["content"], answer["quotes"]):
         found.append("step1과 step2는 같은 목록(ul)의 항목이어야 합니다.")
-    if found:
-        return found
     d, checked = merge(source, proof, answer)
     identity = resolve_draft_identity(draft, d)
     if not identity:
         return ["원고 ID를 확인할 수 없습니다."]
+    known = [] if strict else source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
+    codes = [code for code in source_authoring_reasons(d, identity) if code not in known]
+    sizes = measured(d, identity) if MEASURED & set(codes) else []
+    if found:  # the rules below need sound quotes and images, but sizes can be fixed in the same rewrite
+        return found + sizes
     try:
         check_copy(render_post(draft, d), checked, reader_case={"format": deliverable_format(source, proof), "deliverable": proof["deliverable"]},
                    require_plan="story_plan" in proof, intro=d["editorial"], answer_first=draft[:10] >= ANSWER_FIRST_FROM)
     except ValueError as error:
         found.append(str(error))
-    known = [] if strict else source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
-    found += [HINTS.get(code, f"편집 규칙 {code}") for code in source_authoring_reasons(d, identity) if code not in known]
+    found += sizes + [HINTS.get(code, f"편집 규칙 {code}") for code in codes if code not in MEASURED]
+    if MEASURED & set(codes) and not found:  # the way in for a general reader, not a size
+        found.append("quick_summary 세 문장마다 검색어나 소제목에 나온 낱말을 넣고, 핵심 용어는 처음 나올 때 풀어 주세요."
+                     if "quality_reader_access" in codes else "편집 규칙 quality_editorial")
     stock = [x for x in stock_phrases(d) if strict or x not in stock_phrases(source)]
     if stock:
         found.append(f"이 말을 다른 말로 바꾸거나 빼 주세요: {', '.join(stock)}")
@@ -487,6 +534,10 @@ def apply(root, draft):
     save(proof_path, proof)
 
 
+def tidy(answer):
+    return {**answer, "content": split_long(answer["content"], answer["quotes"])}
+
+
 def run(root, draft, note="", strict=False, **hooks):
     """`hooks` are the guard and paid callbacks of `request`."""
     source_path, proof_path = paths(root, draft)
@@ -495,6 +546,8 @@ def run(root, draft, note="", strict=False, **hooks):
     written = source["generation"].get("provider") == PROVIDER
     if note and not (written and packed.exists() and last.exists()):
         raise WriterError(2, "--note는 클로드가 쓴 원고를 고칠 때만 씁니다.")
+    before = root / OUT / f"{draft}.before.json"
+    unchanged = before.exists() and read(before) == {"source": source, "proof": proof}
     if not note:
         packed = pack(root, draft)
     base = packed.read_text(encoding="utf-8")
@@ -502,9 +555,18 @@ def run(root, draft, note="", strict=False, **hooks):
                                 "의견과 관련된 곳만 고치고 나머지는 그대로 둡니다.")
     user = revise(read(last), note) if note else base
     usable = None
-    for attempt in range(2):
+    left = root / OUT / f"{draft}.rejected.json"
+    if strict and not note and unchanged and left.exists():  # paid for in an earlier run, so start from it
+        answer = tidy(read(left))
+        found = problems(draft, source, proof, answer, strict)
+        print("지난 실행에서 멈춘 원고를 이어서 고칩니다." if found else "지난 실행의 원고가 검사를 통과해 새로 쓰지 않습니다.")
+        user, usable = (revise(answer, "\n".join(found)), None) if found else (user, answer)
+    for attempt in range(3 if strict else 2):  # no editor follows on GitHub, so it gets one more try
+        if usable and not attempt:
+            answer = usable
+            break
         try:
-            answer = request(root, draft, user, proof["track"], **hooks)
+            answer = tidy(request(root, draft, user, proof["track"], **hooks))
             found = problems(draft, source, proof, answer, strict)
         except WriterError:
             if not usable:
@@ -519,9 +581,10 @@ def run(root, draft, note="", strict=False, **hooks):
         print("다시 고칠 점: " + " / ".join(found))
         user = revise(answer, "\n".join([note, *found]).strip())
     else:
-        save(root / OUT / f"{draft}.rejected.json", answer)
+        save(left, answer)
         raise WriterError(5, "COPY_REJECTED 원고는 바꾸지 않았습니다. " + " / ".join(found))
     save(last, answer)
+    left.unlink(missing_ok=True)
     (root / OUT / f"{draft}.md").write_text(readable(answer), encoding="utf-8")
     apply(root, draft)
     print(f"APPLIED {draft} · 읽기용 {OUT / (draft + '.md')}")

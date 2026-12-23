@@ -115,6 +115,72 @@ class ClaudeWriterTests(unittest.TestCase):
         self.assertIn("COPY_REJECTED", output)
         self.assertEqual(self.source.read_bytes(), before)
 
+    def run_strict(self, *replies):
+        with mock.patch.object(writer, "request", side_effect=[copy.deepcopy(r) for r in replies]) as request, \
+                contextlib.redirect_stdout(io.StringIO()):
+            try:
+                writer.run(self.root, DAY, strict=True)
+                return None, request
+            except writer.WriterError as error:
+                return error, request
+
+    def test_a_length_problem_names_the_place_and_the_size(self):
+        self.editorial.return_value = ["quality_editorial"]
+        found = " ".join(writer.problems(DAY, writer.read(self.source), writer.read(self.proof), self.good, strict=True))
+        self.assertIn(f"closing는 공백 포함 100~1000자여야 합니다. 지금 {len(self.good['closing'])}자입니다.", found)
+        self.assertNotIn("story_heading", found)
+        self.good["quotes"]["after"] = "본문에 없는 문장입니다"  # both problems arrive in one message
+        both = " ".join(writer.problems(DAY, writer.read(self.source), writer.read(self.proof), self.good, strict=True))
+        self.assertTrue("closing는" in both and "after" in both, both)
+
+    def test_a_long_paragraph_is_split_without_another_paid_call(self):
+        quote = "일체형은 5V로 27.5Wh를 내보내요. 다른 모델은 같은 조건에서 30Wh입니다."
+        long = "앞면에 적힌 숫자는 안에 든 전지의 크기라서 밖으로 나오는 양과 다릅니다. " * 3 + quote + " 그래서 뒷면을 같이 읽어야 두 대를 견줄 수 있어요." * 2
+        blocks = writer.split_long([block("p", text=long), block("h", text="다음")], {"after": quote})
+        self.assertEqual(" ".join(b["text"] for b in blocks if b["t"] == "p"), " ".join(long.split()))
+        self.assertTrue(all(len(b["text"]) <= writer.PARAGRAPH for b in blocks))
+        self.assertTrue(any(quote in b["text"] for b in blocks))
+        one = [block("p", text="끝나지 않는 문장 " * 30)]
+        self.assertEqual(writer.split_long(one, {}), one)
+
+    def test_the_action_is_the_end_of_the_closing_and_is_printed_once(self):
+        end = "가방 속 두 대를 뒤집어 정격 용량을 나란히 놓으면 어느 쪽을 챙길지 보여요."
+        self.good["closing"] = "앞면이 똑같아 고르지 못하던 두 대였습니다. " + end
+        self.assertEqual(self.run_writer("run", DAY, replies=[self.good])[0], 0)
+        source = writer.read(self.source)
+        self.assertEqual(source["editorial"]["action"], end)
+        from blog_pipeline.publishing.export_tistory import build_closing_section
+        self.assertEqual(build_closing_section(source["editorial"]).count(end), 1)
+
+    def test_the_cloud_run_gets_three_tries_and_the_next_run_continues_the_same_copy(self):
+        bad = copy.deepcopy(self.good)
+        bad["quotes"]["after"] = "본문에 없는 문장입니다"
+        error, request = self.run_strict(bad, bad, bad)
+        self.assertEqual((error.code, request.call_count), (5, 3))
+        error, request = self.run_strict(self.good)
+        self.assertIsNone(error)
+        self.assertIn("지난 원고", request.call_args.args[2])
+        self.assertIn("after", request.call_args.args[2])
+        self.assertFalse((self.root / writer.OUT / f"{DAY}.rejected.json").exists())
+
+    def test_a_stopped_copy_that_now_passes_costs_nothing(self):
+        bad = copy.deepcopy(self.good)
+        bad["quotes"]["after"] = "본문에 없는 문장입니다"
+        self.run_strict(bad, bad, bad)
+        left = self.root / writer.OUT / f"{DAY}.rejected.json"
+        writer.save(left, self.good)
+        error, request = self.run_strict()
+        self.assertEqual((error, request.call_count), (None, 0))
+        self.assertEqual(writer.read(self.source)["generation"]["provider"], "claude-api")
+        self.assertEqual(self.run_writer("restore", DAY)[0], 0)
+        draft = writer.read(self.source)  # other notes mean another article, so nothing is carried over
+        draft["editorial"]["audience_problem"] += " 다른 사람"
+        writer.save(self.source, draft)
+        writer.save(left, bad)
+        error, request = self.run_strict(self.good)
+        self.assertEqual((error, request.call_count), (None, 1))
+        self.assertNotIn("지난 원고", request.call_args.args[2])
+
     def test_the_writer_is_told_which_stock_phrase_was_rejected(self):
         bad = copy.deepcopy(self.good)
         paragraph = next(b for b in bad["content"] if b["t"] == "p")

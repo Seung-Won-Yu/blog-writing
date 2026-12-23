@@ -106,7 +106,9 @@ def editing_notes(source, market=None):
     if headline and compact(opening).startswith(compact(headline)):
         notes.append("첫 문장이 제목을 반복합니다. 답이나 선택 조건부터 시작해 보세요.")
     parts = [editorial.get("greeting", ""), opening, editorial.get("bridge", ""),
-             editorial.get("closing", ""), editorial.get("action", "")]
+             editorial.get("closing", "")]
+    if (editorial.get("action") or "") not in parts[-1]:  # an action inside the closing is printed once
+        parts.append(editorial["action"])
     seen = set()
     for part in parts:
         for sentence in re.split(r"(?<=[.!?。！？])\s+", part or ""):
