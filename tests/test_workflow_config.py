@@ -203,16 +203,20 @@ class WorkflowConfigTests(unittest.TestCase):
                 self.assertRegex(step, r"if: .*steps\.(day\.outputs\.go == 'true'|draft\.)")
 
         decide = workflow.split("        run: |\n", 1)[1].split("\n\n", 1)[0]
-        for day, mode, expected in (("2030-01-06", "run", "false"), ("2030-01-07", "run", "true"),
-                                    ("2030-01-11", "run", "true"), ("2030-01-12", "run", "false"), ("2030-01-12", "check", "true"),
-                                    ("2026-12-22", "run", "false")):
-            with self.subTest(day=day, mode=mode), tempfile.TemporaryDirectory() as folder:
+        cases = (("2030-01-06", "run", "false"), ("2030-01-07", "run", "true"), ("2030-01-11", "run", "true"),
+                 ("2030-01-12", "run", "false"), ("2030-01-12", "check", "true"), ("2026-12-22", "run", "false"),
+                 # An evening run is early for tomorrow. It must not pay for today again unless a person starts it.
+                 ("2030-01-07", "run", "true", "schedule", "17"), ("2030-01-07", "run", "false", "schedule", "18"),
+                 ("2030-01-07", "run", "true", "workflow_dispatch", "21"))
+        for day, mode, expected, *late in cases:
+            event, hour = late or ("schedule", "00")
+            with self.subTest(day=day, mode=mode, event=event, hour=hour), tempfile.TemporaryDirectory() as folder:
                 out = Path(folder) / "out"
                 # The runner has GNU date. Give the script the same answer on a Mac.
                 week = datetime.date.fromisoformat(day).isoweekday()
-                script = f"date() {{ echo {week}; }}\n" + textwrap.dedent(decide)
+                script = f'date() {{ [[ "$*" == *%H* ]] && echo {hour} || echo {week}; }}\n' + textwrap.dedent(decide)
                 subprocess.run(["bash", "-e", "-c", script], cwd=ROOT, check=True, capture_output=True,
-                               env={"PATH": os.environ["PATH"], "HOME": str(Path.home()), "INPUT_DAY": day, "MODE": mode,
+                               env={"PATH": os.environ["PATH"], "HOME": str(Path.home()), "INPUT_DAY": day, "MODE": mode, "EVENT": event,
                                     "GITHUB_OUTPUT": str(out), "GITHUB_ENV": str(Path(folder) / "env")})
                 self.assertIn(f"go={expected}", out.read_text(encoding="utf-8").splitlines())
 
