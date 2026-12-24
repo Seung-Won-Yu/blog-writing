@@ -4,922 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>티스토리 보강글 발행 도우미</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>로그인</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #17211c;
-      --muted: #647069;
-      --line: #d7ded9;
-      --paper: #ffffff;
-      --canvas: #f3f4f1;
-      --accent: #28745a;
-      --accent-dark: #1f5d49;
-      --accent-soft: #edf4f0;
-      --warm: #f7f4ec;
-      --danger: #a33b2b;
-    }
-    * { box-sizing: border-box; }
-    html { background: var(--canvas); }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: "Pretendard Variable", "SUIT Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      line-height: 1.55;
-    }
-    button, textarea { font: inherit; }
-    button:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible {
-      outline: 3px solid #91c4b0;
-      outline-offset: 2px;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    .wrap {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 24px 0 52px;
-    }
-    .masthead {
-      padding: 20px 22px 18px;
-      border-top: 4px solid var(--accent);
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-    .eyebrow {
-      margin: 0 0 6px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .13em;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(25px, 3vw, 34px);
-      line-height: 1.2;
-      letter-spacing: -.035em;
-      word-break: keep-all;
-    }
-    .lead {
-      max-width: 760px;
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      margin: 0 0 16px;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--line);
-      background: var(--warm);
-      color: #46534d;
-      font-size: 13px;
-      font-weight: 750;
-    }
-    .steps span::before {
-      content: attr(data-step);
-      display: inline-grid;
-      width: 20px;
-      height: 20px;
-      margin-right: 6px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11px;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-      margin-top: 16px;
-    }
-    .panel {
-      border: 1px solid var(--line);
-      background: var(--paper);
-    }
-    .panel-title {
-      padding: 12px 15px;
-      border-bottom: 1px solid var(--line);
-      background: var(--warm);
-      font-size: 13px;
-      font-weight: 900;
-    }
-    .post-list { display: grid; gap: 5px; padding: 8px; }
-    .post-button {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid transparent;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
-    }
-    .post-button:hover, .post-button.is-active {
-      border-color: #b9d0c5;
-      background: var(--accent-soft);
-    }
-    .post-button span {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--accent-dark);
-      font-size: 11px;
-      font-weight: 900;
-    }
-    .post-button strong {
-      display: -webkit-box;
-      font-size: 13px;
-      line-height: 1.45;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .content { padding: 17px; }
-    .publish-fields { display: grid; gap: 1px; margin-bottom: 15px; }
-    .field {
-      display: grid;
-      grid-template-columns: 100px minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-      min-height: 46px;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .field-label { color: var(--muted); font-size: 12px; font-weight: 850; }
-    .field-value { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
-    .title-value { font-size: 16px; font-weight: 850; line-height: 1.45; }
-    .btn {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      justify-content: center;
-      padding: 0 13px;
-      border: 1px solid #9aa8a1;
-      border-radius: 3px;
-      background: #fff;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 850;
-      cursor: pointer;
-    }
-    .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .btn.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
-    .btn:disabled { cursor: not-allowed; opacity: .42; }
-    .builder {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .markup-box {
-      min-width: 0;
-      padding: 13px;
-      border: 1px solid var(--line);
-      background: #fbfcfb;
-    }
-    .step-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
-    .markup-box h2 { margin: 0; font-size: 17px; }
-    .markup-box p { margin: 6px 0 10px; color: var(--muted); font-size: 13px; }
-    .step-state {
-      display: inline-flex;
-      min-height: 28px;
-      align-items: center;
-      padding: 0 9px;
-      border: 1px solid #d6b977;
-      border-radius: 999px;
-      background: #fff8e8;
-      color: #80520b;
-      font-size: 12px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-    .step-state[data-complete="true"] { border-color: #9fc8b7; background: #eaf6f1; color: var(--accent-dark); }
-    .markup-input {
-      display: block;
-      width: 100%;
-      min-height: 118px;
-      padding: 10px 11px;
-      border: 1px solid #bfcac4;
-      border-radius: 3px;
-      background: #fff;
-      color: #27332d;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    .asset-note {
-      margin: 0 0 12px;
-      padding: 11px 13px;
-      border-left: 4px solid var(--accent);
-      background: var(--accent-soft);
-      color: #34463d;
-      font-size: 13px;
-    }
-    .asset-note p { margin: 3px 0; overflow-wrap: anywhere; }
-    .asset-title { margin: 0 0 10px; color: var(--ink); font-size: 17px; }
-    .asset-grid { display: grid; gap: 8px; }
-    .asset-row { display: grid; grid-template-columns: 105px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-    .asset-label { color: var(--muted); font-size: 12px; font-weight: 900; }
-    .asset-value { min-width: 0; overflow-wrap: anywhere; }
-    .file-name { color: var(--accent-dark); font-size: 16px; font-weight: 900; }
-    .path-value { padding: 8px 10px; border: 1px solid #cad8d1; background: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
-    .asset-tip { margin: 10px 0 0 !important; padding-top: 9px; border-top: 1px solid #cfe0d8; }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: flex-end;
-      margin: 12px 0 10px;
-    }
-    .readiness { margin: 0 auto 0 0; color: #9a5c12; font-size: 12px; font-weight: 850; }
-    .readiness[data-ready="true"] { color: var(--accent); }
-    .manual-help {
-      margin: 0 0 10px;
-      padding: 10px 12px;
-      border-left: 3px solid #c99b43;
-      background: var(--warm);
-      color: #46534d;
-      font-size: 12px;
-    }
-    .publish-checklist { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line); background: #fff; }
-    .publish-checklist h2 { margin: 0 0 7px; font-size: 15px; }
-    .publish-checklist ol { margin: 0; padding-left: 22px; color: #46534d; font-size: 13px; }
-    .publish-checklist li { margin: 4px 0; }
-    .final-result[hidden] { display: none; }
-    .code-output {
-      display: block;
-      width: 100%;
-      min-height: 480px;
-      padding: 14px;
-      border: 1px solid #263449;
-      border-radius: 3px;
-      background: #0b1220;
-      color: #dce8f8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.58;
-      resize: vertical;
-      white-space: pre;
-    }
-    .preview-pane { width: 100%; min-height: 700px; border: 1px solid var(--line); background: #fff; }
-    .preview-frame { display: block; width: 100%; min-height: 700px; border: 0; background: #fff; }
-    textarea[hidden], .preview-pane[hidden] { display: none; }
-    .delete-details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 11px; }
-    .delete-details summary { color: var(--muted); font-size: 12px; font-weight: 850; cursor: pointer; }
-    .delete-list { margin: 9px 0 0; padding-left: 20px; font-size: 12px; }
-    .delete-list a { color: #0b6fbd; overflow-wrap: anywhere; }
-    .status { min-height: 20px; margin-top: 8px; color: var(--accent); font-size: 12px; font-weight: 800; }
-    .status[data-kind="error"] { color: var(--danger); }
-    .empty { padding: 18px 12px; color: var(--muted); font-size: 13px; }
-    @media (max-width: 820px) {
-      .wrap { width: min(100% - 20px, 700px); padding-top: 12px; }
-      .masthead { padding: 17px; }
-      .layout { grid-template-columns: 1fr; }
-      .content { padding: 12px; }
-      .builder { grid-template-columns: 1fr; }
-      .asset-row { grid-template-columns: 1fr auto; }
-      .asset-label { grid-column: 1 / -1; }
-      .path-value { grid-column: 1 / -1; }
-      .field { grid-template-columns: 1fr auto; }
-      .field .field-label { grid-column: 1 / -1; }
-      .action-row { display: grid; grid-template-columns: 1fr; }
-      .action-row .readiness { margin-bottom: 4px; }
-      .btn { width: 100%; }
-      .code-output { min-height: 380px; }
-      .preview-pane, .preview-frame { min-height: 560px; }
-    }
-    @media (max-width: 380px) {
-      .wrap { width: calc(100% - 12px); }
-      .steps { display: grid; }
-    }
-    .topbar {background:white;border-bottom:1px solid #dde3df;color:#142422}
-.top-inner {width:min(1320px,93%);margin:auto;display:flex;align-items:center;gap:clamp(26px,5vw,80px);letter-spacing:-.03em}
-.topbar a {display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
-.topbar .brand {font-weight:850;font-size:20px;letter-spacing:-.055em}
-.tools {display:flex;gap:30px;color:#65716e;font-weight:650;font-size:15px}
-.tools a {min-height:72px;border-bottom:3px solid transparent;padding-top:3px}
-.tools a[aria-current],.tools a:hover {border-color:currentColor;color:#00614b}
-.topbar .write {margin-left:auto;color:#075e4b;font-weight:700;font-size:14px;min-height:42px}
-.topbar .write:hover {text-decoration:underline}
-@media(max-width:820px){
-  .top-inner {flex-wrap:wrap;gap:0;padding-top:8px;width:92%}
-  .topbar .brand {font-size:17px;gap:4px}
-  .brand svg {width:28px}
-  .topbar .write {font-size:13px;gap:2px}
-  .tools {order:3;width:100%;font-size:14px;gap:25px}
-  .tools a {min-height:46px}
-}
-@media(max-width:365px){.topbar .brand{font-size:15px}.topbar .write{font-size:12px}}
-    .masthead {border:0;background:none;padding:10px 0 20px}
-    .steps,.panel {border-radius:12px;overflow:hidden}
-    .wrap {width:min(1320px,93%)}
-    .btn,.post-button {border-radius:8px}
-    .panel-title {background:#f1f7f3}
-    .revisions {margin-bottom:20px}
-    .revisions summary {cursor:pointer;font-weight:750;color:var(--accent-dark)}
-    .revisions > summary {padding:16px 20px}
-    .revisions summary span {margin-left:6px;font-size:14px}
-    .revisions select {display:block;width:100%;padding:10px;border:1px solid var(--line);background:white;font:inherit;border-radius:6px}
-    .revisions label {display:block;margin:12px 0 6px;font-weight:700}
-    .revisions ol {max-width:720px;line-height:1.85;padding-left:24px}
-    .revisions li {margin-bottom:14px;overflow-wrap:anywhere}
-    .revisions .action-row {justify-content:space-between;align-items:center}
-    .revisions a {color:var(--accent-dark)}
-    .revisions [hidden] {display:none}
-    .revision-art {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0}
-    .revision-art img {width:min(100%,280px);height:auto;border-radius:6px}
-    .revision-art figcaption {flex:1 1 220px;line-height:1.6}
-    .revision-art a {display:block;font-weight:700;padding-block:8px}
+    :root {--ink:#172623;--muted:#596b66;--green:#00654e;--line:#b9c7c0}
+    * {box-sizing:border-box}
+    body {margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:var(--ink);background:#f6f8f7;
+      font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+    main {width:min(360px,100%);padding:32px 28px 28px;background:white;border:1px solid #dde5e1;border-radius:12px}
+    svg {display:block;color:var(--ink)}
+    h1 {margin:12px 0 20px;font-size:22px;line-height:1.3;letter-spacing:-.04em}
+    form > label:first-of-type {display:block;margin-bottom:6px;font-size:14px;font-weight:650}
+    #password {width:100%;min-height:48px;padding:0 14px;font:inherit;letter-spacing:0;color:inherit;border:1px solid var(--line);border-radius:8px;background:white}
+    .keep {display:flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 10px;font-size:14px;color:var(--muted)}
+    .keep input {width:18px;height:18px;margin:0;accent-color:var(--green)}
+    button {width:100%;min-height:48px;border:0;border-radius:8px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+    button:disabled {opacity:.6;cursor:default}
+    :focus-visible {outline:3px solid #7cc4ae;outline-offset:2px}
+    #message {margin:12px 0 0;min-height:1.55em;font-size:14px;font-weight:550;color:#a2391b}
+    .name {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   </style>
 </head>
 <body>
-  <header class="topbar">
-  <div class="top-inner">
-    <a class="brand" href="https://won0322.tistory.com/" target="_blank" rel="noopener">
-      <svg width="36" height="34" viewBox="0 0 48 44" aria-hidden="true" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none">
-        <path d="M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1"/>
-        <path d="M8 33a16 16 0 1 1 32 0" fill="#ffc348" stroke="none"/>
-        <path d="M3 33h42M12 40h24M18 23v2m12-2v2M21 28q3 3 6 0"/>
-      </svg>하루의 생활연구소
-    </a>
-    <nav aria-label="발행 도구" class="tools">
-      <a href="./">글 발행 도우미</a>
-      <a href="integration.html" aria-current="page">보강글 HTML 조립</a>
-    </nav>
-    <a class="write" href="https://won0322.tistory.com/manage/newpost/" target="_blank" rel="noopener">티스토리 글쓰기
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-    </a>
-  </div>
-</header>
-  <div class="wrap">
-    <header class="masthead">
-      <h1>티스토리 보강글 발행 도우미</h1>
-      <p class="lead">기존 글은 문단 교정에서 확인하세요. 아래 Java 실습 글 네 편은 12월 23일에 새 글로 합치고 지웠습니다. 기록으로만 남기며 다시 발행하지 않습니다.</p>
-    </header>
-    <details class="panel revisions" id="revisions">
-  <summary>기존 글 문단 교정 <span>28편</span></summary>
-  <div class="content">
-    <label for="revisionPost">수정할 글</label>
-    <select id="revisionPost"><option value="152">152 · 머신러닝 입문 실습: Orange부터 모델 평가·앙상블·군집화까지</option><option value="158">158 · 생성형 AI 활용능력 핵심 정리: 프롬프트·검증·보안·저작권</option><option value="150">150 · Python OpenCV 이미지 처리 입문: 밝기·필터·이진화·외곽선까지</option><option value="160">160 · AI 시대 개발팀 운영법: DESIGN.md·테스트·알림을 하나의 검증 흐름으로</option><option value="162">162 · TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것</option><option value="171">171 · 멍글멍글 프로젝트 회고: YOLO·EfficientNet·RAG로 만든 유기견 입양 매칭</option><option value="110">110 · OpenAI Codex Micro, AI 코딩 전용 키보드는 무엇을 바꿀까 · 삽화</option><option value="117">117 · AI 모델, 비싼 것만 쓰면 될까? 작업별 선택 기준 3가지 · 삽화</option><option value="118">118 · Codex 모델 선택: 재시도까지 포함한 작업 완료 비용 비교법 · 삽화</option><option value="119">119 · Ghostty는 왜 Zig를 택했을까? 언어보다 먼저 볼 터미널 구조 · 삽화</option><option value="121">121 · 러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지</option><option value="125">125 · Claude API 비용이 예상과 다를 때: 구매 크레딧과 사용량 대조하기 · 삽화</option><option value="126">126 · Java 조건문·반복문·배열: 코딩테스트 입문</option><option value="128">128 · GitHub Actions 대기 중: queued·pending·승인 대기 구분하기 · 삽화</option><option value="153">153 · RNN·LSTM·GRU·Transformer 차이: 어텐션 Q·K·V까지</option><option value="155">155 · ADsP 시험 핵심 개념 정리: 통계 검정·회귀·데이터마이닝까지</option><option value="156">156 · SQLD 1과목 데이터 모델링 완전정리: 엔터티·관계·식별자·정규화</option><option value="166">166 · AI 산업안전 관제 프로젝트 설계 회고: YOLO·FastAPI·개인정보 보호까지</option><option value="168">168 · 딥러닝 학습 원리: 순전파·역전파·옵티마이저·L1/L2 규제</option><option value="170">170 · 개발자 이력서·포트폴리오 작성법: 프로젝트 경험을 증거로 바꾸는 방법</option><option value="175">175 · Java 별찍기 완전정리: 이중 for문으로 삼각형·역삼각형·피라미드 출력</option><option value="184">184 · Java 2차원 배열 완전정리: 세로·지그재그 채우기와 90도 회전</option><option value="186">186 · React로 브라우저 OS를 만들었다: PocketDesk OS 창 관리자·파일 시스템 개발기</option><option value="195">195 · AI 코딩 작업지시서 예시: SPEC·PLAN·DESIGN을 나누는 법 · 삽화</option><option value="213">213 · 좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유</option><option value="218">218 · 주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?</option><option value="223">223 · 주식 앱 실패 기준: 수익률보다 먼저 정한 이유</option><option value="229">229 · 주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유</option></select>
-    <p><a id="liveArticle" target="_blank" rel="noopener">공개 글 보기 ↗</a></p>
-    <figure class="revision-art" id="revisionArt" hidden>
-      <img width="1200" height="630" alt="">
-      <figcaption><span id="revisionArtNote"></span>
-        <a id="revisionDownload" download>삽화 저장 · 1200 × 630 WebP</a>
-      </figcaption>
-    </figure>
-    <details>
-      <summary id="revisionCount"></summary>
-      <ol id="revisionPreview"></ol>
-    </details>
-    <label for="revisionInput">티스토리 HTML 모드의 원문 전체</label>
-    <p class="lead">사진과 광고는 원래 자리에 두고 아래에 교정본을 만듭니다. 원문은 이 창에서만 사용합니다.</p>
-    <textarea class="markup-input" id="revisionInput" autocomplete="off" spellcheck="false"></textarea>
-    <div class="action-row">
-      <span id="revisionStatus" role="status"></span>
-      <button type="button" class="btn primary" id="revisionCopy" disabled>교정 HTML 복사</button>
-    </div>
-    <textarea class="markup-input" aria-label="교정된 전체 HTML" id="revisionOutput" spellcheck="false" readonly hidden></textarea>
-  </div>
-</details>
-    <div class="steps" aria-label="사용 순서">
-      <span data-step="1">발행할 글 선택</span>
-      <span data-step="2">안내된 PNG 업로드</span>
-      <span data-step="3">이미지·광고 태그 붙여넣기</span>
-      <span data-step="4">완성 HTML 복사</span>
-    </div>
-
-    <div class="layout">
-      <aside class="panel">
-        <div class="panel-title">① 발행할 글을 고르세요</div>
-        <div class="post-list" id="postList"><button class="post-button" type="button" data-slug="java-star-patterns" aria-pressed="false"><span>1번 글 · 2026. 7. 17. 오전 9시</span><strong>Java 별찍기 완전정리: 이중 for문으로 삼각형·역삼각형·피라미드 출력</strong></button></div>
-      </aside>
-
-      <main class="panel">
-        <div class="panel-title">② 선택한 글의 발행 준비</div>
-        <div class="content">
-          <section class="publish-fields" aria-label="발행 정보">
-            <div class="field"><span class="field-label">제목</span><span class="field-value title-value" id="title"></span><button class="btn dark" type="button" data-copy="title">복사</button></div>
-            <div class="field"><span class="field-label">카테고리</span><span class="field-value" id="category"></span><button class="btn" type="button" data-copy="category">복사</button></div>
-            <div class="field"><span class="field-label">태그</span><span class="field-value" id="tags"></span><button class="btn" type="button" data-copy="tags">복사</button></div>
-            <div class="field"><span class="field-label">기존 예약일</span><span class="field-value" id="scheduledAt"></span><span></span></div>
-            <div class="field"><span class="field-label">통합 원문 ID</span><span class="field-value" id="sourceIds"></span><span></span></div>
-          </section>
-
-          <section class="asset-note" aria-label="업로드할 이미지 안내">
-            <h2 class="asset-title">먼저 이 이미지를 티스토리에 올리세요</h2>
-            <div class="asset-grid">
-              <div class="asset-row"><span class="asset-label">이미지 파일명</span><span class="asset-value file-name" id="imageFilename"></span><button class="btn" type="button" data-copy="image-name">파일명 복사</button></div>
-              <div class="asset-row"><span class="asset-label">파일이 있는 곳</span><code class="asset-value path-value" id="imageLocation"></code><button class="btn" type="button" data-copy="image-path">경로 복사</button></div>
-              <div class="asset-row"><span class="asset-label">글에 들어갈 위치</span><span class="asset-value" id="imagePosition"></span><span></span></div>
-              <div class="asset-row"><span class="asset-label">이미지 설명</span><span class="asset-value" id="imageAlt"></span><button class="btn" type="button" data-copy="alt">설명 복사</button></div>
-              <div class="asset-row"><span class="asset-label">광고가 들어갈 위치</span><span class="asset-value" id="adPosition"></span><span></span></div>
-            </div>
-            <p class="asset-tip"><strong>작업 방법:</strong> 위 PNG를 티스토리 기본모드에서 업로드하고 광고도 삽입한 뒤, HTML 모드로 바꿔 각각의 태그를 아래 칸에 붙여 넣으세요. 실제 위치는 자동으로 맞춥니다.</p>
-          </section>
-
-          <div class="builder">
-            <section class="markup-box">
-              <div class="step-head"><h2><label for="imageMarkup">③ 이미지 태그 붙여넣기</label></h2><span class="step-state" id="imageStepState" data-complete="false">입력 전</span></div>
-              <p>HTML 모드에서 방금 올린 이미지 줄 전체를 복사해 넣으세요. 반드시 티스토리가 만든 <code>[##_Image|..._##]</code> 태그를 사용하세요. 만료되는 <code>blog.kakaocdn.net?...expires=...</code> 주소는 차단합니다.</p>
-              <textarea class="markup-input" id="imageMarkup" spellcheck="false" placeholder="여기에 티스토리 이미지 한 줄 전체를 붙여넣으세요"></textarea>
-            </section>
-            <section class="markup-box">
-              <div class="step-head"><h2><label for="adMarkup">④ AdFit 광고 태그 붙여넣기</label></h2><span class="step-state" id="adStepState" data-complete="false">입력 전</span></div>
-              <p>HTML 모드에서 AdFit 광고의 <code>&lt;figure data-ke-type=&quot;revenue&quot;&gt;...&lt;/figure&gt;</code> 전체를 복사해 넣으세요.</p>
-              <textarea class="markup-input" id="adMarkup" spellcheck="false" placeholder="여기에 티스토리 AdFit 광고 figure 태그를 붙여넣으세요"></textarea>
-            </section>
-          </div>
-
-          <div class="action-row">
-            <p class="readiness" id="readiness" data-ready="false">이미지·광고 태그를 붙여 주세요.</p>
-            <button class="btn primary" type="button" id="buildFinalButton">⑤ 최종 HTML 만들기</button>
-            <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
-            <button class="btn dark" type="button" id="finalCopyButton" data-copy="final" disabled>최종 HTML 복사</button>
-          </div>
-          <p class="manual-help"><strong>중요:</strong> 완성 코드를 티스토리 HTML 모드에 전체 붙여넣은 뒤 기본모드로 돌아가지 마세요. 기존 공개 글과 원문은 그대로 유지하세요.</p>
-          <section class="final-result" id="finalResult" hidden>
-            <section class="publish-checklist" aria-label="마지막 발행 순서">
-              <h2>최종 HTML이 완성됐습니다</h2>
-              <ol>
-                <li><strong>최종 HTML 복사</strong>를 누릅니다.</li>
-                <li>티스토리 HTML 모드 본문을 전체 선택하고 붙여 넣습니다.</li>
-                <li>기본모드로 돌아가지 않고 제목·카테고리·태그·예약 시간을 입력합니다.</li>
-                <li>같은 글이 이미 공개되어 있는지 확인하세요.</li>
-              </ol>
-            </section>
-            <label class="sr-only" for="finalHtml">최종 티스토리 본문 HTML</label>
-            <textarea class="code-output" id="finalHtml" spellcheck="false" readonly></textarea>
-            <section class="preview-pane" id="previewPane" aria-label="최종 본문 미리보기" hidden>
-              <iframe class="preview-frame" id="previewFrame" title="최종 본문 미리보기" sandbox=""></iframe>
-            </section>
-
-            <details class="delete-details">
-              <summary>참고용 원문 URL</summary>
-              <ul class="delete-list" id="deleteList"></ul>
-            </details>
-          </section>
-          <div class="status" id="status" role="status" aria-live="polite"></div>
-        </div>
-      </main>
-    </div>
-  </div>
-
+  <main>
+    <svg width="44" height="41" viewBox="0 0 48 44" aria-hidden="true" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1"/><path d="M8 33a16 16 0 1 1 32 0" fill="#ffc348" stroke="none"/><path d="M3 33h42M12 40h24M18 23v2m12-2v2M21 28q3 3 6 0"/></svg>
+    <h1>로그인이 필요합니다</h1>
+    <p id="old" hidden>이 브라우저에서는 열 수 없습니다. 브라우저를 최신 버전으로 업데이트해 주세요.</p>
+    <form id="login" hidden>
+      <input class="name" type="text" name="username" autocomplete="username" value="desk" tabindex="-1" aria-hidden="true" readonly>
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="message">
+      <label class="keep"><input id="keep" type="checkbox" checked>이 기기에서 30일 동안 로그인 유지</label>
+      <button id="enter">로그인</button>
+      <p id="message" role="alert"></p>
+    </form>
+    <noscript>이 페이지는 자바스크립트를 켜야 열립니다.</noscript>
+  </main>
   <script>
-    const posts = [{"slug": "java-star-patterns", "title": "Java 별찍기 완전정리: 이중 for문으로 삼각형·역삼각형·피라미드 출력", "category": "개발·자격증 노트/Java 기초", "tags": "Java, 별찍기, 이중 for문, 중첩 반복문, 삼각형 출력, 피라미드, 코딩테스트, Java 기초", "scheduled_at": "2026. 7. 17. 오전 9시", "source_ids": [5, 7, 22, 38, 39, 40], "delete_urls": ["https://won0322.tistory.com/5", "https://won0322.tistory.com/7", "https://won0322.tistory.com/22", "https://won0322.tistory.com/38", "https://won0322.tistory.com/39", "https://won0322.tistory.com/40"], "image_filename": "1번-자바-별찍기-네가지-패턴.png", "image_location": "~/Documents/Playground/projects/블로그글자동화/tistory-upload-images/2026-07-16/1번-자바-별찍기-네가지-패턴.png", "image_position": "도입부 핵심 설명 다음 · 목차 바로 앞", "image_alt": "Java 이중 for문으로 출력하는 왼쪽 삼각형, 역삼각형, 오른쪽 삼각형, 중앙 피라미드 비교", "ad_position": "왼쪽 삼각형·역삼각형 설명 뒤 · 본문 약 36%", "html": "\u003cstyle\u003e\n.java-star-post {\n  --jsp-ink: #18243a;\n  --jsp-muted: #5c6678;\n  --jsp-line: #dfe5ec;\n  --jsp-accent: #176b5b;\n  --jsp-accent-soft: #edf7f4;\n  --jsp-warm: #fff7e8;\n  max-width: 860px;\n  margin: 0 auto;\n  padding: 0 26px;\n  color: var(--jsp-ink);\n  font-size: 18px;\n  line-height: 1.85;\n  word-break: keep-all;\n  overflow-wrap: anywhere;\n}\n.java-star-post * { box-sizing: border-box; }\n.java-star-post p { margin: 0 0 1.15em; }\n.java-star-post h2 {\n  margin: 2.7em 0 0.85em;\n  padding-bottom: 0.38em;\n  border-bottom: 2px solid var(--jsp-ink);\n  color: var(--jsp-ink);\n  font-size: 1.5em;\n  line-height: 1.4;\n}\n.java-star-post h3 {\n  margin: 2em 0 0.65em;\n  color: var(--jsp-accent);\n  font-size: 1.17em;\n  line-height: 1.5;\n}\n.java-star-post strong { color: #102a43; }\n.java-star-post a { color: #0b6fbd; text-underline-offset: 3px; }\n.java-star-post .jsp-lead {\n  margin-bottom: 1.35em;\n  font-size: 1.08em;\n  line-height: 1.9;\n}\n.java-star-post .jsp-key {\n  width: 100%;\n  margin: 1.6em 0;\n  border-left: 5px solid var(--jsp-accent);\n  background: var(--jsp-accent-soft);\n}\n.java-star-post .jsp-key p { margin: 0; padding: 16px 18px; }\n.java-star-post .jsp-toc {\n  width: 100%;\n  margin: 1.7em 0 2.2em;\n  border: 1px solid var(--jsp-line);\n  border-radius: 12px;\n  background: #fff;\n}\n.java-star-post .jsp-toc strong { display: block; padding: 17px 18px 6px; }\n.java-star-post .jsp-toc ol { margin: 0; padding: 4px 18px 17px 40px; }\n.java-star-post .jsp-toc li { margin: 4px 0; }\n.java-star-post .jsp-visual { margin: 2em 0 2.3em; }\n.java-star-post .jsp-visual figure { margin: 0 !important; }\n.java-star-post .jsp-visual img { display: block; width: 100%; height: auto; border-radius: 12px; }\n.java-star-post .jsp-caption {\n  margin: 10px 0 0;\n  color: var(--jsp-muted);\n  font-size: 0.83em;\n  line-height: 1.6;\n  text-align: center;\n}\n.java-star-post .jsp-formula {\n  width: 100%;\n  margin: 1.25em 0 1.6em;\n  background: var(--jsp-warm);\n  border: 1px solid #f0d9ae;\n  border-radius: 10px;\n}\n.java-star-post .jsp-formula p { margin: 0; padding: 14px 18px; }\n.java-star-post .jsp-code {\n  max-width: 100%;\n  margin: 1.25em 0 1.7em;\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  border-radius: 10px;\n  background: #111827;\n}\n.java-star-post .jsp-code pre {\n  min-width: max-content;\n  margin: 0;\n  padding: 18px 20px;\n  color: #e5edf7;\n  font: 15px/1.7 SFMono-Regular, Consolas, \"Liberation Mono\", Menlo, monospace;\n  tab-size: 4;\n}\n.java-star-post .jsp-output pre { color: #d7ffe8; }\n.java-star-post .jsp-table-wrap {\n  max-width: 100%;\n  margin: 1.3em 0 1.8em;\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n}\n.java-star-post table {\n  width: 100%;\n  min-width: 650px;\n  border-collapse: collapse;\n  font-size: 0.92em;\n}\n.java-star-post th,\n.java-star-post td { padding: 12px 14px; border: 1px solid var(--jsp-line); text-align: left; vertical-align: top; }\n.java-star-post th { background: #f4f7fa; white-space: nowrap; }\n.java-star-post ul,\n.java-star-post ol { padding-left: 1.35em; }\n.java-star-post li { margin: 0.38em 0; }\n.java-star-post code:not(pre code) {\n  padding: 0.12em 0.38em;\n  border-radius: 4px;\n  background: #eef2f6;\n  color: #a13b18;\n  font-size: 0.92em;\n}\n.java-star-post .jsp-summary {\n  width: 100%;\n  margin: 2.2em 0 0;\n  border-top: 3px solid var(--jsp-accent);\n  background: #f7faf9;\n}\n.java-star-post .jsp-summary-inner { padding: 18px 20px; }\n.java-star-post .jsp-summary h2 { margin: 0 0 0.6em; padding: 0; border: 0; font-size: 1.28em; }\n.java-star-post .jsp-summary ul { margin-bottom: 0; }\n@media (max-width: 640px) {\n  .java-star-post { padding: 0 19px; font-size: 17px; line-height: 1.82; }\n  .java-star-post h2 { margin-top: 2.35em; font-size: 1.35em; }\n  .java-star-post h3 { font-size: 1.1em; }\n  .java-star-post .jsp-code pre { padding: 16px; font-size: 14px; }\n  .java-star-post th,\n  .java-star-post td { padding: 10px 12px; }\n}\n\u003c/style\u003e\n\n\u003carticle class=\"java-star-post\"\u003e\n  \u003cp class=\"jsp-lead\"\u003e\u003cstrong\u003eJava 별찍기\u003c/strong\u003e는 바깥쪽 \u003ccode\u003efor\u003c/code\u003e문으로 행을 만들고, 안쪽 \u003ccode\u003efor\u003c/code\u003e문으로 각 행의 공백과 별 개수를 결정하는 문제다. 모양을 통째로 외우기보다 \u003cstrong\u003e현재 행 번호 \u003ccode\u003ei\u003c/code\u003e에서 무엇을 몇 번 출력할지\u003c/strong\u003e 계산하면 삼각형, 역삼각형, 피라미드를 같은 원리로 풀 수 있다.\u003c/p\u003e\n\n  \u003cp\u003e\u003ccode\u003efor\u003c/code\u003e문의 실행 순서부터 복습해야 한다면 \u003ca href=\"https://won0322.tistory.com/126\"\u003eJava 조건문·반복문·배열 코딩테스트 입문\u003c/a\u003e을 먼저 읽고 이어가면 흐름이 자연스럽다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-key\"\u003e\n    \u003cp\u003e\u003cstrong\u003e핵심:\u003c/strong\u003e 바깥 반복문 = 세로 행, 안쪽 반복문 = 한 행의 가로 출력, \u003ccode\u003eprintln()\u003c/code\u003e = 다음 행으로 이동.\u003c/p\u003e\n  \u003c/div\u003e\n\n  \u003cdiv class=\"jsp-visual\"\u003e\n    \u003c!-- TISTORY_IMAGE_TAG --\u003e\n    \u003cp class=\"jsp-caption\"\u003e행 번호가 증가할 때 공백과 별 개수가 달라지는 네 가지 별찍기 패턴\u003c/p\u003e\n  \u003c/div\u003e\n\n  \u003cnav class=\"jsp-toc\" aria-label=\"목차\"\u003e\n    \u003cstrong\u003e목차\u003c/strong\u003e\n    \u003col\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-principle\"\u003e중첩 for문의 동작 원리\u003c/a\u003e\u003c/li\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-left\"\u003e왼쪽 삼각형과 역삼각형\u003c/a\u003e\u003c/li\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-right\"\u003e오른쪽 정렬 삼각형\u003c/a\u003e\u003c/li\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-pyramid\"\u003e중앙 피라미드\u003c/a\u003e\u003c/li\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-full-code\"\u003e한 번에 실행하는 전체 코드\u003c/a\u003e\u003c/li\u003e\n      \u003cli\u003e\u003ca href=\"#jsp-mistakes\"\u003e자주 틀리는 부분\u003c/a\u003e\u003c/li\u003e\n    \u003c/ol\u003e\n  \u003c/nav\u003e\n\n  \u003ch2 id=\"jsp-principle\"\u003e1. 중첩 for문은 행과 열을 나눠 생각한다\u003c/h2\u003e\n\n  \u003cp\u003e행 개수가 \u003ccode\u003erows = 5\u003c/code\u003e라면 바깥 반복문의 \u003ccode\u003ei\u003c/code\u003e는 \u003ccode\u003e0, 1, 2, 3, 4\u003c/code\u003e 순서로 움직인다. 화면에서는 첫째 줄부터 다섯째 줄이지만, 코드에서는 0부터 시작한다. 그래서 첫 행의 별 하나는 \u003ccode\u003ei + 1\u003c/code\u003e로 표현한다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003efor (int i = 0; i \u0026lt; rows; i++) {\n    // 현재 i번째 행에 필요한 공백과 별 출력\n    System.out.println(); // 한 행이 끝난 뒤 줄바꿈\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cp\u003e예를 들어 오른쪽 정렬 삼각형의 세 번째 행은 \u003ccode\u003ei = 2\u003c/code\u003e다. 전체 폭이 5칸이므로 공백은 \u003ccode\u003e5 - 2 - 1 = 2\u003c/code\u003e개, 별은 \u003ccode\u003e2 + 1 = 3\u003c/code\u003e개다. 코드 실행 순서도 \u003cstrong\u003e공백 2개 → 별 3개 → 줄바꿈\u003c/strong\u003e이 된다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-table-wrap\"\u003e\n    \u003ctable\u003e\n      \u003cthead\u003e\u003ctr\u003e\u003cth\u003e모양\u003c/th\u003e\u003cth\u003e공백 개수\u003c/th\u003e\u003cth\u003e별 개수\u003c/th\u003e\u003cth\u003e행이 내려갈수록\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\n      \u003ctbody\u003e\n        \u003ctr\u003e\u003ctd\u003e왼쪽 삼각형\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ei + 1\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e별 1개 증가\u003c/td\u003e\u003c/tr\u003e\n        \u003ctr\u003e\u003ctd\u003e왼쪽 역삼각형\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e\u003ccode\u003erows - i\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e별 1개 감소\u003c/td\u003e\u003c/tr\u003e\n        \u003ctr\u003e\u003ctd\u003e오른쪽 삼각형\u003c/td\u003e\u003ctd\u003e\u003ccode\u003erows - i - 1\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ei + 1\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e공백 감소, 별 증가\u003c/td\u003e\u003c/tr\u003e\n        \u003ctr\u003e\u003ctd\u003e중앙 피라미드\u003c/td\u003e\u003ctd\u003e\u003ccode\u003erows - i - 1\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e2 * i + 1\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e공백 감소, 별 2개 증가\u003c/td\u003e\u003c/tr\u003e\n      \u003c/tbody\u003e\n    \u003c/table\u003e\n  \u003c/div\u003e\n\n  \u003ch2 id=\"jsp-left\"\u003e2. 왼쪽 삼각형과 역삼각형\u003c/h2\u003e\n\n  \u003ch3\u003e왼쪽 삼각형: 별 개수는 i + 1\u003c/h3\u003e\n  \u003cp\u003e첫 행은 1개, 둘째 행은 2개처럼 별이 한 개씩 늘어난다. 공백을 따로 출력할 필요가 없어 별찍기 원리를 익히기 가장 좋은 형태다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code jsp-output\"\u003e\u003cpre\u003e\u003ccode\u003e*\n**\n***\n****\n*****\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003estatic void printLeftTriangle(int rows) {\n    for (int i = 0; i \u0026lt; rows; i++) {\n        for (int star = 0; star \u0026lt; i + 1; star++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003ch3\u003e왼쪽 역삼각형: 별 개수는 rows - i\u003c/h3\u003e\n  \u003cp\u003e전체 행 수에서 현재 행 번호를 빼면 별이 5, 4, 3, 2, 1개로 줄어든다. \u003ccode\u003erows - i\u003c/code\u003e가 0이 되기 전에 바깥 반복문이 끝나므로 마지막 행에도 별 하나가 출력된다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code jsp-output\"\u003e\u003cpre\u003e\u003ccode\u003e*****\n****\n***\n**\n*\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003estatic void printReverseTriangle(int rows) {\n    for (int i = 0; i \u0026lt; rows; i++) {\n        for (int star = 0; star \u0026lt; rows - i; star++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003c!-- ADFIT_TAG --\u003e\n\n  \u003ch2 id=\"jsp-right\"\u003e3. 오른쪽 정렬 삼각형: 공백을 먼저 출력한다\u003c/h2\u003e\n\n  \u003cp\u003e오른쪽 정렬에는 한 행 안에서 두 번의 작업이 필요하다. 먼저 \u003ccode\u003erows - i - 1\u003c/code\u003e개의 공백으로 시작 위치를 오른쪽으로 밀고, 이어서 \u003ccode\u003ei + 1\u003c/code\u003e개의 별을 출력한다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code jsp-output\"\u003e\u003cpre\u003e\u003ccode\u003e    *\n   **\n  ***\n ****\n*****\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cdiv class=\"jsp-formula\"\u003e\u003cp\u003e\u003cstrong\u003ei = 2일 때:\u003c/strong\u003e 공백 \u003ccode\u003e5 - 2 - 1 = 2\u003c/code\u003e개, 별 \u003ccode\u003e2 + 1 = 3\u003c/code\u003e개 → \u003ccode\u003e··***\u003c/code\u003e\u003c/p\u003e\u003c/div\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003estatic void printRightTriangle(int rows) {\n    for (int i = 0; i \u0026lt; rows; i++) {\n        for (int space = 0; space \u0026lt; rows - i - 1; space++) {\n            System.out.print(\" \");\n        }\n        for (int star = 0; star \u0026lt; i + 1; star++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cp\u003e공백 반복문과 별 반복문의 순서를 바꾸면 모양이 달라진다. 오른쪽 정렬에서는 반드시 \u003cstrong\u003e공백을 먼저, 별을 나중에\u003c/strong\u003e 출력해야 한다.\u003c/p\u003e\n\n  \u003ch2 id=\"jsp-pyramid\"\u003e4. 중앙 피라미드: 별이 2개씩 늘어난다\u003c/h2\u003e\n\n  \u003cp\u003e피라미드는 오른쪽 정렬 삼각형과 공백 공식이 같다. 차이는 별 개수다. 가운데 꼭짓점에서 시작해 좌우로 한 칸씩 넓어지므로 별이 \u003ccode\u003e1, 3, 5, 7, 9\u003c/code\u003e개가 된다. 이를 식으로 쓰면 \u003ccode\u003e2 * i + 1\u003c/code\u003e이다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code jsp-output\"\u003e\u003cpre\u003e\u003ccode\u003e    *\n   ***\n  *****\n *******\n*********\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003estatic void printPyramid(int rows) {\n    for (int i = 0; i \u0026lt; rows; i++) {\n        for (int space = 0; space \u0026lt; rows - i - 1; space++) {\n            System.out.print(\" \");\n        }\n        for (int star = 0; star \u0026lt; 2 * i + 1; star++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003ch2 id=\"jsp-full-code\"\u003e5. 네 가지 별찍기를 한 번에 실행하는 Java 코드\u003c/h2\u003e\n\n  \u003cp\u003e입력값 검증까지 포함한 실행 가능한 예제다. 메서드로 분리하면 각 패턴의 반복 조건을 비교하기 쉽고, 필요한 모양만 다시 호출할 수도 있다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-code\"\u003e\u003cpre\u003e\u003ccode\u003eimport java.util.Scanner;\n\npublic class StarPatterns {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n\n        System.out.print(\"행 개수: \");\n        int rows = sc.nextInt();\n\n        if (rows \u0026lt;= 0) {\n            System.out.println(\"행 개수는 1 이상이어야 합니다.\");\n            sc.close();\n            return;\n        }\n\n        System.out.println(\"[왼쪽 삼각형]\");\n        printLeftTriangle(rows);\n\n        System.out.println(\"\\n[왼쪽 역삼각형]\");\n        printReverseTriangle(rows);\n\n        System.out.println(\"\\n[오른쪽 삼각형]\");\n        printRightTriangle(rows);\n\n        System.out.println(\"\\n[중앙 피라미드]\");\n        printPyramid(rows);\n\n        sc.close();\n    }\n\n    static void printLeftTriangle(int rows) {\n        for (int i = 0; i \u0026lt; rows; i++) {\n            for (int star = 0; star \u0026lt; i + 1; star++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n\n    static void printReverseTriangle(int rows) {\n        for (int i = 0; i \u0026lt; rows; i++) {\n            for (int star = 0; star \u0026lt; rows - i; star++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n\n    static void printRightTriangle(int rows) {\n        for (int i = 0; i \u0026lt; rows; i++) {\n            for (int space = 0; space \u0026lt; rows - i - 1; space++) {\n                System.out.print(\" \");\n            }\n            for (int star = 0; star \u0026lt; i + 1; star++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n\n    static void printPyramid(int rows) {\n        for (int i = 0; i \u0026lt; rows; i++) {\n            for (int space = 0; space \u0026lt; rows - i - 1; space++) {\n                System.out.print(\" \");\n            }\n            for (int star = 0; star \u0026lt; 2 * i + 1; star++) {\n                System.out.print(\"*\");\n            }\n            System.out.println();\n        }\n    }\n}\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\n\n  \u003ch2 id=\"jsp-mistakes\"\u003e6. 별찍기에서 자주 틀리는 부분\u003c/h2\u003e\n\n  \u003ch3\u003eprintln()을 안쪽 반복문에 넣는 경우\u003c/h3\u003e\n  \u003cp\u003e별 하나를 출력할 때마다 줄이 바뀐다. 한 행의 공백과 별을 모두 출력한 뒤, 바깥 반복문 끝에서 한 번만 \u003ccode\u003eprintln()\u003c/code\u003e을 호출해야 한다.\u003c/p\u003e\n\n  \u003ch3\u003e\u0026lt;와 \u0026lt;=를 혼동하는 경우\u003c/h3\u003e\n  \u003cp\u003e\u003ccode\u003estar \u0026lt; i + 1\u003c/code\u003e과 \u003ccode\u003estar \u0026lt;= i\u003c/code\u003e는 같은 횟수만큼 반복한다. 두 표현을 섞어 고치다 보면 별이 한 개 더 나오거나 덜 나오는 오프바이원 오류가 생기기 쉽다. 한 글 안에서는 \u003ccode\u003e개수\u003c/code\u003e를 기준으로 \u003ccode\u003e\u0026lt;\u003c/code\u003e 형태를 통일하는 편이 읽기 쉽다.\u003c/p\u003e\n\n  \u003ch3\u003e공백 대신 빈 문자열을 출력하는 경우\u003c/h3\u003e\n  \u003cp\u003e\u003ccode\u003eSystem.out.print(\"\")\u003c/code\u003e는 아무것도 출력하지 않는다. 정렬에 필요한 것은 실제 한 칸인 \u003ccode\u003eSystem.out.print(\" \")\u003c/code\u003e다. 결과를 확인할 때는 공백을 점으로 바꿔 출력하면 개수를 눈으로 세기 쉽다.\u003c/p\u003e\n\n  \u003ch3\u003e공백 수를 rows - i로 계산하는 경우\u003c/h3\u003e\n  \u003cp\u003e오른쪽 삼각형 첫 행의 별 앞에는 4칸만 필요하다. \u003ccode\u003erows - i\u003c/code\u003e를 쓰면 5칸이 되어 전체가 한 칸 오른쪽으로 밀린다. 0부터 시작하는 행 번호 때문에 마지막에 \u003ccode\u003e- 1\u003c/code\u003e이 필요하다.\u003c/p\u003e\n\n  \u003cdiv class=\"jsp-summary\"\u003e\n    \u003cdiv class=\"jsp-summary-inner\"\u003e\n      \u003ch2\u003e핵심 요약\u003c/h2\u003e\n      \u003cul\u003e\n        \u003cli\u003e바깥 \u003ccode\u003efor\u003c/code\u003e문은 행, 안쪽 \u003ccode\u003efor\u003c/code\u003e문은 한 행의 공백과 별을 담당한다.\u003c/li\u003e\n        \u003cli\u003e증가 삼각형은 \u003ccode\u003ei + 1\u003c/code\u003e, 역삼각형은 \u003ccode\u003erows - i\u003c/code\u003e개의 별을 출력한다.\u003c/li\u003e\n        \u003cli\u003e오른쪽 정렬은 공백 \u003ccode\u003erows - i - 1\u003c/code\u003e개를 먼저 출력한다.\u003c/li\u003e\n        \u003cli\u003e중앙 피라미드는 별 개수가 \u003ccode\u003e2 * i + 1\u003c/code\u003e로 늘어난다.\u003c/li\u003e\n        \u003cli\u003e각 행의 출력이 모두 끝난 뒤 \u003ccode\u003eprintln()\u003c/code\u003e을 한 번 호출한다.\u003c/li\u003e\n      \u003c/ul\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n\u003c/article\u003e\n"}];
-    const firstSlug = "java-star-patterns";
-    const imageMarker = "<!-- TISTORY_IMAGE_TAG -->";
-    const adMarker = "<!-- ADFIT_TAG -->";
-    const tistoryImagePattern = /\[##_Image\|[\s\S]*?_##\]/g;
-    const bySlug = new Map(posts.map((post) => [post.slug, post]));
-    let current = null;
-    let sourceHtml = "";
-    let currentFinalHtml = "";
-
-    const els = {
-      title: document.getElementById("title"),
-      category: document.getElementById("category"),
-      tags: document.getElementById("tags"),
-      scheduledAt: document.getElementById("scheduledAt"),
-      sourceIds: document.getElementById("sourceIds"),
-      imageFilename: document.getElementById("imageFilename"),
-      imageLocation: document.getElementById("imageLocation"),
-      imagePosition: document.getElementById("imagePosition"),
-      imageAlt: document.getElementById("imageAlt"),
-      adPosition: document.getElementById("adPosition"),
-      imageMarkup: document.getElementById("imageMarkup"),
-      adMarkup: document.getElementById("adMarkup"),
-      imageStepState: document.getElementById("imageStepState"),
-      adStepState: document.getElementById("adStepState"),
-      buildFinalButton: document.getElementById("buildFinalButton"),
-      previewButton: document.getElementById("previewButton"),
-      previewPane: document.getElementById("previewPane"),
-      previewFrame: document.getElementById("previewFrame"),
-      finalCopyButton: document.getElementById("finalCopyButton"),
-      finalResult: document.getElementById("finalResult"),
-      finalHtml: document.getElementById("finalHtml"),
-      readiness: document.getElementById("readiness"),
-      deleteList: document.getElementById("deleteList"),
-      status: document.getElementById("status"),
-    };
-
-    function setStatus(text, kind = "success") {
-      els.status.textContent = text;
-      els.status.dataset.kind = kind;
-      if (text && kind !== "error") window.setTimeout(() => {
-        if (els.status.textContent === text) els.status.textContent = "";
-      }, 2400);
+    // Old syntax on purpose: this has to run where the script below cannot even be read.
+    if (typeof DecompressionStream === "undefined" || !window.indexedDB || !(window.crypto && crypto.subtle)) {
+      document.getElementById("old").hidden = false;
     }
-
-    function parseMarkup(value) {
-      return new DOMParser().parseFromString(String(value || ""), "text/html");
-    }
-
-    function extractTistoryImageMarkup(value) {
-      const text = String(value || "").trim();
-      const tokens = text.match(tistoryImagePattern) || [];
-      if (tokens.length !== 1) return "";
-      const paragraph = text.match(/<p(?:\s[^>]*)?>\s*\[##_Image\|[\s\S]*?_##\]\s*<\/p>/i);
-      return paragraph ? paragraph[0].trim() : tokens[0];
-    }
-
-    function hasExpiringTistoryImageUrl(value) {
-      const parsed = parseMarkup(value);
-      return Array.from(parsed.querySelectorAll("img")).some((image) => {
-        const src = String(image.getAttribute("src") || "");
-        const isTistoryCdn = /(?:blog\.kakaocdn\.net|img\d*\.daumcdn\.net)/i.test(src);
-        const hasSignedExpiry = /(?:[?&]|%26)(?:expires|signature)(?:=|%3D)/i.test(src);
-        return isTistoryCdn && hasSignedExpiry;
+  </script>
+  <script>
+    (() => {
+      if (!document.getElementById("old").hidden) return;
+      const get = id => document.getElementById(id);
+      const page = location.pathname.split("/").pop() || "index.html";
+      const download = fetch("desk.bin", {cache: "no-cache"}).then(answer => {
+        if (!answer.ok) throw new Error("download");
+        return answer.arrayBuffer();
       });
-    }
+      download.catch(() => {});
 
-    function extractImageMarkup(value) {
-      const text = String(value || "");
-      if (hasExpiringTistoryImageUrl(text)) return "";
-      const parsed = parseMarkup(value);
-      const figures = Array.from(parsed.querySelectorAll("figure")).filter((figure) => {
-        return figure.querySelector("img") && figure.dataset.keType !== "revenue";
+      // Staying signed in keeps a key that no script can read back. The password itself is never stored.
+      const store = (mode, act) => new Promise((done, fail) => {
+        const open = indexedDB.open("desk", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("keys");
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const work = open.result.transaction("keys", mode);
+          work.onabort = () => fail(work.error);
+          try {
+            const request = act(work.objectStore("keys"));
+            work.oncomplete = () => { open.result.close(); done(request.result); };
+          } catch (error) { fail(error); }
+        };
       });
-      const images = parsed.querySelectorAll("img");
-      const tistoryImageMarkup = extractTistoryImageMarkup(text);
-      const tistoryImageCount = (text.match(tistoryImagePattern) || []).length;
-      if (tistoryImageCount) {
-        return tistoryImageCount === 1 && figures.length === 0 && images.length === 0
-          ? tistoryImageMarkup
-          : "";
+      const forget = () => store("readwrite", keys => keys.clear()).catch(() => {});
+
+      async function derive(password) {
+        const salt = new Uint8Array(await download).subarray(0, 16);
+        const typed = new TextEncoder().encode(password.normalize("NFC").trim());
+        const base = await crypto.subtle.importKey("raw", typed, "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt, iterations: 1000000},
+          base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
       }
-      if (figures.length === 1) return figures[0].outerHTML;
-      return figures.length === 0 && images.length === 1 ? images[0].outerHTML : "";
-    }
 
-    function applyImageAlt(markup, alt) {
-      if (!markup) return "";
-      const tistoryImageMarkup = extractTistoryImageMarkup(markup);
-      if (tistoryImageMarkup) return tistoryImageMarkup;
-      const parsed = parseMarkup(markup);
-      const images = parsed.querySelectorAll("img");
-      if (images.length !== 1) return "";
-      const image = images[0];
-      const cleanAlt = String(alt || "").trim();
-      if (cleanAlt) {
-        image.setAttribute("alt", cleanAlt);
-        const holder = image.closest("[data-url]");
-        if (holder) holder.setAttribute("data-alt", cleanAlt);
+      async function unlock(key) {
+        const data = new Uint8Array(await download);
+        const zipped = await crypto.subtle.decrypt({name: "AES-GCM", iv: data.subarray(16, 28)}, key, data.subarray(28));
+        const text = new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return JSON.parse(await new Response(text).text());
       }
-      const figure = image.closest("figure");
-      return figure ? figure.outerHTML : image.outerHTML;
-    }
 
-    function extractRevenueMarkup(value) {
-      const parsed = parseMarkup(value);
-      const ads = Array.from(parsed.querySelectorAll('figure[data-ke-type="revenue"]')).filter((figure) => {
-        const vendor = String(figure.dataset.adVendor || "").toLowerCase();
-        return !vendor || vendor === "adfit";
-      });
-      return ads.length === 1 ? ads[0].outerHTML : "";
-    }
-
-    function isFinalHtmlStructurallyValid(value) {
-      if (!value || value.includes(imageMarker) || value.includes(adMarker)
-          || hasExpiringTistoryImageUrl(value)) return false;
-      const parsed = parseMarkup(value);
-      const articles = parsed.querySelectorAll("article");
-      const images = parsed.querySelectorAll("article img");
-      const tistoryImageCount = articles.length === 1
-        ? (articles[0].innerHTML.match(tistoryImagePattern) || []).length
-        : 0;
-      const ads = parsed.querySelectorAll('article figure[data-ke-type="revenue"]');
-      const scripts = parsed.querySelectorAll("script");
-      return articles.length === 1 && (images.length + tistoryImageCount) >= 1
-        && ads.length === 1 && scripts.length === 0;
-    }
-
-    function setPreviewMode(showingPreview) {
-      els.previewPane.hidden = !showingPreview;
-      els.finalHtml.hidden = showingPreview;
-      els.previewButton.setAttribute("aria-expanded", String(showingPreview));
-      els.previewButton.textContent = showingPreview ? "HTML 코드 보기" : "본문 미리보기";
-    }
-
-    function updateState(message = "") {
-      const imageReady = Boolean(extractImageMarkup(els.imageMarkup.value));
-      const adReady = Boolean(extractRevenueMarkup(els.adMarkup.value));
-      const ready = isFinalHtmlStructurallyValid(currentFinalHtml);
-      els.imageStepState.dataset.complete = String(imageReady);
-      els.imageStepState.textContent = imageReady ? "확인 완료" : "입력 전";
-      els.adStepState.dataset.complete = String(adReady);
-      els.adStepState.textContent = adReady ? "확인 완료" : "입력 전";
-      els.buildFinalButton.disabled = !(imageReady && adReady);
-      els.finalCopyButton.disabled = !ready;
-      els.previewButton.disabled = !ready;
-      els.finalResult.hidden = !ready;
-      els.readiness.dataset.ready = String(ready);
-      els.readiness.textContent = message || (
-        ready
-          ? "최종 HTML 준비 완료 · " + currentFinalHtml.length.toLocaleString() + "자"
-          : "이미지·광고 태그를 붙여 주세요."
-      );
-    }
-
-    function buildFinalHtml(showMessage = true) {
-      if (!current || !sourceHtml) return false;
-      const imageMarkup = applyImageAlt(extractImageMarkup(els.imageMarkup.value), current.image_alt);
-      const adMarkup = extractRevenueMarkup(els.adMarkup.value);
-      if (!imageMarkup || !adMarkup) {
-        currentFinalHtml = "";
-        els.finalHtml.value = sourceHtml;
-        els.previewFrame.removeAttribute("srcdoc");
-        setPreviewMode(false);
-        const missing = !imageMarkup && !adMarkup
-          ? "이미지·AdFit 태그를 확인해 주세요."
-          : (!imageMarkup ? "이미지 태그 1개를 찾지 못했습니다." : "AdFit 태그 1개를 찾지 못했습니다.");
-        updateState(missing);
-        if (showMessage) setStatus(missing, "error");
-        return false;
+      function show(files) {
+        const views = new Map();
+        // The desk reads its manuscripts from here instead of from the public address.
+        window.signedIn = {
+          read: async path => new Response(files[path] ?? "", {status: path in files ? 200 : 404}),
+          view(path) {
+            if (!views.has(path)) {
+              const text = files[path]
+                .replace('<link rel="stylesheet" href="tistory-style.css">', () => "<style>" + files["preview/tistory-style.css"] + "</style>")
+                .replaceAll("../tistory/assets/", new URL("tistory/assets/", location.href).href);
+              views.set(path, URL.createObjectURL(new Blob([text], {type: "text/html;charset=utf-8"})));
+            }
+            return views.get(path);
+          },
+          async signOut() { await forget(); location.reload(); },
+        };
+        document.open();
+        document.write(files[page] ?? files["index.html"]);
+        document.close();
       }
-      currentFinalHtml = sourceHtml.replace(imageMarker, imageMarkup)
-        .replace(adMarker, adMarkup);
-      if (!isFinalHtmlStructurallyValid(currentFinalHtml)) {
-        currentFinalHtml = "";
-        els.finalHtml.value = sourceHtml;
-        updateState("최종 본문 구조를 확인하지 못했습니다.");
-        if (showMessage) setStatus("최종 본문 구조 검사 실패 · 복사하지 않았습니다.", "error");
-        return false;
-      }
-      els.imageMarkup.value = imageMarkup;
-      els.adMarkup.value = adMarkup;
-      els.finalHtml.value = currentFinalHtml;
-      els.previewFrame.srcdoc = currentFinalHtml;
-      window.localStorage.setItem("tistory-integration-adfit", adMarkup);
-      window.localStorage.setItem("tistory-integration-image-" + current.slug, imageMarkup);
-      updateState();
-      if (showMessage) setStatus("최종 HTML 생성 완료");
-      return true;
-    }
 
-    function renderDeleteLinks(urls) {
-      els.deleteList.replaceChildren();
-      (urls || []).forEach((url) => {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = url;
-        item.appendChild(link);
-        els.deleteList.appendChild(item);
-      });
-    }
-
-    function selectPost(slug) {
-      const post = bySlug.get(slug);
-      if (!post) return;
-      current = post;
-      sourceHtml = post.html || "";
-      currentFinalHtml = "";
-      document.querySelectorAll(".post-button").forEach((button) => {
-        const selected = button.dataset.slug === slug;
-        button.classList.toggle("is-active", selected);
-        button.setAttribute("aria-pressed", String(selected));
-      });
-      els.title.textContent = post.title || "";
-      els.category.textContent = post.category || "";
-      els.tags.textContent = post.tags || "";
-      els.scheduledAt.textContent = post.scheduled_at || "";
-      els.sourceIds.textContent = (post.source_ids || []).join(", ");
-      els.imageFilename.textContent = post.image_filename || "";
-      els.imageLocation.textContent = post.image_location || "";
-      els.imagePosition.textContent = post.image_position || "";
-      els.imageAlt.textContent = post.image_alt || "";
-      els.adPosition.textContent = post.ad_position || "";
-      els.imageMarkup.value = window.localStorage.getItem("tistory-integration-image-" + slug) || "";
-      els.adMarkup.value = window.localStorage.getItem("tistory-integration-adfit") || "";
-      els.finalHtml.value = sourceHtml;
-      els.previewFrame.removeAttribute("srcdoc");
-      setPreviewMode(false);
-      renderDeleteLinks(post.delete_urls);
-      buildFinalHtml(false);
-      setStatus(post.title + " 불러옴");
-    }
-
-    async function copyText(text, label) {
-      if (!text) {
-        setStatus("복사할 내용이 없습니다.", "error");
-        return false;
-      }
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          copied = true;
+      get("login").addEventListener("submit", async event => {
+        event.preventDefault();
+        const password = get("password").value;
+        get("enter").disabled = true;
+        get("message").textContent = "";
+        get("enter").textContent = "확인하는 중…";
+        try {
+          const key = await derive(password);
+          const files = await unlock(key);
+          if (get("keep").checked) await store("readwrite", keys => keys.put({key, until: Date.now() + 30 * 864e5}, "desk")).catch(() => {});
+          show(files);
+        } catch (error) {
+          get("message").textContent = error.name === "OperationError" ? "비밀번호가 맞지 않습니다." : "원고를 불러오지 못했습니다. 새로고침한 뒤 다시 로그인해 주세요.";
+          get("enter").disabled = false;
+          get("enter").textContent = "로그인";
+          get("password").select();
         }
-      } catch (error) {
-        copied = false;
-      }
-      if (!copied) {
-        const helper = document.createElement("textarea");
-        helper.value = text;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.left = "-9999px";
-        helper.style.top = "0";
-        document.body.appendChild(helper);
-        helper.focus();
-        helper.select();
-        helper.setSelectionRange(0, helper.value.length);
-        copied = document.execCommand("copy");
-        helper.remove();
-      }
-      if (!copied) {
-        setStatus("복사 실패 · 코드 창에서 직접 복사해 주세요.", "error");
-        return false;
-      }
-      setStatus(label + " 복사 완료");
-      return true;
-    }
+      });
 
-    function rebuildAfterInput() {
-      currentFinalHtml = "";
-      setPreviewMode(false);
-      buildFinalHtml(false);
-    }
-
-    els.imageMarkup.addEventListener("input", () => {
-      if (current && !els.imageMarkup.value.trim()) {
-        window.localStorage.removeItem("tistory-integration-image-" + current.slug);
-      }
-      rebuildAfterInput();
-    });
-    els.adMarkup.addEventListener("input", () => {
-      rebuildAfterInput();
-    });
-    els.buildFinalButton.addEventListener("click", () => buildFinalHtml(true));
-    els.previewButton.addEventListener("click", () => {
-      const showingPreview = els.previewButton.getAttribute("aria-expanded") !== "true";
-      setPreviewMode(showingPreview);
-    });
-    document.getElementById("postList").addEventListener("click", (event) => {
-      const button = event.target.closest(".post-button");
-      if (button) selectPost(button.dataset.slug);
-    });
-    document.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-copy]");
-      if (!button || !current) return;
-      if (button.dataset.copy === "title") copyText(current.title, "제목");
-      if (button.dataset.copy === "category") copyText(current.category, "카테고리");
-      if (button.dataset.copy === "tags") copyText(current.tags, "태그");
-      if (button.dataset.copy === "image-name") copyText(current.image_filename, "이미지 파일명");
-      if (button.dataset.copy === "image-path") copyText(current.image_location, "이미지 경로");
-      if (button.dataset.copy === "alt") copyText(current.image_alt, "이미지 대체 문구");
-      if (button.dataset.copy === "final") {
-        if (!isFinalHtmlStructurallyValid(currentFinalHtml)) {
-          setStatus("이미지·광고가 포함된 최종 HTML이 아닙니다.", "error");
-          return;
+      (async () => {
+        try {
+          const kept = await store("readonly", keys => keys.get("desk"));
+          if (kept && kept.until > Date.now()) return show(await unlock(kept.key));
+          if (kept) await forget();
+        } catch (error) {
+          if (error.name === "OperationError") await forget();   // the password was changed
         }
-        copyText(currentFinalHtml, "최종 HTML");
-      }
-    });
-
-    // Keep the original source, including Tistory image tokens and formatting, byte for byte
-// outside matched paragraphs, selected illustrations and verified empty AdFit slots.
-function reviseArticle(source, post) {
-  const count = pattern => (source.match(pattern) || []).length;
-  const blank = '<div class="ad-slot">&nbsp;</div>';
-  if (post.slotMarkup && source.includes(blank)) {
-    if (count(/<div class="ad-slot">/g) !== 1 || /data-ad-vendor|data-ke-type="revenue"|kakao_ad_area/.test(source) ||
-        source.indexOf(blank) < source.indexOf("<article ") || source.indexOf(blank) > source.indexOf("</article>")) {
-      throw new Error("광고가 중복되거나 위치가 다릅니다. 원문을 확인하세요.");
-    }
-    source = source.replace(blank, '<div class="ad-slot">' + post.slotMarkup + '</div>');
-  }
-  // Older posts can contain the embedded widget itself, without an editor marker.
-  const widgets = count(/<ins\b[^>]*class="kakao_ad_area"[^>]*data-ad-unit="[^"]+"/gi);
-  const markers = count(/data-ad-vendor="adfit"/g);
-  const art = post.illustration;
-  const hasArt = art && [...source.matchAll(/<img\b[^>]*?\ssrc=(["'])(.*?)\1[^>]*>/gi)]
-    .some(match => match[2] === art.url);
-  if (!source.includes('<article class="' + post.article + '"') ||
-      count(/<article\b/gi) !== 1 || count(/<\/article>/gi) !== 1 ||
-      count(/\[##_Image\|[\s\S]*?_##\]/g) !== post.images ||
-      count(/<img\b/gi) !== (post.externalImages ?? 0) + (hasArt ? 1 : 0) ||
-      markers + widgets !== (post.ads ?? 1) ||
-      widgets !== count(/<ins\b[^>]*class="kakao_ad_area"/gi) ||
-      count(/<pre\b/gi) !== post.code || count(/<table\b/gi) !== post.tables) {
-    throw new Error("선택한 글의 HTML 전체를 확인하세요. 이미지, 광고, 표, 코드가 모두 필요합니다.");
-  }
-
-  const entities = {lsquo:"‘", rsquo:"’", ldquo:"“", rdquo:"”", middot:"·",
-    ndash:"–", mdash:"—", hellip:"…", times:"×", plusmn:"±", minus:"−", divide:"÷", le:"≤", ge:"≥", rarr:"→", nbsp:" ", asymp:"≈", lt:"<", gt:">", quot:'"', amp:"&"};
-  function normalize(text) {
-    // Tistory serializes strong/em as b/i when reopening an article.
-    return text.replace(/<(\/?)b>/g, "<$1strong>").replace(/<(\/?)i>/g, "<$1em>")
-      .replace(/&([a-z]+);/g, (entity, name) => entities[name] ?? entity)
-      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-      .replace(/\s+/g, " ").trim();
-  }
-  const revisions = new Map();
-  for (const [original, edited] of post.changes) {
-    revisions.set(normalize(original), edited);
-    revisions.set(normalize(edited), edited);
-  }
-  const seen = new Set();
-  const output = source.replace(/(<p\b[^>]*>)([\s\S]*?)(<\/p>)/gi, (paragraph, open, text, close) => {
-    const edited = revisions.get(normalize(text));
-    if (!edited) return paragraph;
-    if (seen.has(edited)) throw new Error("교정 대상 문단이 중복됩니다. 원문을 확인하세요.");
-    seen.add(edited);
-    const result = open + edited + close;
-    if (!art || hasArt || edited !== post.changes[0][1]) return result;
-    const alt = art.alt.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-    return result + '\n<figure style="margin:24px 0"><img src="' + art.url + '" alt="' + alt +
-      '" width="1200" height="630" style="display:block;width:100%;height:auto" /></figure>';
-  });
-  if (seen.size !== post.changes.length) {
-    throw new Error("원문과 다른 문단이 있습니다. 최근 수정 내용을 보호하기 위해 복사를 멈췄습니다.");
-  }
-  return output;
-}
-{
-  const catalog = [{"id": 152, "title": "머신러닝 입문 실습: Orange부터 모델 평가·앙상블·군집화까지", "article": "ml-workflow-post", "images": 2, "code": 5, "tables": 1, "changes": [["스팸 메일 2통, 일반 메일 98통이 있다고 해보자. 모든 메일을 ‘일반’이라고 답해도 정확도는 98%다. 숫자만 보면 훌륭하지만, \u003cstrong\u003e정작 스팸은 한 통도 못 찾았다.\u003c/strong\u003e", "스팸 필터 두 개 중 하나를 골라야 한다. 첫 번째는 메일 100통 중 98통을 맞혔다. 꽤 잘한 것 같은데, 받은편지함을 열어 보니 \u003cstrong\u003e스팸 두 통이 고스란히 남아 있다.\u003c/strong\u003e 어떻게 된 일일까?"], ["머신러닝을 배울 때도 비슷한 함정이 있다. 프로그램이 돌아가고 점수가 높다고 해서 유용한 모델이 된 것은 아니다. 이 글에서는 꽃 150개의 길이·너비로 품종을 맞히는 작은 실습을 통해, 점수를 믿어도 되는지 확인하는 순서를 익힌다.", "일반 메일이 98통이라면 모든 메일을 그냥 통과시켜도 정확도는 98%다. 그렇다면 두 번째 필터를 만든 사람에게는 뭘 물어봐야 할까? 이번에는 오답을 한 건씩 들여다볼 수 있는 작은 데이터로 그 질문을 연습해 보자."], ["\u003cstrong\u003e처음 읽는다면:\u003c/strong\u003e 1·2·4절에서 원리를 먼저 이해하자. 코딩 없이 흐름을 보고 싶으면 Orange 경로, Python의 변수·함수·파일 실행에 익숙하면 3절의 실행 경로를 택하면 된다. 앙상블·군집화는 그다음에 읽는 선택 심화다.", "\u003cstrong\u003e실습은 한 가지만 골라도 된다.\u003c/strong\u003e 코드를 쓰지 않고 과정을 보고 싶다면 2절의 Orange로, 직접 숫자를 확인하고 싶다면 3절의 Python으로 시작하자. 두 길은 4절에서 다시 만난다. 앙상블과 군집화는 나중에 돌아와도 좋다."], ["정확도만 보면 놓치는 오류가 있다. 이해를 돕는 개념 그림이며 아래 꽃 실습의 측정 결과는 아니다.", "일반 메일만 맞혀도 정확도는 98%다. 그림의 메일은 가상 사례이고, 아래에서 실제로 분류할 대상은 붓꽃이다."], ["Iris는 붓꽃 150개의 측정값이 담긴 학습용 데이터다. 꽃마다 꽃받침 길이·너비, 꽃잎 길이·너비 네 값과 품종 이름이 있다. 네 측정값으로 품종을 맞히려는 것이 이번 목표다. 직접 사진을 모으거나 CSV를 내려받을 필요는 없다.", "붓꽃 한 송이를 건네받았다고 생각해 보자. 자로 꽃받침의 길이와 너비, 꽃잎의 길이와 너비를 잰다. 이 네 숫자만 보고 품종을 알아맞힐 수 있을까? 실습에 쓰는 Iris에는 꽃 150송이의 측정값과 품종이 이미 들어 있어 따로 사진이나 CSV를 구할 필요가 없다."], ["품종처럼 종류를 고르면 \u003cstrong\u003e분류\u003c/strong\u003e, 가격처럼 숫자를 예상하면 \u003cstrong\u003e회귀\u003c/strong\u003e다. 정답 없이 비슷한 고객을 묶으면 \u003cstrong\u003e군집화\u003c/strong\u003e다. ‘AI를 써보자’보다 ‘무엇을 맞히거나 묶을 것인가’를 먼저 정하면 도구 선택이 쉬워진다.", "여기서는 품종 이름을 고르니 \u003cstrong\u003e분류\u003c/strong\u003e다. 반대로 꽃잎 길이를 몇 cm인지 예측한다면 \u003cstrong\u003e회귀\u003c/strong\u003e가 된다. 품종표를 덮어 두고 크기가 비슷한 꽃끼리 모아 보면 어떨까? 뒤에서 해 볼 \u003cstrong\u003e군집화\u003c/strong\u003e다."], ["②가 \u003cstrong\u003e교차 검증\u003c/strong\u003e이다. 학습용 120개를 다섯 묶음으로 나누고, 네 묶음으로 배우고 남은 한 묶음으로 확인하는 역할을 번갈아 수행한다. 별도로 남긴 30개는 모델 선택이 끝날 때까지 보지 않는다.", "②에서 꽃 120송이를 24송이씩 다섯 묶음으로 나눈다. 네 묶음으로 배우고 남은 한 묶음의 품종을 맞힌 뒤, 시험을 볼 묶음을 바꾼다. 다섯 차례면 모든 꽃이 한 번씩 시험에 나온다. 이게 \u003cstrong\u003e교차 검증\u003c/strong\u003e이다. 처음에 따로 남긴 30송이는 여전히 꺼내지 않는다."], ["\u003cstrong\u003e가장 중요한 구분:\u003c/strong\u003e Preprocess의 \u003cem\u003ePreprocessed Data\u003c/em\u003e로 전체 데이터를 먼저 변환해서 평가기에 넣지 않는다. \u003cem\u003ePreprocessor\u003c/em\u003e는 ‘처리 방법’이며, 평가기가 각 학습 묶음 안에서 그 방법을 학습하도록 전달해야 한다. 전체 데이터의 평균을 미리 쓰면 시험 문제의 정보를 먼저 본 셈이 된다.", "\u003cstrong\u003e여기서 선 하나를 잘못 잇기 쉽다.\u003c/strong\u003e Preprocess의 \u003cem\u003ePreprocessed Data\u003c/em\u003e는 이미 변환을 마친 데이터다. 전체 꽃의 평균을 써서 변환했다면 시험에 낼 꽃도 그 평균에 들어간다. 평가기에는 처리 방법인 \u003cem\u003ePreprocessor\u003c/em\u003e를 넘겨서 매번 학습용 꽃으로만 변환 기준을 구하게 하자."], ["이번 보완에서는 Orange 앱을 직접 실행해 측정하지 않았다. 위젯 연결은 공식 문서 대조 결과이며, 아래 수치는 Python 실행 결과다. Orange의 전체 클래스 요약 F1은 가중 평균이고 아래 코드는 품종마다 같은 비중을 주는 \u003ccode\u003emacro F1\u003c/code\u003e을 쓴다. 분할·기본 설정·집계 방식이 다르면 점수도 달라질 수 있다.", "Orange의 연결 방법은 공식 안내를 바탕으로 정리했다. 아래에서 직접 실행해 얻은 수치는 Python 결과다. Orange의 전체 클래스 요약 F1은 가중 평균이고, 아래 코드는 품종마다 같은 비중을 주는 \u003ccode\u003emacro F1\u003c/code\u003e을 쓴다. 데이터를 나누는 방법과 기본 설정도 달라질 수 있으니 두 화면의 숫자가 꼭 일치할 필요는 없다."], ["빈 작업 폴더를 만들고 아래 전체 코드를 \u003ccode\u003eml152_iris.py\u003c/code\u003e로 저장한다. 숫자를 외우기보다, 아무것도 배우지 않는 기준 모델보다 나아졌는지와 최종 평가용 데이터가 별도로 남았는지를 확인하는 실습이다.", "빈 폴더에 \u003ccode\u003eml152_iris.py\u003c/code\u003e를 만들고 아래 코드를 통째로 저장한다. 출력에서 먼저 찾을 이름은 의외로 가장 단순한 모델인 dummy다. 매번 같은 품종만 답하면 몇 개나 맞힐까?"], ["\u003cstrong\u003e먼저 기준 모델:\u003c/strong\u003e dummy는 꽃을 구별하지 않고 한 품종만 답한다. 세 품종이 똑같이 50개씩 있어서 정확도는 약 1/3이다. 비교할 출발선이 있어야 ‘좋아졌다’는 말에 의미가 생긴다.", "\u003cstrong\u003edummy는 매번 같은 품종을 답한다.\u003c/strong\u003e 세 품종이 50송이씩 있으니 세 번 중 한 번꼴로 맞힌다. 앞에서 모든 메일을 통과시키던 필터와 비슷한 전략인데 이번에는 정확도가 3분의 1에 불과하다. 정답이 어떻게 섞여 있느냐에 따라 출발점부터 이렇게 다르다."], ["\u003cstrong\u003e그다음 후보 선택:\u003c/strong\u003e 이 학습용 예제는 교차 검증의 macro F1 평균이 가장 큰 로지스틱 회귀를 고른다. 작은 차이 하나로 실제 서비스의 우열을 단정하지 않는다. 표준편차는 다섯 묶음의 점수가 얼마나 흔들렸는지이며 신뢰구간은 아니다.", "이번 예제에서는 다섯 번의 \u003cstrong\u003emacro F1 평균\u003c/strong\u003e이 가장 높았던 로지스틱 회귀를 골랐다. 표준편차를 보면 시험에 낸 꽃이 달라질 때 성적이 얼마나 흔들렸는지도 알 수 있다. 이 값은 신뢰구간이 아니며, 근소한 점수 차이가 다른 데이터에서도 이어진다는 보장은 없다."], ["마지막 30개에서는 28개를 맞혔다. 행은 실제 품종, 열은 예측 품종이다. versicolor 하나를 virginica로, virginica 하나를 versicolor로 잘못 분류했다. ‘93.3%’라고 끝내지 않고 \u003cstrong\u003e어느 품종끼리 틀렸는지\u003c/strong\u003e까지 읽는 것이 이번 실습의 핵심이다.", "이제 아껴 둔 30송이를 꺼낼 차례다. 28송이는 맞혔다. \u003cstrong\u003e틀린 두 송이는 어떤 꽃일까?\u003c/strong\u003e 행에서 실제 품종을 찾고 열을 따라가면 versicolor 한 송이를 virginica로, virginica 한 송이를 versicolor로 잘못 짚은 게 보인다. 93.3%라는 숫자만 봐서는 알 수 없던 사실이다."], ["\u003cstrong\u003e시험 문제를 다시 공부 자료로 쓰지 않기:\u003c/strong\u003e 최종 30개의 결과를 본 뒤 설정을 반복 조정하면 더 이상 손대지 않은 평가 자료가 아니다. 본문 코드는 후보 비교에 학습용 120개만 쓰고, 선택이 끝난 후보를 최종 30개로 한 번 평가한다. 이것만으로 미래 데이터 성능을 보장하지는 않는다.", "이 두 송이를 맞힐 때까지 설정을 바꾸고 다시 점수를 내고 싶을 수 있다. 그러면 두 송이의 정답이 모델 선택에 영향을 준다. \u003cstrong\u003e다음 개선은 학습용 120송이로 돌아가서\u003c/strong\u003e 시도하자. 최종 평가에 쓴 30송이는 이미 한 번 답을 확인했다."], ["앞의 가상 메일 100통으로 돌아가 보자. 모두 일반 메일이라고 답한 모델은 98통을 맞혔지만 실제 스팸 2통은 전부 놓쳤다. 이때 \u003cstrong\u003e스팸 재현율은 0/2=0%\u003c/strong\u003e다. 정확도와 ‘찾고 싶은 대상을 얼마나 찾았는가’는 다른 질문이다.", "이제 두 번째 필터를 만든 사람에게 물어볼 수 있다. “스팸 두 통 중 몇 통을 걸러 냈나요?” 첫 번째 필터의 답은 0통이다. 스팸을 찾아낸 비율, 곧 \u003cstrong\u003e스팸 재현율은 0/2 = 0%\u003c/strong\u003e다."], ["스팸 예측이 0건이면 정밀도의 분모도 0이 된다. 라이브러리의 처리 규칙을 확인해야 하며 ‘정밀도가 완벽하다’고 읽으면 안 된다. 이번 Iris는 세 품종의 수가 같은 자료라서, 희귀 클래스 문제의 실증 자료로 쓰지는 않는다.", "한 가지 더 물어보자. “스팸함으로 보낸 메일 중 진짜 스팸은 몇 통인가요?” 이게 정밀도다. 첫 필터는 스팸함으로 보낸 메일이 아예 없어서 분모가 0이다. 도구가 이 경우를 어떻게 표시하는지 살펴보자. 일반 메일을 잘못 보낸 적이 없다고 정밀도 100%라고 할 수는 없다."], ["꽃 실습 다음에 고객 이탈을 예측하고 싶어졌다고 하자. 목표는 ‘지금 가진 정보로 앞으로 떠날 고객을 찾기’다. 해지 뒤에 생긴 상담 기록이나 최종 상태를 넣으면 점수가 높아도 실제 예측에는 쓸 수 없다.", "꽃 대신 고객을 생각해 보자. 지난달 말에 다음 달 이탈 고객을 예상하는 일을 맡았다면, 오늘 내려받은 파일에서 어떤 열을 가려야 할까? 해지 후 남긴 상담 기록이나 최종 해지 상태는 지난달 말에는 볼 수 없던 정보다."], ["이번 실습의 로지스틱 회귀는 품종을 구분하는 단순한 기준 모델이다. 이름에 ‘회귀’가 있지만 여기서는 \u003cstrong\u003e분류\u003c/strong\u003e를 한다. 복잡한 모델과 비교할 기준이 있으면, 추가 비용에 비해 실제 개선이 있는지 판단하기 쉽다.", "이름에 ‘회귀’가 들어가는 로지스틱 회귀가 왜 여기 나왔는지 궁금할 수 있다. 이 예제에서 모델이 고르는 답은 세 품종 중 하나다. 그래서 하는 일은 \u003cstrong\u003e분류\u003c/strong\u003e다. 아래에서는 이 모델과 여러 나무의 예측을 모은 모델을 비교한다."], ["앙상블은 여러 모델의 결과를 합치는 방법이다. 하나를 늘리는 것보다, 함께했을 때 틀리는 양상이 줄어드는지 보는 것이 중요하다.", "여러 모델의 답을 모으는 방법을 앙상블이라고 한다. 세 모델이 매번 같은 꽃을 틀린다면 다수결을 해도 그 꽃은 또 틀린다. 모델을 더할 때는 학습용 자료에서 서로 어떤 실수를 하는지부터 보는 게 좋다."], ["K-means는 정답 이름을 보지 않고 가까운 자료끼리 묶는다. 각 자료를 가장 가까운 중심에 배정한 뒤, 그 묶음의 평균 위치로 중심을 옮기는 일을 반복한다. 묶음 수 \u003ccode\u003ek\u003c/code\u003e는 먼저 정한다.", "이번에는 품종 이름을 잠깐 가려 보자. K-means는 각 꽃을 가장 가까운 중심에 배정하고, 그 묶음의 평균으로 중심을 옮긴다. 이 과정을 반복하려면 먼저 중심을 몇 개 둘지, 즉 \u003ccode\u003ek\u003c/code\u003e를 정해야 한다."], ["다음 연습에서는 \u003cstrong\u003e학습용 자료의\u003c/strong\u003e 교차 검증 오류를 먼저 살펴보자. 어떤 값이 겹쳐 보이는지 가설을 세우고, 한 가지 변경만 비교해 기록한다. 최종 평가 자료를 계속 들여다보며 설정을 맞추는 것은 피한다.", "다음에 코드를 다시 열면 \u003cstrong\u003e학습용 120송이\u003c/strong\u003e의 교차 검증에서 서로 자주 뒤바뀌는 두 품종을 찾아보자. 어느 측정값이 비슷한지 살펴본 뒤 조건 하나만 바꿔 비교한다. 마지막 30송이의 오답에 맞춰 설정을 고르는 일은 피하자."], ["정답을 정하고, 평가 자료를 따로 남기고, 전처리와 학습을 묶어 비교한다. 그다음 점수뿐 아니라 틀린 종류를 읽는다. 이 순서를 이해했다면 알고리즘 이름을 모두 외우지 않아도 이번 입문 실습의 목표는 달성한 것이다.", "“정확도가 98%예요”라는 말을 다시 들으면 나는 스팸함과 받은편지함을 둘 다 열어 보고 싶다. 스팸을 몇 통 놓쳤는지, 혹시 중요한 메일을 스팸함으로 보내 버리진 않았는지. 어떤 실수를 더 줄여야 할지는 그 두 곳을 본 뒤에야 정할 수 있다."]], "thumbnail": {"kind": "cover", "alt": "스팸 필터에 걸린 진짜 편지", "preview_src": "tistory/assets/haru-covers/152.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/152.webp"}, "slotMarkup": null}, {"id": 158, "title": "생성형 AI 활용능력 핵심 정리: 프롬프트·검증·보안·저작권", "article": "ai-literacy-post", "images": 3, "code": 2, "tables": 3, "changes": [["고객 상담 기록을 AI에 붙여 넣고 “보고서로 만들어 줘”라고 요청하면 몇 초 만에 그럴듯한 문서가 나온다. 하지만 고객 이름이 그대로 들어갔는지, 숫자의 출처가 맞는지, 근거 없는 문장이 섞였는지 확인하지 않았다면 빠른 결과가 곧 좋은 결과는 아니다. 생성형 AI 활용능력의 핵심은 도구 이름과 단축키를 외우는 일이 아니라, 업무를 맡길 범위를 정하고 결과를 검증하는 데 있다.", "“지난달 환불률은 30%입니다.” AI가 작성한 보고서 첫 줄이다. 상담 기록을 세어 보니 문의 20건 중 환불 이야기가 나온 게 6건이다. 계산은 맞는다. 그런데 이 문장을 그대로 회의 자료에 넣어도 될까?"], ["가상의 온라인 쇼핑몰에서 지난달 고객 문의 20건과 환불 통계를 바탕으로 운영 개선 보고서를 만든다. 원문에는 이름·전화번호가 포함돼 있고, 환불률은 별도 통계표에서 확인해야 한다. AI가 초안을 만들더라도 최종 숫자와 판단은 사람이 책임진다.", "가상의 쇼핑몰에서 이 보고서를 검토해 보자. 손에 든 자료는 고객 상담 기록과 주문 통계표 두 가지다. 어느 쪽을 읽느냐에 따라 답이 달라진다. 그 전에 상담 기록에 섞인 이름과 전화번호부터 어떻게 처리할지도 정해야 한다."], ["모델은 “모른다”를 데이터베이스처럼 조회한 뒤 답하지 않는다. 환불률, 법률 조항, 제품 기능처럼 틀리면 문제가 되는 정보는 반드시 원문과 공식 문서에서 다시 확인한다.", "자료에 주문 건수가 빠져 있어도 모델은 문장을 매끄럽게 끝낼 수 있다. 보고서에서 ‘환불률’이라는 표현을 발견했다면 잠깐 멈추고 그 숫자를 계산한 표부터 찾아보자."], ["좋은 프롬프트에는 역할보다 먼저 목적과 자료가 있어야 한다. “너는 최고의 전문가야”만 길게 적어도 필요한 입력과 합격 기준이 없으면 결과가 흔들린다. 업무 요청서를 쓰듯 목표, 배경, 입력 범위, 제약, 출력 형식, 검증 기준을 지정한다.", "“너는 쇼핑몰 운영 전문가야”라고 시작해도 어느 표의 어느 숫자를 쓸지는 여전히 모호하다. 대신 “상담 기록에서는 문의 주제만 세고, 환불률은 주문 통계표에서만 계산해 줘. 분모를 찾지 못하면 빈칸으로 남겨 줘”라고 요청해 보자."], ["“검토해 줘”라는 요청을 같은 모델에 한 번 더 보내는 것만으로는 충분하지 않다. 원문과 계산 근거를 사람이 직접 대조하고, 중요한 결정에는 담당자의 승인 기록을 남긴다.", "“정말 맞아?”라고 한 번 더 물으면 같은 계산을 되풀이할 수 있다. 보고서를 옆에 두고 사람이 원본 표에서 분자와 분모를 각각 짚어 보는 편이 낫다. 중요한 결정이라면 누가 확인하고 승인했는지도 남긴다."], ["AI는 환불 문의 6건을 전체 문의 20건으로 나누어 환불 관련 문의 비율을 30%라고 계산했다. 하지만 별도 통계표의 실제 환불률은 주문 420건 중 환불 18건인 4.3%다. “문의 중 환불 주제 비율”과 “주문 환불률”은 분모가 다르다. 자연스러운 문장보다 지표 정의가 먼저다.", "처음의 30%에 이름을 다시 붙여 보자. ‘문의 20건 중 환불 관련 문의 6건’이다. 주문 통계표에는 주문 420건과 환불 18건이 잡혀 있다. 회의에서 묻는 게 실제 주문의 환불률이라면 답은 약 4.3%다. 두 숫자를 나란히 적으니 어디서 말이 바뀌었는지 보인다."], ["기존 문제에는 GPT-3.5, 플러그인, 특정 이미지 모델, 단축키처럼 서비스 개편에 따라 바뀌는 항목이 많았다. 이런 문항은 시험 공고일의 공식 교재와 제품 문서를 다시 확인해야 한다. 반대로 아래 개념은 도구가 바뀌어도 실제 활용 판단에 남는다.", "시험을 준비하다 보면 예전 모델 이름이나 지금은 사라진 메뉴를 묻는 문제가 나온다. 이런 문항은 시험 공고일 기준 교재와 공식 문서를 대조하자. 그보다 먼저 익혀 둘 건 방금처럼 자료에서 답을 검산하는 습관이다."], ["아래 문항은 기존 문제의 핵심 개념을 최신 활용 흐름에 맞춰 다시 만든 연습문제다. 답을 고른 뒤 다른 선택지가 왜 틀렸는지 확인하자.", "다음 열 문제는 위 사례처럼 직접 판단해 볼 수 있도록 만든 연습문제다. 정답을 고른 뒤에는 나머지 선택지에서 어떤 말이 걸렸는지 한 가지씩 짚어 보자."], ["\u003cstrong\u003e정답: ③.\u003c/strong\u003e AI는 초안을 만들 수 있지만 결과 사용에 대한 책임과 승인 절차는 사람과 조직에 남는다.", "\u003cstrong\u003e정답은 ③.\u003c/strong\u003e 첫 줄의 30%를 4.3%로 바꾼 이유를 회의에서 설명할 수 있는 사람이 최종본을 확인해야 한다. 초안은 AI에 맡겨도 어떤 근거로 승인했는지는 담당자가 남긴다."]], "thumbnail": {"kind": "cover", "alt": "보고서의 일부만 밝히는 확인용 렌즈", "preview_src": "tistory/assets/haru-covers/158.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/158.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 150, "title": "Python OpenCV 이미지 처리 입문: 밝기·필터·이진화·외곽선까지", "article": "opencv-pipeline-post", "images": 3, "code": 11, "tables": 4, "changes": [["영수증 사진에서 종이 테두리만 찾고 싶은데, 코드가 사진 전체에 네모를 그린다면 무엇이 잘못됐을까? 이미지 처리에서는 ‘어느 쪽을 문서로 볼지’부터 정해야 한다. 어두운 배경 위 밝은 종이를 찾는 작은 실습으로, 읽기 → 흑백 변환 → 잡음 완화 → 흑백 마스크 → 외곽선 표시를 연결해보자.", "영수증에 네모를 그리랬더니 사진 맨 바깥쪽에 초록 테두리가 생겼다. 코드는 끝까지 잘 돌았다. 이럴 때는 마지막 사진에서 눈을 떼고, 바로 앞에서 저장한 흑백 사진부터 열어 보자. 종이와 책상 중 어느 쪽이 하얗게 보일까?"], ["대상은 Python 기초를 아는 입문자다. Python 설치와 터미널 실행은 필요하지만, 실습용 사진은 없어도 된다. 7절의 전체 파일은 가상 종이 이미지를 만들고 결과 6장을 저장한다. 먼저 7절을 실행한 뒤, 실패한 단계에 맞춰 1~6절을 읽어도 된다.", "Python과 터미널을 쓸 수 있다면 7절의 코드를 먼저 실행해도 좋다. 사진을 준비할 필요는 없다. 예제가 종이 한 장을 그려 주고 중간 과정까지 여섯 장으로 저장한다. 나란히 펼쳐 놓고 종이 모양이 처음 사라지는 곳을 찾으면 앞의 설명이 훨씬 쉽게 읽힌다."], ["\u003cb\u003e범위:\u003c/b\u003e 글자 읽기(OCR), 원근 보정, 모든 문서의 자동 인식은 하지 않는다. 종이가 배경보다 밝고, 화면 가장자리에 닿지 않으며, 한 장이 충분히 크게 보이는 경우의 \u003cem\u003e사각형 후보\u003c/em\u003e 찾기다. 흰 책상·심한 그림자·여러 종이·잘린 문서는 별도 설계가 필요하다.", "이번 목표는 \u003cem\u003e종이로 보이는 사각형\u003c/em\u003e 하나를 찾는 것이다. 어두운 바탕에 밝은 종이가 한 장 있고 네 모서리가 사진 안에 들어와야 한다. 흰 책상 위의 종이나 그림자가 짙은 사진은 이 조건에서 벗어난다. 글자 읽기와 원근 보정은 종이를 찾은 다음에 할 일이다."], ["\u003ccode\u003euint8\u003c/code\u003e 배열에 NumPy 덧셈을 바로 적용하면 255를 넘는 값이 순환할 수 있다. OpenCV의 \u003ccode\u003ecv2.add()\u003c/code\u003e는 범위를 0~255로 잘라 주므로 밝기 조절에 안전하다.", "밝기가 250인 픽셀에 20을 더하면 어떻게 될까? \u003ccode\u003euint8\u003c/code\u003e 배열끼리 NumPy로 더하면 255를 넘어 14로 돌아갈 수 있다. 더 밝게 만들려다가 까맣게 되는 셈이다. 같은 타입에서 \u003ccode\u003ecv2.add()\u003c/code\u003e를 쓰면 255에서 멈춘다."], ["노이즈를 줄이는 목적은 다음 단계의 이진화나 외곽선 검출을 안정시키는 것이다. 강한 블러가 항상 좋은 것은 아니다. 글자 경계까지 사라지면 검출 성능이 오히려 낮아진다.", "사진을 살짝 흐리면 종이 위의 작은 얼룩이 덜 보인다. 너무 흐리면 이번에는 종이 모서리가 뭉개진다. 필터를 바꿀 때마다 같은 모서리를 확대해 비교해 보자."], ["외곽선은 마스크에서 흰 영역의 경계를 찾는다. 이 예제는 밝은 종이를 흰색으로 남기는 \u003ccode\u003eTHRESH_BINARY\u003c/code\u003e를 쓴다. 반대로 \u003ccode\u003eTHRESH_BINARY_INV\u003c/code\u003e로 어두운 배경을 흰색으로 만들면 사진 전체의 테두리가 잡힐 수 있다. 어두운 글자를 추출하려는 단계에서는 반전이 유용할 수 있지만, 종이 영역 찾기에 무조건 쓰지는 않는다. Otsu가 고른 값도 문서 인식 성공을 보장하지 않는다.", "외곽선을 찾는 함수는 마스크에서 흰 영역을 따라간다. \u003ccode\u003eTHRESH_BINARY\u003c/code\u003e로 밝은 종이를 흰색으로 남겨 보자. 반대로 \u003ccode\u003eTHRESH_BINARY_INV\u003c/code\u003e를 쓰면 어두운 책상이 하얘져서 사진 바깥 테두리까지 후보가 될 수 있다. 어두운 글자를 찾을 때는 이 반전이 오히려 쓸모 있다. Otsu가 임계값을 골라 줘도 어느 쪽을 찾을지는 사람이 정한다."], ["밝은 영역을 찾은 뒤 전체 면적의 10~90%인 후보만 남기고, 화면 가장자리에 닿는 영역을 제외한다. 마지막으로 볼록한 네 꼭짓점 후보 중 면적이 가장 큰 것을 표시한다. 면적 비율·커널 7×7·근사 계수 0.02는 이 실습의 출발값이지 모든 사진의 정답은 아니다. 사각형이라는 사실만으로 문서임이 증명되지는 않는다.", "코드가 사진 바깥 테두리를 버리는 곳을 찾아보자. 전체 면적의 10~90%에 든 후보 중 화면 가장자리에 닿은 것은 제외한다. 남은 볼록한 사각형 중 가장 큰 게 최종 후보다. 면적 범위와 7×7 커널, 근사 계수 0.02는 이 사진을 기준으로 정했다. 큰 사각형이 두 개라면 영수증 대신 옆에 놓인 책을 고를 수도 있다."], ["\u003ccode\u003eNO CANDIDATE\u003c/code\u003e가 나오면 저장 자체는 끝났지만 검출은 실패한 것이다. 마스크 → 종이 면적 → 화면 가장자리 → 네 꼭짓점 순서로 확인한다. 잘린 종이는 이 예제에서 의도적으로 제외된다. \u003ccode\u003ecandidates=1\u003c/code\u003e이어도 반드시 결과 이미지를 확인한다. 가상 입력과 밝기 반전·빈 화면 테스트는 했지만, 현실 사진 전반의 성공률은 검증하지 않았다.", "\u003ccode\u003eNO CANDIDATE\u003c/code\u003e가 떠도 중간 사진은 남아 있다. 마스크에서 종이가 흰색인가? 면적 조건을 통과했나? 잘린 모서리는 없나? 꼭짓점이 네 개인가? 반대로 \u003ccode\u003ecandidates=1\u003c/code\u003e이 나왔다면 마지막 사진에서 네모가 어디에 그려졌는지 보자. 후보가 하나라는 말과 영수증을 찾았다는 말은 다르다."], ["위 삽화는 개념 설명용이다. 이번 실행에서 얻은 PNG를 대신하는 실제 검출 결과 사진으로 해석하지 않는다. 실행 검증 범위는 7절의 가상 입력과 제한된 실패 사례다.", "위 삽화는 원리를 설명하기 위한 그림이다. 직접 비교할 때는 7절에서 저장한 PNG를 열어 보자. 가상 입력과 일부 실패 사례로 확인한 예제이니, 실제 영수증으로 바꿀 때는 책상 색과 모서리가 보이는지부터 살펴보면 좋다."]], "thumbnail": {"kind": "cover", "alt": "영수증 외곽에 맞춰지는 모서리 표시", "preview_src": "tistory/assets/haru-covers/150.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/150.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 160, "title": "AI 시대 개발팀 운영법: DESIGN.md·테스트·알림을 하나의 검증 흐름으로", "article": "ai-team-guide", "images": 2, "code": 4, "tables": 2, "changes": [["AI가 코드를 빨리 만드는 팀일수록 “작성 속도”보다 “틀린 변경을 빨리 막는 구조”가 중요하다. 브랜드와 맞지 않는 UI, 테스트 없이 통과한 코드, 원인만 나열하는 알림은 모두 같은 문제에서 나온다. 에이전트에게 필요한 맥락과 완료 조건, 운영 신호가 한 흐름으로 연결되지 않은 것이다.", "“로그인 화면 작업 끝났습니다.” 에이전트가 보낸 변경 내역을 열어 보니 버튼 색이 낯설다. 휴대폰에서도 확인했느냐고 묻자 그제야 모바일 테스트를 시작한다. 다음 작업에서도 같은 질문을 해야 할까?"], ["에이전트가 로그인 화면을 만들었다. 기능은 작동하지만 버튼 색과 간격이 제품과 다르고, 모바일 테스트가 빠졌으며, 배포 뒤 로그인 오류 알림에는 담당자와 확인 링크가 없다. 코드를 다시 생성하는 것보다 먼저 검증 흐름을 고쳐야 한다.", "로그인 화면 하나를 예로 들어 보자. 코드를 쓰기 전에는 어떤 버튼을 써야 하는지, 리뷰할 때는 어느 화면에서 무엇을 확인했는지 알아야 한다. 배포 후 로그인이 안 되는 순간에는 누가 어디를 열어 볼지가 급해진다."], ["AI는 첫 코드를 만드는 비용을 낮추지만, 요구사항 해석과 엣지케이스, 접근성, 보안, 운영 책임을 자동으로 확정하지 않는다. 변경량이 늘수록 사람이 모든 줄을 뒤늦게 읽는 방식은 버티기 어렵다. 그래서 규칙을 문서에 남기고 테스트와 미리보기를 자동 실행하며 실패를 담당자에게 연결해야 한다.", "이 세 가지 질문을 리뷰어가 매번 기억해 내기는 어렵다. 버튼을 고르는 기준은 DESIGN.md에, 반복할 검사는 테스트에, 장애가 났을 때 첫 번째로 열어 볼 화면은 알림에 남겨 두면 어떨까?"], ["색상 숫자만 적으면 에이전트는 언제 그 색을 써야 하는지 모른다. 토큰과 함께 선택 이유, 사용 조건, 금지 사례를 적는다. 실제 컴포넌트와 Storybook·MCP·스킬을 사용할 수 있다면 문서는 그것들을 가리키는 입구가 되어야 한다.", "색상 코드만 적어 두면 로그인과 회원 탈퇴 버튼 중 어디에 그 색을 써야 할지 알 수 없다. ‘한 화면에서 가장 중요한 동작에만 쓴다’는 설명에 실제 로그인 버튼 예시를 붙여 보자. 이미 Storybook이나 디자인 시스템 도구가 있다면 그 컴포넌트로 바로 가는 링크가 더 유용하다."], ["에이전트 작업의 완료 보고에는 변경 파일, 실행한 검사, 실제 결과가 있어야 한다. 테스트가 실행되지 않았는데 “문제없음”이라고 쓰는 것을 막으려면 CI가 최종 판단을 맡아야 한다.", "“테스트 통과”라는 답을 받았을 때 가장 궁금한 건 그 목록에 휴대폰 화면이 들어 있느냐다. 변경 파일과 실행한 검사, 결과를 한곳에 모으고 필수 검사가 빠진 경우는 CI에서 드러나게 만든다."], ["기계가 반복 가능한 조건을 먼저 검사하면 사람은 사용자 영향, 설계 적합성, 위험한 예외에 시간을 쓸 수 있다.", "자동 검사가 버튼이 화면 안에 들어오는지 살폈다면, 리뷰어는 키보드가 올라온 뒤에도 로그인 버튼을 누르기 편한지 직접 볼 수 있다."], ["Google SRE와 Prometheus의 권고는 공통적으로 사용자에게 보이는 증상에 경보를 걸고, 사람이 할 일이 없는 페이지를 만들지 말라고 한다. CPU 사용률 하나가 높다는 이유보다 로그인 실패율과 응답 지연처럼 사용자 영향을 먼저 본다.", "새벽에 ‘CPU 사용률 상승’이라는 알림을 받았다고 하자. 이 정보만으로는 로그인에 문제가 생겼는지 판단하기 어렵다. 로그인 실패율과 응답 지연을 함께 보면 누구에게 어떤 영향이 있는지 좁힐 수 있다. Google SRE와 Prometheus의 경보 지침도 사람이 즉시 조치할 수 있는 증상을 중시한다."], ["알림 규칙도 코드처럼 저장하면 변경 이력, 리뷰, 테스트, 롤백이 가능하다. 다만 IaC로 옮겼다는 사실만으로 좋은 알림이 되지는 않는다. 실제 호출 뒤 “행동 가능했는가?”, “중복 호출이었는가?”를 회고해 임계치와 설명을 조정해야 한다.", "알림 규칙을 코드로 관리하면 지난번에 누가 왜 기준을 바꿨는지 확인하고 되돌릴 수 있다. 다음 장애가 끝나면 처음 받은 알림을 다시 읽어 보자. 담당자가 따로 물어본 링크가 있었다면 그 링크부터 넣는다. 다음번에 같은 질문을 한 번 덜 하는 것부터 시작하면 된다."]], "thumbnail": {"kind": "cover", "alt": "서로 다른 두 색상표를 대보는 손", "preview_src": "tistory/assets/haru-covers/160.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/160.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 162, "title": "TypeScript 7 마이그레이션 가이드: Go 네이티브 컴파일러 전환 전 확인할 것", "article": "ts7-guide", "images": 2, "code": 2, "tables": 2, "changes": [["TypeScript 7은 기존 컴파일러를 조금 튜닝한 버전이 아니다. Microsoft가 TypeScript 컴파일러와 언어 서비스를 Go로 옮긴 네이티브 구현이다. 공식 벤치마크의 큰 속도 향상은 매력적이지만, 프레임워크 플러그인과 프로그래밍 API를 사용하는 프로젝트는 숫자만 보고 바로 교체하면 안 된다.", "타입 검사가 열 배 빨라지면 10분짜리 빌드는 몇 분이나 줄어들까? 타입 검사에 30초밖에 쓰지 않는 팀이라면 1분도 줄지 않는다. TypeScript 7으로 옮길지 고민할 때 가장 먼저 열어 볼 곳은 지난 빌드의 시간 기록이다."], ["2026년 7월 28일 기준 TypeScript 7.0이 정식 공개됐다. 일반적인 \u003ccode\u003etsc\u003c/code\u003e 타입 검사 프로젝트는 병행 검증을 시작할 수 있지만 Vue·Svelte·Astro·MDX·Angular처럼 TypeScript API와 언어 서비스 통합에 의존하는 환경은 공식 호환 상태를 먼저 확인해야 한다.", "TypeScript 7은 Microsoft가 컴파일러와 언어 서비스를 Go로 옮긴 네이티브 구현이다. 이 글에서는 \u003ccode\u003etsc\u003c/code\u003e로 타입 검사만 하는 패키지와 Vue처럼 별도 도구를 거쳐 템플릿까지 검사하는 패키지를 나눠 살펴본다. 두 패키지가 같은 저장소에 있어도 전환 시점은 달라질 수 있다."], ["기존 CI가 10분이고 타입 검사가 30초였다면 컴파일러가 10배 빨라져도 전체 시간은 약 27초만 줄 수 있다. 병목이 테스트나 Docker 빌드라면 체감이 작다.", "처음 계산으로 돌아가 보자. 30초가 3초가 되면 절약하는 시간은 27초다. 다른 단계가 그대로이고 순서대로 실행한다면 10분짜리 CI는 9분 33초에 끝난다. 더 긴 테스트와 나란히 돌고 있었다면 전체 종료 시각은 그대로일 수도 있다."], ["빌드 도구, 린터, 코드 생성기, 프레임워크 플러그인이 \u003ccode\u003etypescript\u003c/code\u003e 패키지의 API를 직접 호출하면 CLI 결과만 같아도 전체 작업이 깨질 수 있다. 모노레포라면 패키지별 설정과 프로젝트 참조도 따로 확인한다.", "예를 들어 터미널에서 오류가 하나도 나오지 않는데 편집기에서는 템플릿 진단이 사라졌다고 하자. 이때는 도구가 \u003ccode\u003etypescript\u003c/code\u003e 패키지의 API를 직접 부르는지 살펴본다. 린터와 코드 생성기, 프레임워크 플러그인도 같은 이유로 따로 확인할 필요가 있다."], ["전환 첫날부터 기존 검사를 제거하지 않는다. 같은 소스에서 TypeScript 6과 7을 함께 실행하고 오류 목록, 생성 파일, 실행시간을 저장한다.", "첫날은 기존 검사를 그대로 두고 같은 커밋에 검사 하나를 더 붙이자. TypeScript 6과 7이 각각 어떤 오류를 찾았는지, 어떤 파일을 만들었는지부터 비교하고 그 옆에 걸린 시간을 적는다."], ["모노레포의 백엔드 패키지는 타입 검사 92초가 11초로 줄고 오류 결과가 같았다. Vue 프론트엔드는 템플릿 타입 검사 도구가 기존 API에 의존했다. 따라서 백엔드는 TypeScript 7을 필수 검사로 전환하고 프론트엔드는 TypeScript 6을 유지한다. 저장소 전체를 한 번에 바꿀 필요는 없다.", "가상의 모노레포에서 백엔드 패키지는 타입 검사 시간이 92초에서 11초로 줄고 오류 목록은 같았다고 하자. 그런데 Vue 쪽 도구는 여전히 기존 API를 쓴다. 이 경우 백엔드만 새 검사로 옮기고 프런트엔드에는 기존 검사를 남기는 선택이 가능하다."], ["TypeScript 7 패치 릴리스나 프레임워크의 네이티브 컴파일러 지원 공지가 나오면 보류한 패키지를 다시 검사한다. CI에 버전·오류 차이·실행시간을 남겨두면 감으로 재논의하지 않고 이전 측정값과 바로 비교할 수 있다.", "보류한 패키지 옆에는 ‘Vue 템플릿에서 일부러 낸 오류를 다시 잡아내는가?’처럼 재확인할 질문을 남겨 두자. 다음 지원 공지가 나왔을 때 그 예제와 지난 빌드 기록을 꺼내면, 얼마나 빨라졌고 무엇이 다시 동작하는지 한 번에 비교할 수 있다."]], "thumbnail": {"kind": "cover", "alt": "빌드 과정의 일부를 재는 초시계", "preview_src": "tistory/assets/haru-covers/162.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/162.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 171, "title": "멍글멍글 프로젝트 회고: YOLO·EfficientNet·RAG로 만든 유기견 입양 매칭", "article": "mg-review", "images": 6, "code": 0, "tables": 2, "changes": [["\u003cb\u003e멍글멍글\u003c/b\u003e은 사람의 정면 사진과 유기견 사진을 분석해 닮은 후보를 보여 주고, 책임감 체크리스트와 AI 챗봇으로 입양 정보를 이어 주는 해커톤 프로토타입이다. 이 글은 실제 발표자료와 구현 화면을 기준으로 문제 정의, 모델, 백엔드, 챗봇을 다시 따라가며 무엇을 만들었고 무엇이 한계로 남았는지 기록한 프로젝트 회고다.", "“나와 닮은 강아지가 있다면 어떤 얼굴일까?” 해커톤에서 만든 \u003cb\u003e멍글멍글\u003c/b\u003e은 이 호기심을 유기견 입양에 관한 대화로 이어 보려는 시도였다. 그런데 정작 첫 화면에서 묻는 건 얼굴 사진과 거리가 멀다. 하루에 얼마나 같이 있을 수 있는지, 산책은 얼마나 자주 할 수 있는지부터 묻는다."], ["멍글멍글은 상용 서비스가 아니라 짧은 기간 안에 핵심 흐름을 검증한 프로토타입이었다. 당시 구현한 기능과 모델 결과를 돌아보고, 실제 서비스로 이어 가려면 무엇이 더 필요한지도 함께 적었다.", "발표자료와 시연 화면을 다시 보니 모델 점수보다 그 순서가 더 눈에 들어왔다. 짧은 해커톤 동안 어디까지 구현했고, 실제 보호소에서 쓰려면 무엇을 더 확인해야 할지 화면을 따라가며 돌아봤다."], ["팀은 이 간격을 두 단계로 풀었다. 먼저 얼굴 닮은꼴이라는 가벼운 진입점으로 관심을 만들고, 그 다음 체크리스트와 대화형 정보로 실제 입양 절차를 이해하게 하는 방식이다. 따라서 이 프로젝트의 핵심은 단순한 사진 유사도 앱이 아니라 \u003cb\u003eMatching·Bond·Information\u003c/b\u003e을 하나의 흐름으로 연결한 데 있다.", "발표자료에는 \u003cb\u003eMatching·Bond·Information\u003c/b\u003e이라는 세 단어가 나온다. 얼굴이 닮은 강아지를 발견한 뒤 그 아이의 생활이 궁금해지고, 그 궁금증을 입양 상담에 필요한 질문으로 바꿔 보자는 구상이었다."], ["첫 화면은 보호자의 성별, 주거 형태, 동거인, 함께할 수 있는 시간, 산책 빈도 등을 묻는다. 발표자료는 이 답변을 ‘사용자와 유기견의 성향을 맞추는 데이터’로 설명했다. 얼굴 사진보다 앞에 이 단계를 둔 것은 좋은 선택이었다. 재미로 들어온 사용자에게도 입양이 생활 조건의 문제라는 사실을 먼저 보여 주기 때문이다.", "첫 화면의 체크리스트에는 성별과 주거 형태, 동거인, 함께할 수 있는 시간과 산책 빈도를 묻는 항목이 있었다. ‘나는 어떤 강아지를 좋아하지?’에서 ‘내가 매일 어떻게 돌볼 수 있지?’로 질문이 바뀌는 지점이다."], ["사용자가 정면 얼굴 사진을 올리면 AI가 데이터베이스의 유기견과 얼굴 유사도를 비교해 후보를 보여 준다. 결과 카드에는 유사도와 함께 체크리스트 매칭 포인트가 표시되고, ‘대화해보기’를 누르면 해당 유기견의 이름·나이·성격·특징을 묻는 챗봇으로 이어진다.", "정면 사진을 올리면 닮은 유기견 후보가 나타난다. 결과 카드에서는 사진 유사도와 체크리스트에서 맞은 항목을 함께 볼 수 있다. 한 마리를 골라 ‘대화해보기’를 누르면 이름이나 나이, 성격과 특징을 물어볼 수 있는 챗봇으로 넘어간다."], ["얼굴이 닮았다는 사실은 주거 환경, 의료비 부담, 활동량, 행동 특성과 같은 입양 적합성을 대신하지 못한다. 실제 서비스로 확장할 때는 체크리스트와 보호소 상담을 필수 조건으로 두고, 닮은꼴은 후보 탐색을 돕는 보조 신호로 제한해야 한다.", "사진을 보고 마음에 드는 강아지를 골랐더라도 매일 필요한 산책 시간과 감당할 수 있는 의료비는 사진에서 읽을 수 없다. 실제 입양으로 이어진다면 닮은꼴은 후보를 발견하는 데까지만 쓰고, 생활 조건은 체크리스트와 보호소 상담을 거쳐 따로 확인해야 한다."], ["해커톤에서는 여러 기능을 짧은 시간 안에 연결해야 하므로 이 구조가 실용적이다. 다만 운영 단계라면 얼굴 사진의 즉시 폐기 여부, 모델 API 장애 시 동작, 챗봇 답변의 출처 표시, 개인정보 접근 권한까지 백엔드 계약으로 명확히 남겨야 한다.", "시연할 때는 사진 한 장이 결과 카드로 돌아오기까지 여러 기능을 이어 붙이는 게 급했다. 운영한다면 질문이 더 길어진다. 얼굴 사진은 언제 지우는가? 모델이 응답하지 않아도 유기견 정보를 볼 수 있는가? 챗봇 답변의 출처와 사진 접근 권한은 어디에서 확인할 수 있는가?"], ["발표자료의 최종 그래프에는 Top-1 정확도 0.9591, Top-5 정확도 0.9990이 기록되어 있다. 다만 이 수치는 20개 견종 분류 데이터셋의 내부 평가 결과다. 실제 보호소 사진은 각도, 가림, 믹스견, 촬영 품질이 훨씬 다양하므로 서비스 성능으로 일반화하려면 외부 검증 데이터와 혼동행렬, 품종별 재현율이 추가로 필요하다.", "발표 그래프에서 Top-1 정확도는 0.9591, Top-5는 0.9990이었다. 이 숫자는 20개 견종을 구분한 내부 평가에서 나왔다. 보호소에서 찍은 사진은 얼굴이 가려지기도 하고 믹스견도 있다. 별도의 보호소 사진으로 품종별 재현율과 혼동행렬을 보기 전엔 현장에서도 같은 결과가 나온다고 말할 수 없다."], ["이 프로젝트에서 가장 중요한 배움은 AI 모델 하나보다 \u003cb\u003e사용자가 왜 들어오고, 어떤 정보를 확인하며, 어디서 사람의 판단으로 넘어가는지\u003c/b\u003e를 연결하는 일이었다. 닮은꼴은 첫 클릭을 만들고, 체크리스트는 책임을 생각하게 하며, 챗봇은 정보 탐색을 돕는다. 각 기능의 역할을 구분해야 서비스 메시지가 과장되지 않는다.", "지금 다시 시연한다면 결과 카드에서 \u003cb\u003e“얼마나 닮았나요?” 다음에 어떤 질문이 나오는지\u003c/b\u003e 살펴보고 싶다. “제가 출근한 뒤 혼자 있는 시간은 괜찮을까요?”라고 묻기 시작했다면, 얼굴 사진으로 시작한 대화가 비로소 그 강아지의 하루에 닿은 셈이다. 그 답을 함께 찾아 줄 보호소 담당자에게 어떻게 연결할지는 다음에 풀 과제로 남았다."]], "thumbnail": {"kind": "cover", "alt": "강아지 얼굴과 입양 신청 카드", "preview_src": "tistory/assets/haru-covers/171.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/171.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 110, "illustration_alt": "승인 대기를 알리는 노란 일시정지 키 위에 멈춘 손가락", "title": "OpenAI Codex Micro, AI 코딩 전용 키보드는 무엇을 바꿀까", "article": "sw-revision-20261027", "images": 0, "externalImages": 0, "ads": 1, "code": 0, "tables": 1, "changes": [["AI가 답을 만드는 동안 다른 창을 보고 있다가, 한참 뒤에야 ‘승인 대기’를 발견한 적이 있다면 작은 키보드의 용도가 조금 다르게 보인다. Codex Micro가 바꾸려는 것은 코드를 타이핑하는 속도보다 여러 AI 작업을 살피고 다시 돌아오는 동작이다. 다만 버튼을 빨리 누르는 것과 변경 내용을 제대로 판단하는 일은 여전히 별개다.", "다른 창에서 한참 일하다 Codex로 돌아왔는데, 코드가 한 줄도 늘지 않았다. 화면에는 ‘승인 대기’. 내 대답을 기다리는 줄 알았다면 진작 돌아왔을 텐데, 이걸 꼭 창을 열어 봐야 알 수 있을까?"], ["‘AI 키보드라서 좋아 보인다’보다 내가 매일 어디서 멈추는지 적는 편이 선택에 도움이 된다. 설치나 구매 없이도 다음 질문에 답할 수 있다.", "어제 했던 작업 하나만 떠올려 보자. 손이 바빴던 순간과 화면을 놓쳐서 기다린 순간 중 어느 쪽이 더 길었나?"], ["Codex Micro는 더 좋은 코드를 자동으로 만드는 장치라기보다 AI 작업의 상태와 조작을 책상 위로 꺼내 놓은 인터페이스로 이해하는 편이 정확하다. 반복 동작을 이미 단축키로 해결했다면 추가 이득이 작을 수 있고, 여러 작업의 상태를 자주 놓친다면 검토해 볼 이유가 생긴다.", "승인 요청을 자주 놓친다면 책상 위의 불빛이 꽤 반가울 수 있다. 매번 같은 명령을 찾느라 손이 바쁘다면 단축키 쪽이 더 끌릴 것이다. 반대로 두 가지 모두 잘 해결하고 있다면, 키보드를 바꿔도 모델이 답을 만드는 시간은 그대로다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/110.webp", "alt": "승인 대기를 알리는 노란 일시정지 키 위에 멈춘 손가락"}, "slotMarkup": null}, {"id": 117, "illustration_alt": "회의록에 없는 마감일을 달력에서 지우는 연필", "title": "AI 모델, 비싼 것만 쓰면 될까? 작업별 선택 기준 3가지", "article": "sw-revision-20261027", "images": 0, "externalImages": 0, "ads": 1, "code": 0, "tables": 2, "changes": [["한 번에 제대로 답한 비싼 모델과 세 번 고쳐야 했던 저렴한 모델 중 어느 쪽이 경제적일까. 요금표만 보면 답하기 어렵다. 모델을 고를 때는 한 번의 가격, 통과할 때까지의 시도, 사람이 수정한 시간을 함께 봐야 한다. 같은 작업에서 이 세 가지를 비교하면 새 모델이 나와도 선택을 다시 할 수 있다.", "회의록에서 할 일을 뽑아 달랬더니 없던 마감일이 생겼다. 결과를 고쳐 달라고 두 번 더 요청한 뒤에야 제대로 된 목록을 받았다면, 처음에 고른 저렴한 모델은 여전히 저렴할까?"], ["짧은 분류와 긴 설계 검토는 다른 작업이다. 회의록에서 담당자 이름을 뽑는 일이라면 원문과 맞는지 확인할 수 있다. 반면 ‘좋은 전략을 써줘’는 평가 기준이 없으면 길고 설득력 있는 답이 좋은 답처럼 보이기 쉽다.", "회의록을 펼쳐 놓으면 담당자와 기한을 한 줄씩 대조할 수 있다. 반면 ‘좋은 전략을 써 줘’라는 요청에는 두 답 중 어느 쪽을 고를지 기준이 없다. 모델 두 개를 처음 비교할 때 회의록을 쓰는 이유다."], ["메모 B에 금요일을 기한으로 적으면 탈락이다. 통과 여부, 통과까지 시도한 횟수, 사람이 수정한 시간을 기록한다. 두 예시는 원문 밖 정보를 추가하는 실패를 찾는 데 쓸 수 있다. 실제 작업에 적용하려면 표본에 누락·복수 담당자·변경된 기한 등 자주 겪는 사례를 더 넣는다.", "메모 B의 ‘금요일’은 얼핏 보면 그럴듯하다. 하지만 그날까지 일을 끝내기로 했다는 말은 없다. 기한 칸에 금요일을 적었다면 실패로 기록하고, 바로잡는 데 몇 번의 요청과 몇 분이 들었는지도 남기자."], ["‘이 모델이 최고’ 대신 ‘할 일 추출 5건 중 누락 0건, 기한 날조 0건, 사람이 수정한 건수’처럼 기록하면 다음 모델과 비교할 자리가 생긴다. 표본 몇 개의 결과를 모든 업무로 일반화하지 않고, 중요한 예외가 생기면 평가 항목을 추가한다.", "다음 회의 때 다시 쓸 만한 기록은 이런 식이다. ‘할 일 5건 중 빠진 항목 0건, 지어낸 기한 0건.’ 여기에 사람이 고친 건수와 시간을 붙이면 어디서 비용 차이가 났는지 보인다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/117.webp", "alt": "회의록에 없는 마감일을 달력에서 지우는 연필"}, "slotMarkup": null}, {"id": 118, "illustration_alt": "한 번 더 시도하려고 키보드 모양 투입구에 넣는 세 번째 동전", "title": "Codex 모델 선택: 재시도까지 포함한 작업 완료 비용 비교법", "article": "sw-value-revision-20261130", "images": 0, "externalImages": 0, "ads": 1, "code": 1, "tables": 2, "changes": [["Codex에서 어떤 모델과 추론 단계를 쓸지 고민된다면, 같은 작은 과제를 끝낼 때까지의 기록부터 비교하자. 한 번의 호출이 싸도 수정 요청을 세 번 해야 하면 총비용과 기다린 시간이 달라진다. 이 글에서는 실제 결제 단위를 섞지 않고 재시도 비용을 합치는 기록표와 로컬 계산 도구를 제공한다. 아래 A·B 숫자는 계산을 설명하기 위한 가상 예제이며 실제 모델 성능 비교가 아니다.", "Codex가 첫 시도에 고친 버그와 세 번 만에 고친 버그. 결과가 같아도 사용 내역에는 실패한 두 번까지 남는다. 모델이나 추론 단계를 바꿀 생각이라면, 같은 버그를 끝까지 고치는 데 얼마가 들었는지부터 비교해 보자."], ["이 표본에서 A의 합계는 0.40, B는 0.60이다. B의 실패 두 번에 든 비용도 사라지지 않는다. 숫자를 반대로 입력하면 결론도 바뀌므로 이 예로 특정 모델이 경제적이라고 추천하지 않는다. 기록하는 방법과 계산 결과를 확인하기 위한 사례다.", "표에서 B가 마지막에 성공한 행만 가려 뽑으면 앞선 두 번의 비용이 빠진다. 전부 더하면 A는 0.40, B는 0.60이다. 가상의 숫자이니 실제 사용 기록을 넣으면 순서가 바뀔 수 있다."], ["현재 쓰는 설정과 후보 하나로 시작하고, 모델과 추론 단계를 동시에 바꾸기보다 어느 차이가 영향을 줬는지 알 수 있게 기록한다. 충분히 복잡하지 않은 과제 하나의 결과로 모든 작업을 High나 Medium으로 고정하지 않는다.", "지금 쓰는 모델을 그대로 두고 추론 단계만 한 칸 바꿔 보자. 그다음엔 단계를 고정하고 모델을 바꾼다. 쉬운 과제에서 차이가 없었다면 평소 여러 번 고쳐야 했던 작업도 하나 골라 보자."], ["가격·모델 지원·과제가 바뀌면 같은 기록표로 다시 비교한다. 지금 남길 결과는 오래된 모델 순위표가 아니라, 어떤 입력과 통과 조건에서 어느 후보가 일을 끝냈는지 다시 읽을 수 있는 작은 기록이다.", "다음에 요금이 바뀌면 표의 단가만 고치면 된다. 새 모델을 시험한다면 지난번에 쓴 과제와 통과 조건을 꺼내 새 행을 덧붙이면 된다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/118.webp", "alt": "한 번 더 시도하려고 키보드 모양 투입구에 넣는 세 번째 동전"}, "slotMarkup": null}, {"id": 119, "illustration_alt": "터미널 창의 테두리와 명령 화면, 본체를 세 겹으로 나눈 그림", "title": "Ghostty는 왜 Zig를 택했을까? 언어보다 먼저 볼 터미널 구조", "article": "sw-revision-20261027", "images": 0, "externalImages": 0, "ads": 1, "code": 0, "tables": 1, "changes": [["검은 창에 글자를 보여 주는 터미널을 만드는 데 왜 프로그래밍 언어와 화면 기술이 여러 개 필요할까. Ghostty를 보면 답은 ‘Zig가 빨라서’ 한마디로 끝나지 않는다. 터미널의 공통 동작과 운영체제다운 화면을 나누고, 두 부분을 연결한 구조가 중요한 선택이다.", "터미널에서 키를 하나 눌렀다. 창은 맥 앱처럼 움직이고 글자는 커서 옆에 찍힌다. 이 두 가지를 만드는 코드가 서로 다른 언어로 쓰였다면 둘은 어디에서 만날까? Ghostty에서 Zig가 맡은 역할을 따라가 보자."], ["인터뷰에서 하시모토는 Zig 코드를 C ABI와 호환되는 라이브러리로 만들고 운영체제별 화면에서 연결하는 구조를 설명한다. ABI는 서로 다른 코드가 함수를 부르고 값을 주고받을 때 지키는 연결 규칙이라고 이해하면 된다.", "하시모토는 인터뷰에서 Zig로 만든 부분을 C의 호출 규칙에 맞춘 라이브러리로 묶었다고 설명한다. 화면을 담당하는 코드가 함수를 부를 때 인자를 어떻게 건네고 값을 어떻게 돌려받을지 정해 둔 약속이 ABI다."], ["Ghostty의 흥미로운 점은 하나의 언어로 모든 것을 통일하지 않았다는 데 있다. 공통 엔진에는 Zig를 쓰고, 화면은 운영체제의 기술과 연결한다. 언어 선택을 제품의 요구와 연결해 읽으면 유행하는 언어 소개보다 내 설계에 남는 질문이 많아진다.", "처음 눌렀던 키로 돌아가 보자. 창을 다루는 방식은 운영체제마다 달라도, 터미널이 같은 입력을 해석하는 규칙까지 매번 새로 짤 필요는 없다. 두 부분의 경계를 그어 보면 Ghostty가 Zig를 어디에 썼는지 선명해진다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/119.webp", "alt": "터미널 창의 테두리와 명령 화면, 본체를 세 겹으로 나눈 그림"}, "slotMarkup": null}, {"id": 121, "archived_draft": "2026-07-13", "title": "러닝 대회가 비싸서 직접 앱을 만든 개발자, LLRUN에서 배운 3가지", "article": "daily-digest-post editorial-post", "images": 0, "externalImages": 1, "ads": 1, "code": 0, "tables": 0, "changes": [["\u003cb\u003e러닝 대회는 한 번 참가하려면 일정과 장소를 맞춰야 하고 비용도 적지 않습니다.\u003c/b\u003e 한 1인 개발자는 이 불편을 그냥 넘기지 않고, 등록된 코스를 원하는 시간에 달리며 기록을 겨룰 수 있는 무료 러닝앱 \u003cb\u003eLLRUN\u003c/b\u003e을 만들었습니다. 기능 목록보다 더 흥미로운 건 “대회가 꼭 같은 날 열려야 할까?”라는 질문에서 제품이 시작됐다는 점입니다.", "\u003cb\u003e토요일 아침에 열리는 대회에 나가고 싶은데, 뛸 수 있는 시간은 일요일 저녁뿐입니다.\u003c/b\u003e 하루 늦게 같은 길을 달려도 다른 사람과 기록을 겨뤄 볼 수 있을까요? 한 개발자가 만든 러닝 앱 LLRUN은 여기서 출발합니다."], ["이미 러닝 기록 앱은 많습니다. 그래서 “GPS를 기록한다”만으로는 새 앱을 설치할 이유가 약합니다. LLRUN이 잡은 문제는 기록 자체가 아니라 \u003cb\u003e대회 경험의 접근성\u003c/b\u003e입니다. 원문에서 개발자는 선착순 마감과 10만~15만원 수준의 참가비가 답답해 직접 만들었다고 설명합니다.", "혼자 뛴 거리와 페이스는 기존 앱에도 잘 남습니다. 아쉬운 건 결승선을 통과했을 때 내 옆에 다른 주자가 없다는 거죠. LLRUN에서는 같은 코스를 먼저 달린 사람의 기록이 그 자리를 채웁니다."], ["크루 누적 거리와 크루 대항전은 개인 기록 앱에 팀 목표를 더합니다. 다만 커뮤니티 기능은 초기 사용자가 적으면 비어 보이기 쉽습니다. 지역 코스, 학교·회사 러닝 모임처럼 밀도가 높은 작은 집단부터 채우는 전략이 중요해 보입니다.", "각자의 일정을 맞추기 어려운 크루라면 한 주 동안 뛴 거리를 합쳐 다른 팀과 겨룰 수도 있습니다. 다만 처음 앱을 열었을 때 경쟁할 팀이 한 곳도 없으면 어떨까요? 작은 지역이나 학교처럼 이미 함께 뛰는 모임에서 시작할 이유가 생깁니다."], ["이 글은 공개된 개발자 소개와 제품 페이지를 바탕으로 기능을 정리하고, 제품·기술 관점의 분석을 덧붙였습니다. 직접 사용한 것처럼 표현하지 않았으며 세부 기능과 정책은 원문에서 다시 확인했습니다.", "앱을 직접 달리며 시험해 보지는 않았습니다. 기능은 개발자 소개와 공개 제품 페이지를 참고했고, 코스와 기록을 어떤 방식으로 관리할지에 관한 의견은 제 해석입니다."]], "thumbnail": {"kind": "cover", "alt": "러닝화 끈이 지도 위 달리기 경로로 이어지는 장면", "preview_src": "tistory/assets/haru-covers/121.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/121.webp"}, "slotMarkup": null}, {"id": 125, "illustration_alt": "미리 채운 동전 지갑과 사용액을 인쇄하는 계산기", "title": "Claude API 비용이 예상과 다를 때: 구매 크레딧과 사용량 대조하기", "article": "sw-revision-20261130", "images": 0, "externalImages": 0, "ads": 1, "code": 1, "tables": 2, "changes": [["Claude 결제 영수증의 금액과 API 사용량이 다르다고 바로 과금 오류라고 판단하기 어렵다. 먼저 구독료, 크레딧 구매, 실제 사용분을 나눈 뒤 같은 조직·기간·통화의 기록을 대조해야 한다. 아래 가상 원장과 작은 검사 도구로 잔액이 어떻게 이어지는지 확인해 보자.", "Claude 영수증에는 돈을 낸 기록이 있는데, 같은 달 API 사용액을 다 더해도 금액이 맞지 않는다. 영수증에 적힌 건 이번 달에 쓴 돈일까, 앞으로 쓰려고 미리 채워 둔 돈일까?"], ["Claude 채팅 구독과 Console의 API 결제는 확인할 화면과 상품이 다르다. 일부 플랜에 제공되는 월간 API 크레딧도 현재 조건에 따라 별도로 연결되므로, 구독 영수증 한 장을 API 사용액으로 읽지 않는다. 계정과 조직이 맞는지부터 확인한다.", "먼저 영수증을 어디에서 받았는지 보자. Claude 채팅 구독료와 Console에서 결제한 API 비용은 확인하는 곳이 다르다. 구독에 딸린 API 크레딧이 있다면 어느 조직에 연결했는지도 확인한다."], ["이 식은 이 표본의 단일 통화 크레딧 원장을 확인하는 예제다. 실제 청구서의 세금·할인·조정·계약상 반올림이나 월간 후불 청구 전체를 검증하는 계산기는 아니다. 원장에 어떤 항목이 포함되는지 확인하지 않은 채 실제 금액을 넣지 않는다.", "이 계산은 한 통화로 기록한 예시 원장의 잔액만 맞춰 본다. 세금이나 할인, 계약에 따른 반올림이 적용된 청구서를 그대로 넣으면 차이가 날 수 있다."], ["원래 글의 거액 청구 사례는 2026년 7월 보도의 기록이었으며 이 블로그 운영자의 실제 결제 경험이 아니었다. 이번 개정은 현재 공식 결제 안내와 가상 원장 대조에 집중한다. 무관한 보안·메타인지 뉴스와 시험 문제를 함께 싣지 않는다.", "여기서 쓴 원장은 계산을 따라 해 볼 수 있도록 만든 예시다. 이전 글에서 소개한 거액 청구 사례도 2026년 7월 보도에서 가져왔다. 내 결제 내역을 대조할 때는 영수증의 상품명과 Console의 조직 이름부터 맞춰 보자."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/125.webp", "alt": "미리 채운 동전 지갑과 사용액을 인쇄하는 계산기"}, "slotMarkup": null}, {"id": 126, "title": "Java 조건문·반복문·배열: 코딩테스트 입문", "article": "java-basics-post", "images": 1, "externalImages": 0, "ads": 1, "code": 9, "tables": 0, "changes": [["Java 문법을 처음 배울 때 조건문, 반복문, 배열을 따로 외우면 예제는 풀어도 실제 문제 앞에서 자주 막힙니다. 이 글은 세 문법이 한 프로그램 안에서 어떻게 이어지는지 보여주기 위해, 시간외수당 계산부터 점수 통계까지 직접 실행할 수 있는 예제로 정리했습니다.", "점수 열 개를 받아서 60점 이상인 사람만 출력해 보세요. 짧은 문제인데 막상 빈 화면을 열면 \u003ccode\u003eif\u003c/code\u003e부터 써야 할지, \u003ccode\u003efor\u003c/code\u003e부터 써야 할지 헷갈립니다."], ["코드를 읽는 순서는 간단합니다. 먼저 입력값이 무엇인지 확인하고, 조건에 따라 흐름을 나눈 뒤, 반복해서 처리할 데이터는 배열에 담습니다. 문법 이름보다 이 흐름을 익히는 것이 코딩테스트 입문에도 훨씬 도움이 됩니다.", "문제를 말로 풀어 보면 순서가 보입니다. 점수를 배열에 담아 두고 하나씩 꺼냅니다. 꺼낸 점수가 60점 이상일 때만 출력합니다. ‘하나씩’이 반복문이고 ‘일 때만’이 조건문입니다."], ["조건문, 반복문, 배열은 따로 존재하는 문법이 아니라 대부분의 입문 문제에서 함께 움직이는 기본 도구입니다. 조건문은 선택하고, 반복문은 적용하며, 배열은 대상을 보관합니다. 세 문장을 떠올린 뒤 문제를 분해하면 긴 코드도 훨씬 단순하게 읽힙니다.", "처음 문제로 돌아가서 59점, 60점, 61점을 차례로 넣어 보세요. 세 번 모두 같은 조건을 검사하지만 화면에 남아야 하는 숫자는 두 개입니다."], ["예제 코드를 그대로 실행한 뒤 숫자와 조건을 바꿔보세요. 오류가 생겼다면 정답만 다시 보는 것보다 어느 입력에서 흐름이 달라졌는지 한 줄씩 추적하는 과정이 실력을 빠르게 늘려줍니다.", "60점이 빠졌다면 비교 기호를, 마지막 점수가 빠졌다면 반복문이 멈추는 위치를 먼저 보세요. 어떤 숫자가 사라졌는지만으로도 다시 읽을 줄이 좁혀집니다."]], "thumbnail": {"kind": "cover", "alt": "점수 카드를 골라내는 분류함", "preview_src": "tistory/assets/haru-covers/126.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/126.webp"}, "slotMarkup": null}, {"id": 128, "illustration_alt": "빨간 신호 앞에서 차례를 기다리는 작업을 표현한 장난감 기차", "title": "GitHub Actions 대기 중: queued·pending·승인 대기 구분하기", "article": "sw-revision-20261130", "images": 0, "externalImages": 0, "ads": 1, "code": 1, "tables": 2, "changes": [["예약 시각이 지났는데 GitHub Actions가 움직이지 않는다면 실행을 다시 누르기 전에 현재 run과 job 상태를 확인하자. 이벤트가 아직 생기지 않은 경우, 러너를 기다리는 경우, 같은 그룹의 실행을 기다리는 경우, 환경 승인을 기다리는 경우는 다음 행동이 다르다.", "예약한 시각이 지났는데 배포가 시작되지 않았다. 다시 실행하려고 Actions를 열어 보니 어제 기록만 남아 있다. 오늘 실행은 보이는데 옆에 ‘Queued’가 떠 있는 경우와 어디부터 다르게 살펴봐야 할까?"], ["환경 보호 규칙은 검토자 승인, 대기 타이머, 허용 브랜치 같은 조건으로 job 진행을 제어한다. 이는 실패를 재시도해서 해결할 대상이 아니다. 필요한 담당자의 검토와 보호 조건을 확인하며, 진행을 위해 규칙을 끄거나 권한을 넓히지 않는다.", "화면에 승인할 사람이나 남은 대기 시간이 표시된다면 그 단계에서 멈춘 이유를 먼저 읽어 보자. 환경 보호 규칙이 걸려 있다면 실행을 다시 눌러도 같은 조건을 만난다."], ["원래 이 글은 전기 요금제·패키지 업데이트·AI 연구를 묶어 설명했다. 이번 개정은 Actions 실행 대기의 진단에 집중한다. 서비스 조건은 바뀔 수 있으므로 큐 정책과 환경 보호 기능은 현재 공식 문서를 함께 확인한다.", "다음번에 ‘배포가 안 돼요’라는 메시지를 받으면 오늘 실행 기록이 보이는지부터 물어보자. 기록이 있다면 멈춘 작업 이름과 화면에 뜬 문구까지 받으면 된다. 설정 이름이나 대기 조건은 아래 공식 문서에서 다시 확인할 수 있다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/128.webp", "alt": "빨간 신호 앞에서 차례를 기다리는 작업을 표현한 장난감 기차"}, "slotMarkup": null}, {"id": 153, "title": "RNN·LSTM·GRU·Transformer 차이: 어텐션 Q·K·V까지", "article": "sequence-model-post", "images": 3, "externalImages": 0, "ads": 1, "code": 2, "tables": 3, "changes": [["문장은 단어 순서가 바뀌면 의미도 달라진다. 시계열도 앞선 값과 현재 값의 관계가 중요하다. \u003cstrong\u003eRNN·LSTM·GRU는 상태를 다음 시점으로 전달\u003c/strong\u003e하고, \u003cstrong\u003eTransformer는 각 위치가 필요한 위치를 직접 참고\u003c/strong\u003e한다. 차이는 “기억한다”와 “집중한다”의 구현 방식에 있다.", "“개가 사람을 물었다”와 “사람이 개를 물었다”는 전혀 다른 기사다. 문장 끝의 ‘물었다’를 읽는 순간, 모델은 앞에 나온 두 단어 중 누가 누구를 물었는지 어떻게 알아낼까?"], ["\u003cstrong\u003e이 글의 목표:\u003c/strong\u003e RNN 계열의 순환 구조부터 Transformer의 Q·K·V 계산까지 한 흐름으로 이해하고, 어떤 상황에서 어떤 구조를 선택할지 판단한다.", "RNN은 단어를 읽을 때마다 메모 한 장을 고쳐 쓴다고 생각해 보자. LSTM과 GRU는 그 메모에서 무엇을 남길지 고른다. Transformer까지 가면 앞의 단어를 직접 다시 살피는 과정이 Q·K·V 계산으로 어떻게 나타나는지 볼 수 있다."], ["생성 모델은 미래 토큰을 미리 보면 안 된다. Causal mask는 현재 위치가 뒤쪽 위치를 참고하지 못하게 Attention 점수를 가린다. 패딩 토큰을 제외하는 padding mask와 목적이 다르므로 둘을 구분한다.", "다음 단어를 맞히는 연습에서 뒤쪽 단어까지 읽게 두면 답을 보여 주고 시험을 치르는 셈이다. 현재 위치에서 미래의 토큰을 가리는 장치가 Causal mask다."]], "thumbnail": {"kind": "cover", "alt": "단어 블록의 순서를 바꾸는 손", "preview_src": "tistory/assets/haru-covers/153.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/153.webp"}, "slotMarkup": null}, {"id": 155, "title": "ADsP 시험 핵심 개념 정리: 통계 검정·회귀·데이터마이닝까지", "article": "adsp-core-post", "images": 3, "externalImages": 0, "ads": 1, "code": 1, "tables": 7, "changes": [["ADsP를 문제와 정답만 외우면 통계 검정, 회귀분석, 데이터마이닝이 서로 다른 단원처럼 보인다. 실제 분석에서는 데이터의 의미를 파악하고, 해결할 문제를 정한 뒤, 전처리·통계·모델링·평가를 한 흐름으로 수행한다. 온라인 쇼핑몰의 고객 이탈 분석을 따라가며 세 과목을 연결해 보자.", "“지난달 고객이 왜 떠났나요?” 팀장이 물었다. 답을 찾으러 자리로 돌아가는데 질문이 하나 더 따라온다. “그럼 다음 달에는 누가 떠날까요?” 같은 고객 명단을 받아도 두 질문에 답하는 방법은 다르다."], ["쇼핑몰 운영팀이 “최근 고객 이탈이 늘어난 이유를 찾고 다음 달 이탈 가능성이 큰 고객을 예측해 달라”고 요청했다. 보유 데이터는 고객 등급, 최근 접속일, 주문 횟수, 평균 결제액, 문의 횟수, 이탈 여부다.", "가상의 쇼핑몰에서 고객 등급, 최근 접속일, 주문 횟수, 평균 결제액, 문의 횟수와 이탈 여부를 받았다. 어떤 차이가 우연으로도 생길 만한지 살필 때와 아직 이탈 여부를 모르는 고객을 예측할 때, 각각 어떤 열을 써야 할까?"], ["하향식 접근은 업무 목표에서 출발해 문제를 좁히고 해결방안과 타당성을 검토한다. 알고리즘이나 데이터부터 정하는 선택지는 문제와 수단의 순서를 뒤집었다.", "지금처럼 ‘다음 달에 떠날 고객을 미리 찾자’는 목표에서 출발해 필요한 자료가 있는지, 결과를 어디에 쓸지 좁혀 가는 방식이 하향식 접근이다."]], "thumbnail": {"kind": "cover", "alt": "흩어진 구슬 사이에 놓인 회귀선 자", "preview_src": "tistory/assets/haru-covers/155.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/155.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 156, "title": "SQLD 1과목 데이터 모델링 완전정리: 엔터티·관계·식별자·정규화", "article": "sqld-model-post", "images": 2, "externalImages": 0, "ads": 1, "code": 2, "tables": 8, "changes": [["같은 고객이 세 번 주문했는데 이름을 바꾸려면 주문표 세 행을 모두 고쳐야 한다면? \u003cstrong\u003eSQLD 데이터 모델링\u003c/strong\u003e은 이런 불편을 줄이도록 정보를 나누고 연결하는 공부다. 온라인 쇼핑 주문 하나로 엔터티·속성·관계·식별자와 정규화가 왜 필요한지 살펴본다.", "단골 한 명이 이름을 바꿨다. 주문 내역 세 건 중 두 건만 새 이름으로 고쳤더니 같은 고객이 이름 두 개로 검색된다. 주문이 300건이라면 어떻게 해야 할까?"], ["\u003cstrong\u003e먼저 보는 결론:\u003c/strong\u003e 업무를 엔터티·속성·관계로 표현하고 식별자로 구분한 뒤 정규화한다. 성능 보완은 처음부터 중복을 넣는 일이 아니라, 정규화된 모델을 실제 트랜잭션과 실행 결과로 검증한 다음 결정한다.", "고객의 현재 이름은 고객표 한 곳에 두고 주문표에는 고객을 찾을 번호를 남겨 보자. 방금 만든 두 표를 보며 엔터티와 속성, 관계와 식별자가 각각 어디에 해당하는지 짚어 볼 수 있다."], ["주문 테이블에 고객ID와 고객명을 함께 두면 주문ID를 알 때 고객명도 정해지지만, 그 관계는 고객ID를 거친다. \u003ccode\u003e주문ID → 고객ID → 고객명\u003c/code\u003e이라는 이행 함수 종속을 제거해 고객 테이블을 분리한다. 여기서는 고객ID가 주문 테이블의 키가 아니라는 가정이다. 3차 정규형은 2차 정규형을 만족하는 구조에서 이런 비키 속성의 이행 종속을 점검한다.", "주문번호를 알면 어느 고객의 주문인지 찾을 수 있다. 고객번호를 알면 그 고객의 현재 이름을 찾을 수 있다. 이렇게 주문번호에서 고객번호를 거쳐 이름까지 가는 관계를 한 표에 담으면, 처음에 본 이름 수정 문제가 생긴다."]], "thumbnail": {"kind": "cover", "alt": "서로 연결된 자료 카드와 고리", "preview_src": "tistory/assets/haru-covers/156.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/156.webp"}, "slotMarkup": null}, {"id": 166, "title": "AI 산업안전 관제 프로젝트 설계 회고: YOLO·FastAPI·개인정보 보호까지", "article": "aivis-retro", "images": 5, "externalImages": 0, "ads": 0, "code": 1, "tables": 2, "changes": [["처음에는 CCTV 화면에 사람과 안전모 박스만 잘 그리면 산업안전 관제가 완성될 줄 알았다. 실제로 카메라 입력, PPE 감지, 얼굴 식별, 넘어짐 감지, 이벤트 저장, React 대시보드를 하나로 연결해 보니 가장 어려운 일은 모델을 돌리는 것이 아니었다. \u003cb\u003e여러 모델이 쏟아내는 결과를 한 사람의 한 사건으로 정리하고, 운영자가 확인할 수 있는 화면까지 끊기지 않게 전달하는 일\u003c/b\u003e이 더 어려웠다.", "CCTV 화면에 사람과 안전모를 둘러싼 네모가 뜨기 시작했다. 여기까지 오면 관제 화면도 거의 완성된 줄 알았다. 그런데 한 사람이 카메라 앞에 계속 서 있으면, 화면마다 반복해서 잡히는 미착용을 몇 건으로 기록해야 할까?"], ["객체 검출의 출력은 관제 사건이 아니다. 사람 연결, 지속 시간, 중복 제거, 알림 우선순위까지 통과해야 비로소 운영자가 확인할 수 있는 한 건의 사건이 된다.", "같은 사람이 다음 프레임에도 보인다고 매번 새 알림을 보내면 정작 중요한 경고를 찾기 어려워진다. 어느 작업자에게서 얼마나 오래 이어진 상황인지 따져야 비로소 한 건의 사건으로 기록할 수 있다."]], "thumbnail": {"kind": "cover", "alt": "작업장 카메라 아래 놓인 노란 안전모", "preview_src": "tistory/assets/haru-covers/166.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/166.webp"}, "slotMarkup": null}, {"id": 168, "title": "딥러닝 학습 원리: 순전파·역전파·옵티마이저·L1/L2 규제", "article": "dl-train-post", "images": 2, "externalImages": 0, "ads": 1, "code": 4, "tables": 3, "changes": [["고양이와 강아지를 구분하는 모델을 만들었다고 하자. 입력을 넣고 정답을 알려 주는 것만으로 가중치가 저절로 좋아지지는 않는다. 모델은 예측과 정답의 차이를 손실로 바꾸고, 그 손실이 각 가중치에 얼마나 책임이 있는지 역전파로 계산한 뒤 값을 조금 수정한다. 이 순환을 이해하면 \u003cstrong\u003e학습률·옵티마이저·L1/L2 규제가 왜 필요한지\u003c/strong\u003e도 한 흐름으로 연결된다.", "고양이 사진을 보고 모델이 ‘강아지’라고 답했다. 정답을 보여 준 다음 같은 사진을 다시 넣으면 이번엔 고양이라고 할까? 두 번의 예측 사이에 가중치가 바뀌는 과정을 따라가 보자."], ["훈련 손실 하나만 낮추는 것이 목표가 아니다. 보지 않은 검증 데이터에서도 오류가 줄어드는지 확인하고, 학습률과 모델 크기를 기준선부터 비교한 뒤 필요한 만큼만 규제를 추가한다.", "그 사진을 맞히게 됐다면 이번에는 다른 고양이 사진을 꺼내 보자. 처음 본 사진에서도 나아졌는지 확인하려고 훈련용과 검증용 데이터를 나눠 둔다."], ["여기에 시드, 데이터 버전, 분할 ID, 전처리, 모델 설정, 라이브러리 버전, 장치, 에포크별 지표를 함께 남긴다. 한 번 잘 나온 정확도보다 같은 조건에서 결과를 다시 만들 수 있는지가 실험의 출발점이다.", "내일 다시 돌렸을 때 곡선이 달라지면 어디부터 확인할까? 시드, 데이터 버전과 분할 ID, 전처리, 모델 설정, 라이브러리 버전과 장치를 함께 기록하자. 에포크마다 남긴 훈련 지표와 검증 지표를 나란히 놓으면 차이가 생긴 시점도 찾기 쉽다."]], "thumbnail": {"kind": "cover", "alt": "강아지로 잘못 분류된 고양이 사진", "preview_src": "tistory/assets/haru-covers/168.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/168.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 170, "title": "개발자 이력서·포트폴리오 작성법: 프로젝트 경험을 증거로 바꾸는 방법", "article": "dev-career", "images": 2, "externalImages": 0, "ads": 1, "code": 1, "tables": 2, "changes": [["개발자 이력서가 기술 이름으로 가득한데도 읽히지 않는 이유는 간단하다. 채용 담당자는 “무엇을 써봤는가”보다 \u003cstrong\u003e어떤 문제에서 무엇을 맡았고, 어떤 판단을 했으며, 결과를 어떻게 확인했는가\u003c/strong\u003e를 찾는다. 이력서는 그 증거의 색인이고 포트폴리오는 증거를 따라가 보는 본문이어야 한다.", "이력서에 “Spring Boot와 Redis를 사용했습니다”라고 썼다. 면접관이 “그럼 Redis를 빼면 어떤 문제가 다시 생기나요?”라고 묻는다면 뭐라고 답할까?"], ["“Spring Boot와 Redis를 사용했다”는 도구 목록이다. “중복 요청으로 주문이 두 번 저장되는 문제에서 멱등키 저장과 재시도 규칙을 맡았고, 동시 요청 테스트로 중복 생성이 사라지는지 확인했다”는 문제·역할·선택·검증이 보이는 경험이다. 숫자가 없더라도 확인 방법이 있으면 훨씬 강하다.", "가령 주문이 두 번 저장되던 문제를 맡았다면 그 얘기부터 쓰자. “재시도할 때 같은 주문을 알아보도록 멱등키를 저장했습니다. 동시에 두 요청을 보내 주문이 한 건만 남는지 확인했습니다.” 이렇게 쓰면 다음에 어떤 코드를 보여 줄지도 분명해진다."]], "thumbnail": {"kind": "cover", "alt": "이력서 한 줄에 테스트 통과를 보여 주는 확인표를 클립으로 꽂은 모습", "preview_src": "tistory/assets/haru-covers/170.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/170.webp"}, "slotMarkup": "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e"}, {"id": 175, "title": "Java 별찍기 완전정리: 이중 for문으로 삼각형·역삼각형·피라미드 출력", "article": "java-star-post", "images": 1, "externalImages": 0, "ads": 1, "code": 14, "tables": 1, "changes": [["\u003cstrong\u003eJava 별찍기\u003c/strong\u003e는 바깥쪽 \u003ccode\u003efor\u003c/code\u003e문으로 행을 만들고, 안쪽 \u003ccode\u003efor\u003c/code\u003e문으로 각 행의 공백과 별 개수를 결정하는 문제다. 모양을 통째로 외우기보다 \u003cstrong\u003e현재 행 번호 \u003ccode\u003ei\u003c/code\u003e에서 무엇을 몇 번 출력할지\u003c/strong\u003e 계산하면 삼각형, 역삼각형, 피라미드를 같은 원리로 풀 수 있다.", "별 다섯 개를 찍는 건 간단하다. 그런데 맨 위에는 별 하나, 그 아래에는 세 개를 찍고 꼭짓점까지 가운데 맞추려니 손이 멈춘다. 첫 줄에서 별보다 먼저 출력해야 할 건 공백 몇 칸일까?"], ["\u003cstrong\u003e핵심:\u003c/strong\u003e 바깥 반복문 = 세로 행, 안쪽 반복문 = 한 행의 가로 출력, \u003ccode\u003eprintln()\u003c/code\u003e = 다음 행으로 이동.", "종이에 한 줄씩 적어 보자. 바깥쪽 \u003ccode\u003efor\u003c/code\u003e문이 몇 번째 줄인지 정하면 안쪽 반복문은 그 줄에 필요한 공백과 별을 차례로 찍는다. 줄바꿈은 둘 다 끝난 뒤 한 번만 한다."], ["피라미드는 오른쪽 정렬 삼각형과 공백 공식이 같다. 차이는 별 개수다. 가운데 꼭짓점에서 시작해 좌우로 한 칸씩 넓어지므로 별이 \u003ccode\u003e1, 3, 5, 7, 9\u003c/code\u003e개가 된다. 이를 식으로 쓰면 \u003ccode\u003e2 * i + 1\u003c/code\u003e이다.", "오른쪽 정렬 삼각형을 찍었다면 공백을 세는 코드는 그대로 두자. 별만 한 줄에 하나씩 늘리는 대신 1개, 3개, 5개로 늘려 보면 가운데 꼭짓점이 선 피라미드가 된다."]], "thumbnail": {"kind": "cover", "alt": "별 모양 도장을 찍어 만든 삼각형", "preview_src": "tistory/assets/haru-covers/175.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/175.webp"}, "slotMarkup": null}, {"id": 184, "title": "Java 2차원 배열 완전정리: 세로·지그재그 채우기와 90도 회전", "article": "java-grid-post", "images": 1, "externalImages": 0, "ads": 1, "code": 9, "tables": 1, "changes": [["\u003cb\u003eJava 2차원 배열\u003c/b\u003e 문제는 숫자를 외워 넣는 문제가 아니라 \u003cb\u003e행과 열 중 어느 방향을 먼저 움직이는지\u003c/b\u003e를 설계하는 문제다. 세로 채우기, 지그재그 채우기, 왼쪽 90도 회전을 좌표 변화로 읽어 보자.", "5×5 칸에 숫자를 세로로 채우고 싶었는데 실행해 보니 가로로 1, 2, 3이 찍혔다. 반복문 두 개 중 어느 쪽을 바꿔야 할까?"], ["\u003cb\u003e먼저 적을 것:\u003c/b\u003e 출력 좌표 \u003ccode\u003e[row][col]\u003c/code\u003e에 어떤 입력 좌표 또는 몇 번째 숫자가 들어가는가?", "1을 왼쪽 위 \u003ccode\u003e[0][0]\u003c/code\u003e에 썼다고 하자. 2가 들어갈 자리는 바로 아래 \u003ccode\u003e[1][0]\u003c/code\u003e이다. 먼저 바뀐 쪽이 행이라는 걸 확인하고 나면 안쪽 반복문에서 무엇을 늘릴지 보인다."], ["왼쪽 위, 오른쪽 위 같은 모서리 하나가 어디로 이동해야 하는지 좌표를 대입해 확인한다.", "회전 방향이 헷갈린다면 오른쪽 위 모서리에 별표를 그려 보자. 왼쪽으로 90도 돌렸을 때 그 별표가 왼쪽 위에 도착하는지 계산한 좌표와 맞춰 보면 된다."]], "thumbnail": {"kind": "cover", "alt": "정사각형 칸을 돌려 보는 손", "preview_src": "tistory/assets/haru-covers/184.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/184.webp"}, "slotMarkup": null}, {"id": 186, "title": "React로 브라우저 OS를 만들었다: PocketDesk OS 창 관리자·파일 시스템 개발기", "article": "pocketdesk-devlog", "images": 3, "externalImages": 0, "ads": 1, "code": 3, "tables": 1, "changes": [["브라우저 탭 하나를 켰는데 시작 메뉴가 열리고, 창을 옮기고, 파일을 저장하고, 메모장과 그림판까지 실행된다면 어떨까. 이 생각에서 \u003cb\u003ePocketDesk OS\u003c/b\u003e를 시작했다. Windows를 그대로 복제하려는 프로젝트가 아니라, 데스크톱 운영체제의 익숙한 사용 흐름을 React 애플리케이션 안에서 어디까지 구현할 수 있는지 직접 시험하는 프로젝트다.", "브라우저 안에서 메모장 창을 두 개 열었다. 하나를 최소화하고 작업 표시줄을 눌러 다시 띄우려는데, 둘 중 어떤 창을 앞으로 가져와야 할까? \u003cb\u003ePocketDesk OS\u003c/b\u003e를 만들면서 익숙한 바탕화면 동작을 하나씩 다시 생각하게 됐다."], ["기능은 독립적으로 늘어나지 않았다. 하나의 동작이 다른 상태를 계속 끌고 왔다. 그래서 PocketDesk OS의 핵심은 앱의 개수보다 \u003cb\u003e창·파일·작업 표시줄이 같은 상태를 공유하는 구조\u003c/b\u003e가 됐다.", "창을 하나 닫는 순간을 보자. 그 창이 작업 표시줄에서도 사라져야 하고, 뒤에 있던 창은 키보드 입력을 받을 수 있어야 한다. 메모장 하나를 더 만드는 일보다 이 동작들을 맞추는 데 고민이 많았다."], ["PocketDesk OS를 만들며 가장 크게 배운 것은 데스크톱 UI의 본질이 모양보다 연결에 있다는 점이다. 창, 작업 표시줄, 파일, 앱이 각자 그럴듯하게 보여도 상태가 이어지지 않으면 데스크톱처럼 느껴지지 않는다.", "처음에는 앱을 몇 개 더 만들어야 데스크톱처럼 보일지 생각했다. 지금은 파일 하나를 열고 고친 뒤 창을 닫았다가 다시 열어 본다. 그때 방금 쓴 내용이 남아 있고 내가 고른 창으로 돌아올 수 있어야 안심이 된다."]], "thumbnail": {"kind": "cover", "alt": "브라우저 안에 겹쳐 열린 두 개의 메모 창", "preview_src": "tistory/assets/haru-covers/186.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/186.webp"}, "slotMarkup": null}, {"id": 195, "illustration_alt": "요구 사항과 작업 순서, 화면 설계를 나눠 적은 세 장의 문서", "title": "AI 코딩 작업지시서 예시: SPEC·PLAN·DESIGN을 나누는 법", "article": "sw-value-revision-20261130", "images": 0, "externalImages": 0, "ads": 0, "code": 2, "tables": 1, "changes": [["AI에게 작업을 맡길 때 요구사항과 계획, 화면 규칙을 한 문서에 계속 덧붙이면 무엇을 지켜야 하는지 찾기 어려워진다. 이 글은 이 블로그의 2026년 11월 30일 기존 글 수정 기록을 바탕으로 세 문서의 역할을 나눈 예시다. 일반적인 로그인·알림 기능의 설명 대신 공개 변경과 확인 가능한 결과를 따라가며 어느 문서에서 무엇을 정할지 보여 준다.", "블로그 글 세 편을 고쳐 달라고 했는데 새 주소로 발행해 버린다면 어떨까? 문장이 아무리 매끄러워도 예전 링크를 타고 온 독자에게는 달라진 게 없다. 그래서 글을 고치는 작업지시서에서 빠뜨릴 수 없는 조건이 하나 있다. “지금 주소를 유지할 것.”"], ["이번 사례의 작업은 기존 글 115·125·128번을 독립된 질문과 재사용 자료 중심으로 고치는 일이었다. 새 URL을 만들지 않고 원 발행일을 유지했으며, 제목·본문·태그와 해당 글의 가독성을 확인했다. 내용 수정, GitHub Pages 배포, 티스토리 저장은 각각 다른 결과였다.", "2026년 11월 30일에 손본 글은 115번, 125번, 128번이다. 각 글에서 독자가 궁금해하는 질문을 하나씩 골라 예제와 자료를 붙였다. 제목과 본문은 손보되 주소와 최초 발행일은 그대로 두기로 했다."], ["이 순서는 모든 개발 프로젝트의 필수 절차가 아니다. API 수정이라면 화면 대신 계약과 오류 응답을, 데이터 작업이라면 원본·행 수·스키마와 결과를 검증하는 단계로 바꾼다.", "API를 고치는 일이라면 같은 자리에 요청 예시와 오류 응답을 적으면 된다. 데이터를 옮기는 일이라면 전후의 행 수와 열 이름이 맞는지 대조할 방법을 넣자."], ["SPEC에 결과와 보존 조건, PLAN에 순서와 재개 지점, DESIGN에 실제 화면의 확인 기준을 적는다. 작업이 작아 한 문서로도 충분하면 세 절로 합쳐도 된다. 파일 수보다 중요한 것은 누가 무엇을 결정했고 어떤 결과를 확인했는지 다시 찾을 수 있느냐다.", "다음번에 같은 작업을 맡는 사람이 파일을 열었다고 생각해 보자. 무엇을 지켜야 하는지는 SPEC에서, 어디까지 끝났는지는 PLAN에서, 화면을 어떻게 확인할지는 DESIGN에서 찾을 수 있다. 세 답이 한 화면에 들어간다면 문서 하나에 소제목만 셋으로 나눠도 충분하다."]], "illustration": {"url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-revisions/195.webp", "alt": "요구 사항과 작업 순서, 화면 설계를 나눠 적은 세 장의 문서"}, "slotMarkup": null}, {"id": 213, "archived_draft": "2026-08-25-project-revision", "title": "좋은 주식은 어떻게 고를까? 내가 미국주식 선정 알고리즘을 만든 이유", "article": "daily-digest-post", "images": 0, "externalImages": 3, "ads": 1, "code": 0, "tables": 1, "changes": [["처음에는 거래가 많거나 많이 오른 종목의 순위만 모으면 좋은 후보를 찾을 수 있다고 생각했다. 하지만 며칠 돌려 보니 이미 크게 움직인 익숙한 종목만 반복됐고, 순위 밖의 조용한 종목은 비교 대상에도 들어오지 못했다. 반대로 미국주식 전체를 매번 자세히 확인하면 데이터 한도가 먼저 막혔다. 그래서 ‘지금 주목받는 종목’과 ‘아직 순위에 없는 종목’을 제한된 비용 안에서 함께 보는 후보 수집 구조부터 만들었다.", "미국 주식 후보를 모으는 앱을 며칠 돌렸다. 분명 매번 새로 조회하는데 목록에는 어제 본 이름이 또 보였다. 상승률 순위에 한 번도 들지 않은 종목은 내 앱에 들어올 기회가 있긴 했을까?"], ["처음에는 거래대금과 상승률 순위만 모으면 괜찮은 주식을 찾을 수 있다고 생각했다. 시장의 관심이 몰린 종목을 빠르게 볼 수 있으니 자연스러운 출발이었다. 그런데 며칠 돌려 보니 이미 크게 움직인 익숙한 종목이 여러 순위에 겹쳐 나타났고, 순위 밖 종목은 비교 대상에도 들어오지 못했다. 순위는 시장의 현재 관심을 보여 주지만 시장 전체를 대신하지는 않았다.", "첫 버전에서는 거래대금과 상승률 순위를 가져왔다. 시장의 관심이 어디로 쏠리는지 보기에는 편했다. 문제는 내가 순위 밖 종목을 살펴본 뒤 제외한 적이 한 번도 없다는 데 있었다."], ["그렇다고 미국주식 전체를 매번 가격, 매수·매도 호가, 과거 가격까지 자세히 볼 수도 없었다. 데이터 요청과 실시간 연결 한도가 먼저 바닥났고, 느려진 수집은 필요한 가격을 오래된 값으로 만들었다. 이 경험이 앱을 만든 직접적인 계기였다. 화려한 추천 점수보다 ‘제한된 비용으로 어디까지 넓게 보고, 어디부터 깊게 볼 것인가’를 먼저 풀어야 했다.", "모든 종목의 현재가와 호가, 과거 가격까지 매번 요청해 봐야 연결 한도부터 찬다. 다 읽고 나면 처음 받아 온 가격은 이미 오래된 값이다. 그래서 목록에 이름을 올리는 일과 자세히 조회하는 일을 나눴다."]], "thumbnail": {"kind": "cover", "alt": "기업 자료를 골라내는 작은 분류기", "preview_src": "tistory/assets/haru-covers/213.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/213.webp"}, "slotMarkup": null}, {"id": 218, "archived_draft": "2026-08-29-project", "title": "주식 선정 알고리즘: 급등한 주식을 왜 탈락시켰을까?", "article": "daily-digest-post", "images": 0, "externalImages": 3, "ads": 1, "code": 0, "tables": 1, "changes": [["후보 200개를 모으고 나니 더 어려운 문제가 생겼다. 눈에 잘 띄는 종목과 실제로 분석할 만한 종목은 같지 않았다. 가격이 너무 낮거나 거래가 드문 종목을 먼저 빼야 했고, 당일 크게 오른 종목을 무작정 따라가지 않을 기준도 필요했다. 그래서 하나의 점수로 줄 세우는 대신, 거래하기 어려운 종목을 거르는 단계와 남은 후보의 가격 흐름을 확인하는 단계를 나눠 실제 코드와 테스트를 다시 확인했다.", "오늘 크게 오른 종목도 내 앱의 분석 대상에서는 빠질 수 있다. 상승률이 높은데 왜 굳이 걸러 냈을까? 후보 목록에서 어떤 순서로 조건을 확인했는지 코드와 테스트를 따라가 봤다."], ["이전 편에서 랭킹 80개와 종목 마스터 순환 120개를 합쳐 후보 200개를 만들었다. 이제는 그중 무엇을 먼저 버릴지가 문제였다. 가격이 싼 종목을 먼저 빼면 되는지, 거래대금과 스프레드 중 어느 값을 먼저 봐야 하는지부터 애매했다.", "지난번에 순위표에서 80개, 전체 종목 목록을 돌아가며 120개를 뽑았다. 이 200개를 전부 같은 깊이로 살펴볼 여유는 없었다. 그래서 가격과 거래량, 최근 움직임 중 무엇을 먼저 확인할지 정해야 했다."], ["이전 글 ‘좋은 주식은 어떻게 고를까?’에서 후보 200개를 모으는 방법을 다뤘다면, 이번 글은 그 후보를 실제 분석 입력으로 줄이는 방법을 다뤘다. 다음 질문은 더 많은 종목을 통과시키는 방법이 아니다. 수익보다 먼저 실패 기준을 정해야 하는 이유는 무엇일까?", "이제 후보가 사라지면 어느 조건에서 빠졌는지 설명할 수 있다. 그런데 이대로 남은 종목의 모의투자 결과가 좋았다면, 그건 필터를 잘 만든 덕분일까? 다음 편에서는 결과를 보고도 판단을 보류해야 할 때를 정해 봤다."]], "thumbnail": {"kind": "cover", "alt": "급등한 그래프가 그려진 카드를 빼는 손", "preview_src": "tistory/assets/haru-covers/218.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/218.webp"}, "slotMarkup": null}, {"id": 223, "archived_draft": "2026-09-05-project", "title": "주식 앱 실패 기준: 수익률보다 먼저 정한 이유", "article": "daily-digest-post", "images": 0, "externalImages": 3, "ads": 1, "code": 0, "tables": 1, "changes": [["후보를 골랐다고 바로 성과표를 볼 수는 없었다. 수익률이 좋아 보여도 비용을 빼면 달라질 수 있고, 몇 번의 우연이 전략처럼 보일 수도 있었다. 더 큰 갈등은 실제 돈으로 확인하고 싶은 유혹이었다. 그래서 나는 성공 조건보다 먼저 실패를 선언할 세 문장을 코드와 테스트로 고정했다.", "모의투자 결과표 맨 위에 수익률을 넣으려다가 손이 멈췄다. 거래가 몇 번 안 됐어도, 비용을 빼면 손해여도, 맨 위 숫자만 좋으면 이 전략을 계속 쓰고 싶어질 것 같았다."], ["이전 편에서 후보를 거르는 순서를 정했다. 다음에는 성과표를 만들면 될 것 같았다. 하지만 수익률이 좋아 보인다는 이유만으로 전략이 성공했다고 부를 수는 없었다.", "지난번에 정한 필터는 어떤 종목을 남길지 알려 준다. 이번에는 반대로 물었다. 결과표에 어떤 흔적이 있으면 이 실험을 여기서 멈출까?"], ["이전 글에서 후보 200개를 어떻게 줄일지 물었다면, 이번에는 그 후보에서 나온 결과를 언제 믿지 않을지 정했다. 다음 편의 질문은 이 기준을 각 전략에 대입하면 생긴다. 서로 다른 전략을 같은 계좌에서 비교해도 될까?", "실패했다고 볼 조건을 적어 놓으니 다음 문제가 보였다. 투자하는 주기도, 현금을 쥐고 있는 기간도 다른 전략에 같은 기준을 적용하려면 일단 어느 거래가 누구 몫인지부터 가려야 했다."]], "thumbnail": {"kind": "cover", "alt": "출발 전에 정한 중단 기준선", "preview_src": "tistory/assets/haru-covers/223.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/223.webp"}, "slotMarkup": null}, {"id": 229, "archived_draft": "2026-09-12-project", "title": "주식 전략 분리: 개별주·ETF·월간 전략을 따로 설계한 이유", "article": "daily-digest-post", "images": 0, "externalImages": 3, "ads": 1, "code": 0, "tables": 1, "changes": [["실패 기준을 정한 뒤에는 모든 전략을 한 계좌에 넣는 편이 공정해 보였다. 같은 돈과 같은 시장에서 겨루면 누가 나은지 빨리 알 수 있을 것 같았다. 하지만 며칠을 기다리는 개별주, 더 짧게 추세를 보는 펀드, 한 달에 한 번 바꾸는 포트폴리오가 자본을 다투는 순간 비교 자체가 흐려졌다.", "두 전략이 같은 날 같은 현금을 쓰려고 한다. 먼저 주문한 쪽이 돈을 다 썼다면, 남은 전략의 수익률이 낮은 건 종목을 잘못 골랐기 때문일까?"], ["지난 편에서 수익률보다 실패 기준을 먼저 정했다. 이제 모든 전략을 같은 계좌에 넣고 겨루면 공정할 것 같았다. 같은 돈과 같은 시장을 쓰면 결과를 바로 비교할 수 있다고 생각했다.", "지난 편에서 실험을 멈출 조건을 정했다. 그때만 해도 같은 계좌에서 같은 돈으로 겨루는 게 가장 공평하다고 생각했다."], ["신호 주기, 자본 사용 시간, 결과 귀속 장부가 다른 전략을 같은 계좌에 섞지 않을 기준을 설명할 수 있다. 이제 세 전략의 자리는 생겼다. 다음 편에서는 성과표보다 먼저 왜 삭제하지 않는 판단 기록과 규칙 세대를 만들었는지 묻는다.", "세 전략의 장부를 따로 보려는 이유가 여기 있다. 주문이 없던 날, 신호가 없었는지 현금이 모자랐는지 아니면 아직 종목을 바꿀 날이 아니었는지부터 구분하고 싶었다."]], "thumbnail": {"kind": "cover", "alt": "칸을 나누어 관리하는 투자 기록장", "preview_src": "tistory/assets/haru-covers/229.webp", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/haru-covers/229.webp"}, "slotMarkup": null}];
-  const field = id => document.getElementById(id);
-  const picker = field("revisionPost");
-  const input = field("revisionInput");
-  const output = field("revisionOutput");
-  const status = field("revisionStatus");
-  const copy = field("revisionCopy");
-  function updateRevision() {
-    output.value = "";
-    status.textContent = "";
-    if (input.value.trim()) {
-      try {
-        const post = catalog[picker.selectedIndex];
-        output.value = reviseArticle(input.value, post);
-        status.textContent = output.value === input.value ? "이미 교정된 원문입니다." : "원문 대조 완료";
-        if (post.slotMarkup && !input.value.includes('data-ad-vendor="adfit"')) {
-          status.textContent = "원문 대조 완료 · 기존 빈 광고 자리에 AdFit 태그를 복원했습니다.";
-        }
-      } catch (error) {
-        status.textContent = error.message;
-      }
-    }
-    output.hidden = copy.disabled = !output.value;
-  }
-  function chooseRevision() {
-    const post = catalog[picker.selectedIndex];
-    field("liveArticle").href = "https://won0322.tistory.com/" + post.id;
-    const art = field("revisionArt");
-    const preview = post.thumbnail || post.illustration;
-    art.hidden = !preview;
-    if (preview) {
-      field("revisionArtNote").textContent = post.thumbnail
-        ? "티스토리 발행 설정에서 대표 이미지로 선택하세요. 본문 사진은 그대로 유지됩니다."
-        : "도입 문단 뒤에 삽화를 한 번 넣습니다. 대표 이미지로도 쓰려면 저장한 파일을 티스토리에서 선택하세요.";
-      const img = art.querySelector("img");
-      img.alt = preview.alt;
-      img.src = field("revisionDownload").href = preview.preview_src || preview.url;
-      field("revisionDownload").download = "haru-" + post.id + ".webp";
-    }
-    field("revisionCount").textContent = "교정한 문단 " + post.changes.length + "개 읽기";
-    field("revisionPreview").replaceChildren(...post.changes.map(([, text]) => {
-      const item = document.createElement("li");
-      item.textContent = text.replace(/<[^>]*>/g, "");
-      return item;
-    }));
-    input.value = "";
-    updateRevision();
-  }
-  picker.addEventListener("change", chooseRevision);
-  input.addEventListener("input", updateRevision);
-  copy.addEventListener("click", async () => {
-    const value = output.value;
-    if (!value) return;
-    const ok = await copyText(value, "교정 HTML");
-    if (output.value === value) status.textContent = ok ? "교정 HTML 복사 완료" : "아래 교정본을 직접 복사해 주세요.";
-  });
-  const requested = new URLSearchParams(location.search).get("revision");
-  if (catalog.some(post => String(post.id) === requested)) {
-    picker.value = requested;
-    field("revisions").open = true;
-  }
-  chooseRevision();
-  if (field("revisions").open) field("revisions").scrollIntoView();
-}
-    if (firstSlug) selectPost(firstSlug);
+        get("login").hidden = false;
+        get("password").focus();
+      })();
+    })();
   </script>
 </body>
 </html>

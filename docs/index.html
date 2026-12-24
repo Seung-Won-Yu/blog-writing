@@ -4,944 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2328745a'/%3E%3Cpath d='M18 18h28v8H26v20h-8z' fill='white'/%3E%3C/svg%3E">
-  <title>티스토리 발행 준비</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>로그인</title>
   <style>
-    .topbar {background:white;border-bottom:1px solid #dde3df;color:#142422}
-.top-inner {width:min(1320px,93%);margin:auto;display:flex;align-items:center;gap:clamp(26px,5vw,80px);letter-spacing:-.03em}
-.topbar a {display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
-.topbar .brand {font-weight:850;font-size:20px;letter-spacing:-.055em}
-.tools {display:flex;gap:30px;color:#65716e;font-weight:650;font-size:15px}
-.tools a {min-height:72px;border-bottom:3px solid transparent;padding-top:3px}
-.tools a[aria-current],.tools a:hover {border-color:currentColor;color:#00614b}
-.topbar .write {margin-left:auto;color:#075e4b;font-weight:700;font-size:14px;min-height:42px}
-.topbar .write:hover {text-decoration:underline}
-@media(max-width:820px){
-  .top-inner {flex-wrap:wrap;gap:0;padding-top:8px;width:92%}
-  .topbar .brand {font-size:17px;gap:4px}
-  .brand svg {width:28px}
-  .topbar .write {font-size:13px;gap:2px}
-  .tools {order:3;width:100%;font-size:14px;gap:25px}
-  .tools a {min-height:46px}
-}
-@media(max-width:365px){.topbar .brand{font-size:15px}.topbar .write{font-size:12px}}
-    :root {--ink:#172623;--muted:#596b66;--green:#00654e;--lime:#e6f3ed;--line:#dde5e1;--paper:#fff;--soft:#f6f8f7}
-* {box-sizing:border-box}
-body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
-p,h1,h2 {margin:0}
-h1,h2 {line-height:1.35;letter-spacing:-.04em;font-size:21px;font-weight:760}
-button,select,input,textarea {font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;min-width:0}
-button,a,select,summary {cursor:pointer;touch-action:manipulation}
-button {padding:0}
-a,button {color:var(--green);font-weight:650;text-decoration:none}
-:focus-visible {outline:3px solid #148467;outline-offset:2px}
-button:disabled {opacity:.5;cursor:default}
-[hidden],.field[hidden],.draft-btn[hidden],textarea[hidden], .preview-pane[hidden] { display: none; }
-.icon {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sr-only {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-/* Manuscripts and reading surface */
-.top-inner,.workspace {width:min(1420px,93%);margin-inline:auto}
-.topbar .tools a {min-height:64px}
-.brand svg {width:34px}
-.workspace {display:grid;grid-template-columns:clamp(332px,28vw,396px) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:start;padding-bottom:44px}
-main {min-width:0;padding-top:22px}
-.library {position:sticky;top:0;min-width:0;padding:22px clamp(18px,2vw,32px) 0 0;border-right:1px solid var(--line)}
-.library-head,.section-head,.action-row,.search,.btn,.copy,.viewer-head,.viewer-actions,.gallery-heading,#coverDownload,#quickDownload,.preview-heading {display:flex;align-items:center;gap:10px}
-.library-head,.section-head {min-height:40px;margin-bottom:12px}
-.library-head h2,.preview-heading h2 {font-size:21px;font-weight:730;letter-spacing:-.035em}
-.library-head h2,.section-head #workDate,.preview-heading h2 {margin-right:auto}
-#count,#workDate {font-size:15px;letter-spacing:0;font-weight:520;color:var(--muted);font-variant-numeric:tabular-nums}
-.library-head button,summary,#fullPreview {font-size:15px;font-weight:590}
-.library-head button {min-height:40px}
-#toggleLibrary {display:none}
-.filters {display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px}
-.search,select {border:1px solid #cbd6d2;background:white;border-radius:8px;height:44px;padding:0 11px;width:100%;font-size:15px}
-.search {color:var(--muted);min-width:0;gap:5px}
-.search:focus-within {border-color:var(--green)}
-.search input {flex:1;color:var(--ink);padding:0}
-.search input::placeholder {color:#63746e}
-select {appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23344842' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 7px center/18px;padding-right:24px;font-weight:550;text-overflow:ellipsis}
-.drafts {position:relative;margin-top:12px;overflow:auto;max-height:max(260px,calc(100dvh - 208px));scrollbar-width:thin;scrollbar-color:#c9d5cf transparent;overscroll-behavior:contain}
-.draft-group {padding:10px 6px 0 0}
-.draft-group-title {display:flex;align-items:center;gap:12px;font-size:14px;font-weight:590;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 4px}
-.draft-group-title:after {content:"";flex:1;border-top:1px solid var(--line)}
-.draft-btn {width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px;text-align:left;color:var(--ink);padding:12px 10px;border-radius:8px;overflow-wrap:anywhere}
-.draft-btn:focus-visible {outline-offset:-3px}
-.draft-btn:hover {background:var(--soft)}
-.draft-btn.is-active {background:#e4f3ed;color:#053e33;box-shadow:inset 3px 0 var(--green)}
-.badge {flex-shrink:0;background:#d3ede2;color:#075d48;font-size:13px;line-height:23px;font-weight:650;padding:0 8px;text-align:center;border-radius:5px;white-space:nowrap}
-.draft-btn .badge {padding:0;margin-top:1px}
-.badge[data-kind="보완"] {background:#faf0dc;color:#865618}
-.badge:empty {display:none}
-.draft-title {font-size:17px;font-weight:540;letter-spacing:-.025em;line-height:1.52;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
-.is-active .draft-title {font-weight:690}
-#noMatch {color:var(--muted);text-align:center}
-#noMatch button {display:block;margin:12px auto;text-decoration:underline}
-.guide {position:relative;color:var(--muted)}
-summary {list-style:none;display:flex;align-items:center;gap:9px;min-height:36px}
-summary::-webkit-details-marker {display:none}
-summary:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 4px 4px 0}
-details[open]>summary:after {transform:rotate(225deg);margin-top:7px}
-.guide>div {position:absolute;z-index:3;top:100%;right:0;width:min(390px,90vw);background:white;padding:20px;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 30px #162f2514;font-size:14px;word-break:keep-all}
-.guide p {margin:0 0 10px}
-.guide .skin-contract {border-top:1px solid var(--line);margin:14px 0 0;padding-top:14px;font-size:13px;overflow-wrap:anywhere}
-.skin-contract strong {display:block;color:var(--green)}
-.notice,.skin-contract.is-error strong,#imageState.failed {color:#a2391b}
-.notice {padding:9px 14px;background:#fff5dc;margin-bottom:8px;border-radius:7px;font-size:14px;font-weight:550}
-#revisionDesk {border-top:1px solid var(--line);padding:20px 0;word-break:keep-all;overflow-wrap:anywhere}
-#revisionDesk p {max-width:36em;line-height:1.75;margin:12px 0 20px}
-#revisionDesk .btn {display:inline-flex}
-.notice a {text-decoration:underline;margin-left:6px}
-#editorNotes {padding:14px 18px;line-height:1.7;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
-#editorNotes h2 {margin:0 0 6px;font-size:16px;font-weight:700}
-#editorNotes ul {margin:0;padding-left:20px;color:var(--ink,#22302b)}
-#editorNotes li+li {margin-top:6px}
-/* Give the title and artwork the full reading width. */
-.field {display:grid;grid-template-columns:82px minmax(0,1fr) 44px;gap:12px;align-items:center;overflow-wrap:anywhere;font-weight:500}
-.headline {grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding-bottom:20px;margin-bottom:9px;border-bottom:1px solid var(--line)}
-#title {font-size:clamp(25px,2vw,30px);font-weight:730;letter-spacing:-.04em;line-height:1.38;word-break:keep-all;text-wrap:balance}
-.label {color:var(--muted);font-size:15px;font-weight:560}
-#category,#tags {line-height:1.65;word-break:keep-all;padding-block:6px}
-.copy,#quickDownload {justify-self:end;justify-content:center;gap:5px;border-radius:7px;color:#37574d;font-size:15px;font-weight:570;min-height:44px;min-width:44px}
-.headline .copy {padding:0 10px;border:1px solid #d6e0db;white-space:nowrap}
-.copy:hover,#quickDownload:hover,.btn:not(.primary):hover {background:var(--lime);color:var(--green)}
-.pictures {display:block;margin-top:9px;padding:6px 0 16px;border-top:1px solid var(--line)}
-.gallery-heading {margin-bottom:6px;font-size:15px;font-weight:600;flex-wrap:wrap}
-#quickDownload {margin-left:auto;padding:0 8px;color:var(--green)}
-#strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
-@media(min-width:681px){
-  #strip:has(>button:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
-  #strip:has(>button:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-#strip button {font-size:14px;font-weight:540;color:var(--muted);border-radius:8px;cursor:zoom-in}
-#strip button:disabled {cursor:default;color:#a2391b;opacity:1}
-#strip img {display:block;width:100%;aspect-ratio: 1200 / 630;object-fit:contain;border-radius:8px;background:#f4f6f5;margin-bottom:7px;outline:1px solid #1833251f;outline-offset:-1px}
-#strip button:hover img {outline:2px solid var(--green)}
-#coverDownload:not([href]),#quickDownload:not([href]) {visibility:hidden}
-.action-row {position:sticky;top:0;z-index:2;padding:12px 0;border-block:1px solid var(--line);background:white;flex-wrap:wrap}
-.review-gate {margin-right:auto;font-weight:600;color:#974117;font-size:15px;overflow-wrap:anywhere}
-.review-gate[data-ready=true] {color:var(--green)}
-.review-gate[data-ready=true]:before {content:"✓";margin-right:6px}
-#retry {text-decoration:underline}
-.btn {padding:0 17px;min-height:44px;justify-content:center;border:1px solid #cdd8d1;color:var(--ink);font-size:15px;border-radius:8px;background:white}
-.primary {background:var(--green);color:white;border-color:var(--green)}
-.primary:enabled:hover {background:#004e3c}
-#imageViewer {width:min(960px,94vw);max-height:94dvh;padding:0;border:0;border-radius:14px;background:white;color:var(--ink)}
-#imageViewer::backdrop {background:#0b1d1bc7}
-body:has(#imageViewer[open]) {overflow:hidden}
-.viewer-head,.viewer-actions {padding:12px 16px;font-size:14px;flex-wrap:wrap}
-.viewer-head form,#coverDownload {margin-left:auto}
-.viewer-head h2 {font-size:18px}
-#position,#coverTitle {color:var(--muted);font-size:13px}
-.viewer-actions button {width:40px;height:40px;font-size:22px;border:1px solid var(--line);border-radius:8px}
-#coverDownload {min-height:40px;gap:4px}
-.art {background:var(--soft);display:grid;place-items:center;min-height:60px}
-#coverPreview {max-width:100%;max-height:calc(90dvh - 154px);object-fit:contain}
-.status:not(:empty) {position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#173e34;color:white;font-size:14px;padding:12px 20px;border-radius:10px;z-index:4;max-width:92%;width:max-content;box-shadow:0 4px 18px #13241e26;pointer-events:none}
-.status[data-kind=error]:not(:empty) {position:static;transform:none;background:#fff2e7;color:#913818;margin-top:12px;box-shadow:none}
-.preview-heading {margin:18px 0 0;gap:20px;flex-wrap:wrap}
-#viewTitle {scroll-margin-top:105px}
-.options {color:var(--muted)}
-.options summary {width:fit-content;min-height:40px}
-.preview-heading:has(.options[open]) {display:grid;grid-template-columns:1fr auto;gap:6px}
-.options[open] {grid-column:1/-1}
-.option-body {background:white;padding:18px;border:1px solid var(--line);border-radius:12px;line-height:1.8;font-size:14px}
-.option-body b {margin-right:12px}
-.option-body label {display:block;font-weight:700;margin-top:12px}
-.ad-input,.code-output {width:100%;font:13px/1.6 ui-monospace,monospace;resize:vertical;padding:14px;color:var(--ink);overflow:auto}
-.ad-input {border:1px solid var(--line);border-radius:8px;height:92px;margin:8px 0}
-.preview-pane {background:white}
-.code-output {margin-top:14px;border:1px solid var(--line);border-radius:8px}
-.preview-frame,.code-output {height:80vh;min-height:460px}
-.preview-frame {display:block;width:100%;border:none}
-@media(max-width:1160px){
-  .workspace {grid-template-columns:315px minmax(0,1fr);gap:26px}
-  .library {padding-right:14px}
-  .filters {grid-template-columns:minmax(0,1fr) 117px}
-  .search,select {font-size:14px;padding-left:8px}
-  .draft-title {font-size:16px}
-  .field:not(.headline) {grid-template-columns:66px minmax(0,1fr) 44px}
-  #strip {gap:12px}
-  .btn {padding:0 12px}
-}
-@media(max-width:960px){
-  .workspace {display:block;width:92%}
-  main {padding-top:10px}
-  .library {position:static;padding:6px 0;border:0;border-bottom:1px solid var(--line)}
-  .library-head {gap:18px;margin:0}
-  .library-head h2 {font-size:18px}
-  .library-head button {min-height:44px}
-  #toggleLibrary {display:block;color:var(--ink)}
-  .library:not(.expanded) #archive {display:none}
-  .drafts {max-height:46dvh}
-  .filters {grid-template-columns:minmax(0,1fr) 136px;margin-top:8px}
-  .search input,select {font-size:16px}
-}
-@media(max-width:820px){
-  .topbar .tools a {min-height:44px}
-}
-@media(max-width:680px){
-  .topbar .brand {font-size:16px}
-  .section-head {margin:0 0 6px;gap:8px;flex-wrap:wrap}
-  .section-head .guide {margin-left:auto}
-  .section-head #workDate {font-size:14px}
-  .section-head:has([data-kind="보완"]) #workDate {order:5;width:100%}
-  /* The standalone article already supplies its own reading margins. */
-  .preview-pane {margin-inline:calc(-4% / .92)}
-  .field:not(.headline) {grid-template-columns:60px minmax(0,1fr) 44px;gap:6px;font-size:15px}
-  .label {font-size:14px}
-  .headline {padding-bottom:12px;gap:6px;margin-bottom:4px}
-  .headline .copy {padding:0;border:0}
-  .headline .copy span {display:none}
-  #title {font-size:22px;text-wrap:pretty}
-  .pictures {margin-top:6px;padding:0 0 10px}
-  .gallery-heading {margin:0}
-  #strip {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-  #strip img {margin-bottom:3px}
-  .action-row {padding:8px 0;gap:6px 8px}
-  .review-gate {width:100%;font-size:14px}
-  .btn {padding:0 8px;font-size:14px}
-  .action-row .btn {flex:1;white-space:nowrap}
-  .action-row .primary {flex:1.35}
-  .preview-heading {gap:12px;margin:12px 0 0}
-  .preview-heading h2 {font-size:17px}
-  #fullPreview,.options summary {font-size:14px}
-  .viewer-actions {gap:6px;padding:8px}
-  #coverTitle {order:4;width:100%;text-align:center}
-}
-@media(max-width:370px){
-  .filters {grid-template-columns:1fr}
-  .preview-heading {gap:6px}
-  .topbar .brand {font-size:15px}
-}
+    :root {--ink:#172623;--muted:#596b66;--green:#00654e;--line:#b9c7c0}
+    * {box-sizing:border-box}
+    body {margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:var(--ink);background:#f6f8f7;
+      font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+    main {width:min(360px,100%);padding:32px 28px 28px;background:white;border:1px solid #dde5e1;border-radius:12px}
+    svg {display:block;color:var(--ink)}
+    h1 {margin:12px 0 20px;font-size:22px;line-height:1.3;letter-spacing:-.04em}
+    form > label:first-of-type {display:block;margin-bottom:6px;font-size:14px;font-weight:650}
+    #password {width:100%;min-height:48px;padding:0 14px;font:inherit;letter-spacing:0;color:inherit;border:1px solid var(--line);border-radius:8px;background:white}
+    .keep {display:flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 10px;font-size:14px;color:var(--muted)}
+    .keep input {width:18px;height:18px;margin:0;accent-color:var(--green)}
+    button {width:100%;min-height:48px;border:0;border-radius:8px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+    button:disabled {opacity:.6;cursor:default}
+    :focus-visible {outline:3px solid #7cc4ae;outline-offset:2px}
+    #message {margin:12px 0 0;min-height:1.55em;font-size:14px;font-weight:550;color:#a2391b}
+    .name {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   </style>
 </head>
 <body>
-  <header class="topbar">
-  <div class="top-inner">
-    <a class="brand" href="https://won0322.tistory.com/" target="_blank" rel="noopener">
-      <svg width="36" height="34" viewBox="0 0 48 44" aria-hidden="true" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none">
-        <path d="M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1"/>
-        <path d="M8 33a16 16 0 1 1 32 0" fill="#ffc348" stroke="none"/>
-        <path d="M3 33h42M12 40h24M18 23v2m12-2v2M21 28q3 3 6 0"/>
-      </svg>하루의 생활연구소
-    </a>
-    <nav aria-label="발행 도구" class="tools">
-      <a href="./" aria-current="page">글 발행 도우미</a>
-      <a href="integration.html">보강글 HTML 조립</a>
-    </nav>
-    <a class="write" href="https://won0322.tistory.com/manage/newpost/" target="_blank" rel="noopener">티스토리 글쓰기
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-    </a>
-  </div>
-</header>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-  </svg>
-  <div class="workspace">
-    <aside class="library">
-      <div class="library-head">
-        <h2>원고함 <span id="count">7</span></h2>
-        <button type="button" id="latestButton">최신 글</button>
-        <button type="button" id="toggleLibrary" aria-controls="archive" aria-expanded="false">목록 열기</button>
-      </div>
-      <div id="archive">
-        <div class="filters">
-          <label class="search">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
-            <input id="search" type="search" aria-label="제목, 날짜, 태그 검색" placeholder="제목, 날짜, 태그 검색">
-          </label>
-          <select aria-label="카테고리 필터" id="categoryFilter">
-            <option value="">전체 카테고리</option>
-            <optgroup label="새 글 카테고리"><option>똑똑한 소비</option><option>디지털 생활</option><option>업무 효율</option><option>실전 IT/AI·개발 도구</option></optgroup>
-            <option value="archive">기존 IT·자격증 보관 글</option>
-          </select>
-        </div>
-        <div class="drafts" id="drafts"><section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-24">2026-12-24 · 1건</time></h3>
-<button class="draft-btn" type="button" title="USB 포맷 할당 단위 크기, 4KB와 128KB는 용량이 얼마나 차이 날까" data-draft-id="2026-12-24" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">USB 포맷 할당 단위 크기, 4KB와 128KB는 용량이 얼마나 차이 날까</span></button>
-</section>
-<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-23">2026-12-23 · 1건</time></h3>
-<button class="draft-btn" type="button" title="PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?" data-draft-id="2026-12-23" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?</span></button>
-</section>
-<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-22">2026-12-22 · 1건</time></h3>
-<button class="draft-btn" type="button" title="보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?" data-draft-id="2026-12-22" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?</span></button>
-</section>
-<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-21">2026-12-21 · 2건</time></h3>
-<button class="draft-btn" type="button" title="코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표" data-draft-id="2026-12-21-automation" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">실전 IT/AI·개발 도구</span><span class="draft-title">코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표</span></button>
-<button class="draft-btn" type="button" title="알뜰폰 번호이동 전후, 400MB 추가요금 차이" data-draft-id="2026-12-21" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">똑똑한 소비</span><span class="draft-title">알뜰폰 번호이동 전후, 400MB 추가요금 차이</span></button>
-</section>
-<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-17">2026-12-17 · 1건</time></h3>
-<button class="draft-btn" type="button" title="스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?" data-draft-id="2026-12-17" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?</span></button>
-</section>
-<section class="draft-group"><h3 class="draft-group-title"><time datetime="2026-12-16">2026-12-16 · 1건</time></h3>
-<button class="draft-btn" type="button" title="아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것" data-draft-id="2026-12-16" aria-pressed="false"><span class="badge" data-kind="새 글" title="새 글">새 글</span><span class="sr-only">디지털 생활</span><span class="draft-title">아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것</span></button>
-</section></div>
-        <p id="noMatch" hidden>일치하는 원고가 없습니다. <button type="button" id="resetSearch">필터 지우기</button></p>
-      </div>
-    </aside>
-    <main>
-      <div class="section-head">
-        <h1 class="sr-only" id="deskTitle">오늘 글 발행 준비</h1>
-        <span id="mode" class="badge"></span>
-        <span id="workDate"></span>
-        <details class="guide" >
-          <summary>발행 안내</summary>
-          <div>
-            <p>월~금 새 글은 새벽에 GitHub가 준비합니다. 화요일은 네 컷으로 푸는 생활 속 원리, 나머지는 직접 계산해 확인한 글입니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
-            <p>티스토리에서 제목, 카테고리, 태그를 지정하세요. 최종 HTML을 HTML 모드에 한 번 붙여넣고 기본모드로 다시 전환하지 마세요. 발행 전 이미지와 광고 위치를 확인하세요.</p>
-            <a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CLOUD_DRAFT.md#요일마다-쓰는-글">요일마다 쓰는 글과 고르는 기준 ↗</a>
-            <p class="skin-contract is-ready"><strong>발행 스킨 준비 완료</strong><span>project-reader-v1 · CSS 12db4e4756b2 · 스킨 변경 시 티스토리에 다시 적용</span></p>
-          </div>
-        </details>
-      </div>
-      <section id="revisionDesk" hidden aria-labelledby="revisionTitle">
-        <h2 id="revisionTitle"></h2>
-        <p>티스토리에 교정본을 반영했습니다. 다시 수정할 때는 공개 글의 HTML을 가져오면 이미지와 광고 위치를 유지할 수 있습니다.</p>
-        <a id="revisionLink" class="btn primary">교정 문단 확인하기 →</a>
-      </section>
-      <div id="copyDesk">
-      <p class="notice" id="replacementNotice" hidden>기존 글 교체용입니다. <a id="replacementTarget" target="_blank" rel="noopener">수정할 공개 글 확인 ↗</a></p>
-      <section class="notice" id="editorNotes" aria-labelledby="editorNotesTitle" hidden>
-        <h2 id="editorNotesTitle">올리기 전에 볼 곳</h2>
-        <ul></ul>
-      </section>
-      <section class="sheet" aria-label="티스토리 붙여넣기">
-        <div class="fields">
-          <div class="field headline">
-            <h2 id="title">원고를 선택하세요</h2>
-            <button type="button" class="copy" data-copy="title" aria-label="추천 제목 복사" title="제목 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>제목 복사</span></button>
-          </div>
-          <div class="field">
-            <span class="label">카테고리</span>
-            <span id="category"></span>
-            <button type="button" class="copy" data-copy="category" aria-label="카테고리 복사" title="카테고리 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-          </div>
-          <div class="field">
-            <span class="label">태그</span>
-            <span id="tags"></span>
-            <button type="button" class="copy" data-copy="tags" aria-label="태그 복사" title="태그 복사"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-          </div>
-          <section class="field pictures" id="imageCard" aria-label="원고 이미지" hidden>
-            <div class="gallery-heading">
-              <span id="imageState" role="status"></span>
-              <button type="button" id="retry" hidden>다시 확인</button>
-              <a id="quickDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>대표 저장</a>
-            </div>
-            <div id="strip" aria-label="이미지 확대"></div>
-          </section>
-        </div>
-      </section>
-      <div class="action-row">
-        <p class="review-gate" id="reviewGateStatus" data-ready="false">초안을 선택해 주세요.</p>
-        <button class="btn" type="button" id="previewButton" aria-expanded="false" aria-controls="previewPane" disabled>본문 미리보기</button>
-        <button class="btn primary" type="button" id="finalCopyButton" data-copy="final" disabled><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>최종 HTML 복사</button>
-      </div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-      <div class="preview-heading">
-      <h2 id="viewTitle">본문 미리보기</h2>
-      <a id="fullPreview" target="_blank" rel="noopener" hidden>새 창에서 보기 ↗</a>
-      <details class="options" id="options">
-        <summary>발행 설정</summary>
-        <div class="option-body">
-          <p><b>발행 방식</b> <span id="schedule"></span></p>
-          <p><b>독자 품질</b> <span id="readerScores"></span></p>
-          <label for="adMarkup">광고 HTML 태그</label>
-          <p>티스토리에서 만든 광고 태그를 바꾸면 아래 버튼으로 본문을 다시 만드세요.</p>
-          <textarea class="ad-input" id="adMarkup" spellcheck="false"></textarea>
-          <button class="btn" type="button" id="buildFinalButton" disabled>최종 HTML 만들기</button>
-        </div>
-      </details>
-      </div>
-      <label class="sr-only" for="htmlCode">최종 블로그 본문 HTML</label>
-      <textarea class="code-output" id="htmlCode" spellcheck="false" readonly></textarea>
-      <section class="preview-pane" id="previewPane" aria-label="블로그 본문 미리보기" hidden>
-        <iframe class="preview-frame" id="previewFrame" title="블로그 본문 미리보기" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
-      </section>
-      </div>
-    </main>
-  </div>
-  <dialog id="imageViewer" aria-labelledby="imageLabel">
-    <div class="viewer-head">
-      <h2 id="imageLabel">대표 이미지</h2>
-      <span id="position"></span>
-      <form method="dialog"><button type="submit" class="btn" autofocus>닫기</button></form>
-    </div>
-    <div class="art"><img id="coverPreview" alt="대표 이미지 미리보기"></div>
-    <div class="viewer-actions">
-      <button type="button" id="previousImage" aria-label="이전 이미지">←</button>
-      <button type="button" id="nextImage" aria-label="다음 이미지">→</button>
-      <span id="coverTitle"></span>
-      <a id="coverDownload" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>다운로드</a>
-    </div>
-  </dialog>
+  <main>
+    <svg width="44" height="41" viewBox="0 0 48 44" aria-hidden="true" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M24 3v5M10 8l3 4M2 20l5 1M38 8l-3 4M46 20l-5 1"/><path d="M8 33a16 16 0 1 1 32 0" fill="#ffc348" stroke="none"/><path d="M3 33h42M12 40h24M18 23v2m12-2v2M21 28q3 3 6 0"/></svg>
+    <h1>로그인이 필요합니다</h1>
+    <p id="old" hidden>이 브라우저에서는 열 수 없습니다. 브라우저를 최신 버전으로 업데이트해 주세요.</p>
+    <form id="login" hidden>
+      <input class="name" type="text" name="username" autocomplete="username" value="desk" tabindex="-1" aria-hidden="true" readonly>
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="message">
+      <label class="keep"><input id="keep" type="checkbox" checked>이 기기에서 30일 동안 로그인 유지</label>
+      <button id="enter">로그인</button>
+      <p id="message" role="alert"></p>
+    </form>
+    <noscript>이 페이지는 자바스크립트를 켜야 열립니다.</noscript>
+  </main>
   <script>
-    const drafts = [{"day": "2026-12-24", "draft_id": "2026-12-24", "publish_date": "2026-12-24", "content_type": "daily_news", "content_label": "궁금한 IT 원리", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-24T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "USB 포맷 할당 단위 크기, 4KB와 128KB는 용량이 얼마나 차이 날까", "title_candidates": ["USB 포맷 할당 단위 크기, 4KB와 128KB는 용량이 얼마나 차이 날까", "usb 포맷 할당 단위 크기, 확인할 기준", "USB 메모리 속 칸의 크기와 작은 파일이 남기는 빈자리: USB 포맷 할당 단위 크기는 클수록 빠르고 좋을까, 기본값…"], "category": "디지털 생활", "tags": "usb 포맷 할당 단위 크기, NTFS, FAT32, USB 포맷, 할당 단위 크기, exFAT, 클러스터 크기, 디스크 할당 크기", "meta_description": "USB 포맷 할당 단위 크기는 기본값이면 충분합니다. 작은 파일 1만 개를 4KB, 32KB, 128KB 칸에 담았을 때 낭비되는 용량을 계산하고, 내 USB에 맞는 크기를 고르는 기준을 정리했습니다.", "key_summary": ["1. usb 포맷 할당 단위 크기, 확인할 기준", "직접 얻는 결과: 저장할 파일의 개수와 크기를 보고 기본값을 둘지, 더 작은 단위로 낮출지 스스로 정할 수 있다"], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 디지털 생활", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: USB 포맷 할당 단위 크기, 4KB와 128KB는 용량이 얼마나 차이 날까"], "editor_notes": ["기본값을 다룬 부분은 두 자료의 exFAT 값이 서로 다르니, 최신 윈도우에서 32GB가 넘는 USB의 포맷 창을 열어 실제 기본값을 확인해 주세요.", "따라 할 순서 목록의 메뉴 이름(속성, 포맷, 디스크 할당 크기)은 화면을 직접 보고 쓴 것이 아니니, 최신 윈도우 화면의 글자와 같은지 확인해 주세요.", "속도를 다룬 부분은 How-To Geek의 설명에만 기대고 있으니, 같은 USB를 4KB와 128KB로 포맷해 복사 시간을 잰 기록이 있으면 보태 주세요."], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EB%8C%80%ED%91%9C.webp", "path": "docs/tistory/assets/2026-12-24/usb-포맷-할당-단위-크기-대표.webp", "original_url": "", "alt": "할당 단위 크기가 크면 작은 파일 하나가 넓은 칸을 혼자 차지해요., 칸막이가 있는 USB 모양 나무 상자", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EB%8C%80%ED%91%9C.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EC%84%A4%EB%AA%851.webp", "path": "docs/tistory/assets/2026-12-24/usb-포맷-할당-단위-크기-설명1.webp", "original_url": "", "alt": "USB 포맷 때 큰 칸을 고르면 좋을 것 같지만, 작은 파일에는 작은 칸이 알뜰해요. 큰 칸과 작은 칸을 나란히 비교", "width": 1200, "height": 632, "preview_src": "tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EC%84%A4%EB%AA%851.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EC%84%A4%EB%AA%852.webp", "path": "docs/tistory/assets/2026-12-24/usb-포맷-할당-단위-크기-설명2.webp", "original_url": "", "alt": "파일은 할당 단위 크기의 배수로 자리를 받아서, 마지막 칸의 남은 곳은 비어 있어요. 파일이 칸을 받고 빈자리가 남는 흐름", "width": 1200, "height": 632, "preview_src": "tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EC%84%A4%EB%AA%852.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EB%B9%84%EA%B5%90-%EB%8F%84%ED%91%9C.webp", "path": "docs/tistory/assets/2026-12-24/usb-포맷-할당-단위-크기-비교-도표.webp", "original_url": "", "alt": "작은 파일 1만 개는 할당 단위 크기를 키울수록 낭비가 19.4MB에서 757.6MB로 늘었어요. 단위별로 낭비된 용량 막대 도표", "width": 1200, "height": 682, "preview_src": "tistory/assets/2026-12-24/usb-%ED%8F%AC%EB%A7%B7-%ED%95%A0%EB%8B%B9-%EB%8B%A8%EC%9C%84-%ED%81%AC%EA%B8%B0-%EB%B9%84%EA%B5%90-%EB%8F%84%ED%91%9C.webp"}], "generation_provider": "claude-api", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-24.json", "source_page": "", "html_path": "tistory/2026-12-24.html", "before_ad_html_path": "tistory/2026-12-24-before-ad.html", "after_ad_html_path": "tistory/2026-12-24-after-ad.html", "adfit_html_path": "tistory/2026-12-24-adfit.html", "preview_path": "preview/2026-12-24.html", "meta_path": "tistory/2026-12-24.json"}, {"day": "2026-12-23", "draft_id": "2026-12-23", "publish_date": "2026-12-23", "content_type": "daily_news", "content_label": "IT 트렌드 해설", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-23T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?", "title_candidates": ["PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?", "LibreOffice Writer PDF 링크 내보내기", "내 컴퓨터에서만 열리는 PDF 별첨을 어떻게 보내야 할까?"], "category": "디지털 생활", "tags": "PDF 상대 경로, PDF 링크, LibreOffice Writer, 별첨 PDF, PDF 내보내기, 폴더 공유", "meta_description": "같은 Writer 문서에서 상대 URL 내보내기만 바꿔 PDF 두 개의 별첨 주소를 비교했습니다. 폴더째 옮겼을 때와 PDF만 보냈을 때를 확인하는 표를 제공합니다.", "key_summary": ["1. LibreOffice Writer PDF 링크 내보내기", "직접 얻는 결과: LibreOffice Writer에서 해당 옵션을 어디서 켜는지 확인하고, 받는 쪽에서 별첨의 첫 페이지가 열릴 때까지 점검한다."], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 디지털 생활", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: PDF 상대 경로 링크 설정, 별첨 주소는 어떻게 바뀔까?"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/%EC%84%9C%EB%A5%98-%ED%8F%B4%EB%8D%94%EC%99%80-%EB%B3%84%EC%B2%A8.webp", "path": "docs/tistory/assets/2026-12-23/서류-폴더와-별첨.webp", "original_url": "", "alt": "짧은 실로 연결된 두 장의 PDF를 함께 담은 서류 폴더. 안내 PDF와 별첨 PDF는 폴더째 옮길 수 있어요.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-23/%EC%84%9C%EB%A5%98-%ED%8F%B4%EB%8D%94%EC%99%80-%EB%B3%84%EC%B2%A8.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%EC%A0%84%EC%B2%B4%EC%A3%BC%EC%86%8C%EC%99%80-%EC%83%81%EB%8C%80%EC%A3%BC%EC%86%8C.webp", "path": "docs/tistory/assets/2026-12-23/PDF-전체주소와-상대주소.webp", "original_url": "", "alt": "PDF 상대 경로 링크의 출발점과 전체 주소의 출발 위치 비교", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-23/PDF-%EC%A0%84%EC%B2%B4%EC%A3%BC%EC%86%8C%EC%99%80-%EC%83%81%EB%8C%80%EC%A3%BC%EC%86%8C.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%ED%8F%B4%EB%8D%94%EC%A7%B8-%EB%B3%B5%EC%82%AC.webp", "path": "docs/tistory/assets/2026-12-23/PDF-폴더째-복사.webp", "original_url": "", "alt": "별첨 PDF와 함께 폴더째 복사한 경우와 PDF만 복사한 경우의 차이", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-23/PDF-%ED%8F%B4%EB%8D%94%EC%A7%B8-%EB%B3%B5%EC%82%AC.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-23/PDF-%EB%A7%81%ED%81%AC-%EC%8B%A4%EC%A0%9C%EC%B6%9C%EB%A0%A5.webp", "path": "docs/tistory/assets/2026-12-23/PDF-링크-실제출력.webp", "original_url": "", "alt": "PDF 상대 경로 링크 실험에서 pdfinfo로 확인한 전체 주소와 상대 주소, 동일 웹 주소", "width": 1200, "height": 660, "preview_src": "tistory/assets/2026-12-23/PDF-%EB%A7%81%ED%81%AC-%EC%8B%A4%EC%A0%9C%EC%B6%9C%EB%A0%A5.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-23.json", "source_page": "", "html_path": "tistory/2026-12-23.html", "before_ad_html_path": "tistory/2026-12-23-before-ad.html", "after_ad_html_path": "tistory/2026-12-23-after-ad.html", "adfit_html_path": "tistory/2026-12-23-adfit.html", "preview_path": "preview/2026-12-23.html", "meta_path": "tistory/2026-12-23.json"}, {"day": "2026-12-22", "draft_id": "2026-12-22", "publish_date": "2026-12-22", "content_type": "daily_news", "content_label": "궁금한 IT 원리", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-22T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?", "title_candidates": ["보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?", "같은 37Wh 보조배터리, 뒷면의 어느 줄을 비교할까?"], "category": "디지털 생활", "tags": "보조배터리, 정격 용량, 배터리 용량 계산, USB 충전, Wh, 샤오미 보조배터리", "meta_description": "샤오미 P15ZM과 PLM11ZM의 보조배터리 정격 용량을 5V·3A에서 비교합니다. 두 사양을 환산하면 27.5Wh와 30Wh입니다.", "key_summary": ["1. 보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?", "직접 얻는 결과: 내 보조배터리 두 대의 뒷면에서 같은 출력 조건을 찾아 1분 안에 Wh로 비교할 수 있는 판별표를 남긴다."], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 디지털 생활", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: 보조배터리 정격 용량, 같은 10,000mAh인데 왜 다를까?"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%91%90-%EC%A0%9C%ED%92%88.webp", "path": "docs/tistory/assets/2026-12-22/보조배터리-두-제품.webp", "original_url": "", "alt": "같은 셀 표기의 보조배터리도 같은 유선 조건에서 출력 정격이 다를 수 있다는 원리를 읽기 위해 두 제품을 뒤집어 보는 손과 USB 케이블", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%91%90-%EC%A0%9C%ED%92%88.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-22/%EA%B0%80%EB%B0%A9-%EC%86%8D-%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC.webp", "path": "docs/tistory/assets/2026-12-22/가방-속-보조배터리.webp", "original_url": "", "alt": "보조배터리 보조배터리 제품명에 크게 보이는 숫자는 안에 든 셀의 용량이에요.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-22/%EA%B0%80%EB%B0%A9-%EC%86%8D-%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%A0%84%EC%95%95-%EB%B3%80%ED%99%98.webp", "path": "docs/tistory/assets/2026-12-22/보조배터리-전압-변환.webp", "original_url": "", "alt": "보조배터리 보조배터리 회로는 셀에 저장된 전기를 USB 포트에서 쓰는 전압으로 바꿔요.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%A0%84%EC%95%95-%EB%B3%80%ED%99%98.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%B6%9C%EB%A0%A5-%EC%A1%B0%EA%B1%B4.webp", "path": "docs/tistory/assets/2026-12-22/보조배터리-출력-조건.webp", "original_url": "", "alt": "보조배터리 보조배터리 두 대를 비교하려면 정격 용량 곁의 전압과 전류를 먼저 맞춰요.", "width": 1200, "height": 629, "preview_src": "tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%B6%9C%EB%A0%A5-%EC%A1%B0%EA%B1%B4.webp"}, {"kind": "visual_4", "title": "본문 이해 이미지 4", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%9C%A0%EC%84%A0%EA%B3%BC-%EB%AC%B4%EC%84%A0.webp", "path": "docs/tistory/assets/2026-12-22/보조배터리-유선과-무선.webp", "original_url": "", "alt": "보조배터리 보조배터리의 유선 정격만 보고 무선으로 충전하는 양을 판단할 수는 없어요.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-22/%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC-%EC%9C%A0%EC%84%A0%EA%B3%BC-%EB%AC%B4%EC%84%A0.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-22.json", "source_page": "", "html_path": "tistory/2026-12-22.html", "before_ad_html_path": "tistory/2026-12-22-before-ad.html", "after_ad_html_path": "tistory/2026-12-22-after-ad.html", "adfit_html_path": "tistory/2026-12-22-adfit.html", "preview_path": "preview/2026-12-22.html", "meta_path": "tistory/2026-12-22.json"}, {"day": "2026-12-21-automation", "draft_id": "2026-12-21-automation", "publish_date": "2026-12-21", "content_type": "automation_case", "content_label": "개발·AI 인사이트", "artifact_type": "", "publication_mode": "manual_extra", "scheduled_at": "2026-12-21T09:00:22+09:00", "scheduled_label": "즉시 발행 · 2026. 12. 21. (월) 09:00", "title": "코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표", "title_candidates": ["코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표", "스킬을 골랐다는 기록만으로 팀 리뷰를 맡겨도 될까요?"], "category": "실전 IT/AI·개발 도구", "tags": "코덱스 스킬, Codex, Agent Skills, 스킬 호출, 코딩 에이전트, 코드 리뷰, 에이전트 평가", "meta_description": "코덱스 스킬 자동 호출을 켜기 전에 같은 요청에서 스킬 선택과 PR 결과를 나눠 확인하세요. 공개 연구의 경로 오류와 팀용 평가표를 대조합니다.", "key_summary": ["1. 코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표", "직접 얻는 결과: 다음 PR에서는 코덱스가 남긴 완료 메시지를 읽기 전에 변경 파일 목록부터 열어 보세요."], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 실전 IT/AI·개발 도구", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: 코덱스 스킬 자동 호출, 켜기 전에 확인할 PR 평가표"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/코덱스-스킬-PR-파일-대표.webp", "path": "docs/tistory/assets/2026-12-21-automation/코덱스-스킬-PR-파일-대표.webp", "original_url": "", "alt": "스킬 호출을 확인한 뒤에도 PR 파일이 지정한 자리에 있는지 대조해요", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-21-automation/%EC%BD%94%EB%8D%B1%EC%8A%A4-%EC%8A%A4%ED%82%AC-PR-%ED%8C%8C%EC%9D%BC-%EB%8C%80%ED%91%9C.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/코덱스-스킬-호출-공식문서.webp", "path": "docs/tistory/assets/2026-12-21-automation/코덱스-스킬-호출-공식문서.webp", "original_url": "", "alt": "코덱스 스킬 호출 초기 목록에 기본으로 표시되는 이름과 위치를 설명한 공식 문서 일부", "width": 1200, "height": 500, "preview_src": "tistory/assets/2026-12-21-automation/%EC%BD%94%EB%8D%B1%EC%8A%A4-%EC%8A%A4%ED%82%AC-%ED%98%B8%EC%B6%9C-%EA%B3%B5%EC%8B%9D%EB%AC%B8%EC%84%9C.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/스킬-호출-전후-경로-논문.webp", "path": "docs/tistory/assets/2026-12-21-automation/스킬-호출-전후-경로-논문.webp", "original_url": "", "alt": "스킬 호출 없이 남은 ci/와 명시 호출 뒤 만들어진 .github/workflows/ci/의 논문 본문 캡처", "width": 1200, "height": 680, "preview_src": "tistory/assets/2026-12-21-automation/%EC%8A%A4%ED%82%AC-%ED%98%B8%EC%B6%9C-%EC%A0%84%ED%9B%84-%EA%B2%BD%EB%A1%9C-%EB%85%BC%EB%AC%B8.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21-automation/스킬-호출-기록과-결과-검사.webp", "path": "docs/tistory/assets/2026-12-21-automation/스킬-호출-기록과-결과-검사.webp", "original_url": "", "alt": "스킬 호출 기록과 결과 검사를 같은 요청에서 두 방향으로 나눠 적는 설명도", "width": 1200, "height": 719, "preview_src": "tistory/assets/2026-12-21-automation/%EC%8A%A4%ED%82%AC-%ED%98%B8%EC%B6%9C-%EA%B8%B0%EB%A1%9D%EA%B3%BC-%EA%B2%B0%EA%B3%BC-%EA%B2%80%EC%82%AC.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/automation_cases/2026-12-21.json", "source_page": "", "html_path": "tistory/2026-12-21-automation.html", "before_ad_html_path": "tistory/2026-12-21-automation-before-ad.html", "after_ad_html_path": "tistory/2026-12-21-automation-after-ad.html", "adfit_html_path": "tistory/2026-12-21-automation-adfit.html", "preview_path": "preview/2026-12-21-automation.html", "meta_path": "tistory/2026-12-21-automation.json"}, {"day": "2026-12-21", "draft_id": "2026-12-21", "publish_date": "2026-12-21", "content_type": "daily_news", "content_label": "개발 가이드", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-21T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "알뜰폰 번호이동 전후, 400MB 추가요금 차이", "title_candidates": ["알뜰폰 번호이동 전후, 400MB 추가요금 차이", "월말에 새 유심을 꽂으면 데이터가 얼마나 들어올까?"], "category": "똑똑한 소비", "tags": "알뜰폰 번호이동, 알뜰폰 데이터, 월말 개통, 일할 계산, 데이터 초과요금, 통신비 절약", "meta_description": "알뜰폰 번호이동을 앞두고 같은 400MB 파일을 개통 전후에 받을 때 추가요금이 달라지는 조건을 계산합니다. 두 회선의 한도를 대입하는 표를 제공합니다.", "key_summary": ["1. 알뜰폰 번호이동 전후, 400MB 추가요금 차이", "직접 얻는 결과: 개통 전에 딱 한 가지만 물어보세요. “내일 개통하면 이번 달 말까지 추가요금 없이 몇 MB를 쓸 수 있나요?”"], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 똑똑한 소비", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: 알뜰폰 번호이동 전후, 400MB 추가요금 차이"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%EB%B2%84%ED%8A%BC.webp", "path": "docs/tistory/assets/2026-12-21/번호이동-다운로드-버튼.webp", "original_url": "", "alt": "알뜰폰 번호이동 직전, 다운로드 한 번의 위치가 비용을 바꿔요. 스마트폰 다운로드 버튼 앞에 손가락이 멈춘 삽화.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-%EB%B2%84%ED%8A%BC.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%91%90-%ED%9A%8C%EC%84%A0-%ED%95%9C%EB%8F%84.webp", "path": "docs/tistory/assets/2026-12-21/번호이동-두-회선-한도.webp", "original_url": "", "alt": "알뜰폰 번호이동 월에는 이전 회선과 새 회선의 데이터 한도를 각각 확인해요. 달력에 번호이동 날짜를 표시해 두 회선을 구분한 그림.", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EB%91%90-%ED%9A%8C%EC%84%A0-%ED%95%9C%EB%8F%84.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%97%AC%EC%9C%A0%EC%99%80-%ED%95%9C%EB%8F%84-%EC%B4%88%EA%B3%BC.webp", "path": "docs/tistory/assets/2026-12-21/데이터-여유와-한도-초과.webp", "original_url": "", "alt": "같은 파일도 새 회선의 데이터 한도를 넘으면 추가요금이 붙을 수 있어요. 여유 있음과 한도 초과를 보여 주는 삽화.", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-21/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%97%AC%EC%9C%A0%EC%99%80-%ED%95%9C%EB%8F%84-%EC%B4%88%EA%B3%BC.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EC%9D%BC%ED%95%A0%EA%B3%84%EC%82%B0-%EA%B3%B5%EC%8B%9D-FAQ.webp", "path": "docs/tistory/assets/2026-12-21/번호이동-일할계산-공식-FAQ.webp", "original_url": "", "alt": "이야기모바일은 번호이동이 있는 달의 데이터 한도를 이용일수로 산정한다고 안내해요. 번호이동 중 일할 계산을 설명하는 공개 FAQ.", "width": 1200, "height": 489, "preview_src": "tistory/assets/2026-12-21/%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99-%EC%9D%BC%ED%95%A0%EA%B3%84%EC%82%B0-%EA%B3%B5%EC%8B%9D-FAQ.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-21.json", "source_page": "", "html_path": "tistory/2026-12-21.html", "before_ad_html_path": "tistory/2026-12-21-before-ad.html", "after_ad_html_path": "tistory/2026-12-21-after-ad.html", "adfit_html_path": "tistory/2026-12-21-adfit.html", "preview_path": "preview/2026-12-21.html", "meta_path": "tistory/2026-12-21.json"}, {"day": "2026-12-17", "draft_id": "2026-12-17", "publish_date": "2026-12-17", "content_type": "daily_news", "content_label": "궁금한 IT 원리", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-17T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?", "title_candidates": ["스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?", "PDF 용량 줄이기, 5MB 제출 전에 소수점까지 확인하는 법"], "category": "디지털 생활", "tags": "스캔 PDF, PDF 압축, 작은 글씨, 스캔 해상도, 문서 제출, 파일 크기", "meta_description": "스캔 PDF 26쪽을 10.29MB에서 4.78MB로 줄인 설정과 실제 확대본을 비교했습니다. 2MB와 1MB 한도에서 접수번호가 얼마나 읽히는지도 확인하세요.", "key_summary": ["1. 스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?", "직접 얻는 결과: 원본에서 해상도를 유지한 사본을 먼저 만들고 5MB를 넘을 때만 해상도를 내린 뒤 작은 글자를 확인하세요."], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 디지털 생활", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: 스캔 PDF 압축 실험, 10MB를 5MB 이하로 줄여도 작은 글씨가 읽힐까?"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EB%8F%8B%EB%B3%B4%EA%B8%B0.webp", "path": "docs/tistory/assets/2026-12-17/스캔-PDF-돋보기.webp", "original_url": "", "alt": "스캔 PDF 압축을 세게 하면 작은 글씨가 뭉개질 수 있어요. 빨간 돋보기 아래 잉크가 번진 숫자 8을 그린 삽화.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-PDF-%EB%8F%8B%EB%B3%B4%EA%B8%B0.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-%ED%95%B4%EC%83%81%EB%8F%84-%EB%B9%84%EA%B5%90.webp", "path": "docs/tistory/assets/2026-12-17/접수번호-해상도-비교.webp", "original_url": "", "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 JPEG 품질 80에서 300dpi와 75dpi로 비교. 위쪽 4.78MB에서는 5010.06과 S08B-8015가 읽히지만 아래쪽 0.76MB에서는 획이 뭉개진다.", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-%ED%95%B4%EC%83%81%EB%8F%84-%EB%B9%84%EA%B5%90.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-JPEG-%ED%92%88%EC%A7%88-%EB%B9%84%EA%B5%90.webp", "path": "docs/tistory/assets/2026-12-17/접수번호-JPEG-품질-비교.webp", "original_url": "", "alt": "스캔 PDF 26쪽의 5포인트 금액과 번호를 150dpi로 고정하고 JPEG 품질 80과 10으로 비교. 위쪽 1.98MB에서는 획이 거칠지만 금액을 읽을 수 있다. 아래쪽 0.87MB에서는 숫자 주변에 얼룩이 번진다.", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-17/%EC%A0%91%EC%88%98%EB%B2%88%ED%98%B8-JPEG-%ED%92%88%EC%A7%88-%EB%B9%84%EA%B5%90.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-%ED%94%BD%EC%85%80-%EB%B9%84%EA%B5%90.webp", "path": "docs/tistory/assets/2026-12-17/스캔-픽셀-비교.webp", "original_url": "", "alt": "같은 산과 해 그림을 원본 300dpi와 축소 150dpi로 그린 개념도. 종이 크기가 아니라 이미지의 픽셀 수를 비교한다.", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-17/%EC%8A%A4%EC%BA%94-%ED%94%BD%EC%85%80-%EB%B9%84%EA%B5%90.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-17.json", "source_page": "", "html_path": "tistory/2026-12-17.html", "before_ad_html_path": "tistory/2026-12-17-before-ad.html", "after_ad_html_path": "tistory/2026-12-17-after-ad.html", "adfit_html_path": "tistory/2026-12-17-adfit.html", "preview_path": "preview/2026-12-17.html", "meta_path": "tistory/2026-12-17.json"}, {"day": "2026-12-16", "draft_id": "2026-12-16", "publish_date": "2026-12-16", "content_type": "daily_news", "content_label": "IT 트렌드 해설", "artifact_type": "", "publication_mode": "manual_review", "scheduled_at": "2026-12-16T09:00:00+09:00", "scheduled_label": "1차 검수 완료 · 티스토리에서 직접 발행", "title": "아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것", "title_candidates": ["아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것", "iCloud 사진이 동기화할 때 삭제와 최적화가 바꾸는 것", "아이폰 사진 삭제와 iCloud 저장 공간 최적화: 아이폰 사진을 지우면 iCloud 원본은 남을까?"], "category": "디지털 생활", "tags": "아이폰 사진 삭제, iCloud 사진, 아이폰 저장 공간, 저장 공간 최적화, 사진 동기화, 최근 삭제된 항목", "meta_description": "여행 마지막 날, 동영상을 찍으려는데 아이폰에 자리가 없어요. iCloud에는 어제 찍은 사진이 다 보입니다. 그럼 아이폰에서만 몇 장 지워도 괜찮을까요? 설정에 ‘128GB 중 127GB 사용’과 ‘200GB 중 120GB 사용’이 함께 보인다고 해 볼게요. 둘…", "key_summary": ["1. iCloud 사진이 동기화할 때 삭제와 최적화가 바꾸는 것", "직접 얻는 결과: iCloud 사진의 삭제와 저장 공간 최적화의 차이를 알고, 기기 용량·iCloud 용량·동기화 상태를 대조해 다음 행동을 고른다."], "publish_checklist": ["제목 후보 중 검색 키워드가 가장 자연스러운 제목을 선택하기", "본문 이미지가 정상 표시되는지 확인하기", "원문 링크와 핵심 사실을 직접 대조해 확인하기", "직접 확인한 내용과 내 판단/경험을 각각 2문장 이상 추가하기", "태그 입력 후 카테고리 지정하기 — 디지털 생활", "본문의 표·차트·관련 글 링크가 내용과 맞는지 확인하기", "추천 제목: 아이폰 사진 삭제하면 아이클라우드에서도 사라질까? 용량 확보 전 확인할 것"], "image_assets": [{"kind": "cover", "title": "대표 이미지", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/아이폰-사진-대표.webp", "path": "docs/tistory/assets/2026-12-16/아이폰-사진-대표.webp", "original_url": "", "alt": "구름과 아이폰 화면 사이에 걸쳐 있는 노을 사진 한 장. iCloud 사진을 쓰면 아이폰 사진 삭제가 같은 보관함의 다른 기기에도 반영됩니다.", "width": 1200, "height": 630, "preview_src": "tistory/assets/2026-12-16/%EC%95%84%EC%9D%B4%ED%8F%B0-%EC%82%AC%EC%A7%84-%EB%8C%80%ED%91%9C.webp"}, {"kind": "visual_1", "title": "본문 이해 이미지 1", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/사진-삭제와-최적화.webp", "path": "docs/tistory/assets/2026-12-16/사진-삭제와-최적화.webp", "original_url": "", "alt": "아이폰 사진 삭제는 동기화된 양쪽에서 사라지고 최적화는 기기에 작은 사본과 iCloud에 원본을 남기는 비교", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-16/%EC%82%AC%EC%A7%84-%EC%82%AD%EC%A0%9C%EC%99%80-%EC%B5%9C%EC%A0%81%ED%99%94.webp"}, {"kind": "visual_2", "title": "본문 이해 이미지 2", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/아이폰과-iCloud-남은-용량.webp", "path": "docs/tistory/assets/2026-12-16/아이폰과-iCloud-남은-용량.webp", "original_url": "", "alt": "아이폰 저장 공간이 거의 찼지만 iCloud에 여유가 있는 가상의 사용량 비교", "width": 1200, "height": 800, "preview_src": "tistory/assets/2026-12-16/%EC%95%84%EC%9D%B4%ED%8F%B0%EA%B3%BC-iCloud-%EB%82%A8%EC%9D%80-%EC%9A%A9%EB%9F%89.webp"}, {"kind": "visual_3", "title": "본문 이해 이미지 3", "url": "https://seung-won-yu.github.io/blog-writing/tistory/assets/2026-12-16/iCloud-복구-예외.webp", "path": "docs/tistory/assets/2026-12-16/iCloud-복구-예외.webp", "original_url": "", "alt": "Apple 지원 문서에서 iCloud 용량 한도 초과 시 삭제된 사진이 즉시 제거된다고 안내하는 부분", "width": 1200, "height": 687, "preview_src": "tistory/assets/2026-12-16/iCloud-%EB%B3%B5%EA%B5%AC-%EC%98%88%EC%99%B8.webp"}], "generation_provider": "codex-agent", "reader_scores": {"general_reader_understanding": 10.0, "public_readability": 10.0}, "publish_ready": true, "quality_reasons": [], "source": "data/days/2026-12-16.json", "source_page": "", "html_path": "tistory/2026-12-16.html", "before_ad_html_path": "tistory/2026-12-16-before-ad.html", "after_ad_html_path": "tistory/2026-12-16-after-ad.html", "adfit_html_path": "tistory/2026-12-16-adfit.html", "preview_path": "preview/2026-12-16.html", "meta_path": "tistory/2026-12-16.json"}];
-    const latest = "2026-12-24";
-    const defaultAdMarkup = "\u003cfigure class=\"ad-wp\" contenteditable=\"false\" data-ke-type=\"revenue\" data-ad-vendor=\"adfit\" data-ad-id-pc=\"713977\" data-ad-id-mobile=\"713980\"\u003e\u003c/figure\u003e";
-    const revenueMarkerPattern = /<figure\b(?=[^>]*data-ke-type=["']revenue["'])[^>]*><\/figure>/gi;
-    let current = null;
-    let currentPreviewPath = "";
-    let currentBaseHtml = "";
-    let currentAdfitHtml = "";
-    let currentFinalHtml = "";
-    let structuralError = false;
-    let selectionRevision = 0;
-    const byId = new Map(drafts.map((item) => [item.draft_id, item]));
-
-    const els = {
-      title: document.getElementById("title"),
-      workDate: document.getElementById("workDate"),
-      category: document.getElementById("category"),
-      tags: document.getElementById("tags"),
-      schedule: document.getElementById("schedule"),
-      replacementNotice: document.getElementById("replacementNotice"),
-      replacementTarget: document.getElementById("replacementTarget"),
-      readerScores: document.getElementById("readerScores"),
-      imageCard: document.getElementById("imageCard"),
-      coverPreview: document.getElementById("coverPreview"),
-      coverTitle: document.getElementById("coverTitle"),
-      coverDownload: document.getElementById("coverDownload"),
-      adMarkup: document.getElementById("adMarkup"),
-      buildFinalButton: document.getElementById("buildFinalButton"),
-      finalCopyButton: document.getElementById("finalCopyButton"),
-      htmlCode: document.getElementById("htmlCode"),
-      status: document.getElementById("status"),
-      previewButton: document.getElementById("previewButton"),
-      previewPane: document.getElementById("previewPane"),
-      previewFrame: document.getElementById("previewFrame"),
-      reviewGateStatus: document.getElementById("reviewGateStatus"),
-    };
-
-    function setStatus(text, kind = "success") {
-      els.status.textContent = text;
-      els.status.dataset.kind = kind;
-      if (text && kind !== "error") setTimeout(() => {
-        if (els.status.textContent === text) els.status.textContent = "";
-      }, 2200);
+    // Old syntax on purpose: this has to run where the script below cannot even be read.
+    if (typeof DecompressionStream === "undefined" || !window.indexedDB || !(window.crypto && crypto.subtle)) {
+      document.getElementById("old").hidden = false;
     }
-
-    function isDraftCopyReady() {
-      return Boolean(current && current.publish_ready && currentBaseHtml && currentAdfitHtml);
-    }
-
-    function reviewGateMessage() {
-      if (!current) return "초안을 선택해 주세요.";
-      if (loadFailed) return "원고 연결 실패";
-      if (!current.publish_ready) {
-        const reasons = (current.quality_reasons || []).join(", ");
-        return "발행 보류 · " + (reasons || "품질 검사를 통과한 초안이 아닙니다.");
-      }
-      if (!currentBaseHtml) return "원고 확인 중…";
-      if (structuralError) return "본문 구조 또는 이미지 주소 불일치";
-      if (!currentFinalHtml) return "광고 태그 확인 후 최종 HTML을 만들어 주세요.";
-      if (!imagesReady) return "이미지 확인 후 복사 가능";
-      return "최종 HTML 준비 완료 · " + currentFinalHtml.length.toLocaleString() + "자";
-    }
-
-    function updateCopyState() {
-      const ready = isDraftCopyReady();
-      els.buildFinalButton.disabled = !ready;
-      els.finalCopyButton.disabled = !ready || !currentFinalHtml || !imagesReady;
-      els.reviewGateStatus.textContent = reviewGateMessage();
-      els.reviewGateStatus.dataset.ready = String(Boolean(ready && currentFinalHtml && imagesReady));
-    }
-
-    function selectCoverAsset(assets) {
-      const validAssets = (assets || []).filter(
-        (asset) => asset && safeImageUrl(asset.url)
-      );
-      return validAssets.find((asset) => asset.kind === "cover") || validAssets[0];
-    }
-
-    function safeImageUrl(value) {
-      try {
-        const url = new URL(value, window.location.href);
-        return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-      } catch (error) {
-        return "";
-      }
-    }
-
-    function renderReaderScores(scores) {
-      const understanding = Number(scores && scores.general_reader_understanding);
-      const readability = Number(scores && scores.public_readability);
-      if (!Number.isFinite(understanding) || !Number.isFinite(readability)) {
-        els.readerScores.textContent = "정책 적용 전 기록";
-        els.readerScores.removeAttribute("data-ready");
-        return;
-      }
-      const ready = understanding >= 8.5 && readability >= 8.5;
-      els.readerScores.textContent =
-        "이해도 " + understanding.toFixed(1) + " · 가독성 " + readability.toFixed(1);
-      els.readerScores.dataset.ready = String(ready);
-    }
-
-    function filenameFromUrl(url) {
-      try {
-        const pathname = new URL(url).pathname;
-        return decodeURIComponent(pathname.split("/").filter(Boolean).pop() || "cover-image.png");
-      } catch (error) {
-        return "cover-image.png";
-      }
-    }
-
-        const get = id => document.getElementById(id);
-    const search = get("search");
-    const categoryFilter = get("categoryFilter");
-    const activeCategories = new Set(Array.from(categoryFilter.querySelectorAll("optgroup option"), o => o.value));
-    const compact = value => value.normalize("NFC").toLowerCase().replace(/[\s./-]/g, "");
-    const groups = Array.from(document.querySelectorAll(".draft-group"));
-    const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul"}).format(new Date());
-
-    function filterLibrary() {
-      const term = compact(search.value);
-      const category = categoryFilter.value;
-      let count = 0;
-      for (const group of groups) {
-        let matches = 0;
-        for (const button of group.querySelectorAll(".draft-btn")) {
-          const draft = byId.get(button.dataset.draftId);
-          const text = [draft.title, draft.category, draft.tags, draft.publish_date, draft.refreshed_on].join(" ");
-          const inGroup = category === "archive" ? !activeCategories.has(draft.category)
-            : !category || draft.category === category;
-          button.hidden = !inGroup || !compact(text).includes(term);
-          if (!button.hidden) matches++;
-        }
-        group.hidden = matches === 0;
-        const date = group.querySelector("time");
-        date.textContent = date.dateTime + " · " + matches + "건";
-        count += matches;
-      }
-      get("count").textContent = count;
-      get("noMatch").hidden = count > 0 || !drafts.length;
-      get("drafts").scrollTop = 0;
-    }
-
-    function scrollToSelection(active) {
-      const group = active.closest(".draft-group");
-      const list = get("drafts");
-      list.scrollTop = group.offsetTop;
-      if (active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
-        list.scrollTop = active.offsetTop;
-      }
-    }
-
-    function expandLibrary(open) {
-      document.querySelector(".library").classList.toggle("expanded", open);
-      get("toggleLibrary").setAttribute("aria-expanded", String(open));
-      get("toggleLibrary").textContent = open ? "목록 닫기" : "목록 열기";
-      const active = document.querySelector(".draft-btn.is-active");
-      if (open && active?.offsetHeight) scrollToSelection(active);
-    }
-
-    function resetLibrary() {
-      search.value = "";
-      categoryFilter.value = "";
-      filterLibrary();
-    }
-    search.addEventListener("input", filterLibrary);
-    categoryFilter.addEventListener("change", filterLibrary);
-    get("resetSearch").addEventListener("click", resetLibrary);
-    get("toggleLibrary").addEventListener("click", () => expandLibrary(!document.querySelector(".library").classList.contains("expanded")));
-    get("latestButton").disabled = !latest;
-    get("latestButton").addEventListener("click", () => { resetLibrary(); selectDraft(latest); });
-    get("retry").addEventListener("click", () => selectDraft(current.draft_id, true));
-    get("toggleLibrary").closest("aside").addEventListener("keydown", event => {
-      if (event.key === "Escape" && get("toggleLibrary").offsetWidth) {
-        expandLibrary(false);
-        get("toggleLibrary").focus();
-      }
-    });
-
-    const viewer = get("imageViewer");
-    viewer.addEventListener("click", event => {
-      if (event.target !== viewer) return;
-      const box = viewer.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right ||
-          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
-    });
-    viewer.addEventListener("keydown", event => {
-      if (event.key === "ArrowRight") get("nextImage").click();
-      if (event.key === "ArrowLeft") get("previousImage").click();
-    });
-    let imagesReady = false;
-    let loadFailed = false;
-    function renderCover(assets, revision, retry) {
-      const strip = get("strip");
-      const state = get("imageState");
-      viewer.close();
-      strip.replaceChildren();
-      strip.scrollLeft = 0;
-      const quick = get("quickDownload");
-      quick.removeAttribute("href");
-      state.className = "";
-      imagesReady = false;
-      const cover = current.thumbnail || selectCoverAsset(assets);
-      els.imageCard.hidden = !cover;
-      if (!cover) {
-        state.textContent = "이미지 정보 없음";
-        return;
-      }
-      // The original lead can still occur in the article, even when marked as a cover.
-      const ordered = current.thumbnail
-        ? [cover, ...assets.map(asset => ({...asset, kind: "body"}))]
-        : [cover, ...assets.filter(a => a !== cover)];
-      let active = -1;
-      get("previousImage").disabled = get("nextImage").disabled = ordered.length < 2;
-      get("previousImage").onclick = () => show((active + ordered.length - 1) % ordered.length);
-      get("nextImage").onclick = () => show((active + 1) % ordered.length);
-      const imageLabel = index => ordered[index].kind === "cover" ? "대표" :
-        "본문 " + (index + (cover.kind === "cover" ? 0 : 1));
-      const photos = [];
-      function show(index) {
-        active = index;
-        const asset = ordered[index];
-        const photo = photos[index];
-        const label = imageLabel(index) + " 이미지";
-        get("position").textContent = (index + 1) + " / " + ordered.length;
-        els.coverPreview.alt = asset.alt || asset.title || label;
-        els.coverPreview.hidden = photo.failed;
-        if (!photo.failed) els.coverPreview.src = photo.src;
-        get("imageLabel").textContent = label;
-        els.coverTitle.textContent = photo.failed ? "이미지를 불러오지 못했습니다." :
-          photo.loaded ? photo.naturalWidth + " × " + photo.naturalHeight + " · " + filenameFromUrl(photo.src).split(".").pop().toUpperCase() : "불러오는 중…";
-        els.coverDownload.removeAttribute("href");
-        if (photo.loaded) {
-          els.coverDownload.href = photo.src;
-          els.coverDownload.download = current.draft_id + "-" + filenameFromUrl(photo.src);
-          els.coverDownload.setAttribute("aria-label", label + " 다운로드");
-        }
-        if (!viewer.open) viewer.showModal();
-      }
-      function update() {
-        const loaded = photos.filter(photo => photo.loaded).length;
-        const failed = photos.filter(photo => photo.failed).length;
-        imagesReady = loaded === ordered.length;
-        state.classList.toggle("failed", failed > 0);
-        state.textContent = failed ? "이미지 " + failed + "장 연결 실패" :
-          imagesReady ? "이미지 " + loaded + "장 확인" : "이미지 확인 중 " + loaded + "/" + ordered.length;
-        if (failed) get("retry").hidden = false;
-        updateCopyState();
-      }
-      ordered.forEach((asset, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.setAttribute("aria-label", imageLabel(index) + " 이미지 확대");
-        button.setAttribute("aria-haspopup", "dialog");
-        button.title = asset.alt || asset.title || imageLabel(index);
-        const photo = new Image();
-        photos.push(photo);
-        photo.alt = "";
-        const timer = setTimeout(() => finish(false), 15000);
-        function finish(ok) {
-          clearTimeout(timer);
-          if (revision !== selectionRevision || photo.loaded || photo.failed) return;
-          photo.loaded = ok;
-          photo.failed = !ok;
-          if (!ok) {
-            button.textContent = imageLabel(index) + " 실패";
-            button.disabled = true;
-          } else if (index === 0) {
-            quick.href = photo.src;
-            quick.download = current.draft_id + "-" + filenameFromUrl(photo.src);
-            quick.lastChild.textContent = asset.kind === "cover" ? "대표 저장" : "사진 저장";
-          }
-          if (viewer.open && index === active) show(index);
-          update();
-        }
-        photo.onload = () => finish(photo.naturalWidth > 0);
-        photo.onerror = () => finish(false);
-        const url = new URL(asset.preview_src || asset.url, location.href);
-        if (retry) url.searchParams.set("retry", Date.now());
-        photo.src = url.href;
-        button.append(photo, imageLabel(index));
-        button.addEventListener("click", () => show(index));
-        strip.append(button);
+  </script>
+  <script>
+    (() => {
+      if (!document.getElementById("old").hidden) return;
+      const get = id => document.getElementById(id);
+      const page = location.pathname.split("/").pop() || "index.html";
+      const download = fetch("desk.bin", {cache: "no-cache"}).then(answer => {
+        if (!answer.ok) throw new Error("download");
+        return answer.arrayBuffer();
       });
-      update();
-    }
+      download.catch(() => {});
 
-    function extractRevenueMarkup(value) {
-      const matches = String(value || "").match(revenueMarkerPattern) || [];
-      return matches.length === 1 ? matches[0] : "";
-    }
-
-    function isFinalHtmlStructurallyValid(value) {
-      if (!value || value.length < 1000) return false;
-      const parsed = new DOMParser().parseFromString(value, "text/html");
-      const actualImages = Array.from(parsed.querySelectorAll("img"), img => img.getAttribute("src")).sort();
-      const expectedImages = current.image_assets.map(asset => asset.url).sort();
-      if (!expectedImages.length || actualImages.length !== expectedImages.length ||
-          actualImages.some((url, index) => url !== expectedImages[index])) return false;
-      const articles = parsed.querySelectorAll(".daily-digest-post");
-      const news = parsed.querySelectorAll(".digest-news-card");
-      const ads = parsed.querySelectorAll('[data-ad-vendor="adfit"]');
-      const nextSection = parsed.querySelector(".digest-lead-continuation") || news[1];
-      if (articles.length !== 1 || news.length < 1 || ads.length !== 1 || !nextSection) return false;
-      const firstBeforeAd = Boolean(news[0].compareDocumentPosition(ads[0]) & 4);
-      const adBeforeNext = Boolean(ads[0].compareDocumentPosition(nextSection) & 4);
-      return firstBeforeAd && adBeforeNext;
-    }
-
-    function buildFinalHtml(showMessage = true) {
-      if (!isDraftCopyReady()) {
-        if (showMessage) setStatus(reviewGateMessage(), "error");
-        return false;
-      }
-      structuralError = false;
-      const markup = extractRevenueMarkup(els.adMarkup.value);
-      if (!markup) {
-        currentFinalHtml = "";
-        els.htmlCode.value = currentAdfitHtml;
-        updateCopyState();
-        if (showMessage) setStatus("AdFit 광고 태그 1개를 찾을 수 없습니다.", "error");
-        return false;
-      }
-      const markers = currentAdfitHtml.match(revenueMarkerPattern) || [];
-      if (markers.length !== 1) {
-        currentFinalHtml = "";
-        updateCopyState();
-        if (showMessage) setStatus("광고 위치가 1개인지 확인할 수 없습니다.", "error");
-        return false;
-      }
-      currentFinalHtml = currentAdfitHtml.replace(revenueMarkerPattern, markup);
-      if (!isFinalHtmlStructurallyValid(currentFinalHtml)) {
-        structuralError = true;
-        currentFinalHtml = "";
-        els.htmlCode.value = currentAdfitHtml;
-        updateCopyState();
-        if (showMessage) setStatus("최종 본문 구조 검사에 실패했습니다. 복사하지 않았습니다.", "error");
-        return false;
-      }
-      els.adMarkup.value = markup;
-      els.htmlCode.value = currentFinalHtml;
-      try { window.localStorage.setItem("tistory-ad-markup", markup); } catch { /* Private browsing */ }
-      updateCopyState();
-      if (showMessage) setStatus("최종 HTML 생성 완료");
-      return true;
-    }
-
-    // Measure the article, not the iframe viewport. Let the desk own scrolling.
-    let previewSize;
-    els.previewFrame.addEventListener("load", () => {
-      previewSize?.disconnect();
-      const doc = els.previewFrame.contentDocument;
-      const content = doc?.getElementById("content");
-      if (!content) return;
-      doc?.querySelector("#content > .inner > .post-cover")?.remove();
-      content.style.paddingTop = "12px";
-      if (!window.ResizeObserver) return;
-      doc.body.style.minHeight = "0";
-      doc.documentElement.style.minHeight = "0";
-      previewSize = new ResizeObserver(() => {
-        if (els.previewPane.hidden || doc !== els.previewFrame.contentDocument) return;
-        const height = Math.ceil(content.getBoundingClientRect().bottom + doc.documentElement.scrollTop);
-        if (height > 0) els.previewFrame.style.height = height + "px";
+      // Staying signed in keeps a key that no script can read back. The password itself is never stored.
+      const store = (mode, act) => new Promise((done, fail) => {
+        const open = indexedDB.open("desk", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("keys");
+        open.onerror = () => fail(open.error);
+        open.onsuccess = () => {
+          const work = open.result.transaction("keys", mode);
+          work.onabort = () => fail(work.error);
+          try {
+            const request = act(work.objectStore("keys"));
+            work.oncomplete = () => { open.result.close(); done(request.result); };
+          } catch (error) { fail(error); }
+        };
       });
-      previewSize.observe(content);
-    });
+      const forget = () => store("readwrite", keys => keys.clear()).catch(() => {});
 
-    function setPreviewMode(showingPreview) {
-      get("viewTitle").textContent = showingPreview ? "본문 미리보기" : "최종 HTML";
-      els.previewPane.hidden = !showingPreview;
-      els.htmlCode.hidden = showingPreview;
-      els.previewButton.setAttribute("aria-expanded", String(showingPreview));
-      els.previewButton.textContent = showingPreview ? "HTML 코드 보기" : "본문 미리보기";
-    }
-
-    async function selectDraft(draftId, retry = false) {
-      const draft = byId.get(draftId);
-      if (!draft) return;
-      if (current && !retry) window.scrollTo(0, 0);
-      if (get("archive").contains(document.activeElement) && get("toggleLibrary").offsetWidth) {
-        get("toggleLibrary").focus({preventScroll: true});
+      async function derive(password) {
+        const salt = new Uint8Array(await download).subarray(0, 16);
+        const typed = new TextEncoder().encode(password.normalize("NFC").trim());
+        const base = await crypto.subtle.importKey("raw", typed, "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt, iterations: 1000000},
+          base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
       }
-      const revision = ++selectionRevision;
-      current = draft;
-      loadFailed = false;
-      structuralError = false;
-      get("retry").hidden = true;
-      get("options").open = false;
-      get("fullPreview").hidden = true;
-      setStatus("");
-      expandLibrary(false);
-      get("deskTitle").textContent = (draft.refreshed_on || draft.publish_date) === today ? "오늘 글 발행 준비" : "글 발행 준비";
-      const replacement = draft.replacement_target_url || draft.refreshed_on || draft.artifact_type === "published_revision";
-      const writeLink = document.querySelector(".write");
-      writeLink.href = draft.replacement_target_url || "https://won0322.tistory.com/manage/newpost/";
-      writeLink.firstChild.textContent = draft.replacement_target_url ? "기존 글 열기" : "티스토리 글쓰기";
-      get("mode").dataset.kind = replacement ? "보완" : "새 글";
-      get("mode").textContent = replacement ? "기존 글 보완" : "새 글";
-      const address = new URL(location.href);
-      if (draftId === latest) address.searchParams.delete("draft");
-      else address.searchParams.set("draft", draftId);
-      history.replaceState(null, "", address);
-      document.querySelectorAll(".draft-btn").forEach((button) => {
-        const selected = button.dataset.draftId === draftId;
-        button.classList.toggle("is-active", selected);
-        button.setAttribute("aria-pressed", String(selected));
+
+      async function unlock(key) {
+        const data = new Uint8Array(await download);
+        const zipped = await crypto.subtle.decrypt({name: "AES-GCM", iv: data.subarray(16, 28)}, key, data.subarray(28));
+        const text = new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return JSON.parse(await new Response(text).text());
+      }
+
+      function show(files) {
+        const views = new Map();
+        // The desk reads its manuscripts from here instead of from the public address.
+        window.signedIn = {
+          read: async path => new Response(files[path] ?? "", {status: path in files ? 200 : 404}),
+          view(path) {
+            if (!views.has(path)) {
+              const text = files[path]
+                .replace('<link rel="stylesheet" href="tistory-style.css">', () => "<style>" + files["preview/tistory-style.css"] + "</style>")
+                .replaceAll("../tistory/assets/", new URL("tistory/assets/", location.href).href);
+              views.set(path, URL.createObjectURL(new Blob([text], {type: "text/html;charset=utf-8"})));
+            }
+            return views.get(path);
+          },
+          async signOut() { await forget(); location.reload(); },
+        };
+        document.open();
+        document.write(files[page] ?? files["index.html"]);
+        document.close();
+      }
+
+      get("login").addEventListener("submit", async event => {
+        event.preventDefault();
+        const password = get("password").value;
+        get("enter").disabled = true;
+        get("message").textContent = "";
+        get("enter").textContent = "확인하는 중…";
+        try {
+          const key = await derive(password);
+          const files = await unlock(key);
+          if (get("keep").checked) await store("readwrite", keys => keys.put({key, until: Date.now() + 30 * 864e5}, "desk")).catch(() => {});
+          show(files);
+        } catch (error) {
+          get("message").textContent = error.name === "OperationError" ? "비밀번호가 맞지 않습니다." : "원고를 불러오지 못했습니다. 새로고침한 뒤 다시 로그인해 주세요.";
+          get("enter").disabled = false;
+          get("enter").textContent = "로그인";
+          get("password").select();
+        }
       });
-      els.title.textContent = draft.title || "";
-      els.workDate.textContent = draft.refreshed_on
-        ? draft.refreshed_on + " · 최초 " + draft.publish_date
-        : draft.publish_date || "";
-      els.category.textContent = draft.category || "";
-      els.tags.textContent = draft.tags || "";
-      els.schedule.textContent = draft.scheduled_label || draft.scheduled_at || "직접 지정";
-      els.replacementNotice.hidden = !draft.replacement_target_url;
-      if (draft.replacement_target_url) {
-        els.replacementTarget.href = draft.replacement_target_url;
-      } else {
-        els.replacementTarget.removeAttribute("href");
-      }
-      get("editorNotes").hidden = !draft.editor_notes;
-      get("editorNotes").querySelector("ul").replaceChildren(...(draft.editor_notes || []).map((note) => {
-        const item = document.createElement("li");
-        item.textContent = note;
-        return item;
-      }));
-      renderReaderScores(draft.reader_scores);
-      currentBaseHtml = "";
-      currentAdfitHtml = "";
-      currentFinalHtml = "";
-      get("copyDesk").hidden = Boolean(draft.revision_id);
-      get("revisionDesk").hidden = !draft.revision_id;
-      setPreviewMode(false);
-      els.previewButton.disabled = true;
-      previewSize?.disconnect();
-      els.previewFrame.style.removeProperty("height");
-      els.previewFrame.removeAttribute("src");
-      currentPreviewPath = "";
-      els.htmlCode.value = "";
-      if (draft.revision_id) {
-        get("revisionTitle").textContent = draft.title;
-        get("revisionLink").href = "integration.html?revision=" + draft.revision_id;
-        updateCopyState();
-        return;
-      }
-      renderCover(draft.image_assets, revision, retry);
-      els.htmlCode.value = "불러오는 중...";
-      updateCopyState();
-      try {
-        const cacheBust = "?v=" + Date.now();
-        const responses = await Promise.all([
-          fetch(draft.html_path + cacheBust),
-          fetch(draft.adfit_html_path + cacheBust),
-        ]);
-        if (!responses[0].ok || !responses[1].ok) throw new Error("HTML fetch failed");
-        const bodies = await Promise.all([responses[0].text(), responses[1].text()]);
-        if (revision !== selectionRevision) return;
-        currentBaseHtml = bodies[0];
-        currentAdfitHtml = bodies[1];
-        currentPreviewPath = draft.preview_path + "?v=" + Date.now();
-        get("fullPreview").href = currentPreviewPath;
-        get("fullPreview").hidden = false;
-        els.previewButton.disabled = false;
-        buildFinalHtml(false);
-        els.previewFrame.setAttribute("src", currentPreviewPath);
-        setPreviewMode(true);
-        updateCopyState();
-        if (!currentFinalHtml && current.publish_ready) get("options").open = true;
-      } catch (error) {
-        if (revision !== selectionRevision) return;
-        currentBaseHtml = "";
-        currentAdfitHtml = "";
-        currentFinalHtml = "";
-        loadFailed = true;
-        get("retry").hidden = false;
-        updateCopyState();
-        els.htmlCode.value = "초안을 불러오지 못했습니다.";
-        setStatus("초안을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.", "error");
-      }
-    }
 
-    async function copyText(text, label) {
-      if (!text) {
-        setStatus("복사할 내용이 없습니다.", "error");
-        return false;
-      }
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          copied = true;
+      (async () => {
+        try {
+          const kept = await store("readonly", keys => keys.get("desk"));
+          if (kept && kept.until > Date.now()) return show(await unlock(kept.key));
+          if (kept) await forget();
+        } catch (error) {
+          if (error.name === "OperationError") await forget();   // the password was changed
         }
-      } catch (error) {
-        copied = false;
-      }
-      if (!copied) {
-        const helper = document.createElement("textarea");
-        helper.value = text;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.left = "-9999px";
-        helper.style.top = "0";
-        document.body.appendChild(helper);
-        helper.focus();
-        helper.select();
-        helper.setSelectionRange(0, helper.value.length);
-        copied = document.execCommand("copy");
-        helper.remove();
-      }
-      if (!copied) {
-        setStatus("복사에 실패했습니다. HTML 코드 보기에서 전체 코드를 직접 복사해 주세요.", "error");
-        return false;
-      }
-      setStatus(label + " 복사 완료 · " + text.length.toLocaleString() + "자");
-      return true;
-    }
-
-    els.adMarkup.value = defaultAdMarkup;
-    try { els.adMarkup.value = window.localStorage.getItem("tistory-ad-markup") || defaultAdMarkup; } catch { /* Private browsing */ }
-
-    els.adMarkup.addEventListener("input", () => {
-      currentFinalHtml = "";
-      if (currentAdfitHtml) els.htmlCode.value = currentAdfitHtml;
-      updateCopyState();
-      setStatus("광고 태그 변경됨 · 최종 HTML 만들기를 눌러 주세요.");
-    });
-
-    els.buildFinalButton.addEventListener("click", () => buildFinalHtml(true));
-
-    els.previewButton.addEventListener("click", () => {
-      const showingPreview = els.previewButton.getAttribute("aria-expanded") !== "true";
-      if (showingPreview && !els.previewFrame.hasAttribute("src")) {
-        els.previewFrame.setAttribute("src", currentPreviewPath);
-      }
-      setPreviewMode(showingPreview);
-      get("viewTitle").scrollIntoView({block: "start"});
-    });
-
-    document.getElementById("drafts").addEventListener("click", (event) => {
-      const button = event.target.closest(".draft-btn");
-      if (button) selectDraft(button.dataset.draftId);
-    });
-
-    document.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-copy]");
-      if (!button || !current) return;
-      const type = button.dataset.copy;
-      if (type === "final") {
-        if (!imagesReady || !isDraftCopyReady() || !isFinalHtmlStructurallyValid(currentFinalHtml)) {
-          setStatus("전체 본문 구조가 확인되지 않아 복사하지 않았습니다.", "error");
-          return;
-        }
-        copyText(currentFinalHtml, "최종 HTML");
-      }
-      if (type === "title") copyText(current.title, "추천 제목");
-      if (type === "category") copyText(current.category, "카테고리");
-      if (type === "tags") copyText(current.tags, "태그");
-    });
-
-    const requestedDraft = new URLSearchParams(window.location.search).get("draft");
-    const initialDraft = byId.has(requestedDraft) ? requestedDraft : latest;
-    if (initialDraft) {
-      selectDraft(initialDraft);
-      const active = document.querySelector(".draft-btn.is-active");
-      if (active && requestedDraft) scrollToSelection(active);
-    }
+        get("login").hidden = false;
+        get("password").focus();
+      })();
+    })();
   </script>
 </body>
 </html>
