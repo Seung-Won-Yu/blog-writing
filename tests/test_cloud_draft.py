@@ -394,6 +394,7 @@ class SpendingTests(unittest.TestCase):
         self.assertEqual(("NO_ANSWER 2", both), gather(writer.WriterError(4, "NO_ANSWER 1"), writer.WriterError(4, "NO_ANSWER 2")))
         self.assertEqual(("API_ERROR", both[:1]), gather(writer.Dropped(4, "API_ERROR")))
 
+    @unittest.skipUnless(find_spec("anthropic"), "The publishing job runs without the Claude SDK.")
     def test_only_research_uses_the_cheaper_model(self):
         with patch.object(writer, "client", return_value=self.client(self.reply(usd=10))) as made:
             cloud.ask(self.root, TUE, "사실 검토", system="", content="", schema={})
