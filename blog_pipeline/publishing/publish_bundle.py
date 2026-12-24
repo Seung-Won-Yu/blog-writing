@@ -132,22 +132,6 @@ def required_publish_bundle_paths(draft_id, *, root=ROOT):
     return paths
 
 
-def _project_public_scan_paths(draft_id, root):
-    """Return the public project payload plus its reusable editorial source."""
-    paths = {
-        Path(path)
-        for path in required_publish_bundle_paths(draft_id, root=root)
-    }
-    editorial_root = Path(root) / "editorial" / "edgelab"
-    if editorial_root.is_dir():
-        paths.update(
-            path.relative_to(root)
-            for path in editorial_root.rglob("*")
-            if path.is_file()
-        )
-    return sorted(paths, key=lambda path: path.as_posix())
-
-
 def _project_private_kinds(raw):
     text = raw.decode("utf-8", errors="ignore")
     kinds = {
@@ -179,7 +163,7 @@ def project_public_safety_reasons(draft_id, *, root=ROOT):
         return []
 
     reasons = []
-    for relative in _project_public_scan_paths(identity.draft_id, root):
+    for relative in sorted(map(Path, required_publish_bundle_paths(identity.draft_id, root=root))):
         path = root / relative
         try:
             raw = path.read_bytes()

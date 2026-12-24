@@ -62,10 +62,9 @@ python3 -m examples.editorial_handoff
 | [data/days/](data/days) | 제작한 원고 |
 | [design/](design) | 블로그 스킨 소스 |
 | [docs/](docs) | 발행 도우미와 실험 자료실(GitHub Pages) |
-| [reports/](reports) | 글 선정과 보완 기록 |
 | [tests/](tests) | 회귀 시험 |
 
-설치와 화면 검수, 성과 점검은 [운영 안내](OPERATIONS.md)를 봅니다.
+설치와 화면 검수, 성과 점검은 [운영 안내](OPERATIONS.md)를 봅니다. 그동안 무엇을 왜 바꿨는지는 [개선 기록](CHANGELOG.md)에 있습니다.
 
 ## 공개하지 않는 것
 

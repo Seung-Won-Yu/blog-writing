@@ -847,7 +847,7 @@ def finish(root, day):
     source = writer.read(path)
     pictures.sign_cover(source)
     writer.save(path, source)
-    for module, *args in (("export_tistory", "--day", day), ("build_copy_page",)):
+    for module, *args in (("export_tistory", "--day", day), ("old_pages", "--day", day), ("build_copy_page",)):
         subprocess.run([sys.executable, "-m", f"blog_pipeline.publishing.{module}", *args], cwd=root, check=True, stdout=subprocess.DEVNULL)
     state = daily_guard.inspect_draft_state(day, root=root)
     if state["status"] != "COMPLETE":

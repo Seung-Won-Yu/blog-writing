@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from blog_pipeline.publishing.export_tistory import render_post
 from blog_pipeline.publishing.skin_contract import (
     inspect_project_html_contract,
     inspect_skin_contract,
@@ -11,6 +12,13 @@ from blog_pipeline.publishing.skin_contract import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def rendered_project():
+    """The saved page of an old draft is put away, so render it from its source."""
+    source = json.loads((ROOT / "data/project_logs/2026-08-29.json").read_text(encoding="utf-8"))
+    meta = json.loads((ROOT / "docs/tistory/2026-08-29-project.json").read_text(encoding="utf-8"))
+    return render_post("2026-08-29-project", source), meta
 
 
 class SkinContractTests(unittest.TestCase):
@@ -47,28 +55,14 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("stale_preview_skin_css", result["reasons"])
 
     def test_current_project_html_keeps_reader_aids_and_image_roles(self):
-        body = (ROOT / "docs" / "tistory" / "2026-08-29-project.html").read_text(
-            encoding="utf-8"
-        )
-        meta = json.loads(
-            (ROOT / "docs" / "tistory" / "2026-08-29-project.json").read_text(
-                encoding="utf-8"
-            )
-        )
+        body, meta = rendered_project()
 
         result = inspect_project_html_contract(body, meta["image_assets"])
 
         self.assertEqual(result, {"status": "COMPLETE", "reasons": []})
 
     def test_project_html_rejects_missing_reader_aid_and_wrong_loading_role(self):
-        body = (ROOT / "docs" / "tistory" / "2026-08-29-project.html").read_text(
-            encoding="utf-8"
-        )
-        meta = json.loads(
-            (ROOT / "docs" / "tistory" / "2026-08-29-project.json").read_text(
-                encoding="utf-8"
-            )
-        )
+        body, meta = rendered_project()
         body = body.replace('class="digest-project-glossary"', 'class="removed"')
         body = body.replace('loading="eager"', 'loading="lazy"', 1)
 
@@ -78,14 +72,7 @@ class SkinContractTests(unittest.TestCase):
         self.assertIn("project_image_loading_contract", result["reasons"])
 
     def test_project_html_rejects_an_image_from_the_wrong_draft(self):
-        body = (ROOT / "docs" / "tistory" / "2026-08-29-project.html").read_text(
-            encoding="utf-8"
-        )
-        meta = json.loads(
-            (ROOT / "docs" / "tistory" / "2026-08-29-project.json").read_text(
-                encoding="utf-8"
-            )
-        )
+        body, meta = rendered_project()
         body = body.replace(
             meta["image_assets"][0]["url"],
             "https://example.com/wrong-cover.webp",

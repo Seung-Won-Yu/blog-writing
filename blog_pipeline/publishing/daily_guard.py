@@ -14,6 +14,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 from blog_pipeline.collection.news_pipeline import validate_day_id
+from . import old_pages
 from .tistory_category import publication_category
 from .draft_identity import (
     category_for_identity,
@@ -1431,6 +1432,8 @@ def inspect_publish_ready_drafts(*, root=ROOT):
         if publish_date >= PUBLISH_GATE_START:
             draft_ids.add(identity.draft_id)
 
+    newest = max(map(old_pages.day_of, draft_ids), default=None)
+    draft_ids = {d for d in draft_ids if not old_pages.put_away(root, d, newest)}
     for draft_id in sorted(draft_ids):
         identity = resolve_draft_identity(draft_id)
         result = inspect_draft_state(

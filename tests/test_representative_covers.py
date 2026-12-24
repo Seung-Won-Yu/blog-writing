@@ -3,7 +3,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from blog_pipeline.publishing.build_copy_page import load_drafts
 from blog_pipeline.publishing.build_integration_page import load_revisions
 from blog_pipeline.publishing.covers import ROOT, load_covers
 
@@ -12,7 +11,7 @@ class RepresentativeCoversTests(unittest.TestCase):
     def test_each_cover_reaches_one_desk_without_replacing_body_art(self):
         posts, drafts = load_covers()
         revisions = {p["id"]: p for p in load_revisions() if "thumbnail" in p}
-        original = {d["draft_id"]: d for d in load_drafts()}
+        original = {key: json.loads((ROOT / f"docs/tistory/{key}.json").read_text(encoding="utf-8")) for key in drafts}
         self.assertEqual(len(posts), len(drafts) + len(revisions))
         self.assertTrue(posts)
         self.assertEqual({p["url"] for p in posts.values()},

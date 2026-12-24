@@ -1,8 +1,12 @@
+import json
 import unittest
+from pathlib import Path
 
 from blog_pipeline.publishing.market import TARGETS
 from blog_pipeline.publishing.tistory_category import CATEGORIES, display_category, publication_category
 from blog_pipeline.publishing.build_copy_page import load_drafts
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TistoryCategoryTests(unittest.TestCase):
@@ -25,14 +29,17 @@ class TistoryCategoryTests(unittest.TestCase):
                     publication_category(day)
 
     def test_historical_draft_and_checklist_are_consistent(self):
-        drafts = {item["draft_id"]: item for item in load_drafts()}
         for key, category in [("2026-12-16", "디지털 생활"), ("2026-10-01", "똑똑한 소비"),
                               ("2026-11-20-automation", "업무 효율"), ("2026-08-08", "생활 정보"),
                               ("2026-08-11-extra", "실전 IT/AI·개발 도구"),
                               ("2026-07-21", "생활비 절약"), ("2026-08-25-project-revision", "실전 IT/프로젝트·회고"),
                               ("2026-11-23", "실전 IT/개발 가이드")]:
-            self.assertEqual(drafts[key]["category"], category)
-            self.assertTrue(any(category in line for line in drafts[key]["publish_checklist"]))
+            meta = json.loads((ROOT / f"docs/tistory/{key}.json").read_text(encoding="utf-8"))
+            self.assertEqual(display_category(meta, key), category)
+        drafts = load_drafts()
+        self.assertTrue(drafts)
+        for draft in drafts:
+            self.assertTrue(any(draft["category"] in line for line in draft["publish_checklist"]), draft["draft_id"])
 
     def test_raw_export_and_desk_render_the_same_category(self):
         from blog_pipeline.publishing.build_copy_page import render_preview_page

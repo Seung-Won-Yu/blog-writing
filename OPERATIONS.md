@@ -1,6 +1,6 @@
 # 운영 안내
 
-[프로젝트 소개](README.md) · [GitHub 제작 안내](agent/CLOUD_DRAFT.md) · [화면 검수](agent/BROWSER_QA.md)
+[프로젝트 소개](README.md) · [GitHub 제작 안내](agent/CLOUD_DRAFT.md) · [화면 검수](agent/BROWSER_QA.md) · [개선 기록](CHANGELOG.md)
 
 블로그를 운영하는 사람이 보는 문서입니다. 지금 켜져 있는 작업, 글이 나온 뒤 할 일, 점검 명령을 모았습니다.
 
@@ -24,6 +24,13 @@ Codex 09:00 예약은 2026년 12월 24일 기준으로 멈춰 있습니다. 다�
 2. "올리기 전에 볼 곳"의 메모를 먼저 확인합니다. 자료만으로 판단하지 못한 내용입니다.
 3. 제목, 본문, 그림을 읽고 티스토리에 직접 올립니다. 자동으로 게시되지 않습니다.
 4. 티스토리에서 저장한 뒤 공개 화면을 한 번 봅니다. 본문 광고가 빠지거나 새 그림이 회색 칸으로 바뀌는 일이 있습니다.
+
+도우미에는 최근 2주 글만 있습니다. 더 오래된 글은 티스토리에서 이미 고쳤을 수 있어 새 글이 완성될 때마다 화면 파일을 뺍니다. 원고와 그림은 남아 있어 아래 명령으로 다시 꺼낼 수 있습니다. 날짜 자리에 꺼낼 글의 날짜를 넣습니다.
+
+```bash
+sh scripts/blog-env python3 -m blog_pipeline.publishing.export_tistory --draft-id 2026-11-30
+sh scripts/blog-env python3 -m blog_pipeline.publishing.build_copy_page
+```
 
 글이 없으면 [실행 화면](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/write-drafts.yml)에서 멈춘 이유를 봅니다. 이어서 만들려면 `Run workflow`에서 `mode`를 `run`, `again`을 `continue`로 고릅니다. 오류 이름별 뜻은 [멈췄을 때](agent/CLOUD_DRAFT.md#멈췄을-때)에 있습니다.
 
@@ -132,4 +139,4 @@ sh scripts/blog-env python3 -m blog_pipeline.collection.analyze_search_performan
 | [WEEKLY_READER_PROMISES](agent/WEEKLY_READER_PROMISES.md), [WEEKLY_VISUAL_PROMISES](agent/WEEKLY_VISUAL_PROMISES.md) | 요일별 독자와 그림 역할 |
 | [RUN_COMPLETION](agent/RUN_COMPLETION.md), [REPOSITORY_SYNC](agent/REPOSITORY_SYNC.md) | 종료 검사와 저장소 동기화 |
 
-[주식 앱 제작기](editorial/edgelab/README.md)와 [개발 가이드](agent/DEVELOPMENT_GUIDE.md)는 끝난 연재입니다. 공개된 글과 원고만 보존합니다.
+[주식 앱 제작기](agent/PROJECT_SERIES.md)와 [개발 가이드](agent/DEVELOPMENT_GUIDE.md)는 끝난 연재입니다. 공개된 글과 `data/`의 원고만 보존합니다.
