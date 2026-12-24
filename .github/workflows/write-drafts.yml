@@ -89,10 +89,17 @@ jobs:
 
       - name: Install a Korean font for the chart (every day but Tuesday)
         if: env.MODE == 'run' && steps.day.outputs.go == 'true' && steps.day.outputs.weekday != '2'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+        run: |
+          for wait in 15 45 0; do
+            if sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; then exit 0; fi
+            sleep "$wait"
+          done
+          exit 1
 
       - name: Sync public Tistory post catalog
         if: env.MODE == 'run' && steps.day.outputs.go == 'true'
+        # The saved list is good enough. After many posts are deleted at once this step fails until a person confirms it.
+        continue-on-error: true
         run: python3 -m blog_pipeline.collection.sync_tistory_posts
 
       - name: Research, write, draw and check
@@ -153,7 +160,12 @@ jobs:
           git pull --rebase origin main
           python3 -m blog_pipeline.publishing.repository_sync push --remote origin --ref HEAD:main
           # A push made with this token does not start other workflows.
-          gh workflow run publish-drafts.yml --ref main
+          # The next run sees a finished draft and stops, so this call is the only chance to show it.
+          for wait in 10 30 0; do
+            if gh workflow run publish-drafts.yml --ref main; then exit 0; fi
+            sleep "$wait"
+          done
+          exit 1
 
       - name: Summarize the result and the cost
         if: always() && env.MODE == 'run' && steps.draft.outcome != 'skipped'

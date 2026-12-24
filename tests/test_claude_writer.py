@@ -358,13 +358,24 @@ class ClaudeWriterTests(unittest.TestCase):
         stream = api.beta.messages.stream.return_value.__enter__.return_value
         stream.get_final_message.side_effect = anthropic.APIConnectionError(request=mock.Mock())
         stream.current_message_snapshot = half
-        with mock.patch.object(writer, "client", return_value=api), contextlib.redirect_stdout(io.StringIO()), \
-                self.assertRaises(writer.WriterError) as caught:
-            writer.request(self.root, DAY, "x", writer.schema("practical"), guard, paid)
-        self.assertIn("API_ERROR", str(caught.exception))
-        guard.assert_called_once()
-        self.assertAlmostEqual(0.004, paid.call_args.args[0])
-        self.assertEqual(1, writer.calls(self.root, DAY))
+        with mock.patch.object(writer, "client", return_value=api), mock.patch.object(writer.time, "sleep") as pause, \
+                contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(writer.Dropped) as caught:
+                writer.request(self.root, DAY, "x", writer.schema("practical"), guard, paid)
+            self.assertIn("API_ERROR", str(caught.exception))
+            pause.assert_called_once()  # one repeat, and the budget is asked before it
+            self.assertEqual(2, guard.call_count)
+            self.assertAlmostEqual(0.004, paid.call_args.args[0])
+            self.assertEqual(2, writer.calls(self.root, DAY))
+            # A refusal such as an empty balance would only fail again.
+            account = "0a1b2c3d-1111-2222-3333-444455556666"
+            stream.get_final_message.side_effect = anthropic.BadRequestError(
+                f"Your credit balance is too low {account}", response=mock.Mock(status_code=400), body=None)
+            with self.assertRaises(writer.WriterError) as caught:
+                writer.request(self.root, DAY, "x", writer.schema("practical"), guard, paid)
+        self.assertNotIsInstance(caught.exception, writer.Dropped)
+        self.assertNotIn(account, str(caught.exception))
+        self.assertEqual(3, guard.call_count)
 
     def test_pack_hides_the_local_account_and_names_the_take_away(self):
         text = writer.pack(self.root, DAY).read_text(encoding="utf-8")

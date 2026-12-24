@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 from statistics import mean, pstdev
 
@@ -36,6 +37,7 @@ KEYCHAIN = "blog-writing-claude"
 PROVIDER = "claude-api"
 MODEL, IN_USD, OUT_USD = "claude-opus-5-6", 4.0, 20.0  # USD per million tokens
 CACHE_READ, CACHE_WRITE, SEARCH = 0.2, 5.0, 0.01  # USD: per million tokens, per million tokens, per search
+PAUSE = 30  # seconds before the one repeat after a failed connection
 MAX_CALLS = 6  # paid calls per draft ID, revisions included
 
 QUOTES = {
@@ -231,12 +233,16 @@ def client():
         import anthropic
     except ImportError:
         raise WriterError(4, "anthropic 패키지가 없습니다. requirements-writer.txt를 .venv에 설치하세요.")
-    return anthropic.Anthropic(api_key=key)
+    return anthropic.Anthropic(api_key=key, max_retries=5)  # a refused request costs nothing, so wait out a busy server
 
 
 def calls(root, draft):
     path = root / USAGE
     return sum(row.split(",")[1] == draft for row in path.read_text(encoding="utf-8").splitlines()[1:]) if path.exists() else 0
+
+
+class Dropped(WriterError):
+    """The server or the connection failed, so the same question may be asked again."""
 
 
 def price(usage):
@@ -269,7 +275,9 @@ def send(api, paid, **options):
         if half is not None:
             paid(price(half.usage)[0], half, "응답이 끊김, 출력 비용은 일부만 계산")
         detail = f"{error.status_code} {type(error).__name__}: {error.message}" if isinstance(error, anthropic.APIStatusError) else type(error).__name__
-        raise WriterError(4, f"API_ERROR {detail}") from None
+        detail = re.sub(r"[0-9a-f]{8}-[0-9a-f-]{27}", "…", detail)  # the run page is public, and some messages name the account
+        ours = isinstance(error, anthropic.APIStatusError) and error.status_code in (400, 401, 403, 404, 413, 422)
+        raise (WriterError if ours else Dropped)(4, f"API_ERROR {detail}") from None
     paid(price(r.usage)[0], r, "")
     return r
 
@@ -287,7 +295,7 @@ def parsed(r, code):
 
 
 def request(root, draft, user, form, guard=None, paid=None):
-    """One answer in the given form. Record what each call cost before looking at it, and ask once more when only the form is wrong."""
+    """One answer in the given form. Record what each call cost before looking at it, and ask once more when only the form is wrong or the connection failed."""
     def log(usd, r, note):
         path = root / USAGE
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -305,13 +313,15 @@ def request(root, draft, user, form, guard=None, paid=None):
             raise WriterError(4, f"CALL_LIMIT {draft}에 이미 {MAX_CALLS}번 호출했습니다. 사용자에게 확인하세요.")
         if guard:
             guard()
-        r = send(client(), log, max_tokens=32000, system=(root / STYLE).read_text(encoding="utf-8"), messages=[{"role": "user", "content": user}],
-                 output_config={"effort": "medium", "format": {"type": "json_schema", "schema": form}})
         try:
+            r = send(client(), log, max_tokens=32000, system=(root / STYLE).read_text(encoding="utf-8"), messages=[{"role": "user", "content": user}],
+                     output_config={"effort": "medium", "format": {"type": "json_schema", "schema": form}})
             return {**parsed(r, "NO_COPY 원고를 받지 못했습니다"), "model": r.model}
-        except BadForm:
+        except (BadForm, Dropped) as error:
             if last:
                 raise
+            if isinstance(error, Dropped):
+                time.sleep(PAUSE)
 
 
 def sentence(answer, quote):

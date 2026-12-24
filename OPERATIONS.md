@@ -29,7 +29,7 @@ sh scripts/blog-env python3 -m blog_pipeline.publishing.export_tistory --draft-i
 sh scripts/blog-env python3 -m blog_pipeline.publishing.build_copy_page
 ```
 
-글이 없으면 [실행 화면](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/write-drafts.yml)에서 멈춘 이유를 봅니다. 이어서 만들려면 `Run workflow`에서 `mode`를 `run`, `again`을 `continue`로 고릅니다. 오류 이름별 뜻은 [멈췄을 때](agent/CLOUD_DRAFT.md#멈췄을-때)에 있습니다.
+글이 없으면 [실행 화면](https://github.com/Seung-Won-Yu/blog-writing/actions/workflows/write-drafts.yml)의 요약에서 `멈춘 이유`와 할 일을 봅니다. 이어서 만들려면 `Run workflow`에서 `mode`를 `run`, `again`을 `continue`로 고릅니다. 오류 이름별 뜻은 [멈췄을 때](agent/CLOUD_DRAFT.md#멈췄을-때)에 있습니다.
 
 ## 내 컴퓨터에서 준비하기
 

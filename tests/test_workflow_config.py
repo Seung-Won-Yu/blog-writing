@@ -116,6 +116,17 @@ class WorkflowConfigTests(unittest.TestCase):
                                     "GITHUB_OUTPUT": str(out), "GITHUB_ENV": str(Path(folder) / "env")})
                 self.assertIn(f"go={expected}", out.read_text(encoding="utf-8").splitlines())
 
+    def test_a_finished_draft_is_shown_even_when_the_first_call_fails(self):
+        workflow = (ROOT / ".github/workflows/write-drafts.yml").read_text(encoding="utf-8")
+        self.assertIn("continue-on-error: true\n        run: python3 -m blog_pipeline.collection.sync_tistory_posts", workflow)
+        for marker, command in (("          for wait in 10 30 0", "gh"), ("          for wait in 15 45 0", "sudo")):
+            loop = textwrap.dedent(marker + workflow.split(marker, 1)[1].split("\n\n", 1)[0])
+            for good_from, code, calls in ((1, 0, 1), (3, 0, 3), (9, 1, 3)):
+                with self.subTest(command=command, good_from=good_from), tempfile.TemporaryDirectory() as folder:
+                    script = f'sleep() {{ :; }}\n{command}() {{ [[ "$*" == *install* || "$*" == *workflow* ]] || return 0; echo x >> count; (( $(wc -l < count) >= {good_from} )); }}\n'
+                    done = subprocess.run(["bash", "-e", "-c", script + loop], cwd=folder, capture_output=True, env={"PATH": os.environ["PATH"]})
+                    self.assertEqual((code, calls), (done.returncode, len((Path(folder) / "count").read_text().splitlines())))
+
     def test_pages_deploy_has_a_bounded_runtime(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
 

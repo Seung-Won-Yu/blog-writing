@@ -22,7 +22,7 @@ QUALITY, RETRY_QUALITY = "high", "xhigh"  # about $0.04 and $0.07 a picture, ref
 TEXT_IN, IMAGE_IN, IMAGE_OUT = 5.0, 8.0, 30.0  # USD per million tokens
 PROVIDER = "openai-image-api"
 PAGES = "https://seung-won-yu.github.io/blog-writing/tistory/assets"
-TRIES = 3  # paid drawings per picture, counted across runs
+TRIES = 5  # paid drawings per picture, counted across runs. Without its pictures the paid article is lost for the day
 LOST_USD = 0.1  # assumed price of a drawing whose answer never arrived
 INK, PAPER, MUTED, RULE, BAR = "#1f2a44", "#fcfbf7", "#5b6377", "#d9d5c8", "#2f6f5e"
 QA = ("topic_match", "caption_match", "mobile_readable", "not_generic")
@@ -141,7 +141,7 @@ def send(request, timeout=300):
                 detail = json.loads(error.read())["error"]["message"]
             except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
                 detail = ""
-            detail = re.sub(r"sk-[\w*-]+", "sk-…", detail)[:300]
+            detail = re.sub(r"\b(sk|org|proj)-[\w*-]+", r"\1-…", detail)[:300]
             if error.code in (401, 403):
                 raise writer.WriterError(3, f"OPENAI_KEY_REJECTED {error.code} {detail}") from None
             if wait is None or (error.code != 429 and error.code < 500) or "quota" in detail or "billing" in detail:
@@ -227,7 +227,7 @@ def same(a, b):
     return parts(a) == parts(b) or compact("".join(a)) == compact("".join(b))
 
 
-def look(root, day, ask, picture, kind, record, topic, pixels=()):
+def look(root, day, ask, picture, kind, record, topic, pixels=(), effort="low"):
     """Claude's honest reading of one drawing. Returns the flags and what still has to change."""
     from PIL import Image
     image = Image.open(io.BytesIO(picture))
@@ -236,7 +236,7 @@ def look(root, day, ask, picture, kind, record, topic, pixels=()):
     note = (f"주제: {topic}\n설명 문장: {claim}\n그림이 보여 줄 내용: {record.get('steps') or claim}\n그림 안에 있어야 할 글자: {' / '.join(wanted) or '없음. 글자가 하나도 없어야 함'}\n"
             f"그림의 쓰임: {'대표 그림' if kind == 'cover' else '계산한 값을 그린 막대 도표' if chart else '본문 그림'}")
     answer, _ = ask(root, day, "그림 검수", system=REVIEW, content=[view(image, 1216), view(image, 360), {"type": "text", "text": note}],
-                    schema=review_schema(), effort="low", max_tokens=4000)
+                    schema=review_schema(), effort=effort, max_tokens=4000 if effort == "low" else 8000)
     if chart:  # many short texts, so accept any grouping but miss none
         read = compact("".join(answer["large_text"]))
         text_ok, phone_ok = all(compact(t) in read for t in wanted), True
@@ -271,7 +271,7 @@ def drawn(root, day, ask, spend, guard, name, plan, record, references, topic):
     folder = root / ".local-drafts/cloud" / day
     path = folder / "pictures.json"
     log = writer.read(path) if path.exists() else {}
-    tries = log.setdefault(name, [])
+    tries, lost = log.setdefault(name, []), False
     while not tries or tries[-1].get("wrong", True):
         if not tries or "wrong" in tries[-1]:
             if len(tries) >= TRIES:
@@ -285,7 +285,10 @@ def drawn(root, day, ask, spend, guard, name, plan, record, references, topic):
                 spend(root, day, "그림", LOST_USD, f"{name} {turn}번째 응답 끊김, 금액은 가정")
                 tries.append({"prompt": prompt, "wrong": ["lost"], "fix": fix})
                 writer.save(path, log)
-                raise
+                if lost or len(tries) >= TRIES:  # twice in one run is an outage, so leave it to the next run
+                    raise
+                lost = True
+                continue
             folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{name}-{turn}.png").write_bytes(picture)
             spend(root, day, "그림", cost, f"{name} {turn}번째 {detail}")
@@ -322,7 +325,7 @@ def draw(root, day, ask, spend, guard):
             chart(plan).save(out, "PNG")
             picture = out.getvalue()
             for last in (False, True):  # a second reading, because the first one may have misread a digit
-                seen, wrong, _ = look(root, day, ask, picture, name, plan, topic)
+                seen, wrong, _ = look(root, day, ask, picture, name, plan, topic, effort="medium" if last else "low")
                 if not wrong:
                     break
                 if last:  # the numbers and the sentence disagree, so drawing again would not help

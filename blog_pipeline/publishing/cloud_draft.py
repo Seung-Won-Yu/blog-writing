@@ -17,6 +17,7 @@ import math
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from ..collection import google_discovery as google
@@ -317,13 +318,20 @@ def ask(root, day, step, *, system, content, schema, tools=(), effort="medium", 
         kept = f" 캐시 쓰기 {cached[0]} 읽기 {cached[1]}" if any(cached) else ""
         spend(root, day, step, usd, f"{r.model} 입력 {r.usage.input_tokens}{kept} 출력 {r.usage.output_tokens} 검색 {searches} {note}".strip())
 
-    messages, blocks, extra, again = [{"role": "user", "content": content}], [], {}, not tools
+    messages, blocks, extra, again, dropped = [{"role": "user", "content": content}], [], {}, not tools, False
     if tools:
         extra = {"tools": list(tools), "cache_control": {"type": "ephemeral"}}
     for _ in range(6):
         check_budget(root, day)
-        r = writer.send(writer.client(), paid, max_tokens=max_tokens, system=system, messages=messages,
-                        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}}, **extra)
+        try:
+            r = writer.send(writer.client(), paid, max_tokens=max_tokens, system=system, messages=messages,
+                            output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}}, **extra)
+        except writer.Dropped:
+            if dropped:
+                raise
+            dropped = True
+            time.sleep(writer.PAUSE)
+            continue
         blocks += r.content
         if keep:
             say(keep, [as_dict(b) for b in blocks])
@@ -892,9 +900,31 @@ def run(root, day, again=None):
     print(f"READY {day}")
 
 
+HELP = (  # the first match says what a person can do
+    (r"^API_ERROR.*(credit|billing|usage limit)", "Claude 잔액이나 사용 한도 문제입니다. Claude Console의 Billing에서 잔액과 한도를 확인하세요."),
+    (r"^OPENAI_ERROR.*(quota|billing)", "OpenAI 잔액이나 사용 한도 문제입니다. OpenAI의 Billing과 Limits를 확인하세요."),
+    (r"KEY_|^API_ERROR 40[13]", "API 키 문제입니다. GitHub Secrets의 키와 권한을 확인하세요."),
+    (r"^(API_ERROR|OPENAI_ERROR|OPENAI_LOST)", "상대 서버나 연결 문제입니다. 다음 예약이 이어서 합니다. 아침까지 글이 없으면 Run workflow에서 mode를 run, again을 continue로 실행하세요."),
+    (r"^(SKIPPED|NO_CANDIDATES)", "고장이 아닙니다. 쓸 만한 글감이 없어 오늘은 쉽니다."),
+    (r"", "오류 이름별 뜻은 agent/CLOUD_DRAFT.md의 '멈췄을 때'에 있습니다."),
+)
+
+
+def keep_reason(root, day, reason):
+    """Why the last run stopped, for the run page. An empty reason clears it."""
+    path = root / WORK / day / "stopped.json"
+    if reason:
+        say(path, reason)
+    else:
+        path.unlink(missing_ok=True)
+
+
 def summary(root, day):
     """Markdown for the GitHub run page. No keys, no private numbers."""
     folder, lines = root / WORK / day, [f"## {day} 글 준비"]
+    if (folder / "stopped.json").exists():
+        reason = " ".join(writer.read(folder / "stopped.json").split())
+        lines += [f"- 멈춘 이유: {reason}", f"  - {next(text for pattern, text in HELP if re.search(pattern, reason))}"]
     path = root / "data/days" / f"{day}.json"
     if path.exists():
         d = writer.read(path)
@@ -916,7 +946,8 @@ def summary(root, day):
         steps = {}
         for r in writer.read(folder / "cost.json"):
             steps[r["step"]] = steps.get(r["step"], 0) + r["usd"]
-        lines += [f"- 쓴 금액(계산값): 약 ${total_cost(root, day):.2f}"] + [f"  - {k}: ${v:.2f}" for k, v in steps.items()]
+        openai = steps.get("그림", 0)
+        lines += [f"- 쓴 금액(계산값): 약 ${total_cost(root, day):.2f} (Claude ${sum(steps.values()) - openai:.2f}, OpenAI 그림 ${openai:.2f})"] + [f"  - {k}: ${v:.2f}" for k, v in steps.items()]
     return "\n".join(lines)
 
 
@@ -939,7 +970,13 @@ def main(argv=None):
         elif args.command == "summary":
             print(summary(args.root, args.day))
         elif args.command == "run":
-            run(args.root, args.day, args.again)
+            try:
+                run(args.root, args.day, args.again)
+                keep_reason(args.root, args.day, "")
+            except Exception as error:
+                if not str(error).startswith(("EXISTS", "NOT_TODAY")):
+                    keep_reason(args.root, args.day, str(error) if isinstance(error, writer.WriterError) else f"프로그램 오류 {type(error).__name__}")
+                raise
         else:
             finish(args.root, args.day)
     except writer.WriterError as error:

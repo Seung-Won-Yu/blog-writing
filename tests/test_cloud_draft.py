@@ -316,6 +316,42 @@ class SpendingTests(unittest.TestCase):
             self.ask(api)
         self.assertEqual(4, len(writer.read(self.root / cloud.WORK / TUE / "cost.json")))
 
+    def test_a_dropped_connection_is_asked_once_more_within_the_budget(self):
+        good, gone = self.reply(usd=1000), writer.Dropped(4, "API_ERROR APIConnectionError")
+        with patch.object(writer, "client"), patch.object(cloud.time, "sleep") as pause:
+            with patch.object(writer, "send", side_effect=[gone, good]):
+                self.assertEqual({"a": 1}, cloud.ask(self.root, TUE, "조사", system="", content="", schema={}, tools=[{}])[0])
+            with patch.object(writer, "send", side_effect=[gone, gone, good]) as sent, self.assertRaises(writer.Dropped):
+                cloud.ask(self.root, TUE, "조사", system="", content="", schema={})
+            self.assertEqual((2, 2), (sent.call_count, pause.call_count))
+            cloud.spend(self.root, TUE, "조사", cloud.MAX_USD)
+            with patch.object(writer, "send") as sent, self.assertRaises(writer.WriterError):
+                cloud.ask(self.root, TUE, "조사", system="", content="", schema={})
+            sent.assert_not_called()
+
+    def test_the_run_page_says_why_it_stopped_and_what_to_do(self):
+        def attempt(error):
+            with patch.object(cloud, "run", side_effect=error), contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                cloud.main(["run", "--day", TUE, "--root", str(self.root)])
+            return cloud.summary(self.root, TUE)
+
+        for error, advice in (("API_ERROR 400 BadRequestError: Your credit balance is too low", "Claude 잔액"),
+                              ("OPENAI_ERROR 429 You exceeded your current quota", "OpenAI 잔액"), ("OPENAI_KEY_REJECTED 401", "API 키"),
+                              ("API_ERROR APIConnectionError", "다음 예약이 이어서"), ("IMAGE_REJECTED cover", "멈췄을 때")):
+            with self.subTest(error=error):
+                page = attempt(writer.WriterError(4, error))
+                self.assertIn(f"- 멈춘 이유: {error}", page)
+                self.assertIn(advice, page)
+        self.assertIn("고장이 아닙니다", attempt(writer.WriterError(0, "SKIPPED 알맞은 글감이 없습니다.")))
+        with self.assertRaises(KeyError):
+            attempt(KeyError("private"))
+        self.assertIn("프로그램 오류 KeyError", cloud.summary(self.root, TUE))
+        self.assertNotIn("private", cloud.summary(self.root, TUE))
+        self.assertNotIn("멈춘 이유", attempt(None))
+        for step, usd in (("조사", 0.8), ("그림", 0.1), ("그림 검수", 0.05), ("그림", 0.06)):
+            cloud.spend(self.root, TUE, step, usd)
+        self.assertIn("약 $1.01 (Claude $0.85, OpenAI 그림 $0.16)", cloud.summary(self.root, TUE))
+
     def test_paid_search_is_not_bought_again(self):
         found = {"notes": True}
         kept = self.root / cloud.WORK / TUE / "research.blocks.json"
@@ -508,17 +544,24 @@ class PictureTests(unittest.TestCase):
             self.assertEqual(self.png(), make(lambda *a, **k: (self.seen(), []))[0])
         self.assertEqual(1, len(bought))
 
-    def test_a_lost_answer_is_counted_and_not_sent_twice(self):
+    def test_a_lost_drawing_is_drawn_once_more_in_the_same_run(self):
+        paint = unittest.mock.Mock(side_effect=[pictures.LostAnswer(4, "OPENAI_LOST"), (self.png(), 0.05, "")])
+        with patch.object(pictures, "paint", paint):
+            picture = pictures.drawn(Path(tempfile.mkdtemp()), TUE, lambda *a, **k: (self.seen(), []), lambda *a: None, lambda: None, "visual_1",
+                                     {"generation_prompt": "x"}, {"teaching_claim": "설명", "korean_labels": ["괄호부터 봐요."]}, [], "주제")[0]
+        self.assertEqual((self.png(), 2), (picture, paint.call_count))
+
+    def test_lost_answers_are_counted_and_an_outage_waits_for_the_next_run(self):
         root, costs = Path(tempfile.mkdtemp()), []
         with patch.dict(pictures.os.environ, {"OPENAI_API_KEY": "x"}), patch.object(pictures.time, "sleep"), \
                 patch.object(pictures.urllib.request, "urlopen", side_effect=TimeoutError()) as sent:
             with self.assertRaises(pictures.LostAnswer):
                 pictures.drawn(root, TUE, None, lambda *a: costs.append(a[3]), lambda: None, "cover", {"generation_prompt": "x"}, {}, [], "주제")
-            self.assertEqual(1, sent.call_count)
+            self.assertEqual(2, sent.call_count)
             sent.side_effect = pictures.urllib.error.URLError(ConnectionRefusedError())
             with self.assertRaises(writer.WriterError):
                 pictures.send("request")
-        self.assertEqual((4, [pictures.LOST_USD]), (sent.call_count, costs))
+        self.assertEqual((5, [pictures.LOST_USD] * 2), (sent.call_count, costs))
 
     def test_chart_refuses_labels_that_do_not_fit(self):
         plan = {"label": "비교", "unit": "Wh", "data_points": notes(3)["run"]["points"]}
