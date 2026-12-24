@@ -81,11 +81,11 @@
         "curiosity_hook": "USB 포맷 할당 단위 크기는 클수록 빠르고 좋을까, 기본값 그대로 두면 될까?",
         "evidence_type": "diagram",
         "generation_model": "gpt-image-2.6-sunburst",
-        "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide horizontal 1.91:1 standalone Korean explanatory illustration, one coherent scene. Two open wooden trays sit side by side on a pale desk, seen from slightly above. The left tray has four very large compartments, each holding one tiny blue bead with a lot of empty space around it. The right tray has many small snug compartments, with four of them each holding one identical blue bead and the rest free for more. A plain unbranded USB flash drive lies in front of each tray. A hand reaches in from the lower right, about to place another bead into the right tray. Even daylight from the left. Small Korean labels are attached to the trays and to one empty space, with no other text. Put these Korean name tags beside the matching objects, each exactly once in very large crisp letters: \"큰 칸\", \"작은 칸\", \"빈자리\". Nothing else is written anywhere. Topic: 할당 단위 크기.",
+        "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide horizontal 1.91:1 standalone Korean explanatory illustration, one coherent scene. Two open wooden trays sit side by side on a pale desk, seen from slightly above. The left tray has four very large compartments, each holding one tiny blue bead with a lot of empty space around it. The right tray has many small snug compartments, with four of them each holding one identical blue bead and the rest free for more. A plain unbranded USB flash drive lies in front of each tray. A hand reaches in from the lower right, about to place another bead into the right tray. Even daylight from the left. Small Korean labels are attached to the trays and to one unused compartment, with no other text. Put these Korean name tags beside the matching objects, each exactly once in very large crisp letters: \"큰 칸\", \"작은 칸\", \"안 쓴 칸\". Nothing else is written anywhere. Topic: 할당 단위 크기.",
         "korean_labels": [
           "큰 칸",
           "작은 칸",
-          "빈자리"
+          "안 쓴 칸"
         ],
         "qa": {
           "topic_match": true,
@@ -185,11 +185,11 @@
     "opening": "USB 포맷 창의 할당 단위 크기는 기본값 그대로 두면 되고, 작은 파일을 아주 많이 담을 때만 32KB 이하로 낮추면 됩니다.",
     "bridge": "그래도 목록에 4KB와 128KB가 같이 보이면 큰 쪽이 빠를 것 같아 손이 멈춰요. 작은 파일 1만 개로 계산해 보니, 그 선택 하나에 700MB 넘게 갈렸습니다.",
     "story_heading": "4KB와 128KB는 파일을 담는 칸의 크기예요",
-    "closing": "다시 포맷 창 앞입니다. 이제 4KB와 128KB는 속도 등급보다 칸의 크기로 읽혀요. 영상 10개를 담을 USB라면 어느 쪽이든 버리는 자리가 1MB도 안 되니 기본값 그대로 포맷하면 됩니다. 작은 파일 1만 개를 담을 USB인데 128KB가 떠 있다면, 저는 32KB 이하로 낮출 거예요. 492.4MB짜리 폴더에 1250MB를 내줄 이유가 없으니까요.",
+    "closing": "다시 포맷 창 앞입니다. 4KB와 128KB는 빠르기 등급이 아니라 파일을 담는 칸의 크기였어요. 영상 10개를 담을 USB라면 어느 쪽이든 버리는 자리가 1MB도 안 되니 기본값 그대로 포맷하면 됩니다. 작은 파일 1만 개를 담을 USB인데 128KB가 떠 있다면, 저는 32KB 이하로 낮출 거예요. 492.4MB짜리 폴더에 1250MB를 내줄 이유가 없으니까요.",
     "action": "492.4MB짜리 폴더에 1250MB를 내줄 이유가 없으니까요.",
     "audience_problem": "USB 포맷 창에서 할당 단위 크기 목록을 펼쳤다가 4KB와 128KB 중 무엇을 고를지 몰라 멈춘 사람",
     "reader_takeaway": "저장할 파일의 개수와 크기를 보고 기본값을 둘지, 더 작은 단위로 낮출지 스스로 정할 수 있다",
-    "why_now": "64GB 이상 USB는 exFAT 기본값이 128KB라서, 작은 파일을 많이 옮기면 용량이 예상보다 빨리 찬다",
+    "why_now": "용량이 큰 exFAT USB의 기본값이 128KB로 적힌 자료가 있어, 작은 파일을 많이 옮기면 용량이 예상보다 빨리 찰 수 있다",
     "topic_key": "usb-allocation-unit-size",
     "reader_question": "USB 포맷 할당 단위 크기는 클수록 빠르고 좋을까, 기본값 그대로 두면 될까?",
     "entities": [
@@ -247,7 +247,7 @@
         "파일 탐색기에서 USB를 오른쪽 클릭해 포맷을 누르고, 표에서 고른 값으로 포맷합니다.",
         "파일을 복사한 뒤 속성에서 크기와 디스크 할당 크기를 견줍니다."
       ],
-      "completion_check": "이제 4KB와 128KB는 속도 등급보다 칸의 크기로 읽혀요.",
+      "completion_check": "4KB와 128KB는 빠르기 등급이 아니라 파일을 담는 칸의 크기였어요.",
       "advanced_heading": "포맷을 누르기 전에 폴더 속성부터"
     },
     "revisit": {
@@ -368,11 +368,11 @@
     "visual_1": {
       "origin": "imagegen",
       "generation_model": "gpt-image-2.6-sunburst",
-      "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide horizontal 1.91:1 standalone Korean explanatory illustration, one coherent scene. Two open wooden trays sit side by side on a pale desk, seen from slightly above. The left tray has four very large compartments, each holding one tiny blue bead with a lot of empty space around it. The right tray has many small snug compartments, with four of them each holding one identical blue bead and the rest free for more. A plain unbranded USB flash drive lies in front of each tray. A hand reaches in from the lower right, about to place another bead into the right tray. Even daylight from the left. Small Korean labels are attached to the trays and to one empty space, with no other text. Put these Korean name tags beside the matching objects, each exactly once in very large crisp letters: \"큰 칸\", \"작은 칸\", \"빈자리\". Nothing else is written anywhere. Topic: 할당 단위 크기.",
+      "generation_prompt": "Haru print. Korean editorial illustration on ivory stock, deep ink navy or pine shadows. Three to four saturated spot inks per scene, with a single sun-yellow, vermilion or mint accent. Hand-pulled print, toothy colored-pencil strokes and subtle uneven pigment on broad shapes. One recognizable silhouette, directional light. Keep text and diagram paths crisp. No glossy 3D, vector icon sets, stock photos or synthetic gradients. Wide horizontal 1.91:1 standalone Korean explanatory illustration, one coherent scene. Two open wooden trays sit side by side on a pale desk, seen from slightly above. The left tray has four very large compartments, each holding one tiny blue bead with a lot of empty space around it. The right tray has many small snug compartments, with four of them each holding one identical blue bead and the rest free for more. A plain unbranded USB flash drive lies in front of each tray. A hand reaches in from the lower right, about to place another bead into the right tray. Even daylight from the left. Small Korean labels are attached to the trays and to one unused compartment, with no other text. Put these Korean name tags beside the matching objects, each exactly once in very large crisp letters: \"큰 칸\", \"작은 칸\", \"안 쓴 칸\". Nothing else is written anywhere. Topic: 할당 단위 크기.",
       "korean_labels": [
         "큰 칸",
         "작은 칸",
-        "빈자리"
+        "안 쓴 칸"
       ],
       "teaching_role": "myth_fact_boundary",
       "teaching_claim": "USB 포맷 때 큰 칸을 고르면 좋을 것 같지만, 작은 파일에는 작은 칸이 알뜰해요.",
@@ -390,9 +390,9 @@
       "width": 1200,
       "height": 632,
       "format": "webp",
-      "bytes": 105790,
+      "bytes": 100412,
       "quality": 62,
-      "sha256": "c3702a75ced2ad8d2cb1080c99edf4916f2f4564458f9b314a49369037ade2de"
+      "sha256": "0474c3b6191e9eda8f33e7a638052f49f81c137ea15d1133478dfd075a4d5e67"
     },
     "visual_2": {
       "origin": "imagegen",
@@ -477,6 +477,12 @@
           "publisher": "Microsoft Learn"
         },
         {
+          "kind": "official",
+          "title": "File System Functionality Comparison",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison",
+          "publisher": "Microsoft Learn"
+        },
+        {
           "kind": "reference",
           "title": "Default cluster size for NTFS, FAT, and exFAT (KB 140365 비공식 보관본)",
           "url": "https://mskb.pkisolutions.com/kb/140365",
@@ -520,7 +526,11 @@
         },
         {
           "t": "p",
-          "text": "마지막 칸은 거의 찰 때도, 거의 빌 때도 있으니 평균 절반이 남는다고 봅니다. 마이크로소프트 지원 문서의 비공식 보관본(KB 140365)도 칸 크기의 절반에 파일 개수를 곱해 낭비를 어림해요. 128KB 칸에 1만 개면 625MB입니다. 파일 크기를 하나씩 넣어 계산해도 이만큼일까요?"
+          "text": "마지막 칸은 거의 찰 때도, 거의 빌 때도 있으니 평균 절반이 남는다고 봅니다. 마이크로소프트의 옛 지원 문서도 칸 크기의 절반에 파일 개수를 곱해 낭비를 어림해요."
+        },
+        {
+          "t": "p",
+          "text": "128KB 칸에 1만 개면 625MB입니다. 파일 크기를 하나씩 넣어 계산해도 이만큼일까요?"
         },
         {
           "t": "ad_break"
@@ -586,7 +596,15 @@
         },
         {
           "t": "p",
-          "text": "걸리는 것은 용량이 큰 exFAT(윈도우가 지원하는 파일 시스템의 하나) USB입니다. 32GB를 넘을 때의 기본값이 KB 140365 보관본에 실린 윈도우 7까지의 표에는 128KB, How-To Geek에는 16KB로 적혀 있어요. 최신 윈도우에서는 확인하지 못했으니, 내 포맷 창에 나온 값을 기준으로 아래 표에서 고르면 됩니다."
+          "text": "걸리는 것은 용량이 큰 exFAT(윈도우가 지원하는 파일 시스템의 하나) USB입니다. 32GB를 넘을 때의 기본값이 마이크로소프트의 옛 지원 문서(윈도우 7까지의 표)에는 128KB, How-To Geek에는 16KB로 적혀 있어요. 최신 윈도우의 기본값은 확인하지 못했습니다."
+        },
+        {
+          "t": "p",
+          "text": "FAT32(exFAT보다 오래된 파일 시스템)를 고른다면 고민이 줄어듭니다. 같은 옛 표에서 16~32GB USB의 기본값은 16KB이고, format 문서에서 고를 수 있는 크기도 보통 64KB까지예요. 대신 4GB가 넘는 파일은 담을 수 없으니, 큰 영상을 옮긴다면 칸 크기보다 이 제한을 먼저 보세요."
+        },
+        {
+          "t": "p",
+          "text": "어느 쪽이든 내 포맷 창에 뜬 값을 확인한 뒤 아래 표에서 고르면 됩니다."
         },
         {
           "t": "table",
@@ -652,7 +670,6 @@
   "editor_notes": [
     "기본값을 다룬 부분은 두 자료의 exFAT 값이 서로 다르니, 최신 윈도우에서 32GB가 넘는 USB의 포맷 창을 열어 실제 기본값을 확인해 주세요.",
     "따라 할 순서 목록의 메뉴 이름(속성, 포맷, 디스크 할당 크기)은 화면을 직접 보고 쓴 것이 아니니, 최신 윈도우 화면의 글자와 같은지 확인해 주세요.",
-    "속도를 다룬 부분은 How-To Geek의 설명에만 기대고 있으니, 같은 USB를 4KB와 128KB로 포맷해 복사 시간을 잰 기록이 있으면 보태 주세요.",
-    "KB 140365 보관본에서 exFAT 기본값 표가 윈도우 7까지를 다루는지 원문의 표 제목을 확인해 주세요. 자료 묶음에는 이 조건이 NTFS와 FAT32 값에만 적혀 있습니다."
+    "속도를 다룬 부분은 How-To Geek의 설명에만 기대고 있으니, 같은 USB를 4KB와 128KB로 포맷해 복사 시간을 잰 기록이 있으면 보태 주세요."
   ]
 }

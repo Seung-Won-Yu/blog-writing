@@ -40,11 +40,10 @@
   "editor_notes": [
     "기본값을 다룬 부분은 두 자료의 exFAT 값이 서로 다르니, 최신 윈도우에서 32GB가 넘는 USB의 포맷 창을 열어 실제 기본값을 확인해 주세요.",
     "따라 할 순서 목록의 메뉴 이름(속성, 포맷, 디스크 할당 크기)은 화면을 직접 보고 쓴 것이 아니니, 최신 윈도우 화면의 글자와 같은지 확인해 주세요.",
-    "속도를 다룬 부분은 How-To Geek의 설명에만 기대고 있으니, 같은 USB를 4KB와 128KB로 포맷해 복사 시간을 잰 기록이 있으면 보태 주세요.",
-    "KB 140365 보관본에서 exFAT 기본값 표가 윈도우 7까지를 다루는지 원문의 표 제목을 확인해 주세요. 자료 묶음에는 이 조건이 NTFS와 FAT32 값에만 적혀 있습니다."
+    "속도를 다룬 부분은 How-To Geek의 설명에만 기대고 있으니, 같은 USB를 4KB와 128KB로 포맷해 복사 시간을 잰 기록이 있으면 보태 주세요."
   ],
   "generation_provider": "claude-api",
-  "estimated_read_minutes": 7,
+  "estimated_read_minutes": 8,
   "reader_scores": {
     "general_reader_understanding": 10.0,
     "public_readability": 10.0
@@ -57,9 +56,9 @@
   "before_ad_html": "docs/tistory/2026-12-24-before-ad.html",
   "after_ad_html": "docs/tistory/2026-12-24-after-ad.html",
   "adfit_html": "docs/tistory/2026-12-24-adfit.html",
-  "source_sha256": "750ff9e3f134529de1f688f984b89423040c5edaaf29ea38f702f98369097787",
-  "html_sha256": "1a578563f3d4f47bdc9965bb570c66287e21300d746088ebffd4d3d697a29737",
-  "adfit_sha256": "6ba183047f5ce263a83fc87f9861e1407dd1aea3b5f8cd7d4bfe72b9e6e50cc2",
+  "source_sha256": "676b90d061dc71bef81ca66b65b6f630e41f650b1c9359cbe15ea855e443418f",
+  "html_sha256": "e5910f623c765e94052b4d192d9fd69d11d378a6286e3181d3623ad939c40c8d",
+  "adfit_sha256": "c26b1f66ee5b2aed4a5e8f45cb898d734027520289edce8978095a9ea1a04c46",
   "image_assets": [
     {
       "kind": "cover",
