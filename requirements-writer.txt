@@ -1,2 +1,0 @@
-# Claude drafting step (blog_pipeline.publishing.claude_writer); install once in the repository venv.
-anthropic==2.22.0
