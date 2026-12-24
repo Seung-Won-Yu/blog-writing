@@ -168,7 +168,7 @@ class ResearchTests(unittest.TestCase):
     def test_notes_are_corrected_without_tools_until_they_pass(self):
         root, bad = Path(tempfile.mkdtemp()), notes(1)
         bad["steps"] = ["짧음"]
-        answers, seen, asked = [bad, {"steps": ["짧음"]}, {"steps": notes(1)["steps"]}], [], []
+        answers, seen, asked = [bad, {"steps": ["짧음"]}, {"steps": ["짧음"]}, {"steps": notes(1)["steps"]}], [], []
 
         def ask(root, day, step, **options):
             seen.append((step, bool(options.get("tools"))))
@@ -183,7 +183,9 @@ class ResearchTests(unittest.TestCase):
             (root / cloud.GUIDE).write_text("지침", encoding="utf-8")
             found = cloud.research(root, TUE)
             self.assertEqual(found, cloud.research(root, TUE))
-        self.assertEqual([("조사", True), ("조사 고치기", False), ("조사 고치기", False)], seen)
+        self.assertEqual([("조사", True)] + [("조사 고치기", False)] * 3, seen)
+        # The cheaper model gathers and corrects. The last chance goes to the one that writes.
+        self.assertEqual([writer.RESEARCH_MODEL] * 3 + [writer.MODEL], [o["model"] for o in asked])
         self.assertEqual(3, len(found["steps"]))
         self.assertEqual(["steps"], list(asked[1]["schema"]["properties"]))  # the rest is neither sent back nor paid for
         self.assertNotIn("이미 있는 글", asked[1]["content"])
@@ -282,6 +284,8 @@ class SpendingTests(unittest.TestCase):
         cost, searches = writer.price(usage)
         self.assertEqual(5, searches)
         self.assertAlmostEqual(4 + 2 + 0.2 + 0.5 + 0.05, cost)
+        self.assertAlmostEqual((4 + 2 + 0.2 + 0.5) / 2 + 0.05, writer.price(usage, writer.RESEARCH_MODEL)[0])
+        self.assertEqual(cost, writer.price(usage, "a-name-we-do-not-know")[0])
 
     def reply(self, text='{"a": 1}', stop="end_turn", usd=1_000_000):
         usage = SimpleNamespace(input_tokens=usd, output_tokens=0)  # four dollars
@@ -374,6 +378,26 @@ class SpendingTests(unittest.TestCase):
         self.assertEqual(["조사", "조사 정리", "조사 정리"], [step for step, _ in asked])
         self.assertIn("읽은 내용", asked[2][1])
         self.assertEqual((found, sorted(URLS)), (notes_, proof["opened"]))
+
+    def test_research_that_the_cheaper_model_cannot_finish_goes_to_the_stronger_one(self):
+        def gather(*replies):
+            with patch.object(cloud, "ask", side_effect=replies) as asked, contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    found = cloud.gather(self.root, TUE, "자료", {}, "")[0]
+                except writer.WriterError as error:
+                    found = str(error)
+            return found, [call.kwargs["model"] for call in asked.call_args_list]
+
+        both = [writer.RESEARCH_MODEL, writer.MODEL]
+        self.assertEqual(("자료", both[:1]), gather(("자료", [])))
+        self.assertEqual(("자료", both), gather(writer.WriterError(4, "NO_ANSWER 조사: max_tokens"), ("자료", [])))
+        self.assertEqual(("NO_ANSWER 2", both), gather(writer.WriterError(4, "NO_ANSWER 1"), writer.WriterError(4, "NO_ANSWER 2")))
+        self.assertEqual(("API_ERROR", both[:1]), gather(writer.Dropped(4, "API_ERROR")))
+
+    def test_only_research_uses_the_cheaper_model(self):
+        with patch.object(writer, "client", return_value=self.client(self.reply(usd=10))) as made:
+            cloud.ask(self.root, TUE, "사실 검토", system="", content="", schema={})
+        self.assertEqual(writer.MODEL, made.return_value.beta.messages.stream.call_args.kwargs["model"])
 
     def finished_copy(self):
         """A passed draft: the packed facts, Claude's answer and the source file."""

@@ -309,7 +309,7 @@ def pages(blocks):
     return "\n\n".join(text)
 
 
-def ask(root, day, step, *, system, content, schema, tools=(), effort="medium", max_tokens=32000, keep=None):
+def ask(root, day, step, *, system, content, schema, tools=(), effort="medium", max_tokens=32000, keep=None, model=writer.MODEL):
     """One structured answer. Resumes paused tool turns and records the cost of each request.
 
     `keep` is a file for the raw blocks, so that paid tool results survive a later failure."""
@@ -324,7 +324,7 @@ def ask(root, day, step, *, system, content, schema, tools=(), effort="medium", 
     for _ in range(6):
         check_budget(root, day)
         try:
-            r = writer.send(writer.client(), paid, max_tokens=max_tokens, system=system, messages=messages,
+            r = writer.send(writer.client(), paid, model=model, max_tokens=max_tokens, system=system, messages=messages,
                             output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}}, **extra)
         except writer.Dropped:
             if dropped:
@@ -525,21 +525,25 @@ def skip(folder, reason):
 
 
 def gather(root, day, request, schema, system):
-    """The paid search. When its answer is unusable, write the notes again from the pages that were already opened."""
+    """The paid search. When its answer is unusable, write the notes again from the pages that were already opened.
+
+    The cheaper model searches. Whatever it cannot finish goes to the stronger one, so a saved dollar never costs the day."""
     weekday, kept = dt.date.fromisoformat(day).weekday(), root / WORK / day / "research.blocks.json"
 
     def usable():
         proof = evidence(writer.read(kept)) if kept.exists() else {"opened": [], "output": []}
         return len(proof["opened"]) >= 3 and (is_comic(weekday) or proof["output"])
 
-    if not usable():
+    for model in (writer.RESEARCH_MODEL, writer.MODEL):
+        if usable():
+            break
         try:
-            found, blocks = ask(root, day, "조사", system=system, content=request, schema=schema, tools=tools(weekday), keep=kept)
+            found, blocks = ask(root, day, "조사", system=system, content=request, schema=schema, tools=tools(weekday), keep=kept, model=model)
             return found, evidence(blocks)
         except writer.WriterError as error:
-            if not usable():
+            if not usable() and (model == writer.MODEL or isinstance(error, writer.Dropped)):  # an outage is the same for both
                 raise
-            print(f"{error} 이미 읽은 자료로 정리만 다시 합니다.")
+            print(f"{error} {'이미 읽은 자료로 정리만' if usable() else writer.MODEL + '로 조사를'} 다시 합니다.")
     blocks = writer.read(kept)
     found, _ = ask(root, day, "조사 정리", system=system, schema=schema,
                    content=f"{request}{notebook(evidence(blocks))}\n\n## 연 페이지의 내용\n{pages(blocks)}\n\n새로 조사하지 말고 위 자료만으로 정리합니다.")
@@ -590,7 +594,8 @@ def research(root, day):
         fix = (f"{asked}\n\n## 지난 조사 결과\n{json.dumps(found, ensure_ascii=False)}{notebook(proof)}"
                + "\n\n## 고칠 점\n" + "\n".join(bad) + "\n\n새로 조사하지 말고 위 자료 안에서 고칠 점만 바로잡습니다."
                + (f" 다시 적을 칸은 {', '.join(fields)}입니다. 나머지는 지난 결과가 그대로 남습니다." if fields else ""))
-        fixed, _ = ask(root, day, "조사 고치기", system=system, content=fix,
+        last = state["repairs"] == REPAIRS - 1
+        fixed, _ = ask(root, day, "조사 고치기", system=system, content=fix, model=writer.MODEL if last else writer.RESEARCH_MODEL,
                        schema=writer.obj({k: schema["properties"][k] for k in fields}) if fields else schema)
         state = {"repairs": state["repairs"] + 1, "notes": {**found, **fixed}, "proof": proof}
         say(progress, state)

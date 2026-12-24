@@ -35,8 +35,9 @@ OUT = Path(".local-drafts/claude-writer/out")
 USAGE = Path(".local-drafts/claude-writer/usage.csv")
 KEYCHAIN = "blog-writing-claude"
 PROVIDER = "claude-api"
-MODEL, IN_USD, OUT_USD = "claude-opus-5-6", 4.0, 20.0  # USD per million tokens
-CACHE_READ, CACHE_WRITE, SEARCH = 0.2, 5.0, 0.01  # USD: per million tokens, per million tokens, per search
+MODEL, RESEARCH_MODEL = "claude-opus-5-6", "claude-sonnet-5-6"  # prose and judgement, and the notes that code can check
+RATES = {MODEL: (4.0, 20.0, 0.2, 5.0), RESEARCH_MODEL: (2.0, 10.0, 0.1, 2.5)}  # USD per million tokens: input, output, cache read, cache write
+SEARCH = 0.01  # USD per search
 PAUSE = 30  # seconds before the one repeat after a failed connection
 MAX_CALLS = 6  # paid calls per draft ID, revisions included
 
@@ -245,26 +246,27 @@ class Dropped(WriterError):
     """The server or the connection failed, so the same question may be asked again."""
 
 
-def price(usage):
+def price(usage, model=MODEL):
     """Estimated dollars and searches for one response.
 
     A first attempt that was declined appears only under `iterations`, so take the larger of the two totals."""
     def tokens(row):
         get = lambda name: getattr(row, name, None) or 0
-        return (get("input_tokens") * IN_USD + get("output_tokens") * OUT_USD
-                + get("cache_read_input_tokens") * CACHE_READ + get("cache_creation_input_tokens") * CACHE_WRITE) / 1e6
+        rates = RATES.get(model, RATES[MODEL])  # an unknown name counts at the higher price
+        return sum(get(name) * usd for name, usd in zip(
+            ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"), rates)) / 1e6
 
     searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
     return max(tokens(usage), sum(map(tokens, getattr(usage, "iterations", None) or []))) + searches * SEARCH, searches
 
 
-def send(api, paid, **options):
+def send(api, paid, model=MODEL, **options):
     """One streamed request. `paid(usd, response, note)` also hears about an answer that broke off halfway."""
     import anthropic
     import httpx2  # the SDK's own transport; it does not wrap errors that come in the middle of a stream
     stream = None
     try:
-        with api.beta.messages.stream(model=MODEL, thinking={"type": "adaptive"}, betas=["server-side-fallback-2026-07-01"],
+        with api.beta.messages.stream(model=model, thinking={"type": "adaptive"}, betas=["server-side-fallback-2026-07-01"],
                                       fallbacks="default", **options) as stream:
             r = stream.get_final_message()
     except (anthropic.APIError, httpx2.HTTPError, ValueError) as error:
@@ -273,12 +275,12 @@ def send(api, paid, **options):
         except (AssertionError, AttributeError):  # nothing had arrived yet
             half = None
         if half is not None:
-            paid(price(half.usage)[0], half, "응답이 끊김, 출력 비용은 일부만 계산")
+            paid(price(half.usage, half.model)[0], half, "응답이 끊김, 출력 비용은 일부만 계산")
         detail = f"{error.status_code} {type(error).__name__}: {error.message}" if isinstance(error, anthropic.APIStatusError) else type(error).__name__
         detail = re.sub(r"[0-9a-f]{8}-[0-9a-f-]{27}", "…", detail)  # the run page is public, and some messages name the account
         ours = isinstance(error, anthropic.APIStatusError) and error.status_code in (400, 401, 403, 404, 413, 422)
         raise (WriterError if ours else Dropped)(4, f"API_ERROR {detail}") from None
-    paid(price(r.usage)[0], r, "")
+    paid(price(r.usage, r.model)[0], r, "")
     return r
 
 
@@ -735,12 +737,13 @@ def main(argv=None):
         if args.command == "key-check":
             import anthropic
             try:
-                client().models.retrieve(MODEL)
+                for model in RATES:
+                    client().models.retrieve(model)
             except anthropic.APIStatusError as error:
                 raise WriterError(4, f"KEY_REJECTED {error.status_code} {type(error).__name__}") from None
             except anthropic.APIConnectionError:
                 raise WriterError(4, "API_ERROR 연결하지 못했습니다.") from None
-            print(f"KEY_OK {MODEL}")
+            print("KEY_OK " + " ".join(RATES))
         elif args.command == "run":
             run(args.root, args.draft, args.note)
         elif args.command == "pack":
