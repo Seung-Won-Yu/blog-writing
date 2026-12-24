@@ -503,7 +503,7 @@ def render(drafts, skin_contract=None):
           <div>
             <p>월~금 새 글은 새벽에 GitHub가 준비합니다. 화요일은 네 컷으로 푸는 생활 속 원리, 나머지는 직접 계산해 확인한 글입니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
             <p>티스토리에서 제목, 카테고리, 태그를 지정하세요. 최종 HTML을 HTML 모드에 한 번 붙여넣고 기본모드로 다시 전환하지 마세요. 발행 전 이미지와 광고 위치를 확인하세요.</p>
-            <a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CONTENT_GROWTH_TRIAL.md">요일별 주제와 새 글 선정 기준 ↗</a>
+            <a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CLOUD_DRAFT.md#요일마다-쓰는-글">요일마다 쓰는 글과 고르는 기준 ↗</a>
             {skin_status}
           </div>
         </details>

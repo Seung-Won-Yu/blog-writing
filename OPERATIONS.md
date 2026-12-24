@@ -10,13 +10,10 @@
 | --- | --- | --- |
 | 월~금 00:17, 04:47 | [write-drafts.yml](.github/workflows/write-drafts.yml) | 글감 선정, 조사, 본문, 사실 검토, 그림. 통과하면 `main`에 저장 |
 | `main`이 바뀔 때 | [publish-drafts.yml](.github/workflows/publish-drafts.yml) | 전체 시험을 돌리고 [발행 도우미](https://seung-won-yu.github.io/blog-writing/) 배포 |
-| 필요할 때 수동 | [collect-news.yml](.github/workflows/collect-news.yml), [collect-automation.yml](.github/workflows/collect-automation.yml) | 뉴스와 개발 후보 수집. 자동 글은 구글 자동완성에서 글감을 직접 모으므로 이 결과를 읽지 않음 |
 
 GitHub 예약은 몇 시간씩 늦게 시작될 때가 있어 전날 18:17과 21:17에도 같은 작업을 걸어 둡니다. 자정 전에 시작된 실행은 비용 없이 끝납니다. 컴퓨터를 켜 둘 필요는 없습니다.
 
 월·수·금 글은 2026년 12월 25일부터 같은 작업이 만듭니다. 요일마다 어떤 글을 쓰는지는 [제작 안내](agent/CLOUD_DRAFT.md#요일마다-쓰는-글)에 있습니다. 매일 올릴 필요는 없고, 읽어 보고 괜찮은 글만 게시하면 됩니다.
-
-Codex 09:00 예약은 2026년 12월 24일 기준으로 멈춰 있습니다. 다시 켤 때 필요한 기준은 [맨 아래](#멈춰-둔-이전-방식)에 있습니다.
 
 ## 글이 나온 뒤 할 일
 
@@ -48,6 +45,13 @@ python3 -m venv .venv
 ```bash
 sh scripts/blog-env python3 -m pip install -r requirements-browser.txt
 sh scripts/blog-env python3 -m playwright install chromium --only-shell
+```
+
+새벽 글은 GitHub에 넣어 둔 키로 돌기 때문에 이 컴퓨터에는 키가 없어도 됩니다. 여기서 직접 돌려 볼 때만 Claude 키를 자기 터미널에서 macOS 키체인에 넣습니다. 입력한 값은 화면에 보이지 않습니다. 둘째 줄은 키가 맞는지 무료로 확인합니다.
+
+```bash
+security add-generic-password -U -a "$USER" -s blog-writing-claude -w
+sh scripts/blog-env python3 -m blog_pipeline.publishing.claude_writer key-check
 ```
 
 ## 자주 쓰는 명령
@@ -111,7 +115,7 @@ sh scripts/blog-env python3 -m blog_pipeline.collection.save_published_posts 저
 | 노출이나 클릭이 30% 이상 줄어듦 | 새 글을 더하기 전에 그 글의 사실, 예제, 링크 |
 | 광고 단가만 떨어짐 | 광고를 늘리지 않고 2주 이상 추세 |
 
-Search Console에서 `검색어 × 페이지`로 두 기간을 받은 뒤 [예시 파일](config/search_performance.example.csv)의 열 이름에 맞추면 고칠 글 순서를 만들 수 있습니다. 결과의 분류는 구글 순위 공식이 아니라 내부 기준입니다. 통계 원본은 저장소에 넣지 않습니다.
+Search Console에서 `검색어 × 페이지`로 두 기간을 받은 뒤 [예시 파일](config/search_performance.example.csv)의 열 이름에 맞추면 고칠 글 순서를 만들 수 있습니다. 결과는 git에서 제외된 `.local-drafts/`에 저장됩니다. 결과의 분류는 구글 순위 공식이 아니라 내부 기준입니다. 통계 원본은 저장소에 넣지 않습니다.
 
 ```bash
 sh scripts/blog-env python3 -m blog_pipeline.collection.analyze_search_performance --input 받은-파일.csv
@@ -124,19 +128,3 @@ sh scripts/blog-env python3 -m blog_pipeline.collection.analyze_search_performan
 - 로그인 정보, API 키, 검색 통계 원본은 저장소에 넣지 않습니다. 키는 GitHub Secrets나 macOS 키체인에만 둡니다.
 - `.local-drafts/`는 git에서 제외된 개인 작업 폴더입니다. 통계, 실행 기록, 스킨 전체 파일을 여기에 둡니다.
 - 외부 제목과 링크는 믿을 수 없는 입력으로 다루고 HTML로 바꿀 때 이스케이프합니다.
-
-## 멈춰 둔 이전 방식
-
-평일 09:00에 Codex가 요일별 글을 만들던 방식입니다. 예약은 꺼져 있고 기준은 다시 쓸 때를 위해 남겨 둡니다.
-
-| 문서 | 내용 |
-| --- | --- |
-| [AUTOMATION_START](agent/AUTOMATION_START.md) | 실행 순서 |
-| [WEEKLY_PIPELINE](agent/WEEKLY_PIPELINE.md) | 요일별 시간, 입력, 선정 기준 |
-| [CONTENT_GROWTH_TRIAL](agent/CONTENT_GROWTH_TRIAL.md), [LAB_MONTH](agent/LAB_MONTH.md) | 요일별 새 글 기준과 생활 실험 |
-| [SEARCH_DEMAND](agent/SEARCH_DEMAND.md) | 검색어와 외부 질문을 고르는 기준 |
-| [DAILY_EDITOR](agent/DAILY_EDITOR.md), [CURIOSITY_EDITOR](agent/CURIOSITY_EDITOR.md), [SATURDAY_AUTOMATION](agent/SATURDAY_AUTOMATION.md) | 월·수, 화·목, 금요일 글 편집 기준 |
-| [WEEKLY_READER_PROMISES](agent/WEEKLY_READER_PROMISES.md), [WEEKLY_VISUAL_PROMISES](agent/WEEKLY_VISUAL_PROMISES.md) | 요일별 독자와 그림 역할 |
-| [RUN_COMPLETION](agent/RUN_COMPLETION.md), [REPOSITORY_SYNC](agent/REPOSITORY_SYNC.md) | 종료 검사와 저장소 동기화 |
-
-[주식 앱 제작기](agent/PROJECT_SERIES.md)와 [개발 가이드](agent/DEVELOPMENT_GUIDE.md)는 끝난 연재입니다. 공개된 글과 `data/`의 원고만 보존합니다.

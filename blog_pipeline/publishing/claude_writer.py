@@ -1,13 +1,13 @@
-"""Let Claude write the reader-facing copy from a checked Codex draft.
+"""Let Claude write the reader-facing copy from a checked draft.
 
-Codex researches, runs the experiment, plans the images and saves a factual draft.
+cloud_draft saves the research, the experiment, the image plan and a factual draft.
 This step sends that material to the Claude API (paid), checks the returned copy
 against the same quoting rules, and only then replaces the draft's prose. The proof
 record quotes the finished article, never the other way round.
 
   run ID [--note TEXT]  pack, write and apply. A note corrects the last copy.
   pack ID | apply ID    single steps, without an API call
-  restore ID            put the Codex draft's prose back
+  restore ID            put the draft's prose from before the first copy back
   key-check             confirm that a key is available (no charge)
 
 Exit codes: 0 applied, 3 no key, 4 the API call failed or gave no copy, 5 copy still failed the checks after the last try.
@@ -135,7 +135,7 @@ def paths(root, draft):
     source = root / "data" / folder / (draft[:10] + ".json")
     found = [p for p in (root / ".local-drafts" / f / (draft + ".json") for f in ("life-proof", "it-proof")) if p.exists()]
     if not source.exists() or len(found) != 1:
-        raise WriterError(2, "정식 원고와 LAB_MONTH 검증 기록을 먼저 저장하고 --check-source를 통과시키세요.")
+        raise WriterError(2, "원고와 조사 기록이 없습니다. cloud_draft로 만든 글의 날짜인지 확인하세요.")
     return source, found[0]
 
 
@@ -153,7 +153,7 @@ def deliverable_format(source, proof):
 
 
 def pack(root, draft):
-    """Collect the checked facts. Remember the Codex prose so that it can be restored."""
+    """Collect the checked facts. Remember the first prose so that it can be restored."""
     source_path, proof_path = paths(root, draft)
     d, proof = read(source_path), read(proof_path)
     if d["generation"].get("provider") == PROVIDER:
@@ -221,7 +221,7 @@ def api_key():
     except FileNotFoundError:
         found = None
     if found is None or found.returncode or not found.stdout.strip():
-        raise WriterError(3, "KEY_MISSING 클로드 API 키가 없습니다. 등록 방법은 agent/CLAUDE_WRITER.md에 있습니다.")
+        raise WriterError(3, "KEY_MISSING 클로드 API 키가 없습니다. 등록 방법은 OPERATIONS.md에 있습니다.")
     return found.stdout.strip()
 
 
@@ -403,7 +403,7 @@ def place_ad(blocks):
 
 
 def merge(source, proof, answer):
-    """Return a new source and proof. Keep facts, images, links and identifiers from Codex."""
+    """Return a new source and proof. Keep the facts, images, links and identifiers of the draft."""
     d, proof = json.loads(json.dumps(source)), json.loads(json.dumps(proof))
     e, n, q = d["editorial"], d["news"][0], answer["quotes"]
     before = visuals(d)
@@ -531,7 +531,7 @@ def problems(draft, source, proof, answer, strict=False):
     identity = resolve_draft_identity(draft, d)
     if not identity:
         return ["원고 ID를 확인할 수 없습니다."]
-    known = [] if strict else source_authoring_reasons(source, identity)  # leave the draft's own gaps to Codex
+    known = [] if strict else source_authoring_reasons(source, identity)  # the draft's own gaps are not the writer's to fix
     codes = [code for code in source_authoring_reasons(d, identity) if code not in known]
     sizes = measured(d, identity) if MEASURED & set(codes) else []
     if found:  # the rules below need sound quotes and images, but sizes can be fixed in the same rewrite
@@ -701,7 +701,7 @@ def run(root, draft, note="", strict=False, **hooks):
 
 
 def restore(root, draft):
-    """Return the Codex prose. Keep image records that were added afterwards."""
+    """Return the first prose. Keep image records that were added afterwards."""
     source_path, proof_path = paths(root, draft)
     d, saved = read(source_path), read(root / OUT / f"{draft}.before.json")
     old = saved["source"]

@@ -278,10 +278,10 @@ def main(argv=None):
         description="Search Console 동일 기간 비교 CSV로 기존 글 보강 큐를 만듭니다."
     )
     parser.add_argument("--input", required=True)
-    parser.add_argument("--output", default="config/search_opportunities.json")
+    parser.add_argument("--output", default=".local-drafts/search-refresh-queue.json")
     parser.add_argument(
         "--markdown-output",
-        default="reports/search-refresh-queue.md",
+        default=".local-drafts/search-refresh-queue.md",
     )
     parser.add_argument("--min-impressions", type=int, default=20)
     parser.add_argument("--drop-ratio", type=float, default=0.30)

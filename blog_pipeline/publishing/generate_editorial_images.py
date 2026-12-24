@@ -16,8 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from blog_pipeline.collection.news_pipeline import validate_day_id
-from .draft_identity import resolve_draft_identity
+from .draft_identity import resolve_draft_identity, validate_day_id
 from .editorial_format import is_lead_story
 from .visual_direction import (
     VISUAL_LABELS,

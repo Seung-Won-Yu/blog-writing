@@ -1,4 +1,4 @@
-"""Prepare one review-ready draft on GitHub, without Codex.
+"""Prepare one review-ready draft on GitHub.
 
 Claude picks a phrase that people really type, reads sources, computes and writes.
 OpenAI draws the pictures and Claude checks each one. Nothing is posted to Tistory.
@@ -21,7 +21,6 @@ from pathlib import Path
 
 from ..collection import google_discovery as google
 from ..collection.search_demand import evidence_host
-from ..trial import slot
 from . import claude_writer as writer
 from . import cloud_images as pictures
 from . import daily_guard, haru_print, scenes
@@ -158,9 +157,9 @@ ERRAND = re.compile(r"전화(?:번호)?$|고객센터|예약(?:센터)?$|후기|
 
 def candidates(root, day, limit=30):
     """Phrases that Google completes today, two follow-up themes first."""
-    found = google.run("life", dt.date.fromisoformat(day), root)
+    found = google.run(dt.date.fromisoformat(day), root)
     known = [*past_queries(root, day), *(title for _, title in public_posts(root)), *removed_titles(root)]
-    first = google.followup_topics(root, dt.date.fromisoformat(day), "life")
+    first = google.followup_topics(root, dt.date.fromisoformat(day))
     rows = []
     for row in found.get("candidates", []):
         term = row["keyword"]
@@ -602,7 +601,7 @@ def previous_days(root, day):
 
 
 def assemble(root, day, found):
-    """Turn checked notes into the same source and proof files that the Codex draft uses."""
+    """Turn checked notes into the same source and proof files that the publishing checks read."""
     when = dt.date.fromisoformat(day)
     identity = resolve_draft_identity(day)
     weekday, lane = when.weekday(), lane_of(when.weekday())
@@ -683,7 +682,7 @@ def assemble(root, day, found):
                   "url": dated["url"], "published_at": f"{dated['published_on']}T00:00:00+00:00",
                   "references": [{k: r[k] for k in ("kind", "title", "url", "publisher") if r[k]} for r in found["references"]], "content": blocks}],
     }
-    proof = {"draft_id": day, "track": "practical" if weekday == 4 else slot(when)["track"], "keyword": found["keyword"], "deliverable": table["title"],
+    proof = {"draft_id": day, "track": google.track(when), "keyword": found["keyword"], "deliverable": table["title"],
              **{k: found[k] for k in ("input", "variable", "before", "after", "limits", "success", "fallback")},
              "decision": found["answer"], "reader_check": found["action"], "steps": steps[:2],
              "facts": found["facts"], "source_dates": {r["url"]: r["published_on"] for r in found["references"]}}

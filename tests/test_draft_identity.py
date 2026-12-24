@@ -1,17 +1,22 @@
 import unittest
 
 from blog_pipeline.publishing.draft_identity import (
-    automation_draft_id,
     category_for_content_type,
     editorial_lane_for_identity,
-    guide_draft_id,
     publication_mode_for_identity,
     regular_schedule_for_identity,
     resolve_draft_identity,
+    validate_day_id,
 )
 
 
 class DraftIdentityTests(unittest.TestCase):
+    def test_a_day_is_one_exact_calendar_date(self):
+        self.assertEqual(validate_day_id("2026-07-12"), "2026-07-12")
+        for value in ("../2026-07-12", "20260712", "2026-7-12", "2026-02-30", "", None):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                validate_day_id(value)
+
     def test_second_daily_has_its_own_source_and_requires_explicit_identity(self):
         original = resolve_draft_identity("2026-08-11")
         extra = resolve_draft_identity("2026-08-11-extra")
@@ -86,14 +91,6 @@ class DraftIdentityTests(unittest.TestCase):
         ):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 resolve_draft_identity(value)
-
-    def test_builds_the_canonical_automation_id(self):
-        self.assertEqual(
-            automation_draft_id("2026-07-18"), "2026-07-18-automation"
-        )
-
-    def test_builds_the_canonical_guide_id(self):
-        self.assertEqual(guide_draft_id("2026-07-18"), "2026-07-18-guide")
 
     def test_recurring_schedules_match_each_content_lane(self):
         self.assertEqual(

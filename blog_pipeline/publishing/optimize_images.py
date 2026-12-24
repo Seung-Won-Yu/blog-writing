@@ -17,9 +17,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageChops, ImageOps
 
-from blog_pipeline.collection.news_pipeline import validate_day_id
 from . import haru_print
-from .draft_identity import resolve_draft_identity
+from .draft_identity import resolve_draft_identity, validate_day_id
 from .editorial_format import image_kinds_for_day, is_lead_story
 from .editorial_quality import measurement_digest
 

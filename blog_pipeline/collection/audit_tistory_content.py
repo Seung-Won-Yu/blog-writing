@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from .collect_news import fetch_url
+from .web import fetch_url
 from .sync_tistory_posts import BLOG_URL, SITEMAP_URL, parse_public_posts
 
 
@@ -477,10 +477,10 @@ def main(argv=None):
         description="공개 Tistory 글의 저가치 콘텐츠 위험 신호를 점검합니다."
     )
     parser.add_argument("--sitemap-url", default=SITEMAP_URL)
-    parser.add_argument("--output", default="reports/tistory-content-audit.json")
+    parser.add_argument("--output", default=".local-drafts/tistory-content-audit.json")
     parser.add_argument(
         "--markdown-output",
-        default="reports/tistory-content-audit.md",
+        default=".local-drafts/tistory-content-audit.md",
     )
     parser.add_argument("--timeout", type=int, default=20)
     parser.add_argument("--max-workers", type=int, default=8)

@@ -39,12 +39,6 @@ python3 -m unittest tests.test_claude_writer
 
 원고가 규칙에 걸렸을 때 무엇을 돌려보내고 무엇을 코드가 고치는지 확인하는 시험입니다.
 
-```bash
-python3 -m examples.editorial_handoff
-```
-
-수집이 실패했는데 지난 파일이 남아 있는 날을 재현합니다. 파일이 있다는 이유로 진행하지 않고 `RECOLLECT_REQUIRED`를 냅니다. [예제 코드](examples/editorial_handoff.py)는 실제 검사 함수를 그대로 부릅니다.
-
 ## 읽는 화면도 직접 만들었습니다
 
 [와이파이 연결 문제 글](https://won0322.tistory.com/242)에서 **글 순서**를 펼치면 필요한 문단으로 바로 갈 수 있습니다. 용어를 누르면 풀이가 나오고, 따라 할 순서는 하나씩 체크할 수 있습니다. 저장한 글은 같은 브라우저의 홈에서 다시 열립니다.
@@ -57,7 +51,7 @@ python3 -m examples.editorial_handoff
 | --- | --- |
 | [blog_pipeline/](blog_pipeline) | 수집, 조사 대조, 집필, 그림, 티스토리용 HTML, 검사 |
 | [agent/](agent) | AI에게 주는 지시문과 제작 기준 |
-| [config/](config) | 글감 씨앗말, 출처, 공개 글 목록 |
+| [config/](config) | 글감 씨앗말, 공개 글 목록, 표지 설정 |
 | [data/published/](data/published) | 지금 공개된 글의 본문. 글을 고칠 때 기준으로 씁니다 |
 | [data/days/](data/days) | 제작한 원고 |
 | [design/](design) | 블로그 스킨 소스 |

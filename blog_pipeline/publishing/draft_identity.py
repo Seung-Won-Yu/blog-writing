@@ -42,6 +42,18 @@ CURRENT_CATEGORIES = {
 CURIOSITY_CATEGORY = "궁금한 IT 원리"
 
 
+def validate_day_id(value):
+    """Return a strict YYYY-MM-DD value that is safe to use in output paths."""
+    text = str(value or "").strip()
+    try:
+        parsed = date.fromisoformat(text)
+    except ValueError as exc:
+        raise ValueError("날짜는 YYYY-MM-DD 형식이어야 합니다.") from exc
+    if parsed.isoformat() != text:
+        raise ValueError("날짜는 YYYY-MM-DD 형식이어야 합니다.")
+    return text
+
+
 @dataclass(frozen=True)
 class DraftIdentity:
     draft_id: str
@@ -278,15 +290,3 @@ def resolve_draft_identity(draft_id, payload=None):
                 f"draft identity mismatch for {key}: {actual} != {expected_value}"
             )
     return identity
-
-
-def automation_draft_id(day_id):
-    publish_date = date.fromisoformat(str(day_id)).isoformat()
-    return f"{publish_date}-automation"
-
-
-def guide_draft_id(day_id):
-    publish_date = date.fromisoformat(str(day_id)).isoformat()
-    return f"{publish_date}-guide"
-
-

@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from .collect_news import fetch_url
+from .web import fetch_url
 
 
 BLOG_URL = "https://won0322.tistory.com"

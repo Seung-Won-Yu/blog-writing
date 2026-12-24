@@ -13,7 +13,6 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
-from blog_pipeline.collection.news_pipeline import validate_day_id
 from . import old_pages
 from .tistory_category import publication_category
 from .draft_identity import (
@@ -21,6 +20,7 @@ from .draft_identity import (
     publication_mode_for_identity,
     regular_schedule_for_identity,
     resolve_draft_identity,
+    validate_day_id,
 )
 from .editorial_format import image_kinds_for_day, is_lead_story, lead_visual_kinds
 from .editorial_quality import (
@@ -41,6 +41,28 @@ from .skin_contract import inspect_project_html_contract, inspect_skin_contract
 ROOT = Path(__file__).resolve().parents[2]
 TRACKING_QUERY_PREFIXES = ("utm_",)
 TRACKING_QUERY_KEYS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"}
+AUTOMATION_TOPIC_STOP_WORDS = {
+    "ai",
+    "automation",
+    "github",
+    "guide",
+    "how",
+    "test",
+    "to",
+    "workflow",
+    "설정",
+    "사용법",
+    "자동화",
+    "테스트",
+    "워크플로",
+}
+PRODUCT_HOST_FINGERPRINTS = {
+    "blog.n8n.io": "product:n8n",
+    "n8n.io": "product:n8n",
+    "workspaceupdates.googleblog.com": "product:google-workspace",
+    "microsoft.com": "product:power-automate",
+    "zapier.com": "product:zapier",
+}
 VISUAL_EVIDENCE_TYPES = {"diagram", "screenshot", "chart"}
 VISUAL_LOGIC_TYPES = {
     "flow",
@@ -182,6 +204,32 @@ def canonical_url(value):
             "",
         )
     )
+
+
+def _automation_source_fingerprint(url):
+    """The repository or product behind a link. Two pages of one tool count as the same source."""
+    parts = urlsplit(url)
+    if parts.scheme not in {"http", "https"}:
+        return ""
+    segments = [segment.casefold() for segment in parts.path.split("/") if segment]
+    if parts.netloc == "github.com" and len(segments) >= 2:
+        return "repo:{}/{}".format(segments[0], segments[1])
+    return PRODUCT_HOST_FINGERPRINTS.get(parts.netloc, "")
+
+
+def _automation_topic_tokens(value):
+    text = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return {
+        token
+        for token in re.findall(r"[0-9a-z가-힣]+", text)
+        if len(token) >= 2 and token not in AUTOMATION_TOPIC_STOP_WORDS
+    }
+
+
+def _same_automation_topic(query, previous):
+    current, before = _automation_topic_tokens(query), _automation_topic_tokens(previous)
+    shared = current & before
+    return len(shared) >= 2 and len(shared) / len(before) >= 2 / 3
 
 
 def normalized_title(value):
@@ -605,11 +653,6 @@ def find_recent_draft_duplicates(
         and not _requires_generated_tuesday_toon(current_day, current_date)
     )
     if identity.content_type == "automation_case":
-        from blog_pipeline.collection.collect_automation import (
-            _automation_source_fingerprint,
-            _matches_recent_primary_query,
-        )
-
         current_fingerprints = {
             _automation_source_fingerprint(canonical_url(item.get("url")))
             for item in current_news
@@ -809,10 +852,7 @@ def find_recent_draft_duplicates(
                 automation_reason = "same_repository"
                 automation_match = sorted(shared_fingerprints)[0]
             elif current_primary_query and previous_primary_query and (
-                _matches_recent_primary_query(
-                    {"title": current_primary_query, "summary": ""},
-                    {previous_primary_query},
-                )
+                _same_automation_topic(current_primary_query, previous_primary_query)
             ):
                 automation_reason = "similar_primary_query"
                 automation_match = previous_primary_query

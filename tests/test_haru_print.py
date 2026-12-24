@@ -13,7 +13,6 @@ from blog_pipeline.publishing.editorial_quality import (
     _toon_reasons, _weekly_visual_reasons, source_authoring_reasons, source_quality_reasons,
 )
 from blog_pipeline.publishing.optimize_images import ROOT, inspect_draft_images
-from blog_pipeline.publishing.print_check import brief, proof
 from test_editorial_quality import valid_curiosity_source
 
 
@@ -35,16 +34,6 @@ def sample():
 
 
 class HaruPrintTests(unittest.TestCase):
-    def test_weekday_briefs_and_tuesday_character(self):
-        for key in ("2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25-automation", "2026-12-28"):
-            identity = resolve_draft_identity(key)
-            b = brief(identity)
-            self.assertTrue(b["options"])
-            self.assertFalse(set(b["options"]).intersection(b["recent"]))
-            self.assertTrue(b["cover_prefix"].startswith(art.COVER))
-            self.assertEqual(art.OBJECT_FIRST in b["cover_prefix"], identity == TUESDAY)
-            self.assertEqual(len(b["references"]), 2 if identity == TUESDAY else 1)
-
     def test_no_character_or_text_leak_into_other_days(self):
         fri = resolve_draft_identity("2026-12-25-automation")
         for family in art.FAMILIES:
@@ -115,9 +104,9 @@ class HaruPrintTests(unittest.TestCase):
                 return inspect_draft_images(TUESDAY.draft_id, root=root)["reasons"]
 
             self.assertEqual(issues(), ["haru_visual_review_required"])
-            result = proof(TUESDAY, root)
-            self.assertTrue((root / result["inspect"]).is_file())
-            review = s["visual"]["print_review"] = result["review_template"]
+            review = s["visual"]["print_review"] = {
+                "cover_sha256": s["images"]["cover"]["sha256"], "reference_sha256": art.REFERENCE_SHA,
+                **dict.fromkeys(art.REVIEW_KEYS, False)}
             self.assertEqual(issues(), ["haru_visual_review_required"])
             review.update(dict.fromkeys(art.REVIEW_KEYS, True))
             self.assertEqual(issues(), [])

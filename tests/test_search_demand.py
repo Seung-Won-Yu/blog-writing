@@ -104,7 +104,7 @@ class SearchDemandTests(unittest.TestCase):
                              ["quality_observed_search_demand"])
 
     def test_archive_path_and_historical_articles_are_protected(self):
-        for reference in ("/etc/passwd", "data/search_demand/../secret.json", "config/search_opportunities.json"):
+        for reference in ("/etc/passwd", "data/search_demand/../secret.json", "config/proven_topics.json"):
             with self.assertRaises(ValueError):
                 load_snapshot(reference)
         self.assertEqual(source_demand_reasons({}, resolve_draft_identity("2026-10-28")), [])

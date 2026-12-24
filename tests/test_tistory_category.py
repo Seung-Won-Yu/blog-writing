@@ -2,7 +2,6 @@ import json
 import unittest
 from pathlib import Path
 
-from blog_pipeline.publishing.market import TARGETS
 from blog_pipeline.publishing.tistory_category import CATEGORIES, display_category, publication_category
 from blog_pipeline.publishing.build_copy_page import load_drafts
 
@@ -11,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TistoryCategoryTests(unittest.TestCase):
     def test_market_selection_and_publication_categories_agree(self):
-        self.assertEqual(set(TARGETS), set(CATEGORIES))
         self.assertEqual(list(CATEGORIES.values()), ["똑똑한 소비", "디지털 생활", "디지털 생활", "똑똑한 소비", "업무 효율", "실전 IT/AI·개발 도구"])
         for content in ("daily_news", "automation_case"):
             day = dict(publish_date="2026-12-18", content_type=content, category="AI·개발 도구")

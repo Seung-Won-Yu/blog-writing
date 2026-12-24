@@ -1396,19 +1396,6 @@ def write_published_project_revision(publish_date):
     print(f"exported published revision: {html_path}")
 
 
-def read_export(day_id):
-    html_path = OUT_DIR / f"{day_id}.html"
-    meta_path = OUT_DIR / f"{day_id}.json"
-
-    if not html_path.exists() or not meta_path.exists():
-        write_post(day_id)
-
-    with meta_path.open("r", encoding="utf-8") as f:
-        meta = json.load(f)
-    body = html_path.read_text(encoding="utf-8")
-    return meta, body, html_path, meta_path
-
-
 def should_preserve_published_export(day_id, output_dir=None):
     """Protect manually reviewed output when a bulk rebuild is requested."""
     output = Path(output_dir) if output_dir is not None else OUT_DIR

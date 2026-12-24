@@ -1,6 +1,6 @@
 # GitHub에서 글과 그림 만들기
 
-코덱스 한도와 상관없이 GitHub Actions의 `Write weekday drafts`가 월~금 글을 준비한다. 클로드가 글감 고르기·조사·집필·그림 검수를 맡고, OpenAI가 그림을 그린다. 티스토리에는 올리지 않는다. 사용자가 [도우미 페이지](https://seung-won-yu.github.io/blog-writing/)에서 검토한 뒤 직접 게시한다.
+GitHub Actions의 `Write weekday drafts`가 월~금 글을 준비한다. 클로드가 글감 고르기·조사·집필·그림 검수를 맡고, OpenAI가 그림을 그린다. 티스토리에는 올리지 않는다. 사용자가 [도우미 페이지](https://seung-won-yu.github.io/blog-writing/)에서 검토한 뒤 직접 게시한다.
 
 ## 준비
 
