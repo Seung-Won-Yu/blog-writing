@@ -54,6 +54,7 @@ def notes(weekday):
 PROOF = {"seen": [*URLS, ASK], "opened": URLS, "output": ["가 27.5\n나 30\n다 37\n"]}
 ROWS = [{"keyword": "보조배터리 정격 용량"}]
 TUE, THU = "2026-12-29", "2026-12-31"
+WEEK = ("2026-12-25", "2026-12-28", TUE, "2026-12-30", THU, "2027-01-01")
 
 
 class ResearchTests(unittest.TestCase):
@@ -68,8 +69,9 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(any("최근 사흘" in b for b in self.problems(TUE, lambda f: f.update(entities=["시크릿 모드", "브라우저"]))))
 
     def test_complete_notes_have_no_problem(self):
-        self.assertEqual([], self.problems(TUE))
-        self.assertEqual([], self.problems(THU))
+        for day in WEEK:
+            with self.subTest(day=day):
+                self.assertEqual([], self.problems(day))
 
     def test_unread_or_invented_sources_are_rejected(self):
         self.assertTrue(any("열어서 읽지 않은" in b for b in self.problems(TUE, proof={**PROOF, "opened": URLS[:2]})))
@@ -98,6 +100,46 @@ class ResearchTests(unittest.TestCase):
             self.assertTrue(any("same_topic_key" in b for b in cloud.rule_problems(ROOT, TUE, source)))
         with twin("recent_render_family"), self.assertRaises(writer.WriterError):
             cloud.rule_problems(ROOT, TUE, source)
+
+    def week(self, days):
+        """Assemble these days one after another. Returns every rule that two neighbours broke."""
+        root, broken = Path(tempfile.mkdtemp()), {}
+        (root / "config").mkdir()
+        (root / "config/tistory_public_posts.json").write_bytes((ROOT / "config/tistory_public_posts.json").read_bytes())
+        for i, day in enumerate(days):
+            found = notes(cloud.dt.date.fromisoformat(day).weekday())
+            subject = ("전기밥솥", "공유기", "자전거", "냉장고", "우산", "커튼")[i]
+            found.update(keyword=f"{subject} 고르기", topic_key=f"topic-{i}", entities=[subject, f"{subject} 부품"], reader_question=f"{subject}{'가나다라마바'[i] * 30}",
+                         references=[{**r, "url": f"{r['url']}/{i}"} for r in found["references"]], official_url=f"{URLS[0]}/{i}")
+            found.update(subject_terms=[subject, f"{subject} 부품"], tags=[f"{subject} {word}" for word in ("크기", "수명", "청소", "보관")])
+            found["cover"].update(composition_type=f"layout_{i}", claim=f"{subject} 두 대를 나란히 놓고 같은 조건으로 견줘요.")
+            for panel in found["panels"]:
+                panel["claim"] = f"{subject}의 {panel['label']}에서 달라지는 곳을 짚어 봐요."
+            found["run"]["claim"] = f"{subject} 세 대가 쓰는 양은 조건에 따라 달라요."
+            source, _ = cloud.assemble(root, day, found)
+            path = root / "data/days" / f"{day}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+            try:
+                broken[day] = cloud.rule_problems(root, day, source)
+            except writer.WriterError as stop:
+                broken[day] = str(stop)
+        return broken
+
+    def test_every_weekday_fits_next_to_the_days_before_it(self):
+        self.assertEqual({day: [] for day in WEEK}, self.week(WEEK))
+        for skipped in range(1, 5):  # a day without a draft changes the neighbours
+            days = [d for i, d in enumerate(WEEK) if i != skipped]
+            with self.subTest(skipped=WEEK[skipped]):
+                self.assertEqual({day: [] for day in days}, self.week(days))
+
+    def test_a_tag_that_the_article_never_explains_is_left_out(self):
+        source = {"editorial": {"headline": "USB 포맷할 때 할당 단위 크기 고르는 방법", "entities": ["exFAT", "NTFS"]}, "primary_query": "usb 포맷 할당 단위 크기", "tags": ["usb 포맷 할당 단위 크기", "exFAT", "FAT32", "ntfs", "클러스터 크기", "USB 포맷"]}
+        copy = "USB를 포맷할 때 할당 단위 크기를 고릅니다. exFAT와 NTFS는 클러스터의 크기가 다릅니다."
+        self.assertEqual(["usb 포맷 할당 단위 크기", "exFAT", "ntfs", "클러스터 크기", "USB 포맷"], cloud.kept_tags(THU, source, copy))
+        few = {**source, "tags": source["tags"][:5]}  # the publishing check wants five
+        self.assertEqual(few["tags"], cloud.kept_tags(THU, few, copy))
+        self.assertEqual(source["tags"], cloud.kept_tags(THU, {**source, "editorial": {"headline": "제목", "entities": []}}, copy))
 
     def test_rules_about_the_prose_do_not_stop_the_notes(self):
         source, _ = cloud.assemble(ROOT, THU, notes(3))  # its headline and closing are still placeholders
@@ -303,7 +345,7 @@ class SpendingTests(unittest.TestCase):
                 "content": [{"t": "p", "text": "전압은 9V로 고정됩니다."}], "closing": "끝이에요.", "needs": ["가격은 올리는 날 다시 보세요."]}
         cloud.say(self.root / writer.OUT / f"{TUE}.json", copy)
         (self.root / writer.OUT / f"{TUE}.pack.md").write_text("전압은 5V", encoding="utf-8")
-        cloud.say(self.root / "data/days" / f"{TUE}.json", {"generation": {"provider": writer.PROVIDER}})
+        cloud.say(self.root / "data/days" / f"{TUE}.json", {"generation": {"provider": writer.PROVIDER}, "primary_query": "정격 전압", "tags": ["정격 전압"]})
         (self.root / "agent").mkdir()
         (self.root / cloud.REVIEW).write_text("대조", encoding="utf-8")
 
@@ -436,7 +478,7 @@ class PictureTests(unittest.TestCase):
     def test_a_rejected_picture_is_never_saved_as_final(self):
         found = notes(1)
         identity = cloud.resolve_draft_identity(TUE)
-        visual, images = pictures.briefs(TUE, found, identity, rules.WEEKLY_VISUAL_PROFILES["curiosity_mechanism"], cloud.PANELS[1], "ink_drawing")
+        visual, images = pictures.briefs(TUE, found, identity, rules.WEEKLY_VISUAL_PROFILES["curiosity_mechanism"], cloud.COMIC, "ink_drawing")
         root = Path(tempfile.mkdtemp())
         path = root / "data/days" / f"{TUE}.json"
         path.parent.mkdir(parents=True)

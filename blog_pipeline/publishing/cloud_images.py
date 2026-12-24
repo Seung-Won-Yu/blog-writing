@@ -208,7 +208,7 @@ def review_schema():
 
 REVIEW = """블로그 그림을 싣기 전에 검수합니다. 첫 그림은 원본, 둘째 그림은 휴대폰에서 보이는 크기입니다. 좋게 봐 주지 말고 보이는 대로 답합니다.
 - topic_match: 그림의 물건과 행동이 주제를 말하는가
-- caption_match: 그림이 설명 문장과 어긋나지 않는가. 물건의 개수, 방향, 순서가 반대면 false
+- caption_match: 그림이 설명 문장과 어긋나지 않는가. 물건의 개수, 방향, 순서가 반대이거나 이름표가 설명과 다른 물건에 붙어 있으면 false
 - mobile_readable: 둘째 크기에서도 무엇을 하는 장면인지 보이는가
 - not_generic: 다른 글에 그대로 써도 될 만큼 막연하면 false
 - large_text, phone_text: 각 크기에서 읽히는 글자를 덩어리마다 그대로 옮긴다. 틀린 글자, 깨진 글자, 글자처럼 보이는 무늬도 보이는 대로 적는다. 없으면 빈 배열
@@ -233,7 +233,7 @@ def look(root, day, ask, picture, kind, record, topic, pixels=()):
     image = Image.open(io.BytesIO(picture))
     chart = record.get("origin") == "measured_chart"
     claim, wanted = record.get("teaching_claim") or record["visual_claim"], chart_texts(record) if chart else record.get("korean_labels", [])
-    note = (f"주제: {topic}\n설명 문장: {claim}\n그림 안에 있어야 할 글자: {' / '.join(wanted) or '없음. 글자가 하나도 없어야 함'}\n"
+    note = (f"주제: {topic}\n설명 문장: {claim}\n그림이 보여 줄 내용: {record.get('steps') or claim}\n그림 안에 있어야 할 글자: {' / '.join(wanted) or '없음. 글자가 하나도 없어야 함'}\n"
             f"그림의 쓰임: {'대표 그림' if kind == 'cover' else '계산한 값을 그린 막대 도표' if chart else '본문 그림'}")
     answer, _ = ask(root, day, "그림 검수", system=REVIEW, content=[view(image, 1216), view(image, 360), {"type": "text", "text": note}],
                     schema=review_schema(), effort="low", max_tokens=4000)

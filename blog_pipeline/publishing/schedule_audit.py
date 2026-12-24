@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 from ..trial import LIFE_START, slot
 from ..collection.search_demand import ROOT
+from .draft_identity import GITHUB_WEEKDAY_DRAFTS_START
 from .run_exit_check import check_run
 
 KST = ZoneInfo("Asia/Seoul")
@@ -31,7 +32,7 @@ def audit(root, today):
         if day < LIFE_START or not slot(day):
             continue
         date = str(day)
-        friday = day.weekday() == 4
+        friday = day.weekday() == 4 and day < GITHUB_WEEKDAY_DRAFTS_START  # later Fridays have an ordinary draft
         expected = date + ("-automation" if friday else "")
         record = read_object(base / f"{date}.run.json")
         recovery = read_object(base / f"{date}.recovery.json")

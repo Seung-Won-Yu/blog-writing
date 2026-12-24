@@ -16,6 +16,7 @@ CATEGORY_TAXONOMY_V2_START = date(2026, 7, 22)
 EVERGREEN_DAILY_START = date(2026, 8, 25)
 WEEKLY_EDITORIAL_LANES_START = date(2026, 8, 31)
 CURIOSITY_EDITORIAL_LANES_START = date(2026, 9, 1)
+GITHUB_WEEKDAY_DRAFTS_START = date(2026, 12, 25)
 WEEKLY_GUIDE_SCHEDULE_START = date(2026, 7, 22)
 FRIDAY_AUTOMATION_SCHEDULE_START = date(2026, 8, 28)
 FRIDAY_DEVELOPER_INSIGHT_START = date(2026, 8, 28)
@@ -50,6 +51,13 @@ class DraftIdentity:
     source: str
 
 
+def is_curiosity_day(publish_day):
+    """Tuesday and Thursday since September 2026, every weekday since GitHub writes them all."""
+    if publish_day >= GITHUB_WEEKDAY_DRAFTS_START:
+        return publish_day.weekday() < 5
+    return publish_day >= CURIOSITY_EDITORIAL_LANES_START and publish_day.weekday() in {1, 3}
+
+
 def category_for_content_type(content_type, publish_date=None):
     """Return the category recorded by the taxonomy active on publish day.
 
@@ -76,10 +84,7 @@ def category_for_content_type(content_type, publish_date=None):
     ):
         return V2_CATEGORIES[key]
     if key == "daily_news":
-        if (
-            published >= CURIOSITY_EDITORIAL_LANES_START
-            and published.weekday() in {1, 3}
-        ):
+        if is_curiosity_day(published):
             return CURIOSITY_CATEGORY
         if (
             published >= WEEKLY_EDITORIAL_LANES_START
@@ -92,10 +97,7 @@ def category_for_content_type(content_type, publish_date=None):
 def content_label_for_daily(publish_date):
     """Keep historical labels stable while switching the recurring lane."""
     published = date.fromisoformat(str(publish_date).strip())
-    if (
-        published >= CURIOSITY_EDITORIAL_LANES_START
-        and published.weekday() in {1, 3}
-    ):
+    if is_curiosity_day(published):
         return CURIOSITY_CATEGORY
     if (
         published >= WEEKLY_EDITORIAL_LANES_START
@@ -119,15 +121,9 @@ def editorial_lane_for_identity(identity):
         identity.content_type == "daily_news"
         and publish_day >= WEEKLY_EDITORIAL_LANES_START
     ):
-        lanes = {0: "evergreen_problem", 2: "change_explainer"}
-        if publish_day >= CURIOSITY_EDITORIAL_LANES_START:
-            lanes.update(
-                {
-                    1: "curiosity_mechanism",
-                    3: "curiosity_myth_history",
-                }
-            )
-        return lanes.get(publish_day.weekday(), "")
+        if is_curiosity_day(publish_day):
+            return "curiosity_mechanism" if publish_day.weekday() == 1 else "curiosity_myth_history"
+        return {0: "evergreen_problem", 2: "change_explainer"}.get(publish_day.weekday(), "")
     if (
         identity.content_type == "automation_case"
         and publish_day >= FRIDAY_AUTOMATION_SCHEDULE_START
@@ -162,12 +158,10 @@ def regular_schedule_for_identity(identity):
     """Return the canonical KST schedule for a recurring draft, if eligible."""
     publish_day = date.fromisoformat(identity.publish_date)
     if identity.content_type == "daily_news":
-        regular_days = {0, 2}
-        if publish_day >= CURIOSITY_EDITORIAL_LANES_START:
-            regular_days.update({1, 3})
         if (
             publish_day >= WEEKLY_EDITORIAL_LANES_START
-            and publish_day.weekday() not in regular_days
+            and publish_day.weekday() not in {0, 2}
+            and not is_curiosity_day(publish_day)
         ):
             return None
         hour = "09:00:00"

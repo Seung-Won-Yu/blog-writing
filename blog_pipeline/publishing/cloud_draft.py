@@ -43,14 +43,27 @@ PICTURES_USD = 1.5  # kept back for the pictures, so a second reading never uses
 SHAPES = ("research_interpretation", "decision_guide")
 COVERAGE = sorted(rules.CURIOSITY_COVERAGE)
 GROUPS = ("디지털 생활", "생활비 절약", "구매·소비 판단", "생활 행정·서비스", "AI·업무 효율")
-# Weekday: what the four body pictures (or two and a chart) have to teach.
-PANELS = {
-    1: (("everyday_scene", "comparison", "막힌 순간이 보이는 장면"),
-        ("mechanism_cutaway", "flow", "속에서 일어나는 일을 물건의 단면이나 흐름으로"),
-        ("one_minute_check", "evidence", "독자가 1분 안에 해 볼 확인"),
-        ("misconception_boundary", "conditional", "그 답이 통하지 않는 예외")),
-    3: (("myth_fact_boundary", "comparison", "흔한 믿음과 실제를 나란히"),
-        ("mechanism_context", "flow", "왜 그렇게 되는지 흐름으로")),
+# What the body pictures have to teach. Tuesday is a comic, the other weekdays get two drawings and a measured chart.
+COMIC = (("everyday_scene", "comparison", "막힌 순간이 보이는 장면"),
+         ("mechanism_cutaway", "flow", "속에서 일어나는 일을 물건의 단면이나 흐름으로"),
+         ("one_minute_check", "evidence", "독자가 1분 안에 해 볼 확인"),
+         ("misconception_boundary", "conditional", "그 답이 통하지 않는 예외"))
+DRAWINGS = ((("myth_fact_boundary", "comparison", "흔한 믿음과 실제를 나란히"),
+             ("mechanism_context", "flow", "왜 그렇게 되는지 흐름으로")),
+            (("myth_fact_boundary", "conditional", "그 말이 맞는 조건과 틀리는 조건을 한 장면에"),
+             ("mechanism_context", "architecture", "속에 무엇이 어떻게 놓여 있는지 구조로")))
+# The kind of question that fits the seeds of each weekday.
+ANGLE = {0: "돈이나 사용량을 직접 계산해, 어떤 조건에서 어느 쪽이 유리해지는지 가르는 글입니다.",
+         2: "같은 파일이나 설정에서 하나만 바꿔, 실제 결과가 어떻게 달라지는지 보여 주는 글입니다.",
+         3: "흔한 믿음 하나를 실제로 확인해 어디까지 맞는지 가르는 글입니다.",
+         4: "흔히 하는 선택 하나가 손해로 바뀌는 경계를 직접 계산하거나 확인해 찾는 글입니다."}
+CRITERIA = {
+    "evergreen_question": "1년 뒤에도 같은 답이 통하는 질문인가", "verifiable_sources": "공식 자료와 독립 자료로 확인되는가",
+    "simple_explanation": "처음 듣는 사람도 따라올 수 있는가", "cluster_depth": "이미 있는 글과 자연스럽게 이어지는가",
+    "everyday_scene": "일상에서 겪는 장면이 떠오르는가", "surprising_mechanism": "속사정이 뜻밖이고 답과 이어지는가",
+    "one_minute_check": "독자가 1분 안에 확인할 수 있는가", "belief_fact_boundary": "흔히 아는 것과 실제가 갈리는 지점이 뚜렷한가",
+    "historical_evidence": "왜 그렇게 정해졌는지 보여 주는 규격, 공식 기록, 계산 근거가 있는가",
+    "direct_check": "독자가 자기 숫자나 화면으로 직접 확인할 수 있는가",
 }
 # Character limits, spaces included. The same table builds the request and checks the answer.
 BOUNDS = {
@@ -171,7 +184,7 @@ def research_schema(weekday):
              "market_group": {"type": "string", "enum": list(GROUPS)}}
     props.update(bounded(BOUNDS)["properties"])
     policy = rules.SELECTION_EVALUATION_POLICIES[lane_of(weekday)]["criteria"]
-    props["scores"] = obj({k: {"type": "integer", "description": f"0~{cap}점"} for k, cap in policy.items()})
+    props["scores"] = obj({k: {"type": "integer", "description": f"{CRITERIA[k]}. 0~{cap}점"} for k, cap in policy.items()})
     link = obj({"kind": {"type": "string", "enum": ["official", "documentation", "independent", "research", "reference"]},
                 "title": text, "publisher": text, "url": text, "published_on": {"type": "string", "description": "YYYY-MM-DD. 페이지에 날짜가 없으면 빈 문자열"}})
     props.update({
@@ -187,20 +200,33 @@ def research_schema(weekday):
                     "points": arr(obj({"label": text, "value": {"type": "number"}}))}),
         "related": arr(obj({"url": text, "reason": text})),
         "cover": bounded(COVER),
-        "panels": arr(obj({**bounded(PANEL)["properties"], "texts": arr(text)})),
+        "panels": arr(obj({**bounded(PANEL)["properties"], "texts": {**arr(text), "description": "그림에 들어갈 한글. 본문에서 쓰는 뜻 그대로"}})),
     })
     return obj(props)
 
 
+def is_comic(weekday):
+    return weekday == 1
+
+
 def lane_of(weekday):
-    return {1: "curiosity_mechanism", 3: "curiosity_myth_history"}[weekday]
+    return "curiosity_mechanism" if is_comic(weekday) else "curiosity_myth_history"
+
+
+def drawings(root, day):
+    """What each body picture teaches. Two articles in a row may not explain in the same order, whichever days were skipped."""
+    if is_comic(dt.date.fromisoformat(day).weekday()):
+        return COMIC
+    last = previous_days(root, day)[:1]
+    used = daily_guard._body_logic_signature(last[0]) if last else ()
+    return next(d for d in DRAWINGS if (*(logic for _, logic, _ in d), "evidence") != used)
 
 
 def counts(weekday):
     """List sizes shown to Claude and enforced afterwards."""
     return {"references": (3, 5), "facts": (6, 18), "entities": (2, 5), "tags": (4, 6), "subject_terms": (2, 3),
             "update_triggers": (2, 4), "glossary": (2, 4), "steps": (3, 5), "outline": (5, 6), "related": (2, 2),
-            "panels": (len(PANELS[weekday]),) * 2}
+            "panels": (len(COMIC if is_comic(weekday) else DRAWINGS[0]),) * 2}
 
 
 def recent_entities(root, day):
@@ -230,7 +256,7 @@ def brief(root, day, rows):
 def conditions(root, day):
     """What the notes of this weekday must look like. Corrections need this part again, not the list of 100 posts."""
     weekday = dt.date.fromisoformat(day).weekday()
-    toon = weekday == 1
+    toon = is_comic(weekday)
     text = "\n## 최근 사흘에 쓴 소재(entities에 넣지 않기)\n" + listed(sorted(recent_entities(root, day)) or ["없음"])
     text += "\n## 이 요일의 조건\n"
     if toon:
@@ -238,11 +264,11 @@ def conditions(root, day):
                         "`texts`에는 하루의 말풍선 대사 하나만 넣습니다. 6~16자의 짧은 말입니다.",
                         "`run`은 필요할 때만 씁니다. `points`는 비워도 됩니다."])
     else:
-        text += listed(["흔한 믿음 하나를 실제로 확인해 어디까지 맞는지 가르는 글입니다.",
+        text += listed([ANGLE[weekday],
                         "`run`이 꼭 있어야 합니다. 코드 실행 도구로 계산하거나 실험하고, 비교한 값 3~6개를 `points`에 넣습니다. 이 값으로 도표를 그립니다. 값의 이름은 12자 안쪽입니다.",
                         "프로그램이 마지막에 `이름 값`을 한 줄에 하나씩 출력하게 하세요. `points`의 이름과 값은 그 줄과 같아야 합니다. 반올림도 프로그램에서 합니다.",
                         "`texts`에는 그림 안 물건에 붙일 한글 이름표 2~4개를 넣습니다. 이름표는 2~8자입니다."])
-    text += listed(f"그림 {i}: {what}" for i, (_, _, what) in enumerate(PANELS[weekday], 1))
+    text += listed(f"그림 {i}: {what}" for i, (_, _, what) in enumerate(drawings(root, day), 1))
     text += "\n## 개수\n" + listed(f"{k}: {low}개" if low == high else f"{k}: {low}~{high}개" for k, (low, high) in counts(weekday).items())
     text += listed(["steps의 한 항목은 15~120자", "glossary의 meaning은 20~110자", "related의 reason은 25~75자이고 주소는 위 목록에서 고르기",
                     "table의 title은 6~30자이고 headers는 두 칸, rows는 3~5줄",
@@ -396,18 +422,18 @@ def research_problems(root, day, found, proof, rows):
     if len(table["headers"]) != 2 or not 3 <= len(table["rows"]) <= 5 or any(len(r) != 2 for r in table["rows"]) or not 6 <= len(table["title"]) <= 30:
         bad.append("table은 제목 6~30자, 두 칸, 3~5줄이어야 합니다.")
     for i, panel in enumerate(found["panels"], 1):
-        low, high, few, many = (6, 16, 1, 1) if weekday == 1 else (2, 8, 2, 4)
+        low, high, few, many = (6, 16, 1, 1) if is_comic(weekday) else (2, 8, 2, 4)
         if not few <= len(panel["texts"]) <= many or any(not low <= len(t) <= high or not re.search("[가-힣]", t) for t in panel["texts"]):
             bad.append(f"panels {i}의 texts는 {low}~{high}자 한글 {few}~{many}개여야 합니다.")
     labels = [set(TERM.findall(x["label"])) for x in [found["cover"], *found["panels"]]]
     if any(not a or not b or len(a & b) / min(len(a), len(b)) >= 0.75 for i, a in enumerate(labels) for b in labels[i + 1:]):
         bad.append("cover와 panels의 label이 서로 너무 비슷합니다. 장면마다 다른 말로 쓰세요.")
     run = found["run"]
-    if weekday == 3 or run["did_run"]:
+    if not is_comic(weekday) or run["did_run"]:
         copied = compact(run["output"])
         if not run["did_run"] or not copied or len(run["output"]) > 1500 or not any(copied in compact(text) for text in proof["output"]):
             bad.append("run.output은 코드 실행 도구가 실제로 출력한 글자를 1,500자 안에서 이어진 그대로 옮긴 것이어야 합니다.")
-    if weekday == 3:
+    if not is_comic(weekday):
         points = run["points"]
         if (not 3 <= len(points) <= 6 or len({p["label"] for p in points}) != len(points) or any(not 1 <= len(p["label"]) <= 14 for p in points)
                 or not run["unit"].strip() or len(run["method"].strip()) < 20):
@@ -497,7 +523,7 @@ def gather(root, day, request, schema, system):
 
     def usable():
         proof = evidence(writer.read(kept)) if kept.exists() else {"opened": [], "output": []}
-        return len(proof["opened"]) >= 3 and (weekday != 3 or proof["output"])
+        return len(proof["opened"]) >= 3 and (is_comic(weekday) or proof["output"])
 
     if not usable():
         try:
@@ -591,13 +617,13 @@ def assemble(root, day, found):
     run = found["run"]
     executed = run["did_run"]
     steps, table = found["steps"], found["table"]
-    visual, images = pictures.briefs(day, found, identity, profile, PANELS[weekday], family)
+    visual, images = pictures.briefs(day, found, identity, profile, drawings(root, day), family)
     keys = [k for k in images if k != "cover"]
     captions = {k: images[k]["teaching_claim"] for k in keys}
 
     def picture(key):
         block = {"t": "visual", "image": key, "caption": captions[key]}
-        if weekday == 1:
+        if is_comic(weekday):
             i = int(key[-1])
             block.update(toon_panel=i, dialogue=[{"speaker": "하루", "text": t} for t in found["panels"][i - 1]["texts"]])
         return block
@@ -657,7 +683,7 @@ def assemble(root, day, found):
                   "url": dated["url"], "published_at": f"{dated['published_on']}T00:00:00+00:00",
                   "references": [{k: r[k] for k in ("kind", "title", "url", "publisher") if r[k]} for r in found["references"]], "content": blocks}],
     }
-    proof = {"draft_id": day, "track": slot(when)["track"], "keyword": found["keyword"], "deliverable": table["title"],
+    proof = {"draft_id": day, "track": "practical" if weekday == 4 else slot(when)["track"], "keyword": found["keyword"], "deliverable": table["title"],
              **{k: found[k] for k in ("input", "variable", "before", "after", "limits", "success", "fallback")},
              "decision": found["answer"], "reader_check": found["action"], "steps": steps[:2],
              "facts": found["facts"], "source_dates": {r["url"]: r["published_on"] for r in found["references"]}}
@@ -688,6 +714,7 @@ ADVICE = {
     "same_topic_key": "이미 쓴 topic_key입니다. 이 글만의 질문이 드러나는 이름으로 바꾸세요.",
     "similar_primary_query": "이미 쓴 검색어와 겹칩니다. 같은 조사 자료로 답할 수 있는 다른 후보 검색어를 고르세요. 없으면 verdict를 skip으로 하세요.",
     "recent_entity": "최근 사흘에 쓴 소재가 entities에 있습니다. 더 구체적인 이름으로 바꾸세요.",
+    "same_cover_style_signature": "이번 주에 쓴 대표 그림과 분위기, 구도, 색이 모두 같습니다. cover의 composition_type과 palette_family를 다른 것으로 바꾸세요.",
     "same_url": "최근 글의 대표 출처와 같은 주소입니다. references에서 그 자료를 빼고 facts도 맞추거나, 날짜를 확인한 다른 자료의 published_on을 적으세요.",
 }
 
@@ -784,6 +811,16 @@ def second_reading(root, day):
     return still_open(state, copy)
 
 
+def kept_tags(day, source, copy):
+    """A tag promises that the article explains it. Leave out the ones that the finished copy never mentions."""
+    text = compact(copy).casefold()
+    kept = [t for t in source["tags"] if t == source["primary_query"] or all(w.casefold() in text for w in TERM.findall(t))]
+    identity = resolve_draft_identity(day)
+    # The publishing check wants five, and two of them have to name the subject. Never lose a paid draft over a tag.
+    fits = len(kept) >= 5 and not rules._search_metadata_reasons({**source, "tags": kept}, identity)
+    return kept if fits else source["tags"]
+
+
 def write(root, day):
     if not written(root, day):
         save_draft(root, day, research(root, day))
@@ -793,6 +830,7 @@ def write(root, day):
     source = writer.read(path)
     unread = ["이 원고는 조사 자료와 다시 대조하지 못했습니다. 숫자, 메뉴 이름, 조건을 참고 자료와 한 번 맞춰 보세요."] if rows is None else []
     source["editor_notes"] = [*unread, *(f"“{r['quote']}” {r['why']} {r['how']}" for r in rows or []), *answer["needs"]][:10]
+    source["tags"] = kept_tags(day, source, writer.readable(answer))
     writer.save(path, source)
     (root / WORK / day).mkdir(parents=True, exist_ok=True)
     (root / WORK / day / "원고.md").write_text(writer.readable(answer), encoding="utf-8")
@@ -834,8 +872,8 @@ def restart(root, day, scope):
 
 
 def run(root, day, again=None):
-    if dt.date.fromisoformat(day).weekday() not in PANELS:
-        raise writer.WriterError(0, "NOT_TODAY 화요일과 목요일 글만 만듭니다.")
+    if dt.date.fromisoformat(day).weekday() > 4:
+        raise writer.WriterError(0, "NOT_TODAY 평일 글만 만듭니다.")
     if (root / "docs/tistory" / f"{day}.json").exists():
         raise writer.WriterError(0, f"EXISTS {day} 원고가 이미 있습니다.")
     path = root / "data/days" / f"{day}.json"

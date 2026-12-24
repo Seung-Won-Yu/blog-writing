@@ -194,8 +194,8 @@ class WorkflowConfigTests(unittest.TestCase):
     def test_writing_starts_early_but_spends_nothing_outside_its_day(self):
         workflow = (ROOT / ".github/workflows/write-drafts.yml").read_text(encoding="utf-8")
 
-        self.assertIn("- cron: '17 9,12,15 * * 1,3'", workflow)
-        self.assertIn("- cron: '47 19 * * 1,3'", workflow)
+        self.assertIn("- cron: '17 9,12,15 * * 0-4'", workflow)
+        self.assertIn("- cron: '47 19 * * 0-4'", workflow)
         self.assertIn('group: content-main-writer', workflow)
         # Every step after the day is decided waits for it, directly or through the draft step.
         for step in workflow.split("      - name: ")[2:]:
@@ -203,8 +203,8 @@ class WorkflowConfigTests(unittest.TestCase):
                 self.assertRegex(step, r"if: .*steps\.(day\.outputs\.go == 'true'|draft\.)")
 
         decide = workflow.split("        run: |\n", 1)[1].split("\n\n", 1)[0]
-        for day, mode, expected in (("2030-01-07", "run", "false"), ("2030-01-08", "run", "true"),
-                                    ("2030-01-10", "run", "true"), ("2030-01-07", "check", "true"),
+        for day, mode, expected in (("2030-01-06", "run", "false"), ("2030-01-07", "run", "true"),
+                                    ("2030-01-11", "run", "true"), ("2030-01-12", "run", "false"), ("2030-01-12", "check", "true"),
                                     ("2026-12-22", "run", "false")):
             with self.subTest(day=day, mode=mode), tempfile.TemporaryDirectory() as folder:
                 out = Path(folder) / "out"
@@ -301,7 +301,7 @@ class WorkflowConfigTests(unittest.TestCase):
                     contract_path.read_text(encoding="utf-8"),
                 )
         self.assertIn("## 2026-12-24부터 실제로 도는 순서", pipeline)
-        self.assertIn("| 화·목 00:17 | GitHub Actions `write-drafts.yml`", pipeline)
+        self.assertIn("| 월~금 00:17 | GitHub Actions `write-drafts.yml`", pipeline)
         self.assertIn("필요할 때 수동으로 실행한다", pipeline)
         self.assertNotIn("06:30 KST", pipeline)
         self.assertIn("09:00 KST", pipeline)

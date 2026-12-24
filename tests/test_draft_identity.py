@@ -46,6 +46,18 @@ class DraftIdentityTests(unittest.TestCase):
         self.assertNotEqual(automation.draft_id, daily.draft_id)
         self.assertNotEqual(guide.draft_id, daily.draft_id)
 
+    def test_every_weekday_is_an_explainer_since_github_writes_them_all(self):
+        lanes = {"2026-12-23": "change_explainer", "2026-12-24": "curiosity_myth_history", "2026-12-25": "curiosity_myth_history",
+                 "2026-12-28": "curiosity_myth_history", "2026-12-29": "curiosity_mechanism", "2026-12-30": "curiosity_myth_history"}
+        for day, lane in lanes.items():
+            identity = resolve_draft_identity(day)
+            with self.subTest(day=day):
+                self.assertEqual(lane, editorial_lane_for_identity(identity))
+                self.assertEqual(f"{day}T09:00:00+09:00", regular_schedule_for_identity(identity))
+                self.assertEqual("궁금한 IT 원리" if day > "2026-12-23" else "IT 트렌드 해설", category_for_content_type("daily_news", day))
+        for day in ("2026-12-18", "2026-12-26"):  # an older Friday and a Saturday
+            self.assertIsNone(regular_schedule_for_identity(resolve_draft_identity(day)))
+
     def test_automation_payload_requires_an_explicit_matching_identity(self):
         payload = {
             "draft_id": "2026-07-18-automation",

@@ -1,7 +1,7 @@
 name: Collect Monday Wednesday news candidates
 
 on:
-  # Manual only since 2026-12-24. Tuesday/Thursday drafts (write-drafts.yml) do
+  # Manual only since 2026-12-24. Weekday drafts (write-drafts.yml) do
   # not read this inbox, and scheduled runs arrived 1-11 hours late.
   workflow_dispatch:
     inputs:

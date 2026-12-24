@@ -53,7 +53,7 @@ def discovery_seeds(root, day, lane):
     config = catalog[lane]
     if lane == "life":
         focus = json.loads((root / "config/life_sources.json").read_text())["focus"]
-        topics = focus[day.weekday()] if day.weekday() < 4 else list(config)
+        topics = focus[day.weekday()] if day.weekday() < len(focus) else list(config)
     else:
         topics = list(config)
     week = day.toordinal() // 7

@@ -172,7 +172,7 @@ def pack(root, draft):
     s += line("독자 수준", LEVELS.get(e.get("reader_path", {}).get("reader_level")))
     s += line("독자의 상황", e.get("audience_problem")) + line("다른 글에 없는 것", value.get("source_gap"))
     s += line("이 글이 주는 것", value.get("contribution")) + line("한계", value.get("limits"))
-    s += line("독자가 가져갈 자료", f"'{proof['deliverable']}' ({kind}). 이 이름을 글자 그대로 붙인다") + line("분류", d.get("category"))
+    s += line("독자가 가져갈 자료", f"'{proof['deliverable']}' ({kind}). 이 이름을 글자 그대로 붙인다") + line("분류", d.get("category")) + line("태그", ", ".join(d.get("tags", [])))
     s += line("분량", f"content의 소제목 {size['minimum_headings']}~{size['maximum_headings']}개, 본문 공백 포함 {size['minimum_minutes'] * 360:,}~{size['minimum_minutes'] * 600:,}자, {need} 필수. 소제목·그림·목록·표 없이 이어지는 문단은 네 개까지")
     s += line("칸 길이", ", ".join(f"{k} {a}~{b}자" for k, (a, b) in editorial_length_rules(d).items() if k in COPY))
     dates = proof.get("source_dates", {})
@@ -191,7 +191,8 @@ def pack(root, draft):
     said = {k: " / ".join(x["text"] for x in b.get("dialogue", [])) for k, b in visuals(d).items()}
     s += "\n## 그림(키: 담긴 내용)\n" + bullets(
         f"{k}: {d['images'].get(k, {}).get('steps') or d['images'].get(k, {}).get('teaching_claim') or d['images'].get(k, {}).get('alt') or b.get('caption')}"
-        + (f" (그림 속 말풍선 '{said[k]}')" if said[k] else "") + (f" 그림 아래 설명: {b['caption']}" if b.get("caption") else "") for k, b in visuals(d).items())
+        + (f" (그림 속 말풍선 '{said[k]}')" if said[k] else "")
+        + (f" (그림 속 이름표: {', '.join(d['images'].get(k, {}).get('korean_labels') or [])})" if not said[k] and d["images"].get(k, {}).get("korean_labels") else "") + (f" 그림 아래 설명: {b['caption']}" if b.get("caption") else "") for k, b in visuals(d).items())
     s += "\n## 용어\n" + bullets(f"{g['term']}: {g['meaning']}" for g in d.get("reader_access", {}).get("glossary", []))
     s += "\n## 초안 메모(사실 확인용, 문장 재사용 금지)\n" + "\n".join(filter(None, [e["opening"], e.get("bridge"), n.get("blurb_kr")])) + "\n"
     for b in n["content"]:

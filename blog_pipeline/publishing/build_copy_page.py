@@ -501,7 +501,7 @@ def render(drafts, skin_contract=None):
         <details class="guide" {guide_open}>
           <summary>발행 안내</summary>
           <div>
-            <p>월~금은 새 글을 우선합니다. 화요일은 생활 속 원리, 목요일은 생활 속 오해 검증입니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
+            <p>월~금 새 글은 새벽에 GitHub가 준비합니다. 화요일은 네 컷으로 푸는 생활 속 원리, 나머지는 직접 계산해 확인한 글입니다. 이전 토요일 프로젝트 글은 기록으로 남아 있습니다.</p>
             <p>티스토리에서 제목, 카테고리, 태그를 지정하세요. 최종 HTML을 HTML 모드에 한 번 붙여넣고 기본모드로 다시 전환하지 마세요. 발행 전 이미지와 광고 위치를 확인하세요.</p>
             <a href="https://github.com/Seung-Won-Yu/blog-writing/blob/main/agent/CONTENT_GROWTH_TRIAL.md">요일별 주제와 새 글 선정 기준 ↗</a>
             {skin_status}

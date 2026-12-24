@@ -8,13 +8,15 @@
 
 | 언제(한국 시각) | 작업 | 하는 일 |
 | --- | --- | --- |
-| 화·목 00:17, 04:47 | [write-drafts.yml](.github/workflows/write-drafts.yml) | 글감 선정, 조사, 본문, 사실 검토, 그림. 통과하면 `main`에 저장 |
+| 월~금 00:17, 04:47 | [write-drafts.yml](.github/workflows/write-drafts.yml) | 글감 선정, 조사, 본문, 사실 검토, 그림. 통과하면 `main`에 저장 |
 | `main`이 바뀔 때 | [publish-drafts.yml](.github/workflows/publish-drafts.yml) | 전체 시험을 돌리고 [발행 도우미](https://seung-won-yu.github.io/blog-writing/) 배포 |
-| 필요할 때 수동 | [collect-news.yml](.github/workflows/collect-news.yml), [collect-automation.yml](.github/workflows/collect-automation.yml) | 뉴스와 개발 후보 수집. 화·목 글은 이 결과를 읽지 않음 |
+| 필요할 때 수동 | [collect-news.yml](.github/workflows/collect-news.yml), [collect-automation.yml](.github/workflows/collect-automation.yml) | 뉴스와 개발 후보 수집. 자동 글은 구글 자동완성에서 글감을 직접 모으므로 이 결과를 읽지 않음 |
 
 GitHub 예약은 몇 시간씩 늦게 시작될 때가 있어 전날 18:17과 21:17에도 같은 작업을 걸어 둡니다. 자정 전에 시작된 실행은 비용 없이 끝납니다. 컴퓨터를 켜 둘 필요는 없습니다.
 
-월·수·금 글과 Codex 09:00 예약은 2026년 12월 24일 기준으로 멈춰 있습니다. 다시 켤 때 필요한 기준은 [맨 아래](#멈춰-둔-이전-방식)에 있습니다.
+월·수·금 글은 2026년 12월 25일부터 같은 작업이 만듭니다. 요일마다 어떤 글을 쓰는지는 [제작 안내](agent/CLOUD_DRAFT.md#요일마다-쓰는-글)에 있습니다. 매일 올릴 필요는 없고, 읽어 보고 괜찮은 글만 게시하면 됩니다.
+
+Codex 09:00 예약은 2026년 12월 24일 기준으로 멈춰 있습니다. 다시 켤 때 필요한 기준은 [맨 아래](#멈춰-둔-이전-방식)에 있습니다.
 
 ## 글이 나온 뒤 할 일
 

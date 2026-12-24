@@ -15,7 +15,7 @@ Python · GitHub Actions · Claude API · OpenAI Images · JavaScript · CSS
 
 ## 글 한 편이 만들어지는 순서
 
-2026년 12월 24일부터 화요일과 목요일 글을 GitHub Actions가 이 순서로 준비합니다.
+2026년 12월 25일부터 월요일에서 금요일까지의 글을 GitHub Actions가 이 순서로 준비합니다.
 
 | 단계 | 하는 일 | 코드와 기준 |
 | --- | --- | --- |
