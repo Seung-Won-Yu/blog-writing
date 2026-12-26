@@ -104,6 +104,13 @@
             }
             return views.get(path);
           },
+          // The first 28 bytes follow from the content, so they differ only when the desk really changed.
+          async changed() {
+            const answer = await fetch("desk.bin?" + Date.now(), {cache: "no-store", headers: {Range: "bytes=0-27"}});
+            if (!answer.ok) throw new Error("download");
+            const newest = new Uint8Array(await answer.arrayBuffer());
+            return new Uint8Array(await download).subarray(0, 28).some((byte, at) => byte !== newest[at]);
+          },
           async signOut() { await forget(); location.reload(); },
         };
         document.open();
